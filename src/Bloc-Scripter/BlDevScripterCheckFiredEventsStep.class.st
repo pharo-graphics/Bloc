@@ -21,7 +21,7 @@ BlDevScripterCheckFiredEventsStep >> assertEventClass: anEventClass withTarget: 
 	theInterestingEvents := aScripter events select: [ :eachEvent | 
 		(eachEvent isKindOf: anEventClass) and: [
 			eachEvent target = aBlElement ] ].
-	self assert: theInterestingEvents notEmpty
+	self assert: theInterestingEvents isNotEmpty
 ]
 
 { #category : #accessing }

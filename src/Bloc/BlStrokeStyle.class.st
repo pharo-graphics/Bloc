@@ -92,7 +92,7 @@ BlStrokeStyle >> hash [
 { #category : #testing }
 BlStrokeStyle >> isDashed [
 
-	^ dashArray notEmpty
+	^ dashArray isNotEmpty
 ]
 
 { #category : #accessing }

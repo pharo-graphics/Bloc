@@ -159,7 +159,7 @@ BlInfiniteDataSourceManager >> onItemRangeChanged: aPositionStart itemCount: anI
 			 itemCount: anItemCount;
 			 yourself).
 
-	^ pendingCommands notEmpty
+	^ pendingCommands isNotEmpty
 ]
 
 { #category : #'data source updates' }
@@ -177,7 +177,7 @@ BlInfiniteDataSourceManager >> onItemRangeInserted: aPositionStart itemCount: an
 			positionStart: aPositionStart;
 			itemCount: anItemCount).
 
-	^ pendingCommands notEmpty
+	^ pendingCommands isNotEmpty
 ]
 
 { #category : #'data source updates' }
@@ -196,7 +196,7 @@ BlInfiniteDataSourceManager >> onItemRangeRemoved: aPositionStart itemCount: anI
 		itemCount: anItemCount;
 		yourself).
 		
-	^ pendingCommands notEmpty
+	^ pendingCommands isNotEmpty
 ]
 
 { #category : #accessing }
