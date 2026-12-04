@@ -619,8 +619,9 @@ BlElement >> attachChild: anElement at: anIndex [
 
 { #category : #'api - space' }
 BlElement >> attachSpace [
+
 	spaceReference := BlAttachedSpaceReference uniqueInstance.
-	
+
 	"It is possible that an element requested focus while being temporarily
 	detached from the space. We have to requestFocus again, otherwise the focus
 	request will never reach the space.
@@ -631,8 +632,9 @@ BlElement >> attachSpace [
 			self space focusOwner == self focusDelegate
 				ifTrue: [ self loseFocus: self ] ].
 
-	self taskQueue isEmpty
-		ifFalse: [ self space enqueueTasksFrom: self taskQueue ].
+	taskQueue ifNotNil: [ :queue |
+		queue isEmpty ifFalse: [
+			self space enqueueTasksFrom: queue ] ].
 
 	"It is possible that an element requested itself to repaint while
 	being temporarily detached from the space. If we do not resume
@@ -1269,7 +1271,7 @@ BlElement >> dequeueTask: aBlTask [
 
 	self isAttachedToSceneGraph
 		ifTrue: [ self space dequeueTask: aBlTask ]
-		ifFalse: [ self taskQueue dequeue: aBlTask ]
+		ifFalse: [ taskQueue ifNotNil: [ :queue | queue dequeue: aBlTask ] ]
 ]
 
 { #category : #'children add/remove' }
@@ -2025,6 +2027,12 @@ BlElement >> hasParent: anElement [
 	^ self allParentsInclude: anElement
 ]
 
+{ #category : #'api - tasks' }
+BlElement >> hasTaskQueue [
+
+	^ taskQueue isNotNil
+]
+
 { #category : #'api - bounds' }
 BlElement >> height [
 	^ self extent y
@@ -2162,7 +2170,7 @@ BlElement >> initialize [
 			yourself.
 
 	self initializeEventDispatcher.
-	
+
 	constraints := self defaultLayoutCommonConstraints.
 	self resetChildrenArray.
 
@@ -2176,7 +2184,6 @@ BlElement >> initialize [
 	flags addNeedsLayout.
 	flags addWaitingLayout.
 
-	taskQueue := BlTaskQueue new.
 	errorHandler := self defaultErrorHandler
 ]
 
@@ -4005,9 +4012,13 @@ BlElement >> swapChildAt: aChildIndex with: anotherChildIndex [
 
 { #category : #'api - tasks' }
 BlElement >> taskQueue [
-	<return: #BlTaskQueue>
-	
-	^ taskQueue
+	"Return my local task queue, initializing it lazily.
+	Allocate before the check-and-store so no message send (and thus no process switch) can happen between testing for nil and assigning taskQueue."
+
+	| newQueue |
+	taskQueue ifNotNil: [ :queue | ^ queue ].
+	newQueue := BlTaskQueue new.
+	^ taskQueue ifNil: [ taskQueue := newQueue ]
 ]
 
 { #category : #'layout anchors' }
