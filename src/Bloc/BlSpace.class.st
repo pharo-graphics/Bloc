@@ -615,7 +615,7 @@ BlSpace >> grabFocus [
 { #category : #'change - rendering' }
 BlSpace >> hasDirtyElements [
 
-	^ elementsNeedingPaint notEmpty
+	^ elementsNeedingPaint isNotEmpty
 ]
 
 { #category : #'api - events' }

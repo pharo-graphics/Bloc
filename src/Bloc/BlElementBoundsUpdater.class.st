@@ -62,7 +62,7 @@ BlElementBoundsUpdater >> extractRoots: aSetOfElements [
 { #category : #testing }
 BlElementBoundsUpdater >> hasChanges [ 
 
-	^ changes notEmpty
+	^ changes isNotEmpty
 ]
 
 { #category : #testing }

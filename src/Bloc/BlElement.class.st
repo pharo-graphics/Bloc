@@ -1942,7 +1942,7 @@ BlElement >> hasChildren [
 	false otherwise"
 	<return: #Boolean>
 	
-	^ self children notEmpty
+	^ self children isNotEmpty
 ]
 
 { #category : #'api - compositing' }

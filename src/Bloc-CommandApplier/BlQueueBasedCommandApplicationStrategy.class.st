@@ -41,7 +41,7 @@ BlQueueBasedCommandApplicationStrategy >> element: anElement [
 { #category : #testing }
 BlQueueBasedCommandApplicationStrategy >> hasPendingCommands [
 
-	^ commandQueue notEmpty
+	^ commandQueue isNotEmpty
 ]
 
 { #category : #initialization }
