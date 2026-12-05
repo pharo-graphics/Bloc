@@ -100,6 +100,7 @@ BlTaskQueue >> initialize [
 { #category : #'api - accessing' }
 BlTaskQueue >> isEmpty [
 
+	tasks ifNil: [ ^ true ].
 	^ self critical: [ tasks isNil or: [ tasks isEmpty ] ]
 ]
 
