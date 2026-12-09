@@ -73,6 +73,19 @@ BlAffineTransformationDemo class >> for: aTransformationClass [
 	^ container
 ]
 
+{ #category : #'private - demo' }
+BlAffineTransformationDemo class >> frameAround: aSquare [
+	"Answer a gray frame showing where aSquare is without transformation, containing aSquare.
+	The frame does not clip, so a transformed square stays visible."
+
+	^ BlElement new
+		  extent: 60 @ 60;
+		  border: (BlBorder paint: Color gray width: 1);
+		  clipChildren: false;
+		  addChild: aSquare;
+		  yourself
+]
+
 { #category : #instances }
 BlAffineTransformationDemo class >> instanceAllTransformations [
 	"Answer a demo with one row per concrete affine transformation class."
@@ -98,17 +111,16 @@ BlAffineTransformationDemo class >> instanceRotationOrigins [
 	<sampleInstance>
 	| container |
 	container := self newWithLayout: (BlLinearLayout horizontal interspace: 40).
+	container addChild: self untransformedSquare.
 	{
-		nil.
 		BlAffineTransformationCenterOrigin defaultInstance.
 		BlAffineTransformationTopLeftOrigin new.
-		BlAffineTransformationRightCenterOrigin new } do: [ :anOriginOrNil |
-			container addChild: (self squareTransformedBy: (anOriginOrNil ifNotNil: [ :anOrigin |
-				  BlRotationTransformation new
-					  angle: 30;
-					  axis: BlVector zAxis;
-					  origin: anOrigin;
-					  yourself ])) ].
+		BlAffineTransformationRightCenterOrigin new } do: [ :anOrigin |
+			container addChild: (self squareTransformedBy: (BlRotationTransformation new
+				  angle: 30;
+				  axis: BlVector zAxis;
+				  origin: anOrigin;
+				  yourself)) ].
 	^ container
 ]
 
@@ -142,7 +154,7 @@ BlAffineTransformationDemo class >> rowFor: aTransformationClass [
 			        text: aTransformationClass name asRopedText;
 			        constraintsDo: [ :c | c horizontal exact: 260 ];
 			        yourself);
-		       addChild: (self squareTransformedBy: nil);
+		       addChild: self untransformedSquare;
 		       yourself.
 	row addChild: (transformation is2D
 		 ifTrue: [ self squareTransformedBy: transformation ]
@@ -154,27 +166,31 @@ BlAffineTransformationDemo class >> rowFor: aTransformationClass [
 ]
 
 { #category : #'private - demo' }
-BlAffineTransformationDemo class >> squareTransformedBy: anAffineTransformationOrNil [
-	"Answer a gray frame showing where a square is without transformation, containing that square transformed by the argument (or not transformed when it is nil).
-	The red marker in the top-left corner of the square makes reflections and rotations visible.
-	The frame does not clip, so the whole transformed square stays visible."
-
-	| square |
-	square := BlElement new
-		          extent: 60 @ 60;
-		          background: (Color blue alpha: 0.4);
-		          addChild: (BlElement new
-			           extent: 15 @ 15;
-			           background: Color red;
-			           yourself);
-		          yourself.
-	anAffineTransformationOrNil ifNotNil: [ :aTransformation |
-		square transformation: (BlElementLocalTransformation newWith: aTransformation) ].
+BlAffineTransformationDemo class >> square [
+	"Answer a translucent blue square with a red marker in its top-left corner, which makes reflections and rotations visible."
 
 	^ BlElement new
 		  extent: 60 @ 60;
-		  border: (BlBorder paint: Color gray width: 1);
-		  clipChildren: false;
-		  addChild: square;
+		  background: (Color blue alpha: 0.4);
+		  addChild: (BlElement new
+			   extent: 15 @ 15;
+			   background: Color red;
+			   yourself);
 		  yourself
+]
+
+{ #category : #'private - demo' }
+BlAffineTransformationDemo class >> squareTransformedBy: anAffineTransformation [
+	"Answer the square transformed by anAffineTransformation, in a frame showing where it is without the transformation."
+
+	^ self frameAround: (self square
+		   transformation: (BlElementLocalTransformation newWith: anAffineTransformation);
+		   yourself)
+]
+
+{ #category : #'private - demo' }
+BlAffineTransformationDemo class >> untransformedSquare [
+	"Answer the reference square, without any transformation, in its frame."
+
+	^ self frameAround: self square
 ]
