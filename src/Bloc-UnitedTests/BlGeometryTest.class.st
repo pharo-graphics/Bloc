@@ -426,6 +426,7 @@ BlGeometryTest >> testEqualityBlTriangleGeometry [
 		equals: BlTriangleGeometry new beBottom
 ]
 
+{ #category : #tests }
 BlGeometryTest >> testPolylineVerticesReleaseStrokedBounds [
 	"Changing the vertices of a polyline must forget the stroked bounds computed for the previous vertices."
 
