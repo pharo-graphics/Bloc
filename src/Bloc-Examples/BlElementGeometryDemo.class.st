@@ -309,7 +309,8 @@ BlElementGeometryDemo class >> instanceHistogramOrientations [
 BlElementGeometryDemo class >> instanceMatchExtent [
 	"Answer a demo showing that a vector geometry follows the extent of its element: the same kinds of geometry
 	on elements of 60 x 60, 120 x 60 and 60 x 90. The element sends `matchExtent:` to its geometry
-	whenever its extent changes. Geometries defined by points, like polygons, keep their points."
+	whenever its extent changes. Geometries defined by points, like polygons, keep their points.
+	Each element gets its own copy of the geometry: a geometry keeps the extent of its element."
 
 	<sampleInstance>
 	| extents |
