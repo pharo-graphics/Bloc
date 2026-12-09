@@ -226,6 +226,7 @@ BaselineOfBloc >> baseline: spec [
 					'Bloc'
 					'Bloc-Animation'
 					'Bloc-DevTool'
+					'Bloc-Infinite'
 					'Bloc-Layout'
 					'Bloc-SVG'
 					'Bloc-Scripter'

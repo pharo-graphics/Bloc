@@ -4,26 +4,27 @@ I show how an element gets its visuals (`BlCustomVisuals`): an untouched element
 ## Examples
 
 ```
-BlCustomVisualsDemo exampleElementVisuals.
+BlCustomVisualsDemo exampleShowAll.
 ```
 
-## Design Rationale
-
-- I live in `Bloc-Examples` and not on the class side of `BlCustomVisuals`, so that `Bloc` does not depend on `Bloc-Text-Elements` nor `Bloc-Layout`.
-- I am a `BlElement` subclass: the demo is an instance of mine, holding the two cells.
+```
+| demo |
+demo := BlCustomVisualsDemo new.
+demo show: demo elementVisuals.
+```
 
 ## Usage
 
-`BlCustomVisualsDemo instanceElementVisuals` answers a new demo; `exampleElementVisuals` opens it in a space. Client code never creates or changes visuals itself: it sends the visual messages to the element.
+Client code never creates or changes visuals itself: it sends the visual messages to the element.
 "
 Class {
 	#name : #BlCustomVisualsDemo,
-	#superclass : #BlElement,
+	#superclass : #BlBlocDemo,
 	#category : #'Bloc-Examples-Demo'
 }
 
 { #category : #'private - demo' }
-BlCustomVisualsDemo class >> cellFor: anElement [
+BlCustomVisualsDemo >> cellFor: anElement [
 	"Answer a cell showing anElement in a gray frame, above the name of its visuals class."
 
 	| frame label |
@@ -44,16 +45,14 @@ BlCustomVisualsDemo class >> cellFor: anElement [
 		  yourself
 ]
 
-{ #category : #examples }
-BlCustomVisualsDemo class >> exampleElementVisuals [
-	"Open a demo of how an element gets its visuals."
+{ #category : #accessing }
+BlCustomVisualsDemo >> demoSelectors [
 
-	<example>
-	^ self instanceElementVisuals openInSpace
+	^ #( #elementVisuals )
 ]
 
-{ #category : #instances }
-BlCustomVisualsDemo class >> instanceElementVisuals [
+{ #category : #demos }
+BlCustomVisualsDemo >> elementVisuals [
 	"Answer a demo of how an element gets its visuals. You never create or change visuals yourself:
 	you send the visual messages (opacity:, background:, geometry:, ...) to the element,
 	which stores the visuals they answer.
@@ -61,7 +60,6 @@ BlCustomVisualsDemo class >> instanceElementVisuals [
 	Right, an element that received the properties of `BlCustomVisuals exampleTranslucentRounded`
 	through the element API now has its own custom visuals."
 
-	<sampleInstance>
 	| example configured |
 	example := BlCustomVisuals exampleTranslucentRounded.
 	configured := BlElement new extent: 80 @ 80.
@@ -69,7 +67,7 @@ BlCustomVisualsDemo class >> instanceElementVisuals [
 		opacity: example opacity;
 		background: example background;
 		geometry: example geometry.
-	^ self new
+	^ BlElement new
 		  layout: (BlLinearLayout horizontal interspace: 40);
 		  padding: (BlInsets all: 40);
 		  constraintsDo: [ :c |

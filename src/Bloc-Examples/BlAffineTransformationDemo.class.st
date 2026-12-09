@@ -4,20 +4,18 @@ I show what an affine transformation does to an element: a square drawn without 
 ## Examples
 
 ```
-BlAffineTransformationDemo exampleAllTransformations.
-BlAffineTransformationDemo exampleRotation.
-BlAffineTransformationDemo exampleRotationOrigins.
+BlAffineTransformationDemo exampleShowAll.
+```
+
+```
+| demo |
+demo := BlAffineTransformationDemo new.
+demo show: (demo transformationsOf: BlScalingTransformation).
 ```
 
 ## Design Rationale
 
-- I live in `Bloc-Examples` and not on the class side of `BlAffineTransformation`, so that the `Bloc` package does not depend on `Bloc-Text-Elements` (for the labels) nor on `Bloc-Layout`.
-- I take the transformation class as an argument (`BlAffineTransformationDemo for: BlScalingTransformation`): sent an abstract class, I show one row per concrete subclass. Subclasses customize their row by overriding `exampleTransformation`, which stays in `Bloc`.
-- I am a `BlElement` subclass: each demo is an instance of mine, the container of the rows.
-
-## Usage
-
-`BlAffineTransformationDemo for: aTransformationClass` answers a demo ready to be opened with `openInSpace`. Each demo is a new element, not meant to be reused.
+- `transformationsOf:` takes the transformation class as an argument: sent an abstract class, it shows one row per concrete subclass. Subclasses customize their row by overriding `exampleTransformation`, which stays in `Bloc`. It takes an argument, so it is not listed in `demoSelectors`.
 
 ## Implementation Notes
 
@@ -25,12 +23,19 @@ BlAffineTransformationDemo exampleRotationOrigins.
 "
 Class {
 	#name : #BlAffineTransformationDemo,
-	#superclass : #BlElement,
+	#superclass : #BlBlocDemo,
 	#category : #'Bloc-Examples-Demo'
 }
 
+{ #category : #demos }
+BlAffineTransformationDemo >> allTransformations [
+	"Answer a demo with one row per concrete affine transformation class."
+
+	^ self transformationsOf: BlAffineTransformation
+]
+
 { #category : #'private - demo' }
-BlAffineTransformationDemo class >> classesFor: aTransformationClass [
+BlAffineTransformationDemo >> classesFor: aTransformationClass [
 	"Answer the transformation classes shown for aTransformationClass: itself when it is concrete, all its concrete subclasses otherwise."
 
 	^ aTransformationClass isAbstract
@@ -38,43 +43,27 @@ BlAffineTransformationDemo class >> classesFor: aTransformationClass [
 		  ifFalse: [ { aTransformationClass } ]
 ]
 
-{ #category : #examples }
-BlAffineTransformationDemo class >> exampleAllTransformations [
-	"Open a demo with one row per concrete affine transformation class."
+{ #category : #'private - demo' }
+BlAffineTransformationDemo >> containerWithLayout: aLayout [
+	"Answer an empty demo container laid out by aLayout, fitting its content."
 
-	<example>
-	^ self instanceAllTransformations openInSpace
+	^ BlElement new
+		  layout: aLayout;
+		  padding: (BlInsets all: 40);
+		  constraintsDo: [ :c |
+			  c horizontal fitContent.
+			  c vertical fitContent ];
+		  yourself
 ]
 
-{ #category : #examples }
-BlAffineTransformationDemo class >> exampleRotation [
-	"Open a demo of the rotation transformation only."
+{ #category : #accessing }
+BlAffineTransformationDemo >> demoSelectors [
 
-	<example>
-	^ self instanceRotation openInSpace
-]
-
-{ #category : #examples }
-BlAffineTransformationDemo class >> exampleRotationOrigins [
-	"Open a demo of the same rotation applied with three different origins."
-
-	<example>
-	^ self instanceRotationOrigins openInSpace
-]
-
-{ #category : #'instance creation' }
-BlAffineTransformationDemo class >> for: aTransformationClass [
-	"Answer a demo showing a square without any transformation next to the same square transformed by the #exampleTransformation of aTransformationClass.
-	For an abstract class, show one row per concrete subclass."
-
-	| container |
-	container := self newWithLayout: (BlLinearLayout vertical interspace: 40).
-	(self classesFor: aTransformationClass) do: [ :each | container addChild: (self rowFor: each) ].
-	^ container
+	^ #( #allTransformations #rotation #rotationOrigins )
 ]
 
 { #category : #'private - demo' }
-BlAffineTransformationDemo class >> frameAround: aSquare [
+BlAffineTransformationDemo >> frameAround: aSquare [
 	"Answer a gray frame showing where aSquare is without transformation, containing aSquare.
 	The frame does not clip, so a transformed square stays visible."
 
@@ -86,31 +75,21 @@ BlAffineTransformationDemo class >> frameAround: aSquare [
 		  yourself
 ]
 
-{ #category : #instances }
-BlAffineTransformationDemo class >> instanceAllTransformations [
-	"Answer a demo with one row per concrete affine transformation class."
-
-	<sampleInstance>
-	^ self for: BlAffineTransformation
-]
-
-{ #category : #instances }
-BlAffineTransformationDemo class >> instanceRotation [
+{ #category : #demos }
+BlAffineTransformationDemo >> rotation [
 	"Answer a demo of the rotation transformation only."
 
-	<sampleInstance>
-	^ self for: BlRotationTransformation
+	^ self transformationsOf: BlRotationTransformation
 ]
 
-{ #category : #instances }
-BlAffineTransformationDemo class >> instanceRotationOrigins [
+{ #category : #demos }
+BlAffineTransformationDemo >> rotationOrigins [
 	"Answer a demo of the same 30 degree rotation applied with three different origins: center (the default), top-left and right-center.
 	The first square is the reference: it is displayed without any transformation.
 	Each gray frame shows where the square would be without the transformation."
 
-	<sampleInstance>
 	| container |
-	container := self newWithLayout: (BlLinearLayout horizontal interspace: 40).
+	container := self containerWithLayout: (BlLinearLayout horizontal interspace: 40).
 	container addChild: self untransformedSquare.
 	{
 		BlAffineTransformationCenterOrigin defaultInstance.
@@ -124,21 +103,8 @@ BlAffineTransformationDemo class >> instanceRotationOrigins [
 	^ container
 ]
 
-{ #category : #'instance creation' }
-BlAffineTransformationDemo class >> newWithLayout: aLayout [
-	"Answer an empty demo container laid out by aLayout, fitting its content."
-
-	^ self new
-		  layout: aLayout;
-		  padding: (BlInsets all: 40);
-		  constraintsDo: [ :c |
-			  c horizontal fitContent.
-			  c vertical fitContent ];
-		  yourself
-]
-
 { #category : #'private - demo' }
-BlAffineTransformationDemo class >> rowFor: aTransformationClass [
+BlAffineTransformationDemo >> rowFor: aTransformationClass [
 	"Answer an element showing the name of aTransformationClass, the reference square without any transformation, and the same square transformed by its #exampleTransformation.
 	3D transformations cannot be drawn by the Alexandrie backend yet, so a note is shown instead of the transformed square."
 
@@ -166,7 +132,7 @@ BlAffineTransformationDemo class >> rowFor: aTransformationClass [
 ]
 
 { #category : #'private - demo' }
-BlAffineTransformationDemo class >> square [
+BlAffineTransformationDemo >> square [
 	"Answer a translucent blue square with a red marker in its top-left corner, which makes reflections and rotations visible."
 
 	^ BlElement new
@@ -180,7 +146,7 @@ BlAffineTransformationDemo class >> square [
 ]
 
 { #category : #'private - demo' }
-BlAffineTransformationDemo class >> squareTransformedBy: anAffineTransformation [
+BlAffineTransformationDemo >> squareTransformedBy: anAffineTransformation [
 	"Answer the square transformed by anAffineTransformation, in a frame showing where it is without the transformation."
 
 	^ self frameAround: (self square
@@ -188,8 +154,18 @@ BlAffineTransformationDemo class >> squareTransformedBy: anAffineTransformation 
 		   yourself)
 ]
 
+{ #category : #demos }
+BlAffineTransformationDemo >> transformationsOf: aTransformationClass [
+	"Answer a demo showing a square without any transformation next to the same square transformed by the #exampleTransformation of aTransformationClass.
+	For an abstract class, show one row per concrete subclass."
+
+	^ (self containerWithLayout: (BlLinearLayout vertical interspace: 40))
+		  addChildren: ((self classesFor: aTransformationClass) collect: [ :each | self rowFor: each ]);
+		  yourself
+]
+
 { #category : #'private - demo' }
-BlAffineTransformationDemo class >> untransformedSquare [
+BlAffineTransformationDemo >> untransformedSquare [
 	"Answer the reference square, without any transformation, in its frame."
 
 	^ self frameAround: self square
