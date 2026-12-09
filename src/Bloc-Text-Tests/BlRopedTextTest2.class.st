@@ -92,6 +92,19 @@ BlRopedTextTest2 >> testInsertStringsAtAllAnnouncesRequestedAndFinalIndices [
 ]
 
 { #category : #tests }
+BlRopedTextTest2 >> testMonospaceUsesAMonospaceFontFamily [
+
+	| text family |
+	text := 'ab' asRopedText.
+	text monospace.
+	family := (text attributesAt: 1)
+		          detect: [ :each | each isKindOf: BlFontFamilyAttribute ]
+		          ifNone: [ nil ].
+	self assert: family isNotNil.
+	self assert: family name equals: 'Source Code Pro'
+]
+
+{ #category : #tests }
 BlRopedTextTest2 >> testNextSpanFontColorOnHelloWorldWithColor [
 
 	<sampleInstance>

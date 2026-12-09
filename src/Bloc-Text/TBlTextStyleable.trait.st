@@ -104,7 +104,9 @@ TBlTextStyleable >> medium [
 
 { #category : #'api - text style' }
 TBlTextStyleable >> monospace [
-	
+	"Use a monospace font family: Source Code Pro, which the font manager always provides."
+
+	self fontName: 'Source Code Pro'
 ]
 
 { #category : #'api - text emphasis' }
