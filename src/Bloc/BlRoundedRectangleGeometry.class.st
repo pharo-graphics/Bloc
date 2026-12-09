@@ -70,31 +70,6 @@ BlRoundedRectangleGeometry class >> new [
 		  yourself
 ]
 
-{ #category : #script }
-BlRoundedRectangleGeometry class >> scriptCornerRadii [
-	"Show rounded rectangles: the same radius on all corners, a different radius on each corner,
-	and a radius larger than the element, which is reduced so that the corners do not overlap."
-
-	<script>
-	self demoOpen: { 
-			(self
-				 demoCellFor: (self demoElementFor: (self cornerRadius: 12) extent: 100 @ 70)
-				 caption: 'cornerRadius: 12').
-			(self
-				 demoCellFor: (self
-						  demoElementFor: (self cornerRadii: (BlCornerRadii new
-									    topLeft: 0;
-									    topRight: 30;
-									    bottomRight: 0;
-									    bottomLeft: 10;
-									    yourself))
-						  extent: 100 @ 70)
-				 caption: 'one radius per corner').
-			(self
-				 demoCellFor: (self demoElementFor: (self cornerRadius: 100) extent: 100 @ 70)
-				 caption: 'cornerRadius: 100') }
-]
-
 { #category : #comparing }
 BlRoundedRectangleGeometry >> = anObject [
 

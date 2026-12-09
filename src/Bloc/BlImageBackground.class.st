@@ -60,36 +60,6 @@ BlImageBackground class >> image: aForm [
 		yourself
 ]
 
-{ #category : #script }
-BlImageBackground class >> scriptImagePlacement [
-	"Show how an image background is drawn: at its own size from the top-left corner (left),
-	clipped by the geometry of the element (middle), and with an opacity (right)."
-
-	<script>
-	| image |
-	image := self exampleImage image.
-	self demoOpen: {
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 130 @ 70;
-						  background: (self image: image);
-						  yourself)
-				 caption: 'own size, top-left').
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 70 @ 70;
-						  geometry: BlCircleGeometry new;
-						  background: (self image: image);
-						  yourself)
-				 caption: 'clipped by geometry').
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 130 @ 70;
-						  background: ((self image: image) opacity: 0.4);
-						  yourself)
-				 caption: 'opacity: 0.4') }
-]
-
 { #category : #comparing }
 BlImageBackground >> = anotherObject [
 

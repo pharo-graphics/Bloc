@@ -57,21 +57,6 @@ BlTriangleGeometry class >> initialize [
 	Left := #left
 ]
 
-{ #category : #script }
-BlTriangleGeometry class >> scriptOrientations [
-	"Show the four orientations of a triangle: it points to the top, right (the default), bottom or left."
-
-	<script>
-	self demoOpen: (#( #beTop #beRight #beBottom #beLeft ) collect: [ :selector | 
-			 self
-				 demoCellFor: (self
-						  demoElementFor: (self new
-								   perform: selector;
-								   yourself)
-						  extent: 80 @ 60)
-				 caption: selector ])
-]
-
 { #category : #comparing }
 BlTriangleGeometry >> = anObject [
 

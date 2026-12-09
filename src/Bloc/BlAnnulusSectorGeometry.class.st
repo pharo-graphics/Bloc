@@ -57,35 +57,6 @@ BlAnnulusSectorGeometry class >> exampleAnnulusSector [
 		  yourself
 ]
 
-{ #category : #script }
-BlAnnulusSectorGeometry class >> scriptAnglesAndRadii [
-	"Show how the angles (in degrees, clockwise from the right) and the radii
-	(fractions of the half of the smallest side of the element) shape an annulus sector."
-
-	<script>
-	self demoOpen: ({ 
-			 ('0 to 270, inner 0.45 (default)' -> self new).
-			 ('0 to 360, inner 0.8' -> (self new
-				   startAngle: 0;
-				   endAngle: 360;
-				   innerRadius: 0.8;
-				   yourself)).
-			 ('-90 to 0, inner 0' -> (self new
-				   startAngle: -90;
-				   endAngle: 0;
-				   innerRadius: 0;
-				   yourself)).
-			 ('45 to 135, inner 0.5, outer 0.8' -> (self new
-				   startAngle: 45;
-				   endAngle: 135;
-				   innerRadius: 0.5;
-				   outerRadius: 0.8;
-				   yourself)) } collect: [ :each | 
-			 self
-				 demoCellFor: (self demoElementFor: each value extent: 90 @ 90)
-				 caption: each key ])
-]
-
 { #category : #comparing }
 BlAnnulusSectorGeometry >> = anObject [
 

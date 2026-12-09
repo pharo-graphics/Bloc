@@ -52,29 +52,6 @@ Class {
 	#category : #'Bloc-Basic'
 }
 
-{ #category : #'private - demo' }
-BlCustomVisuals class >> demoCellFor: anElement [
-	"Answer a cell showing anElement in a gray frame, above the name of its visuals class.
-	The visuals are read with #instVarNamed: only to display them: client code never accesses them."
-
-	| frame label |
-	frame := BlElement new
-		         extent: 80 @ 80;
-		         border: (BlBorder paint: Color gray width: 1);
-		         yourself.
-	frame addChild: anElement.
-	label := BlTextElement new text: (anElement instVarNamed: #visuals) class name asRopedText.
-	^ BlElement new
-		  layout: (BlLinearLayout vertical interspace: 10);
-		  constraintsDo: [ :c |
-				  c horizontal fitContent.
-				  c vertical fitContent ];
-		  addChildren: {
-				  frame.
-				  label };
-		  yourself
-]
-
 { #category : #examples }
 BlCustomVisuals class >> exampleTranslucentRounded [
 	"Answer the visuals of an element after it changed three properties.
@@ -86,37 +63,6 @@ BlCustomVisuals class >> exampleTranslucentRounded [
 		  background: (BlBackground paint: Color blue);
 		  geometry: (BlRoundedRectangleGeometry cornerRadius: 8);
 		  yourself
-]
-
-{ #category : #script }
-BlCustomVisuals class >> scriptElementVisuals [
-	"Show how an element gets its visuals. You never create or change visuals yourself:
-	you send the visual messages (opacity:, background:, geometry:, ...) to the element,
-	which stores the visuals they answer.
-	Left, an untouched element shares the default visuals.
-	Right, an element that received the properties of #exampleTranslucentRounded
-	through the element API now has its own custom visuals."
-
-	<script>
-	| example untouched configured container |
-	example := self exampleTranslucentRounded.
-	untouched := BlElement new extent: 80 @ 80.
-	configured := BlElement new extent: 80 @ 80.
-	configured
-		opacity: example opacity;
-		background: example background;
-		geometry: example geometry.
-	container := BlElement new
-		             layout: (BlLinearLayout horizontal interspace: 40);
-		             padding: (BlInsets all: 40);
-		             constraintsDo: [ :c |
-				             c horizontal fitContent.
-				             c vertical fitContent ];
-		             yourself.
-	{
-		untouched.
-		configured } do: [ :each | container addChild: (self demoCellFor: each) ].
-	container openInSpace
 ]
 
 { #category : #accessing }

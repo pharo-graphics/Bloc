@@ -78,28 +78,6 @@ BlSigmoidGeometry class >> initialize [
 	HorizontalOrientation := #horizontal
 ]
 
-{ #category : #script }
-BlSigmoidGeometry class >> scriptSharpnessAndBendingPoint [
-	"Show S-shaped curves between the same two points: the default one, a sharper one,
-	one bending close to its start, and one forced to be vertical."
-
-	<script>
-	self demoOpen: ({ 
-			 ('default' -> self exampleSigmoid).
-			 ('sharpness: 1' -> (self exampleSigmoid
-				   sharpness: 1;
-				   yourself)).
-			 ('bendingPoint: 0.2' -> (self exampleSigmoid
-				   bendingPoint: 0.2;
-				   yourself)).
-			 ('beVertical' -> (self exampleSigmoid
-				   beVertical;
-				   yourself)) } collect: [ :each | 
-			 self
-				 demoCellFor: (self demoElementFor: each value extent: 100 @ 70)
-				 caption: each key ])
-]
-
 { #category : #accessing }
 BlSigmoidGeometry >> beAutomatic [
 

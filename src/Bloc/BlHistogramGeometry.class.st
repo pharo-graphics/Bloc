@@ -59,22 +59,6 @@ BlHistogramGeometry class >> initialize [
 	HorizontalInverted := #HorizontalInverted
 ]
 
-{ #category : #script }
-BlHistogramGeometry class >> scriptOrientations [
-	"Show the same values with the four orientations of a histogram:
-	bars growing upwards (the default), downwards, to the right and to the left."
-
-	<script>
-	self demoOpen: (#( #beHorizontal #beHorizontalInverted #beVertical #beVerticalInverted ) collect: [ :selector | 
-			 self
-				 demoCellFor: (self
-						  demoElementFor: (self exampleHistogram
-								   perform: selector;
-								   yourself)
-						  extent: 100 @ 70)
-				 caption: selector ])
-]
-
 { #category : #accessing }
 BlHistogramGeometry class >> values: aCollection [
 

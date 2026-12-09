@@ -45,19 +45,6 @@ BlRoundedPolygonGeometry class >> exampleRoundedTriangle [
 		  radius: 10
 ]
 
-{ #category : #script }
-BlRoundedPolygonGeometry class >> scriptRadius [
-	"Show the same triangle with its corners rounded with a radius of 0, 5 and 15."
-
-	<script>
-	| points |
-	points := self exampleRoundedTriangle vertices.
-	self demoOpen: (#( 0 5 15 ) collect: [ :radius | 
-			 self
-				 demoCellFor: (self demoElementFor: (self vertices: points radius: radius) extent: 100 @ 70)
-				 caption: 'radius: ' , radius printString ])
-]
-
 { #category : #'instance creation' }
 BlRoundedPolygonGeometry class >> vertices: aCollection radius: aNumber [
 

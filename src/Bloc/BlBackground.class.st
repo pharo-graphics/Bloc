@@ -71,46 +71,6 @@ BlBackground class >> builder [
 	^ BlCompositeBackgroundBuilder new
 ]
 
-{ #category : #'private - demo' }
-BlBackground class >> demoCellFor: anElement caption: aString [
-	"Answer anElement in a gray frame, above aString and the class of its background."
-
-	| frame |
-	frame := BlElement new
-		         layout: BlFrameLayout new;
-		         border: (BlBorder paint: Color gray width: 1);
-		         constraintsDo: [ :c |
-				         c horizontal fitContent.
-				         c vertical fitContent ];
-		         yourself.
-	frame addChild: anElement.
-	^ BlElement new
-		  layout: (BlLinearLayout vertical interspace: 6);
-		  constraintsDo: [ :c |
-				  c horizontal fitContent.
-				  c vertical fitContent ];
-		  addChildren: {
-				  frame.
-				  (BlTextElement new text: aString asRopedText).
-				  (BlTextElement new text: anElement background class name asRopedText) };
-		  yourself
-]
-
-{ #category : #'private - demo' }
-BlBackground class >> demoOpen: aCollectionOfCells [
-	"Open a space showing the cells side by side."
-
-	(BlElement new
-		 layout: (BlLinearLayout horizontal interspace: 30);
-		 padding: (BlInsets all: 30);
-		 background: Color white;
-		 constraintsDo: [ :c |
-				 c horizontal fitContent.
-				 c vertical fitContent ];
-		 addChildren: aCollectionOfCells;
-		 yourself) openInSpace
-]
-
 { #category : #'instance creation' }
 BlBackground class >> formSet: aFormSet [
 	
@@ -127,44 +87,6 @@ BlBackground class >> image: aForm [
 BlBackground class >> paint: aColorOrBlPaint [
 
 	^ BlPaintBackground paint: aColorOrBlPaint
-]
-
-{ #category : #script }
-BlBackground class >> scriptBackgroundKinds [
-	"Show the main kinds of backgrounds, each created the simplest way and given to an element.
-	The caption says what was given to #background:; below it is the class of the resulting background.
-	Composite backgrounds are not shown: they currently draw only their last background (see BACKLOG.md)."
-
-	<script>
-	self demoOpen: {
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 120 @ 60;
-						  background: Color blue;
-						  yourself)
-				 caption: 'Color blue').
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 120 @ 60;
-						  background: (BlBackground paint: (BlLinearGradientPaint horizontal
-										    stops: {
-												    (0 -> Color blue).
-												    (1 -> Color red) };
-										    yourself));
-						  yourself)
-				 caption: 'a gradient paint').
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 120 @ 60;
-						  background: BlImageBackground exampleImage image;
-						  yourself)
-				 caption: 'a Form').
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 120 @ 60;
-						  background: BlBackground transparent;
-						  yourself)
-				 caption: 'BlBackground transparent') }
 ]
 
 { #category : #'instance creation' }

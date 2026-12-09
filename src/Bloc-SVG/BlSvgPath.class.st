@@ -67,54 +67,6 @@ BlSvgPath class >> pathString: aString [
 		yourself
 ]
 
-{ #category : #script }
-BlSvgPath class >> scriptFillRules [
-	"Show the two fill rules on a path made of two nested squares drawn in the same direction:
-	with the winding rule (the default) the inner square is filled,
-	with the even-odd rule it is a hole."
-
-	<script>
-	| path |
-	path := 'M10,5 L90,5 L90,65 L10,65 Z M30,20 L70,20 L70,50 L30,50 Z'.
-	self demoOpen: { 
-			(self
-				 demoCellFor: (self demoElementFor: (self pathString: path) extent: 100 @ 70)
-				 caption: 'useWindingFillRule').
-			(self
-				 demoCellFor: (self
-						  demoElementFor: ((self pathString: path)
-								   useEvenOddFillRule;
-								   yourself)
-						  extent: 100 @ 70)
-				 caption: 'useEvenOddFillRule') }
-]
-
-{ #category : #script }
-BlSvgPath class >> scriptFilledAndStroked [
-	"Show the heart of `exampleHeart` filled in black with no border, the default style of SVG given by `asElement`,
-	then only stroked, then both filled and stroked. The path keeps its coordinates whatever the element extent."
-
-	<script>
-	| heart |
-	heart := self exampleHeart.
-	self demoOpen: { 
-			(self
-				 demoCellFor: (self demoElementFor: heart copy extent: 100 @ 70)
-				 caption: 'filled (SVG default)').
-			(self
-				 demoCellFor: ((self demoElementFor: heart copy extent: 100 @ 70)
-						  background: Color transparent;
-						  border: (BlBorder paint: Color red width: 2);
-						  yourself)
-				 caption: 'stroked').
-			(self
-				 demoCellFor: ((self demoElementFor: heart copy extent: 100 @ 70)
-						  background: Color pink;
-						  border: (BlBorder paint: Color red width: 2);
-						  yourself)
-				 caption: 'filled and stroked') }
-]
-
 { #category : #converting }
 BlSvgPath >> asElement [
 	"Answer the default element for this geometry. The answer should comply the SVG default style."

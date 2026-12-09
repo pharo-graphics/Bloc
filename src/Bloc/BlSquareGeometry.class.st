@@ -41,21 +41,6 @@ BlSquareGeometry class >> exampleSquare [
 	^ self new
 ]
 
-{ #category : #script }
-BlSquareGeometry class >> scriptSquareVersusRectangle [
-	"Show that in an element that is not square, a square is centered with the length of the
-	smallest side, while a rectangle fills the whole element."
-
-	<script>
-	self demoOpen: { 
-			(self
-				 demoCellFor: (self demoElementFor: self new extent: 120 @ 60)
-				 caption: 'square in 120 x 60').
-			(self
-				 demoCellFor: (self demoElementFor: BlRectangleGeometry new extent: 120 @ 60)
-				 caption: 'rectangle in 120 x 60') }
-]
-
 { #category : #comparing }
 BlSquareGeometry >> = anObject [
 
