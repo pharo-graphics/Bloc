@@ -42,10 +42,6 @@ BaselineOfBloc >> baseline: spec [
 				with: [ spec requires: #('Bloc' 'Bloc-Animation') ].
 
 			spec
-				package: 'Bloc-CommandApplier'
-				with: [ spec requires: #('Bloc') ].
-
-			spec
 				package: 'Bloc-Display-Tests'
 				with: [ spec requires: #('Bloc-Display') ].
 
