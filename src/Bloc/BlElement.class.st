@@ -4186,6 +4186,12 @@ BlElement >> visualBounds [
 	^ bnds
 ]
 
+{ #category : #accessing }
+BlElement >> visuals [
+
+	^ visuals
+]
+
 { #category : #'event handling' }
 BlElement >> wantsMouseEventAt: aPoint [
 	"Return true if I can be picked as target for mouse event at given location specified in space coordinates.

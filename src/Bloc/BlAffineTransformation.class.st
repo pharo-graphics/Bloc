@@ -58,69 +58,6 @@ Class {
 	#category : #'Bloc-Basic-Transformations'
 }
 
-{ #category : #'private - demo' }
-BlAffineTransformation class >> demoClasses [
-	"Answer the classes shown by #scriptDemo: the receiver when it is concrete, every concrete subclass otherwise"
-
-	^ self isAbstract
-		  ifTrue: [ self allSubclasses reject: [ :each | each isAbstract ] ]
-		  ifFalse: [ { self } ]
-]
-
-{ #category : #'private - demo' }
-BlAffineTransformation class >> demoRow [
-	"Answer an element showing my name, the reference square without any transformation, and the same square transformed by my #exampleTransformation.
-	3D transformations cannot be drawn by the Alexandrie backend yet (see BACKLOG.md), so I show a note instead of the transformed square."
-
-	| transformation row |
-	transformation := self exampleTransformation.
-	row := BlElement new
-		       layout: (BlLinearLayout horizontal interspace: 40);
-		       constraintsDo: [ :c |
-				       c horizontal fitContent.
-				       c vertical fitContent ];
-		       clipChildren: false;
-		       addChild: (BlTextElement new
-				        text: self name asRopedText;
-				        constraintsDo: [ :c | c horizontal exact: 260 ];
-				        yourself);
-		       addChild: (self demoSquareTransformedBy: nil);
-		       yourself.
-	row addChild: (transformation is2D
-			 ifTrue: [ self demoSquareTransformedBy: transformation ]
-			 ifFalse: [
-					 BlTextElement new
-						 text: '3D transformation: not drawable yet' asRopedText;
-						 yourself ]).
-	^ row
-]
-
-{ #category : #'private - demo' }
-BlAffineTransformation class >> demoSquareTransformedBy: anAffineTransformationOrNil [
-	"Answer a gray frame showing where a square is without transformation, containing that square transformed by the argument (or not transformed when it is nil).
-	The red marker in the top-left corner of the square makes reflections and rotations visible.
-	The frame does not clip, so the whole transformed square stays visible."
-
-	| square |
-	square := BlElement new
-		          extent: 60 @ 60;
-		          background: (Color blue alpha: 0.4);
-		          addChild: (BlElement new
-				           extent: 15 @ 15;
-				           background: Color red;
-				           yourself);
-		          yourself.
-	anAffineTransformationOrNil ifNotNil: [ :aTransformation |
-		square transformation: (BlElementLocalTransformation newWith: aTransformation) ].
-
-	^ BlElement new
-		  extent: 60 @ 60;
-		  border: (BlBorder paint: Color gray width: 1);
-		  clipChildren: false;
-		  addChild: square;
-		  yourself
-]
-
 { #category : #examples }
 BlAffineTransformation class >> exampleTransformation [
 	"Answer a configured transformation, shown by #scriptDemo.
@@ -136,58 +73,6 @@ BlAffineTransformation class >> exampleTransformation [
 BlAffineTransformation class >> isAbstract [
 
 	^ self == BlAffineTransformation
-]
-
-{ #category : #script }
-BlAffineTransformation class >> scriptDemo [
-	"Show a square displayed without any transformation next to the same square transformed by #exampleTransformation.
-	Sent to a concrete subclass (e.g. `BlRotationTransformation scriptDemo`), I show that transformation only.
-	Sent to me, the abstract class, I show one row per concrete subclass.
-	Subclasses customize the demo by overriding #exampleTransformation."
-
-	<script>
-	| container |
-	container := BlElement new
-		             layout: (BlLinearLayout vertical interspace: 40);
-		             padding: (BlInsets all: 40);
-		             constraintsDo: [ :c |
-				             c horizontal fitContent.
-				             c vertical fitContent ];
-		             yourself.
-	self demoClasses do: [ :aClass | container addChild: aClass demoRow ].
-	container openInSpace
-]
-
-{ #category : #script }
-BlAffineTransformation class >> scriptRotationOrigins [
-	"The same 30 degree rotation applied with three different origins:
-	center (the default), top-left and right-center.
-	The first square is the reference: it is displayed without any transformation.
-	Each gray frame shows where the square would be without the transformation."
-
-	<script>
-	| container |
-	container := BlElement new
-		             layout: (BlLinearLayout horizontal interspace: 40);
-		             padding: (BlInsets all: 40);
-		             constraintsDo: [ :c |
-				             c horizontal fitContent.
-				             c vertical fitContent ];
-		             yourself.
-
-	{
-		nil.
-		BlAffineTransformationCenterOrigin defaultInstance.
-		BlAffineTransformationTopLeftOrigin new.
-		BlAffineTransformationRightCenterOrigin new } do: [ :anOriginOrNil |
-			container addChild: (self demoSquareTransformedBy: (anOriginOrNil ifNotNil: [ :anOrigin |
-							  BlRotationTransformation new
-								  angle: 30;
-								  axis: BlVector zAxis;
-								  origin: anOrigin;
-								  yourself ])) ].
-
-	container openInSpace
 ]
 
 { #category : #converting }

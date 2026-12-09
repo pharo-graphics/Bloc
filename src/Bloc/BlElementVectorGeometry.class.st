@@ -52,26 +52,6 @@ BlElementVectorGeometry class >> initialize [
 	DefaultExtent := 150@100
 ]
 
-{ #category : #script }
-BlElementVectorGeometry class >> scriptMatchExtent [
-	"Show that a vector geometry follows the extent of its element: the same kinds of geometry
-	on elements of 60 x 60, 120 x 60 and 60 x 90. The element sends `matchExtent:` to its geometry
-	whenever its extent changes. Geometries defined by points, like polygons, keep their points."
-
-	<script>
-	| extents |
-	extents := { 60 @ 60. 120 @ 60. 60 @ 90 }.
-	self demoOpen: (({ 
-			  BlEllipseGeometry new.
-			  BlTriangleGeometry new.
-			  BlStadiumGeometry new.
-			  BlPolygonGeometry exampleArrow } collect: [ :geometry | 
-			 extents collect: [ :extent | 
-				 self
-					 demoCellFor: (self demoElementFor: geometry copy extent: extent)
-					 caption: extent printString ] ]) flatCollect: [ :each | each ])
-]
-
 { #category : #converting }
 BlElementVectorGeometry >> asElement [
 

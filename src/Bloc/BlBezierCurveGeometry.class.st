@@ -54,31 +54,6 @@ BlBezierCurveGeometry class >> exampleCubicCurve [
 			  (90 @ 10) }
 ]
 
-{ #category : #script }
-BlBezierCurveGeometry class >> scriptControlPointCounts [
-	"Show Bezier curves with 2 control points (a straight line), 3 (a quadratic curve)
-	and 4 (a cubic curve). The control points are shown as small red dots."
-
-	<script>
-	self demoOpen: ({ 
-			 { (10 @ 60). (90 @ 10) }.
-			 { (10 @ 60). (50 @ -20). (90 @ 60) }.
-			 BlBezierCurveGeometry exampleCubicCurve controlPoints } collect: [ :points | 
-			 | curve |
-			 curve := self demoElementFor: (self controlPoints: points) extent: 100 @ 70.
-			 curve clipChildren: false.
-			 points do: [ :each | 
-				 curve addChild: (BlElement new
-						  geometry: BlCircleGeometry new;
-						  background: Color red;
-						  extent: 6 @ 6;
-						  position: each - 3;
-						  yourself) ].
-			 self
-				 demoCellFor: curve
-				 caption: points size printString , ' control points' ])
-]
-
 { #category : #comparing }
 BlBezierCurveGeometry >> = anObject [
 

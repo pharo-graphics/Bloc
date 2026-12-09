@@ -32,18 +32,6 @@ BlStadiumGeometry class >> exampleStadium [
 	^ self new
 ]
 
-{ #category : #script }
-BlStadiumGeometry class >> scriptStadiumExtents [
-	"Show that a stadium is rounded on its shortest sides: horizontal when the element is wider,
-	vertical when it is taller, and a circle when it is square."
-
-	<script>
-	self demoOpen: ({ 120 @ 50. 50 @ 100. 70 @ 70 } collect: [ :extent | 
-			 self
-				 demoCellFor: (self demoElementFor: self new extent: extent)
-				 caption: extent printString ])
-]
-
 { #category : #'geometry testing' }
 BlStadiumGeometry >> containsPoint: aPoint alreadyInGeometryBoundsOf: aBlElement [
 	"Answer whether aPoint is contained by this geometry.

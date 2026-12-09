@@ -42,21 +42,6 @@ BlCircleGeometry class >> exampleCircle [
 	^ self new
 ]
 
-{ #category : #script }
-BlCircleGeometry class >> scriptCircleVersusEllipse [
-	"Show that in an element that is not square, a circle is centered with the diameter of the
-	smallest side, while an ellipse fills the whole element."
-
-	<script>
-	self demoOpen: { 
-			(self
-				 demoCellFor: (self demoElementFor: self new extent: 120 @ 60)
-				 caption: 'circle in 120 x 60').
-			(self
-				 demoCellFor: (self demoElementFor: BlEllipseGeometry new extent: 120 @ 60)
-				 caption: 'ellipse in 120 x 60') }
-]
-
 { #category : #comparing }
 BlCircleGeometry >> = anObject [
 

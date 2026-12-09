@@ -75,37 +75,6 @@ BlFormSetBackground class >> formSet: aFormSet [
 		yourself
 ]
 
-{ #category : #script }
-BlFormSetBackground class >> scriptFormSetPlacement [
-	"Show how a form set background is drawn: like an image background, at its own size from the top-left corner (left),
-	clipped by the geometry of the element (middle), and with an opacity (right).
-	On a display with a scale of 2, the 200 x 100 form of the set is used, so the logo stays sharp."
-
-	<script>
-	| formSet |
-	formSet := self exampleFormSet formSet.
-	self demoOpen: { 
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 130 @ 70;
-						  background: (self formSet: formSet);
-						  yourself)
-				 caption: 'own size, top-left').
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 70 @ 70;
-						  geometry: BlCircleGeometry new;
-						  background: (self formSet: formSet);
-						  yourself)
-				 caption: 'clipped by geometry').
-			(self
-				 demoCellFor: (BlElement new
-						  extent: 130 @ 70;
-						  background: ((self formSet: formSet) opacity: 0.4);
-						  yourself)
-				 caption: 'opacity: 0.4') }
-]
-
 { #category : #comparing }
 BlFormSetBackground >> = anotherObject [
 

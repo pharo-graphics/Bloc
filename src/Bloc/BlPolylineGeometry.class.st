@@ -45,23 +45,6 @@ BlPolylineGeometry class >> exampleZigZag [
 			  (90 @ 60) }
 ]
 
-{ #category : #script }
-BlPolylineGeometry class >> scriptOpenVersusClosed [
-	"Show the same points as a polyline, an open path that is only stroked, and as a polygon,
-	which closes the path from the last point back to the first one and is filled."
-
-	<script>
-	| points |
-	points := BlPolylineGeometry exampleZigZag vertices.
-	self demoOpen: { 
-			(self
-				 demoCellFor: (self demoElementFor: (self vertices: points) extent: 100 @ 70)
-				 caption: 'polyline').
-			(self
-				 demoCellFor: (self demoElementFor: (BlPolygonGeometry vertices: points) extent: 100 @ 70)
-				 caption: 'polygon') }
-]
-
 { #category : #'instance creation' }
 BlPolylineGeometry class >> vertices: aCollection [
 	^ self new vertices: aCollection
