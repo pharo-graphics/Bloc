@@ -291,7 +291,7 @@ BaselineOfBloc >> baseline: spec [
 BaselineOfBloc >> declareAlexandrieOn: spec [
 
 	spec baseline: 'Alexandrie' with: [
-		spec repository: 'github://pharo-graphics/Alexandrie:v2.11.0' ]
+		spec repository: 'github://pharo-graphics/Alexandrie:v2.12.0' ]
 ]
 
 { #category : #'external projects' }
