@@ -7,6 +7,7 @@ I am modelled on Android's LinearLayout. Children can grow by weight into the sp
 
 ```
 BlLinearLayout exampleWeightedRow
+BlLinearLayout exampleChildAlignmentVersusLayoutAlignment
 ```
 
 More examples are in `BlLinearLayoutUsageExamples`, `BlLinearLayoutHorizontalExamples` and `BlLinearLayoutVerticalExamples`.
@@ -51,6 +52,52 @@ Class {
 { #category : #constraints }
 BlLinearLayout class >> constraints [
 	^ BlLinearLayoutConstraints new
+]
+
+{ #category : #examples }
+BlLinearLayout class >> exampleChildAlignmentVersusLayoutAlignment [
+	"Two rows with the same children; only the green one (black border) asks to be aligned at the bottom.
+	Top row: the layout has no vertical alignment, so the green child's alignBottom is honoured.
+	Bottom row: the layout is aligned alignTopLeft, so its alignment wins and the green child stays at the top."
+
+	<example>
+	| row root |
+	row := [ :aLayout |
+		       | parent |
+		       parent := BlElement new
+			                 layout: aLayout;
+			                 extent: 300 @ 100;
+			                 background: Color veryLightGray;
+			                 margin: (BlInsets all: 6);
+			                 yourself.
+		       {
+			       Color red.
+			       Color green.
+			       Color blue } doWithIndex: [ :aColor :index |
+				       | child |
+				       child := BlElement new
+					                extent: 60 @ 20;
+					                background: aColor;
+					                yourself.
+				       index = 2 ifTrue: [
+					       child border: (BlBorder paint: Color black width: 2).
+					       child constraintsDo: [ :c | c linear vertical alignBottom ] ].
+				       parent addChild: child ].
+		       parent ].
+
+	root := BlElement new
+		        layout: self vertical;
+		        constraintsDo: [ :c |
+			        c horizontal fitContent.
+			        c vertical fitContent ];
+		        padding: (BlInsets all: 10);
+		        background: Color white;
+		        yourself.
+	root addChild: (row value: self horizontal).
+	root addChild: (row value: (self horizontal
+		  alignTopLeft;
+		  yourself)).
+	^ root openInNewSpace
 ]
 
 { #category : #examples }
