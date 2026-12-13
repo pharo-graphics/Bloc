@@ -1,44 +1,31 @@
 "
-I'm a layout that determines the position and extent of each child of an element by taking into account fractions defined in the constraints.
+I am a layout that places and sizes each child from its anchor rules, stored in its `BlAnchorLayoutConstraints` (`aChild constraints anchors`).
 
-I was initially inspired on Morphic's ProportionalLayout.
+A rule ties an anchor of the child (its left, top, right or bottom edge, a corner, its center, its width, height or extent) to an anchor of another element, usually the parent: `child bottomRightAnchor on: parent bottomRightAnchor`. Unlike `BlFrameLayout`, the reference can also be a sibling or any element of the tree.
 
-Example:
+## Examples
+
 ```
-	| aContainer childA childB gap |
-	gap := 5.
-
-	childA := BlElement new
-		id: #childA;
-		background: Color red;
-		constraintsDo: [ :c |
-			c proportional horizontal right: 0.5.
-			c margin: (BlInsets all: gap) ];
-		yourself.
-
-	childB := BlElement new
-		id: #childB;
-		background: Color green;
-		constraintsDo: [ :c |
-			c proportional horizontal left: 0.5.
-			c margin: (BlInsets all: gap) ];
-		yourself.
-
-	aContainer := BlElement new
-		id: #container;
-		background: Color blue;
-		layout: BlProportionalLayout new;
-		size: 100 @ 100;
-		addChild: childA;
-		addChild: childB;
-		constraintsDo: [ :c |
-			c horizontal matchParent.
-			c vertical matchParent ];
-		padding: (BlInsets all: gap);
-		yourself.
-	
-	aContainer openInNewSpace
+BlAnchorLayout exampleCornersAndCenter
 ```
+
+More examples are in `BlAnchorExamples`, which apply the same anchors to children ignored by a `BlBasicLayout` (`c ignoreByLayout`).
+
+## Design Rationale
+
+- Measurement rules (width, height, extent) run before position rules: `BlAnchorLayout>>measure:with:` gives each child the exact extent computed from its measurement rules, then `BlAnchorLayout>>layout:in:context:` places it with its position rules.
+- The rules live in the child's constraints, not in me, so one instance of me can be shared by any number of elements.
+- `BlLayout>>layoutIgnored:context:` applies the anchors of children ignored by layout, so anchors also work inside any other layout.
+
+## Usage
+
+1. Set me on an element: `anElement layout: BlAnchorLayout new`.
+2. Add rules to each child: `aChild constraintsDo: [ :c | c anchors add: (aChild leftAnchor on: anElement leftAnchor) ]`.
+3. A child without rules keeps its own position and extent.
+
+## Invariants and Assumptions
+
+- Rules are applied in the order they were added; a later rule on the same edge wins.
 "
 Class {
 	#name : #BlAnchorLayout,
@@ -50,6 +37,30 @@ Class {
 BlAnchorLayout class >> constraints [
 
 	^ BlAnchorLayoutConstraints new
+]
+
+{ #category : #examples }
+BlAnchorLayout class >> exampleCornersAndCenter [
+
+	<example>
+	| container |
+	container := BlElement new
+		             layout: self new;
+		             extent: 300 @ 200;
+		             background: Color veryLightGray;
+		             yourself.
+	{
+		([ :e | e topLeftAnchor ] -> Color red).
+		([ :e | e bottomRightAnchor ] -> Color green).
+		([ :e | e centerAnchor ] -> Color blue) } do: [ :each |
+			| child |
+			child := BlElement new
+				         extent: 50 @ 40;
+				         background: each value;
+				         yourself.
+			child constraintsDo: [ :c | c anchors add: ((each key value: child) on: (each key value: container)) ].
+			container addChild: child ].
+	^ container openInNewSpace
 ]
 
 { #category : #layout }
