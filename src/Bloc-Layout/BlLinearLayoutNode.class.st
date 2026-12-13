@@ -1,3 +1,19 @@
+"
+I represent one child during a measurement pass of `BlLinearLayoutMeasurer`: I answer its length, breadth, margins, resizers and weight for the orientation of the layout.
+
+`BlLinearLayoutMeasurer>>initializeWith:layout:extentSpec:orientation:` creates one instance of me for each child accounted by the layout; I live as long as the measurer.
+
+## Examples
+
+```
+BlLinearLayout exampleWeightedRow
+```
+
+## Implementation Notes
+
+- `lengthResizer:` changes the resizer of the child temporarily: the measurer measures a weighted child as fit content to learn its natural length, then puts back match parent.
+- `hasSpaceBefore` and `hasSpaceAfter` decide where `cellSpacing` is added; both answer true, and the measurer adds `cellSpacing` before every child and after the last one.
+"
 Class {
 	#name : #BlLinearLayoutNode,
 	#superclass : #Object,

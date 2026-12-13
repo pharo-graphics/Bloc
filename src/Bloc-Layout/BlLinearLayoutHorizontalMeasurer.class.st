@@ -1,3 +1,8 @@
+"
+I am the `BlLinearLayoutMeasurer` of a horizontal `BlLinearLayout` (a row). `BlLinearLayout>>newHorizontalMeasurer` creates me.
+
+I hold the steps of the measurement that differ for a row; see my superclass for the rest.
+"
 Class {
 	#name : #BlLinearLayoutHorizontalMeasurer,
 	#superclass : #BlLinearLayoutMeasurer,

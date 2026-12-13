@@ -1,3 +1,24 @@
+"
+I compute the measured extent of an element laid out by a `BlLinearLayout`, and of its children.
+
+I hold the totals of one measurement pass: total length, total weight, largest child, maximum breadth. `BlLinearLayout>>measure:with:` creates me with `newMeasurer`, initializes me with `initializeWith:layout:extentSpec:orientation:` and sends `measureOn:`; I am discarded after that pass.
+
+## Examples
+
+```
+BlLinearLayout exampleWeightedRow
+```
+
+## Design Rationale
+
+- I wrap each child accounted by the layout in a `BlLinearLayoutNode`, which answers its length and breadth for my orientation, so the steps are written once for rows and columns.
+- `measureOn:` follows Android's LinearLayout: `preMeasure` measures the children and sums their lengths, then `largestMeasure`, `limitedMeasure`, `weightedMeasure` (shares the remaining space by weight), `postMeasure` and `uniformMeasure` (re-measures children matching the parent's breadth).
+- `BlLinearLayoutHorizontalMeasurer` and `BlLinearLayoutVerticalMeasurer` hold the few steps that differ between rows and columns.
+
+## Usage
+
+An instance serves one measurement pass of one element; it is not reused.
+"
 Class {
 	#name : #BlLinearLayoutMeasurer,
 	#superclass : #Object,

@@ -1,3 +1,8 @@
+"
+I hold the horizontal alignment of a child in a `BlLinearLayout`: `c linear horizontal alignLeft`, `alignCenter` or `alignRight`.
+
+See `BlLinearLayoutConstraints`.
+"
 Class {
 	#name : #BlLinearLayoutConstraintsHorizontal,
 	#superclass : #BlLayoutConstraintsAxis,
