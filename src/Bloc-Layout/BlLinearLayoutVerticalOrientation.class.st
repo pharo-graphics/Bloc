@@ -4,6 +4,12 @@ Class {
 	#category : #'Bloc-Layout-Linear-Utilities'
 }
 
+{ #category : #alignment }
+BlLinearLayoutVerticalOrientation >> breadthAlignmentFor: aChild [
+
+	^ (self layout horizontalAlignment alignmentForLinearChild: aChild) directed: self layout direction
+]
+
 { #category : #orientation }
 BlLinearLayoutVerticalOrientation >> breadthMode [
 	^ self layout cache widthMode
@@ -65,9 +71,7 @@ BlLinearLayoutVerticalOrientation >> layout: anElement in: aRectangle context: a
 	majorBounds := (left@top corner: right@bottom).
 	elementInnerBounds := anElement padding inset: anElement boundsInLocal.
 	majorBounds = elementInnerBounds ifFalse: [
-		| translation |
-		translation := (self layout verticalAlignment directed: self layout direction) translationOf: majorBounds in: elementInnerBounds.
-		majorBounds := majorBounds translateBy: translation ].
+		majorBounds := majorBounds translateBy: (self lengthAlignment translationOf: majorBounds in: elementInnerBounds) ].
 
 	right := majorBounds right.
 	bottom := majorBounds bottom.
@@ -79,22 +83,12 @@ BlLinearLayoutVerticalOrientation >> layout: anElement in: aRectangle context: a
 		with: anElement children accountedByLayout
 		inject: left @ top
 		into: [ :origin :child |
-			| childBounds childMarginBounds childConstraints interspacing |
-			childConstraints := child constraints linear.
+			| childBounds childMarginBounds interspacing |
 			childBounds := origin + (child margin topLeft max: 0.0@0.0) extent: child measuredExtent.
 			childMarginBounds := origin extent: child measuredExtent + (child margin extent max: 0.0@0.0).  
 			
-			self layout horizontalAlignment ifNotNull: [ 
-				| translation allowedBounds |
-				allowedBounds := childMarginBounds origin extent: elementInnerBounds width @ child measuredHeight.
-				translation := (self layout horizontalAlignment directed: self layout direction) translationOf: childMarginBounds in: allowedBounds.
-				childBounds := childBounds translateBy: translation ].
-
-			self layout horizontalAlignment ifNull: [ 
-				| translation allowedBounds |
-				allowedBounds := childMarginBounds origin extent: elementInnerBounds width @ child measuredHeight.
-				translation := (childConstraints horizontal alignment directed: self layout direction) translationOf: childMarginBounds in: allowedBounds.
-				childBounds := childBounds translateBy: translation ].
+			"The alignment reads only the horizontal extent of elementInnerBounds"
+			childBounds := childBounds translateBy: ((self breadthAlignmentFor: child) translationOf: childMarginBounds in: elementInnerBounds).
 			
 			childBounds := childBounds translateBy: (0.0 @ self layout cellSpacing).
 			
@@ -110,6 +104,12 @@ BlLinearLayoutVerticalOrientation >> layout: anElement in: aRectangle context: a
 			"translating origin vertically down for next subnode"
 			turn := turn + 1.
 			origin x @(origin y + child measuredHeight + self layout cellSpacing + (child margin height max: 0.0)) ]
+]
+
+{ #category : #alignment }
+BlLinearLayoutVerticalOrientation >> lengthAlignment [
+
+	^ self layout verticalAlignment directed: self layout direction
 ]
 
 { #category : #orientation }

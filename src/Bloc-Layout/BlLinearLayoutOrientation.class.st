@@ -26,6 +26,13 @@ BlLinearLayoutOrientation >> = anObject [
 	^ self class = anObject class
 ]
 
+{ #category : #alignment }
+BlLinearLayoutOrientation >> breadthAlignmentFor: aChild [
+	"Answer the alignment of aChild across my length: the alignment of the layout when it has one on that axis, otherwise the alignment of aChild"
+
+	^ self subclassResponsibility
+]
+
 { #category : #orientation }
 BlLinearLayoutOrientation >> breadthMode [
 	^ self subclassResponsibility
@@ -84,6 +91,13 @@ BlLinearLayoutOrientation >> layout: aLinearLayout [
 
 { #category : #layout }
 BlLinearLayoutOrientation >> layout: anElement in: aRectangle context: aBlElementBoundsUpdateContext [
+	^ self subclassResponsibility
+]
+
+{ #category : #alignment }
+BlLinearLayoutOrientation >> lengthAlignment [
+	"Answer the alignment of the layout along my length: it aligns the group of children in the parent"
+
 	^ self subclassResponsibility
 ]
 

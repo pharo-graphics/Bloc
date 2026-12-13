@@ -35,11 +35,6 @@ BlNullAlignment >> horizontal [
 ]
 
 { #category : #testing }
-BlNullAlignment >> ifNotNull: aBlock [
-	"nothing"
-]
-
-{ #category : #testing }
 BlNullAlignment >> ifNull: aBlock [
 	aBlock value
 ]
