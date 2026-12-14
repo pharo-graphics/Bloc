@@ -259,6 +259,10 @@ BaselineOfBloc >> baseline: spec [
 				with: [ spec requires: #('Bloc' 'Bloc-Overlay' 'Bloc-PullAndSlide' 'Bloc-Tests') ].
 
 			spec
+				package: 'Bloc-PullAndSlide-Tests'
+				with: [ spec requires: #('Bloc' 'Bloc-PullAndSlide' 'Bloc-Tests') ].
+
+			spec
 				package: 'Bloc-SVG-Tests'
 				with: [ spec requires: #('Bloc' 'Bloc-Alexandrie-Tests' 'Bloc-SVG' 'Bloc-Tests') ].
 

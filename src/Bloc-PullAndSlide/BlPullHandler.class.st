@@ -106,14 +106,14 @@ BlPullHandler >> dragEvent: aBlDragEvent [
 	| newPosition deltaFromStartPosition |
 	aBlDragEvent consume.
 
-	deltaFromStartPosition := aBlDragEvent position - dragStartPosition.
-	newPosition := initialTargetPosition +
-		(self filteredDelta: deltaFromStartPosition).
-	
+	"The positions of the events are in the space, while the position of the target is in its parent, which may be scaled."
+	deltaFromStartPosition := (target globalPointToParent: aBlDragEvent position) - (target globalPointToParent: dragStartPosition).
+	newPosition := initialTargetPosition + (self filteredDelta: deltaFromStartPosition).
+
 	allowOutOfBounds ifFalse: [
 		| maxPosition |
 		maxPosition := target parent extent - target extent.
-		newPosition := newPosition min: maxPosition max: 0@0 ].
+		newPosition := newPosition min: maxPosition max: 0 @ 0 ].
 
 	newPosition := newPosition rounded.
 	target position: newPosition.
