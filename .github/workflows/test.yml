@@ -21,6 +21,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # The Windows runners no longer have unzip, needed to download Pharo: https://github.com/actions/runner-images/issues/15504
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        run: choco install unzip --yes --no-progress
       - name: Setup smalltalkCI
         uses: hpi-swa/setup-smalltalkCI@v1
         with:
