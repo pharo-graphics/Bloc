@@ -289,3 +289,17 @@ BlMouseProcessingTest >> testNotDraggable [
 		target: self root
 		withPropagation: true
 ]
+
+{ #category : #tests }
+BlMouseProcessingTest >> testQuickClicksAtTwoPlacesAreNotADoubleClick [
+
+	{
+		(20 @ 20).
+		(80 @ 80) } do: [ :position |
+			self sendEvent: (BlMouseDownEvent primary position: position).
+			self sendEvent: (BlMouseUpEvent primary position: position).
+			{
+				BlMouseDownEvent.
+				BlMouseUpEvent.
+				BlClickEvent } do: [ :eventClass | self assertFiredEventIs: eventClass target: self childA withPropagation: true ] ]
+]
