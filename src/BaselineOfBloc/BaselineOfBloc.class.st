@@ -228,12 +228,14 @@ BaselineOfBloc >> baseline: spec [
 					'Bloc-DevTool'
 					'Bloc-Infinite'
 					'Bloc-Layout'
+					'Bloc-PullAndSlide'
 					'Bloc-SVG'
 					'Bloc-Scripter'
 					'Bloc-Tests'
 					'Bloc-Text'
 					'Bloc-Text-Elements'
 					'Bloc-Text-Rope'
+					'Bloc-ZoomAndPan'
 					'BlocHost-Morphic') ].
 
 			spec
@@ -265,6 +267,17 @@ BaselineOfBloc >> baseline: spec [
 			spec
 				package: 'Bloc-Scalable-Examples'
 				with: [ spec requires: #('Bloc' 'Bloc-Scalable' 'Bloc-Tests') ].
+
+			spec
+				package: 'Bloc-ZoomAndPan'
+				with: [ spec requires: #('Bloc' 'Bloc-Animation') ].
+
+			spec
+				package: 'Bloc-ZoomAndPan-Tests'
+				with: [ spec requires: #(
+					'Bloc'
+					'Bloc-Simulation'
+					'Bloc-ZoomAndPan') ].
 
 			spec
 				package: 'Bloc-Text-Alexandrie-Examples'
