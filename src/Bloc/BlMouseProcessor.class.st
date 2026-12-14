@@ -16,7 +16,8 @@ Class {
 		'lastMouseDownEvent'
 	],
 	#classVars : [
-		'DoubleClickDuration'
+		'DoubleClickDuration',
+		'DoubleClickMaximumDistance'
 	],
 	#category : #'Bloc-Space - Events'
 }
@@ -33,10 +34,24 @@ BlMouseProcessor class >> dblClickDelay: aDuration [
 	DoubleClickDuration := aDuration
 ]
 
+{ #category : #accessing }
+BlMouseProcessor class >> doubleClickMaximumDistance [
+	"Two quick clicks further apart than this distance in pixels are two separate clicks."
+
+	^ DoubleClickMaximumDistance
+]
+
+{ #category : #accessing }
+BlMouseProcessor class >> doubleClickMaximumDistance: aNumber [
+
+	DoubleClickMaximumDistance := aNumber
+]
+
 { #category : #'class initialization' }
 BlMouseProcessor class >> initialize [
 
-	DoubleClickDuration := 400 milliSeconds
+	DoubleClickDuration := 400 milliSeconds.
+	DoubleClickMaximumDistance := 10
 ]
 
 { #category : #'event testing' }
@@ -61,7 +76,7 @@ BlMouseProcessor >> canBeDblClickEvent: aMouseUpEvent [
 	^ lastClickEvent isNotNil and: [
 		  aMouseUpEvent target = lastClickEvent target and: [
 			  aMouseUpEvent button = lastClickEvent button and: [
-				  aMouseUpEvent timestamp - lastClickEvent timestamp < DoubleClickDuration and: [ (aMouseUpEvent position distanceTo: lastClickEvent position) <= self doubleClickMaximumDistance ] ] ] ]
+				  aMouseUpEvent timestamp - lastClickEvent timestamp < DoubleClickDuration and: [ (aMouseUpEvent position distanceTo: lastClickEvent position) <= DoubleClickMaximumDistance ] ] ] ]
 ]
 
 { #category : #'event testing' }
@@ -80,13 +95,6 @@ BlMouseProcessor >> checkLastOverTarget [
 	lastOverTarget ifNil: [ ^ self ].
 	lastOverTarget isAttachedToSceneGraph ifTrue: [ ^ self ].
 	lastOverTarget := nil
-]
-
-{ #category : #accessing }
-BlMouseProcessor >> doubleClickMaximumDistance [
-	"Two quick clicks further apart than this distance in pixels are two separate clicks."
-
-	^ 10
 ]
 
 { #category : #accessing }
