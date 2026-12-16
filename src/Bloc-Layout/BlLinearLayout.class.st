@@ -222,6 +222,16 @@ BlLinearLayout >> orientation: anOrientation [
 
 ]
 
+{ #category : #printing }
+BlLinearLayout >> printOn: aStream [
+
+	super printOn: aStream.
+	aStream
+		nextPutAll: ' (';
+		nextPutAll: self orientation axisName;
+		nextPut: $)
+]
+
 { #category : #'api - direction' }
 BlLinearLayout >> rightToLeft [
 

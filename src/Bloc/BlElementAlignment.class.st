@@ -127,11 +127,6 @@ BlElementAlignment >> hash [
 ]
 
 { #category : #testing }
-BlElementAlignment >> ifNotNull: aBlock [
-	aBlock value
-]
-
-{ #category : #testing }
 BlElementAlignment >> ifNull: aBlock [
 	"not null"
 ]
