@@ -11,7 +11,9 @@ space root addChild: world.
 space root addChild: legend.
 ```
 
-The root has a basic layout: it does not place its children, so an overlay is placed by its own `position:`. An overlay of a world which can leave the window is added when the world is attached to a space, and removed when it is detached (see [Understanding Scene Graph Attachment](ElementAddedToSceneGraph.md)).
+The root has a basic layout: it does not place its children, so an overlay is placed by its own `position:`. In a `BlZoomAndPanElement`, add the overlay to this element instead (see [Zoom, Pan and Fit a Content](ZoomAndPan.md)).
+
+An overlay of a world which can leave the window is added when the world is attached to a space, and removed when it is detached (see [Understanding Scene Graph Attachment](ElementAddedToSceneGraph.md)).
 
 ## 2. Anchor a box to a corner
 

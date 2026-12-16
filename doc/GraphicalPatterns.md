@@ -2,6 +2,9 @@
 
 This guide gathers basic patterns to manage the way a graphic is shown: scaling it, moving it with the mouse, and making sure it is visible. They are the building blocks of any viewer of a diagram, a map or a graph.
 
+> [!TIP]
+> To let the user zoom and pan a content, use `BlZoomAndPanElement`, which is ready to use: see [Zoom, Pan and Fit a Content](ZoomAndPan.md). This guide explains how to do it by hand, when you need something else.
+
 Every example works on a *world*: an element which holds the content and that we move and scale as a whole.
 
 ## 1. Transformations
