@@ -1,3 +1,8 @@
+"
+I hold the vertical alignment of a child in a `BlLinearLayout`: `c linear vertical alignTop`, `alignCenter` or `alignBottom`.
+
+See `BlLinearLayoutConstraints`.
+"
 Class {
 	#name : #BlLinearLayoutConstraintsVertical,
 	#superclass : #BlLayoutConstraintsAxis,

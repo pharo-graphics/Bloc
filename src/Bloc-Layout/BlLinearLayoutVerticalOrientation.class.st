@@ -1,3 +1,8 @@
+"
+I am the orientation of a column: length is the height and breadth is the width. I place the children from top to bottom; when the layout's direction is `rightToLeft`, I reverse their order and align them on the right.
+
+See `BlLinearLayoutOrientation` for my role.
+"
 Class {
 	#name : #BlLinearLayoutVerticalOrientation,
 	#superclass : #BlLinearLayoutOrientation,

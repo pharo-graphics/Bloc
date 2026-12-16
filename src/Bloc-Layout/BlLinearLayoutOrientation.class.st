@@ -1,3 +1,20 @@
+"
+I am the orientation of a `BlLinearLayout`: I translate the length (along the layout) and breadth (across it) used by the layout algorithm into the width and height of elements, extent specs and paddings.
+
+I also place the children once they are measured: `BlLinearLayout>>layout:in:context:` delegates to my `layout:in:context:`.
+
+## Examples
+
+```
+BlLinearLayout exampleWeightedRow
+```
+
+## Usage
+
+1. `BlLinearLayout>>beHorizontal`, `beVertical` and `defaultOrientation` create an instance of one of my subclasses and give it to the layout with `orientation:`, which sets my `layout`.
+2. `BlLinearLayoutMeasurer` and `BlLinearLayoutNode` ask me for lengths, breadths, specs and margins (`measuredLength:`, `lengthSpec:`, `marginBreadth:`…).
+3. I belong to one layout; `inverted` answers the other orientation.
+"
 Class {
 	#name : #BlLinearLayoutOrientation,
 	#superclass : #Object,

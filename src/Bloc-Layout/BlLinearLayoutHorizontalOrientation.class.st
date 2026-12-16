@@ -1,3 +1,8 @@
+"
+I am the orientation of a row: length is the width and breadth is the height. I place the children from left to right, or from right to left when the layout's direction is `rightToLeft`.
+
+See `BlLinearLayoutOrientation` for my role.
+"
 Class {
 	#name : #BlLinearLayoutHorizontalOrientation,
 	#superclass : #BlLinearLayoutOrientation,
