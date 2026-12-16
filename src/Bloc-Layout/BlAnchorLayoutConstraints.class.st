@@ -1,5 +1,18 @@
 "
-I represent the constraints of a `BlProportionalLayout`.
+I hold the anchor rules of one child laid out by `BlAnchorLayout` (or ignored by its parent's layout), and answer the bounds they give it.
+
+`aChild constraints anchors` answers me. Clients add rules with `add:` and build anchors with the accessors such as `leftAnchor` or `centerAnchor`; `BlAnchorLayout` asks me `measureInParent:forChild:` and `positionInParent:forChild:`.
+
+## Examples
+
+```
+BlAnchorLayout exampleCornersAndCenter
+```
+
+## Implementation Notes
+
+- `measurementRules` (width, height, extent) and `positionRules` (all others) are applied separately, in the order they were added.
+- `referenceElement:` makes positions relative to another element than the parent.
 "
 Class {
 	#name : #BlAnchorLayoutConstraints,

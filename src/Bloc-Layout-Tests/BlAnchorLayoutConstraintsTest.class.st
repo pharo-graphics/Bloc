@@ -217,6 +217,16 @@ BlAnchorLayoutConstraintsTest >> testHorizontalCenterAnchor [
 ]
 
 { #category : #tests }
+BlAnchorLayoutConstraintsTest >> testLayoutPlacesChildOnItsAnchors [
+
+	child extent: 50 @ 40.
+	child constraintsDo: [ :c | c anchors add: (child bottomRightAnchor on: parent bottomRightAnchor) ].
+	parent forceLayout.
+
+	self assert: child bounds inParent bounds equals: (450 @ 460 corner: 500 @ 500)
+]
+
+{ #category : #tests }
 BlAnchorLayoutConstraintsTest >> testLeftAnchor [
 	" return the height of a rectangle or create a rectangle with a height according to element margin "
 
