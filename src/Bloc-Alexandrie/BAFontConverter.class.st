@@ -18,16 +18,29 @@ BAFontConverter class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
 ]
 
-{ #category : #initialization }
+{ #category : #converting }
+BAFontConverter >> closestFaceFor: aBlFont [
+	"Answer the face of the family that looks the most like aBlFont, or the default face if the family is unknown.
+	As in CSS, the slant is chosen first, then the weight. Oblique and italic replace each other."
+
+	| manager entries slantedLikeFont weight |
+	manager := AeFontManager globalInstance.
+	entries := manager entriesByFamilyName at: aBlFont familyName asLowercase ifAbsent: [ ^ manager defaultFace ].
+	slantedLikeFont := entries select: [ :entry | entry slant = AeFontSlant normal = (aBlFont fontSlant = BlFontSlant normal) ].
+	slantedLikeFont ifNotEmpty: [ entries := slantedLikeFont ].
+	weight := (weightTranslator at: aBlFont fontWeight) value.
+	^ manager faceAt: (entries values detectMin: [ :entry | (entry weightValue - weight) abs ])
+]
+
+{ #category : #converting }
 BAFontConverter >> faceFor: aBlFont [
 
 	^ AeFontManager globalInstance
-		detectFamilyName: aBlFont familyName
-		slant: (slantTranslator at: aBlFont fontSlant)
-		weight: (weightTranslator at: aBlFont fontWeight)
-		stretch: (stretchTranslator at: aBlFont fontStretch)
-		ifNone: [ AeFontManager globalInstance defaultFace ]
-
+		  detectFamilyName: aBlFont familyName
+		  slant: (slantTranslator at: aBlFont fontSlant)
+		  weight: (weightTranslator at: aBlFont fontWeight)
+		  stretch: (stretchTranslator at: aBlFont fontStretch)
+		  ifNone: [ self closestFaceFor: aBlFont ]
 ]
 
 { #category : #initialization }
