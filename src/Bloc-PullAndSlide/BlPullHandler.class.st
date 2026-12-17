@@ -85,11 +85,10 @@ BlPullHandler >> disallowOutOfBounds [
 { #category : #'event handling' }
 BlPullHandler >> dispatchPulledTo: currentPosition [
 
-	target dispatchEvent:
-		(BlPullEvent new
-			initialPosition: dragStartPosition;
-			currentPosition: currentPosition;
-			yourself)
+	target dispatchEvent: (BlPullEvent new
+		 initialPosition: initialTargetPosition;
+		 currentPosition: currentPosition;
+		 yourself)
 ]
 
 { #category : #'event handling' }

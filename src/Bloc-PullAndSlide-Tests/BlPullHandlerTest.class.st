@@ -45,6 +45,18 @@ BlPullHandlerTest >> testPull [
 ]
 
 { #category : #tests }
+BlPullHandlerTest >> testPullEventGivesTheDeltaFromTheInitialPosition [
+
+	| pullEvent |
+	pulled addEventHandler: BlPullHandler new.
+	pulled addEventHandlerOn: BlPullEvent do: [ :event | pullEvent := event ].
+	pulled eventSimulator dragBy: 30 @ 15.
+	self assert: pullEvent initialPosition equals: 10 @ 10.
+	self assert: pullEvent currentPosition equals: 40 @ 25.
+	self assert: pullEvent deltaFromInitialPosition equals: 30 @ 15
+]
+
+{ #category : #tests }
 BlPullHandlerTest >> testPullInScaledParent [
 	"The simulated pointer moves by 60 @ 30 in the space, which is 30 @ 15 in the parent."
 
