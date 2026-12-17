@@ -26,9 +26,22 @@ BlFontEmphasisAttribute >> emphasisName [
 	^ self subclassResponsibility
 ]
 
+{ #category : #comparing }
+BlFontEmphasisAttribute >> equals: anAnotherAttribute [
+
+	^ (super equals: anAnotherAttribute) and: [ self emphasisName = anAnotherAttribute emphasisName ]
+]
+
 { #category : #printing }
 BlFontEmphasisAttribute >> printOn: aStream [
 	aStream
 		nextPutAll: 'font-style: ';
 		nextPutAll: self emphasisName
+]
+
+{ #category : #comparing }
+BlFontEmphasisAttribute >> type [
+	"A text has only one emphasis, so my subclasses replace each other."
+
+	^ BlFontEmphasisAttribute
 ]
