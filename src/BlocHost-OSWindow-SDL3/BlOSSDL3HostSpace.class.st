@@ -9,7 +9,8 @@ Class {
 	#classTraits : 'TBlSpaceProperties classTrait',
 	#instVars : [
 		'keyboardKeyTable',
-		'osWindow'
+		'osWindow',
+		'pendingShow'
 	],
 	#pools : [
 		'SDL3AllEnumerations'
@@ -32,6 +33,7 @@ BlOSSDL3HostSpace >> center [
 { #category : #'host space - displaying' }
 BlOSSDL3HostSpace >> close [
 
+	pendingShow := false.
 	self isValid ifTrue: [ osWindow destroy ].
 
 	osWindow := nil
@@ -61,7 +63,15 @@ BlOSSDL3HostSpace >> fullscreen: aBoolean [
 { #category : #'host space - displaying' }
 BlOSSDL3HostSpace >> hide [
 
+	pendingShow := false.
 	osWindow hide
+]
+
+{ #category : #initialization }
+BlOSSDL3HostSpace >> initialize [
+
+	super initialize.
+	pendingShow := false
 ]
 
 { #category : #initialization }
@@ -88,7 +98,8 @@ BlOSSDL3HostSpace >> initializeWithAttributes: initialAttributes [
 
 { #category : #'dirty areas' }
 BlOSSDL3HostSpace >> invalidate [
-	
+
+	pendingShow := false.
 	osWindow := nil
 ]
 
@@ -103,6 +114,12 @@ BlOSSDL3HostSpace >> isFullscreen [
 	"Return true if an underlying window is in fullscreen mode, false otherwise."
 
 	^ osWindow fullscreen
+]
+
+{ #category : #'host space - testing' }
+BlOSSDL3HostSpace >> isPendingShow [
+
+	^ pendingShow
 ]
 
 { #category : #'window - properties' }
@@ -127,11 +144,11 @@ BlOSSDL3HostSpace >> isValid [
 
 { #category : #'host space - testing' }
 BlOSSDL3HostSpace >> isVisible [
-	"Return true if underlying window is shown, false otherwise.
+	"Return true if underlying window is shown (or scheduled to be shown after the first render), false otherwise.
 	Note: If window was shown and then minimized it is still considered to be visible.
 	Window can become invisible by asking it to hide"
 
-	^ osWindow isVisible
+	^ self isValid and: [ osWindow isVisible or: [ pendingShow ] ]
 ]
 
 { #category : #private }
@@ -173,6 +190,16 @@ BlOSSDL3HostSpace >> minimized [
 	^ osWindow minimized
 ]
 
+{ #category : #'host space - displaying' }
+BlOSSDL3HostSpace >> open [
+	"Defer showing the OS window until after the first frame has been rendered,
+	preventing a black flash between SDL_ShowWindow and the first present.
+	See: https://github.com/pharo-graphics/Bloc/issues/949"
+
+	self isValid ifFalse: [ ^ self ].
+	osWindow isVisible ifFalse: [ pendingShow := true ]
+]
+
 { #category : #accessing }
 BlOSSDL3HostSpace >> osWindow [
 
@@ -202,10 +229,19 @@ BlOSSDL3HostSpace >> position: aPoint [
 ]
 
 { #category : #'host space - rendering' }
+BlOSSDL3HostSpace >> presentAfterInitialShow [
+	"Hook for subclasses to re-present or flush an already-rendered frame right after the initial #show."
+]
+
+{ #category : #'host space - rendering' }
 BlOSSDL3HostSpace >> render: aSpace [
 
 	self isValid ifFalse: [ ^ self ].
-	OSWindowRenderThread uniqueInstance critical: [ self renderer render: self ]
+	OSWindowRenderThread uniqueInstance critical: [
+		self renderer render: self.
+		pendingShow ifTrue: [
+			self show.
+			self presentAfterInitialShow ] ]
 ]
 
 { #category : #'window - properties' }
@@ -217,6 +253,7 @@ BlOSSDL3HostSpace >> resizable: aBoolean [
 { #category : #'host space - displaying' }
 BlOSSDL3HostSpace >> show [
 
+	pendingShow := false.
 	osWindow
 		show;
 		focus

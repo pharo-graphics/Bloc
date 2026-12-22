@@ -76,6 +76,23 @@ BlOSSDL3SimpleHostSpace >> lockSurfaceFor: logicalDamagedRectangle scaleFactor: 
 
 	sdlTexture unlock.
 
+	self presentTexture
+]
+
+{ #category : #'host space - rendering' }
+BlOSSDL3SimpleHostSpace >> presentAfterInitialShow [
+	"Re-present the already-rendered texture right after the window is shown.
+	On backends where presentation while hidden is skipped or deferred (such as
+	Wayland or macOS Metal), this blits the ready texture immediately without
+	re-running Cairo."
+
+	sdlTexture ifNil: [ ^ self ].
+	self presentTexture
+]
+
+{ #category : #rendering }
+BlOSSDL3SimpleHostSpace >> presentTexture [
+
 	sdlRenderer
 		renderDrawColorR: 0 g: 0 b: 0 a: 0;
 		renderClear;

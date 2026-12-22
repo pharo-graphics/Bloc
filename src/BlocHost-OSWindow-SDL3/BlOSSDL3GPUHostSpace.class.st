@@ -43,3 +43,11 @@ BlOSSDL3GPUHostSpace >> lockSurfaceFor: logicalDamagedRectangle scaleFactor: sca
 
 	osWindow renderer updateRectangle: physicalDamagedRectangle
 ]
+
+{ #category : #'host space - rendering' }
+BlOSSDL3GPUHostSpace >> presentAfterInitialShow [
+	"Flush any pending GPU presentation now that the window is visible,
+	in case swapchain acquisition returned NULL while the window was hidden."
+
+	osWindow renderer ifNotNil: [ :aRenderer | aRenderer flush ]
+]
