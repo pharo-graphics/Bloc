@@ -116,6 +116,12 @@ BlOSSDL3HostSpace >> isFullscreen [
 	^ osWindow fullscreen
 ]
 
+{ #category : #'host space - testing' }
+BlOSSDL3HostSpace >> isPendingShow [
+
+	^ pendingShow
+]
+
 { #category : #'window - properties' }
 BlOSSDL3HostSpace >> isResizable [	
 	"Return true if underlying window is resizable, false otherwise"
@@ -187,7 +193,8 @@ BlOSSDL3HostSpace >> minimized [
 { #category : #'host space - displaying' }
 BlOSSDL3HostSpace >> open [
 	"Defer showing the OS window until after the first frame has been rendered,
-	preventing a black flash between SDL_ShowWindow and the first present."
+	preventing a black flash between SDL_ShowWindow and the first present.
+	See: https://github.com/pharo-graphics/Bloc/issues/949"
 
 	self isValid ifFalse: [ ^ self ].
 	osWindow isVisible ifFalse: [ pendingShow := true ]

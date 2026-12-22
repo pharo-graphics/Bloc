@@ -57,6 +57,47 @@ BlOSSDL3HostTest >> testGPUHostNewHostSpaceFor [
 ]
 
 { #category : #tests }
+BlOSSDL3HostTest >> testGPUHostOpenDefersWindowShowUntilFirstRender [
+	"Verify that BlOSSDL3GPUHostSpace also defers showing the underlying SDL3 OSWindow until after the first #render: completes.
+	See: https://github.com/pharo-graphics/Bloc/issues/949"
+
+	| space child hostSpace |
+	BlOSSDL3GPUHost isSupported ifFalse: [ ^ self skip ].
+
+	space := BlSpace new extent: 300 @ 200; yourself.
+	child :=
+		BlElement new
+			background: Color red;
+			constraintsDo: [ :c |
+				c horizontal matchParent.
+				c vertical matchParent ];
+			yourself.
+	space root addChild: child.
+	[
+		"Newly created SDL3 GPU host spaces start hidden and not yet pending reveal"
+		hostSpace := BlOSSDL3GPUHost default newHostSpaceFor: space.
+		self deny: hostSpace isPendingShow.
+		self deny: hostSpace osWindow isVisible.
+		self deny: hostSpace isVisible.
+
+		"#open schedules the reveal without immediately showing the native OSWindow"
+		hostSpace open.
+		self assert: hostSpace isPendingShow.
+		self deny: hostSpace osWindow isVisible.
+		self assert: hostSpace isVisible.
+
+		"The first render paints and uploads the initial frame, then reveals and flushes the OSWindow"
+		space invalidateAll.
+		hostSpace initializeRenderer.
+		hostSpace render: space.
+		self deny: hostSpace isPendingShow.
+		self assert: hostSpace osWindow isVisible.
+		self assert: hostSpace isVisible
+	] ensure: [
+		hostSpace ifNotNil: [ hostSpace close ] ]
+]
+
+{ #category : #tests }
 BlOSSDL3HostTest >> testGPUHostRendererForwardsUpdateGPUDevice [
 
 	| space backendWindow formRenderer originalDevice |
@@ -190,6 +231,38 @@ BlOSSDL3HostTest >> testGPUHostUseSDLHost [
 ]
 
 { #category : #tests }
+BlOSSDL3HostTest >> testHideBeforeFirstRenderCancelsPendingShow [
+	"Verify that sending #hide after #open cancels the deferred reveal so the first #render: leaves the OSWindow hidden.
+	See: https://github.com/pharo-graphics/Bloc/issues/949"
+
+	| space hostSpace |
+	BlOSSDL3Host isSupported ifFalse: [ ^ self skip ].
+
+	space := BlSpace new extent: 300 @ 200; yourself.
+	[
+		hostSpace := BlOSSDL3Host default newHostSpaceFor: space.
+		hostSpace open.
+		self assert: hostSpace isPendingShow.
+		self deny: hostSpace osWindow isVisible.
+		self assert: hostSpace isVisible.
+
+		"Hiding before the first render clears the pending show"
+		hostSpace hide.
+		self deny: hostSpace isPendingShow.
+		self deny: hostSpace osWindow isVisible.
+		self deny: hostSpace isVisible.
+
+		"Rendering afterwards must not reveal the hidden OSWindow"
+		space invalidateAll.
+		hostSpace initializeRenderer.
+		hostSpace render: space.
+		self deny: hostSpace osWindow isVisible.
+		self deny: hostSpace isVisible
+	] ensure: [
+		hostSpace ifNotNil: [ hostSpace close ] ]
+]
+
+{ #category : #tests }
 BlOSSDL3HostTest >> testKeyMapping [
 
 	| table |
@@ -234,10 +307,73 @@ BlOSSDL3HostTest >> testNewHostSpaceFor [
 ]
 
 { #category : #tests }
+BlOSSDL3HostTest >> testOpenDefersWindowShowUntilFirstRender [
+	"Verify that #open keeps the underlying SDL3 OSWindow hidden until the first #render: completes, preventing a black flash before the initial frame is presented.
+	See: https://github.com/pharo-graphics/Bloc/issues/949"
+
+	| space child hostSpace |
+	BlOSSDL3Host isSupported ifFalse: [ ^ self skip ].
+
+	space := BlSpace new extent: 300 @ 200; yourself.
+	child :=
+		BlElement new
+			background: Color red;
+			constraintsDo: [ :c |
+				c horizontal matchParent.
+				c vertical matchParent ];
+			yourself.
+	space root addChild: child.
+	[
+		"Newly created SDL3 host spaces start hidden and not yet pending reveal"
+		hostSpace := BlOSSDL3Host default newHostSpaceFor: space.
+		self deny: hostSpace isPendingShow.
+		self deny: hostSpace osWindow isVisible.
+		self deny: hostSpace isVisible.
+
+		"#open schedules the reveal without immediately showing the native OSWindow"
+		hostSpace open.
+		self assert: hostSpace isPendingShow.
+		self deny: hostSpace osWindow isVisible.
+		self assert: hostSpace isVisible.
+
+		"The first render paints the initial frame and then reveals the OSWindow"
+		space invalidateAll.
+		hostSpace initializeRenderer.
+		hostSpace render: space.
+		self deny: hostSpace isPendingShow.
+		self assert: hostSpace osWindow isVisible.
+		self assert: hostSpace isVisible
+	] ensure: [
+		hostSpace ifNotNil: [ hostSpace close ] ]
+]
+
+{ #category : #tests }
 BlOSSDL3HostTest >> testOrder [
 
 	self assert: BlOSSDL3Host order equals: 10.
 	self assert: BlOSSDL3GPUHost order equals: 10
+]
+
+{ #category : #tests }
+BlOSSDL3HostTest >> testSpaceOpenSettleShowsOSWindow [
+	"End-to-end check that opening and settling a BlSpace on SDL3 completes the deferred reveal and leaves the native OSWindow visible.
+	See: https://github.com/pharo-graphics/Bloc/issues/949"
+
+	| space |
+	BlOSSDL3Host isSupported ifFalse: [ ^ self skip ].
+
+	space :=
+		BlSpace new
+			useSDLHost;
+			extent: 300 @ 200;
+			yourself.
+	[
+		space open; settle.
+		self deny: space hostSpace isPendingShow.
+		self assert: space hostSpace osWindow isVisible.
+		self assert: space isVisible
+	] ensure: [
+		space close; settle ]
 ]
 
 { #category : #tests }
