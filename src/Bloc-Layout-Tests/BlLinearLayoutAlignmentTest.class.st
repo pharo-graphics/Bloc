@@ -83,6 +83,21 @@ BlLinearLayoutAlignmentTest >> testColumnLayoutAlignedBottomCenter [
 ]
 
 { #category : #'tests - column' }
+BlLinearLayoutAlignmentTest >> testColumnLayoutAlignedCenterWithInterspace [
+
+	| bounds |
+	bounds := self
+		          boundsOfChildrenLaidOutBy: (BlLinearLayout vertical
+			           alignCenter;
+			           interspace: 10;
+			           yourself)
+		          firstChildConstraints: [ :c |  ].
+
+	self assert: bounds first equals: (90 @ 15 corner: 110 @ 35).
+	self assert: bounds second equals: (85 @ 45 corner: 115 @ 85)
+]
+
+{ #category : #'tests - column' }
 BlLinearLayoutAlignmentTest >> testColumnLayoutAlignedTopLeftRightToLeft [
 
 	| bounds |
@@ -165,6 +180,22 @@ BlLinearLayoutAlignmentTest >> testRowLayoutAlignedBottomRight [
 
 	self assert: bounds first equals: (140 @ 70 corner: 160 @ 90).
 	self assert: bounds second equals: (160 @ 50 corner: 190 @ 90)
+]
+
+{ #category : #'tests - row' }
+BlLinearLayoutAlignmentTest >> testRowLayoutAlignedBottomRightWithSpacings [
+
+	| bounds |
+	bounds := self
+		          boundsOfChildrenLaidOutBy: (BlLinearLayout horizontal
+			           alignBottomRight;
+			           cellSpacing: 3;
+			           interspace: 7;
+			           yourself)
+		          firstChildConstraints: [ :c |  ].
+
+	self assert: bounds first equals: (127 @ 70 corner: 147 @ 90).
+	self assert: bounds second equals: (157 @ 50 corner: 187 @ 90)
 ]
 
 { #category : #'tests - row' }

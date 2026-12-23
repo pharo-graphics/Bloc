@@ -120,7 +120,8 @@ BlLinearLayoutOrientation >> layout: anElement in: aRectangle context: aBlElemen
 	| children length breadth groupBounds innerBounds turn |
 	children := anElement children accountedByLayout.
 
-	length := 0.0.
+	"The spacings are part of the group of children that is aligned"
+	length := self layout cellSpacing * (children size + 1) + ((self layout interspace max: 0.0) * (children size - 1 max: 0)).
 	breadth := 0.0.
 	self layout direction with: children do: [ :child |
 		length := length + (self measuredLength: child) + ((self marginLength: child) max: 0.0).
@@ -128,27 +129,19 @@ BlLinearLayoutOrientation >> layout: anElement in: aRectangle context: aBlElemen
 
 	innerBounds := anElement padding inset: anElement boundsInLocal.
 	groupBounds := anElement padding topLeft extent: (self pointAtLength: length breadth: breadth).
-	groupBounds = innerBounds ifFalse: [
-		groupBounds := groupBounds translateBy: (self lengthAlignment translationOf: groupBounds in: innerBounds) ].
+	groupBounds = innerBounds ifFalse: [ groupBounds := groupBounds translateBy: (self lengthAlignment translationOf: groupBounds in: innerBounds) ].
 
 	turn := 1.
-	self layout direction
-		with: children
-		inject: groupBounds origin
-		into: [ :origin :child |
-			| childBounds childMarginBounds |
-			childBounds := origin + (child margin topLeft max: 0.0 @ 0.0) extent: child measuredExtent.
-			childMarginBounds := origin extent: child measuredExtent + (child margin extent max: 0.0 @ 0.0).
-			"The alignment reads only the extent of innerBounds across my length"
-			childBounds := childBounds translateBy: ((self breadthAlignmentFor: child) translationOf: childMarginBounds in: innerBounds).
-			childBounds := childBounds translateBy: (self
-					                pointAtLength: self layout cellSpacing + ((turn - 1) * (self layout interspace max: 0.0))
-					                breadth: 0.0).
-			child applyLayoutIn: childBounds context: aBlElementBoundsUpdateContext.
-			turn := turn + 1.
-			origin + (self
-				 pointAtLength: (self measuredLength: child) + ((self marginLength: child) max: 0.0) + self layout cellSpacing
-				 breadth: 0.0) ]
+	self layout direction with: children inject: groupBounds origin into: [ :origin :child |
+		| childBounds childMarginBounds |
+		childBounds := origin + (child margin topLeft max: 0.0 @ 0.0) extent: child measuredExtent.
+		childMarginBounds := origin extent: child measuredExtent + (child margin extent max: 0.0 @ 0.0).
+		"The alignment reads only the extent of innerBounds across my length"
+		childBounds := childBounds translateBy: ((self breadthAlignmentFor: child) translationOf: childMarginBounds in: innerBounds).
+		childBounds := childBounds translateBy: (self pointAtLength: self layout cellSpacing + (turn - 1 * (self layout interspace max: 0.0)) breadth: 0.0).
+		child applyLayoutIn: childBounds context: aBlElementBoundsUpdateContext.
+		turn := turn + 1.
+		origin + (self pointAtLength: (self measuredLength: child) + ((self marginLength: child) max: 0.0) + self layout cellSpacing breadth: 0.0) ]
 ]
 
 { #category : #alignment }
