@@ -7,16 +7,18 @@ Class {
 		'color',
 		'decoration',
 		'defaultFontSize',
-		'defaultFontFamilyName'
+		'defaultFontFamilyName',
+		'defaultColor'
 	],
 	#category : #'Bloc-Text-Text-Support'
 }
 
 { #category : #'text - style' }
 BlTextFontAndStyleBuilder >> color [
-	<return: #Color>
+	"Return the color of the text, or the default one when the text has none"
 
-	^ color
+	<return: #Color>
+	^ color ifNil: [ defaultColor ]
 ]
 
 { #category : #'text - style' }
@@ -34,6 +36,12 @@ BlTextFontAndStyleBuilder >> decoration [
 { #category : #'text - style' }
 BlTextFontAndStyleBuilder >> decoration: aBlTextDecoration [
 	decoration := aBlTextDecoration
+]
+
+{ #category : #'text - style' }
+BlTextFontAndStyleBuilder >> defaultColor: aColor [
+
+	defaultColor := aColor
 ]
 
 { #category : #'font - name' }
@@ -76,7 +84,8 @@ BlTextFontAndStyleBuilder >> fontPropertiesTarget [
 
 { #category : #testing }
 BlTextFontAndStyleBuilder >> hasCustomColor [
-	^ color isNotNil
+
+	^ self color isNotNil
 ]
 
 { #category : #testing }

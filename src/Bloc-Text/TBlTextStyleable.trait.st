@@ -62,6 +62,13 @@ TBlTextStyleable >> defaultFontSize: aNumber [
 	self attributesBuilder attribute: (BlFontSizeDefaultAttribute size: aNumber)
 ]
 
+{ #category : #'api - text style' }
+TBlTextStyleable >> defaultForeground: aBlPaint [
+	"Set the foreground of the characters that do not have one of their own"
+
+	self attributesBuilder attribute: (BlTextForegroundDefaultAttribute paint: aBlPaint)
+]
+
 { #category : #'api - text font' }
 TBlTextStyleable >> fontName: aString [
 	self attributesBuilder attribute: (BlFontFamilyAttribute named: aString)
