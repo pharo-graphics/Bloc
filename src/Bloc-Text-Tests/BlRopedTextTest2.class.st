@@ -105,6 +105,16 @@ BlRopedTextTest2 >> testMonospaceUsesAMonospaceFontFamily [
 ]
 
 { #category : #tests }
+BlRopedTextTest2 >> testNarrowTextIsANormalText [
+
+	| text |
+	text := ('Text' asText
+		         addAttribute: TextEmphasis narrow;
+		         yourself) asRopedText.
+	self assertEmpty: (text attributesAt: 1)
+]
+
+{ #category : #tests }
 BlRopedTextTest2 >> testNextSpanFontColorOnHelloWorldWithColor [
 
 	<sampleInstance>
@@ -137,6 +147,18 @@ BlRopedTextTest2 >> testNextSpanFontColorOnHelloWorldWithColor [
 	self assert: aSpan asString equals: 'World'.
 
 	^ aText
+]
+
+{ #category : #tests }
+BlRopedTextTest2 >> testStruckOutText [
+
+	| text |
+	text := ('Text' asText
+		         addAttribute: TextEmphasis struckOut;
+		         yourself) asRopedText.
+	self assertCollection: (text attributesAt: 1) hasSameElements: { (BlTextDecorationAttribute new
+		 lineThrough;
+		 yourself) }
 ]
 
 { #category : #tests }
