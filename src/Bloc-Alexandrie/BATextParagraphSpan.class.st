@@ -13,18 +13,13 @@ BATextParagraphSpan >> aeDrawOn: aeCanvas [
 	self span ifNil: [ ^ self ].
 	aeCanvas restoreContextAfter: [
 		aeCanvas pathTranslate: self baseline.
-		self flag: #todo. "Default color?"
-		aeCanvas setSourceColor: (fontAndStyleBuilder hasCustomColor
-				 ifTrue: [ fontAndStyleBuilder color ]
-				 ifFalse: [ Color black ]).
+		aeCanvas setSourceColor: self color.
 
-		self attributes do: [ :anAttribute |
-			anAttribute aeDrawBelowOn: aeCanvas span: self ].
+		self attributes do: [ :anAttribute | anAttribute aeDrawBelowOn: aeCanvas span: self ].
 
 		aeCanvas drawGlyphs: cairoGlyphsArray font: cairoScaledFont.
 
-		self attributes do: [ :anAttribute |
-			anAttribute aeDrawAboveOn: aeCanvas span: self ] ]
+		self attributes do: [ :anAttribute | anAttribute aeDrawAboveOn: aeCanvas span: self ] ]
 ]
 
 { #category : #drawing }

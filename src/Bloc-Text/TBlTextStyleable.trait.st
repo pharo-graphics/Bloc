@@ -148,7 +148,7 @@ TBlTextStyleable >> thin [
 
 { #category : #'api - text decoration' }
 TBlTextStyleable >> underline [
-	"Set the default underline of black color and thickness 1"
+	"Set the default underline, with the color of the text and a thickness of 1"
 
 	self underlineDo: [ :aBlTextDecorationAttribute | ]
 ]

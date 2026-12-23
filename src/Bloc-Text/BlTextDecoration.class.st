@@ -30,6 +30,8 @@ BlTextDecoration >> = anObject [
 
 { #category : #accessing }
 BlTextDecoration >> color [
+	"Return my color, or nil if I have the color of the text"
+
 	^ color
 ]
 
@@ -63,9 +65,9 @@ BlTextDecoration >> hash [
 
 { #category : #initialization }
 BlTextDecoration >> initialize [
+
 	super initialize.
-	
-	color := Color black.
+
 	style := BlTextDecorationStyle solid.
 	type := BlTextDecorationCompositeType new.
 	thickness := 1
