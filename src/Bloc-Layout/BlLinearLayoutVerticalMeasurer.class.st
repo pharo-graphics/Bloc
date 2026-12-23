@@ -24,7 +24,10 @@ BlLinearLayoutVerticalMeasurer >> measureExactUsingExcessSpace: aNode [
 
 { #category : #'private - measurement' }
 BlLinearLayoutVerticalMeasurer >> prepareForWeightedMeasure [
-	totalLength := 0.0
+	"The breadth is computed again too: #preMeasure skips the children that only use the excess space, so it counted the breadth of their last layout"
+
+	totalLength := 0.0.
+	maxBreadth := 0.0
 ]
 
 { #category : #measurement }

@@ -224,6 +224,35 @@ BlLinearLayoutVerticalTest >> testElementWithThreeExactChildrenAlignInExactParen
 ]
 
 { #category : #tests }
+BlLinearLayoutVerticalTest >> testFitContentParentShrinksWithItsWeightedChild [
+	"The child matches the width of a parent that fits its content, and takes the height that is left"
+
+	| content child parent |
+	content := BlElement new extent: 80 @ 20.
+	child := BlElement new
+		         layout: BlLinearLayout horizontal;
+		         constraintsDo: [ :constraints |
+			         constraints horizontal matchParent.
+			         constraints vertical matchParent ];
+		         addChild: content;
+		         yourself.
+	parent := BlElement new
+		          layout: BlLinearLayout vertical;
+		          constraintsDo: [ :constraints |
+			          constraints horizontal fitContent.
+			          constraints vertical exact: 100 ];
+		          addChild: child;
+		          yourself.
+	parent forceLayout.
+	self assert: parent width equals: 80.
+
+	content width: 30.
+	parent forceLayout.
+	self assert: parent width equals: 30.
+	self assert: child extent equals: 30 @ 100
+]
+
+{ #category : #tests }
 BlLinearLayoutVerticalTest >> testOneChildSetVisibilityGone [
 
 	| aContainer aRed aBlue |
