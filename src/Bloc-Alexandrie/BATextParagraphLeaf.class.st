@@ -28,6 +28,13 @@ BATextParagraphLeaf >> aeDrawOn: aeCanvas [
 ]
 
 { #category : #accessing }
+BATextParagraphLeaf >> color [
+	"Return the color of my text"
+
+	^ fontAndStyleBuilder color ifNil: [ Color black ]
+]
+
+{ #category : #accessing }
 BATextParagraphLeaf >> tabStopWidth [
 	^ self class tabStopWidth
 ]

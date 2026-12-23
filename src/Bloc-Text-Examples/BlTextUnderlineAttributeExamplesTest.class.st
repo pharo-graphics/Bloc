@@ -48,7 +48,7 @@ BlTextUnderlineAttributeExamplesTest >> testUnderlineAttribute [
 	anAttribute := BlTextDecorationAttribute new underline.
 
 	self assert: anAttribute thickness equals: 1.
-	self assert: anAttribute color equals: Color black.
+	self assert: anAttribute color isNil.
 
 	^ anAttribute
 ]
