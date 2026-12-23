@@ -521,7 +521,7 @@ BlElement >> applyLayoutSafelyIn: aRectangle context: aBlElementBoundsUpdateCont
 	oldExtent := self extent.
 	newPosition := aRectangle origin.
 	newExtent := aRectangle extent.
-	extentChanged := newExtent ~= oldExtent.
+	extentChanged := (newExtent closeTo: oldExtent epsilon: self class epsilon) not.
 
 	"Fast exit if I or any of my children did not request layout update
 	and if my current bounds are the same as aRectangle"
