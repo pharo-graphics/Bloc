@@ -41,6 +41,22 @@ BlSpaceTest >> testExtent [
 ]
 
 { #category : #tests }
+BlSpaceTest >> testExtentResizesTheRootWhenThePulseLoopRunsAtOnce [
+	"The process that changes the extent has a lower priority than the pulse loop, so the pulse loop lays out the space as soon as the layout is requested."
+
+	| space process priority |
+	space := self newTestingSpace.
+
+	process := Processor activeProcess.
+	priority := process priority.
+	process priority: Processor userSchedulingPriority - 1.
+	[ space extent: 700 @ 500 ] ensure: [ process priority: priority ].
+	space settle.
+
+	self assert: space root extent equals: 700 @ 500
+]
+
+{ #category : #tests }
 BlSpaceTest >> testFullscreen [
 
 	| aSpace |

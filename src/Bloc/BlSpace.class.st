@@ -1588,10 +1588,12 @@ BlSpace >> windowExtent [
 { #category : #'window - properties' }
 BlSpace >> windowExtent: anExtent [
 	"Request to change a window size to aNewExtent.
-	Note, that window size may be different from renderer size on high dpi (retina) displays"
+	Note, that window size may be different from renderer size on high dpi (retina) displays.
+	The host is told before the layout is requested, because the layout reads the extent from it and can run at once."
 
-	self setExtent: anExtent.
-	self hostSpaceDo: [ :aHostSpace | aHostSpace windowExtent: anExtent ]
+	extent := anExtent.
+	self hostSpaceDo: [ :aHostSpace | aHostSpace windowExtent: anExtent ].
+	self root requestLayout
 ]
 
 { #category : #'window - properties' }
