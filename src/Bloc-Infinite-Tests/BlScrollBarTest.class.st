@@ -117,6 +117,15 @@ BlScrollBarTest >> testHorizontalScrollInitialValues [
 ]
 
 { #category : #tests }
+BlScrollBarTest >> testLayoutSettlesAfterATinyChangeOfExtent [
+	"The bounds of an element do not follow a change smaller than BlElement class>>#epsilon"
+
+	space deferAndSettle: [ scrollPane extent: 90 @ 90 ].
+	scrollPane width: 90.001.
+	self assert: (space settleForMilliseconds: 500)
+]
+
+{ #category : #tests }
 BlScrollBarTest >> testVerticalDragThumbBeyondBounds [
 
 	"Increase offset by a small distance"
