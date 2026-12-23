@@ -24,10 +24,7 @@ BlSingleKeyCombinationExamples >> testStoreArrowLeftCombination [
 	aKeyCombination := self testArrowLeftCombination.
 	aStoreString := aKeyCombination storeString.
 
-	self
-		assert: aStoreString
-		equals:
-		'(KMSingleKeyCombination basicNew instVarAt: 1 put: (KeyboardKey basicNew instVarAt: 1 put: 65361; instVarAt: 2 put: #LEFT; yourself); yourself)'.
+	self assert: aStoreString equals: '(KMSingleKeyCombination basicNew instVarAt: 1 put: ' , self arrowLeft storeString , '; yourself)'.
 
 	aRestoredKeyCombination := Object compiler evaluate: aStoreString.
 	self assert: aRestoredKeyCombination equals: aKeyCombination.
