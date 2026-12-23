@@ -2350,13 +2350,10 @@ BlElement >> isLastChild [
 { #category : #layout }
 BlElement >> isLayoutBoundary [
 	"Return true if I am a layout boundary, e.g. the layout recomputation requests should not be propagated up in the hierarchy.
-	Imagine an element matches parent in both directions or has a fixed size, in this case even if my children request layout update
+	Imagine an element has a fixed size, or matches a parent that does not fit its content. In this case even if my children request layout update
 	I do not have to propagate it further because it will not have any influence on the parent"
 
-	^ (self constraints horizontal resizer isExact or: [
-		   self constraints horizontal resizer isMatchParent ]) and: [
-			  self constraints vertical resizer isExact or: [
-				  self constraints vertical resizer isMatchParent ] ]
+	^ (self isSizedByContentAlong: [ :element | element constraints horizontal ]) not and: [ (self isSizedByContentAlong: [ :element | element constraints vertical ]) not ]
 ]
 
 { #category : #layout }
@@ -2387,6 +2384,21 @@ BlElement >> isRoot [
 	"Return true if I am a root element of a space, false otherwise"
 
 	^ self isAttachedToSceneGraph and: [ self space root = self ]
+]
+
+{ #category : #layout }
+BlElement >> isSizedByContentAlong: anAxisBlock [
+	"Return true if my content has an influence on my size along an axis: I fit my content, or I match a parent that is itself sized by its content.
+	anAxisBlock returns the constraints of an element along this axis"
+
+	| axis |
+	axis := anAxisBlock value: self.
+	axis isExact ifTrue: [ ^ false ].
+	axis isMatchParent ifFalse: [ ^ true ].
+
+	"An element ignored by the layout has no influence on the size of its parent"
+	self constraints ignoredByLayout ifTrue: [ ^ false ].
+	^ self hasParent and: [ self parent isSizedByContentAlong: anAxisBlock ]
 ]
 
 { #category : #testing }
@@ -3783,12 +3795,13 @@ BlElement >> requestLayout: aSourceElement [
 
 	self privateRequestingLayout: true.
 
+	"#isLayoutBoundary looks at the parents, so it is asked last"
 	(self ~~ aSourceElement and: [
 		self isAttachedToSceneGraph and: [
 			self privatePreviousMeasurementSpec isNotNil and: [
-				self isLayoutBoundary and: [
-					self hasParent and: [
-						self parent isLayoutRequested not ] ] ] ] ])
+				self hasParent and: [
+					self parent isLayoutRequested not and: [
+						self isLayoutBoundary ] ] ] ] ])
 		ifTrue: [
 			self space requestLayout: self.
 			^ self ].
