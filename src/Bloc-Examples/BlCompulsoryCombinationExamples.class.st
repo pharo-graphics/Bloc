@@ -78,10 +78,8 @@ BlCompulsoryCombinationExamples >> testStoreCombinationWithA [
 	aCombination := self testCombinationWithA.
 	aStoreString := aCombination storeString.
 
-	self
-		assert: aStoreString
-		equals:
-		'(BlCompulsoryCombination basicNew instVarAt: 1 put: ((OrderedCollection new) add: (BlSingleKeyCombination basicNew instVarAt: 1 put: (KeyboardKey basicNew instVarAt: 1 put: 65; instVarAt: 2 put: #A; yourself); yourself); yourself); yourself)'.
+	self assert: aStoreString equals: '(BlCompulsoryCombination basicNew instVarAt: 1 put: ((OrderedCollection new) add: (BlSingleKeyCombination basicNew instVarAt: 1 put: ' , KeyboardKey A storeString
+		, '; yourself); yourself); yourself)'.
 
 	aRestoredCombination := self class compiler evaluate: aStoreString.
 	self assert: aRestoredCombination equals: aCombination
@@ -94,10 +92,8 @@ BlCompulsoryCombinationExamples >> testStoreCombinationWithAB [
 	aCombination := self testCombinationWithAB.
 	aStoreString := aCombination storeString.
 
-	self
-		assert: aStoreString
-		equals:
-		'(BlCompulsoryCombination basicNew instVarAt: 1 put: ((OrderedCollection new) add: (BlSingleKeyCombination basicNew instVarAt: 1 put: (KeyboardKey basicNew instVarAt: 1 put: 65; instVarAt: 2 put: #A; yourself); yourself); add: (BlSingleKeyCombination basicNew instVarAt: 1 put: (KeyboardKey basicNew instVarAt: 1 put: 66; instVarAt: 2 put: #B; yourself); yourself); yourself); yourself)'.
+	self assert: aStoreString equals: '(BlCompulsoryCombination basicNew instVarAt: 1 put: ((OrderedCollection new) add: (BlSingleKeyCombination basicNew instVarAt: 1 put: ' , KeyboardKey A storeString
+		, '; yourself); add: (BlSingleKeyCombination basicNew instVarAt: 1 put: ' , KeyboardKey B storeString , '; yourself); yourself); yourself)'.
 
 	aRestoredCombination := self class compiler evaluate: aStoreString.
 	self assert: aRestoredCombination equals: aCombination
@@ -110,10 +106,9 @@ BlCompulsoryCombinationExamples >> testStoreCombinationWithABC [
 	aCombination := self testCombinationWithABC.
 	aStoreString := aCombination storeString.
 
-	self
-		assert: aStoreString
-		equals:
-		'(BlCompulsoryCombination basicNew instVarAt: 1 put: ((OrderedCollection new) add: (BlSingleKeyCombination basicNew instVarAt: 1 put: (KeyboardKey basicNew instVarAt: 1 put: 65; instVarAt: 2 put: #A; yourself); yourself); add: (BlSingleKeyCombination basicNew instVarAt: 1 put: (KeyboardKey basicNew instVarAt: 1 put: 66; instVarAt: 2 put: #B; yourself); yourself); add: (BlSingleKeyCombination basicNew instVarAt: 1 put: (KeyboardKey basicNew instVarAt: 1 put: 67; instVarAt: 2 put: #C; yourself); yourself); yourself); yourself)'.
+	self assert: aStoreString equals: '(BlCompulsoryCombination basicNew instVarAt: 1 put: ((OrderedCollection new) add: (BlSingleKeyCombination basicNew instVarAt: 1 put: ' , KeyboardKey A storeString
+		, '; yourself); add: (BlSingleKeyCombination basicNew instVarAt: 1 put: ' , KeyboardKey B storeString , '; yourself); add: (BlSingleKeyCombination basicNew instVarAt: 1 put: '
+		, KeyboardKey C storeString , '; yourself); yourself); yourself)'.
 
 	aRestoredCombination := self class compiler evaluate: aStoreString.
 	self assert: aRestoredCombination equals: aCombination
