@@ -46,6 +46,10 @@ BaselineOfBloc >> baseline: spec [
 				with: [ spec requires: #('Bloc') ].
 
 			spec
+				package: 'Bloc-CommandApplier-Tests'
+				with: [ spec requires: #('Bloc' 'Bloc-CommandApplier' 'Bloc-Tests') ].
+
+			spec
 				package: 'Bloc-Display-Tests'
 				with: [ spec requires: #('Bloc-Display') ].
 

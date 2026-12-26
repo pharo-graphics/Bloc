@@ -30,6 +30,20 @@ parent addChild: child
 ```
 
 Users may also choose to add an element as the first child, for that purpose Bloc provides `BlElement>>#addChildFirst:`.
+### Attached to a space or not
+An element is attached when following its parents up leads to the root of a `BlSpace`: `BlElement>>#isAttachedToSceneGraph` answers true. The scene graph is the tree of elements under this root. Having a parent is not enough: the whole chain of parents must reach a space. So adding an element to a space attaches all the elements below it, and removing it takes them all out of the space, even if they keep their own parent.
+
+Only an attached element is displayed, because the space runs the pulse that executes the tasks, computes the layouts and draws. This is why `BlElement>>#enqueueTask:` depends on the attachment:
+- the task of an attached element goes to the queue of the space, and is run in the next pulse;
+- the task of another element stays in the queue of the element until it is attached. If this never happens, the task is never run.
+
+An element can be removed from its space after its task was enqueued and before the pulse. The task is run anyway, so it must not suppose that the element is still attached.
+
+An element that is not attached is in one of two states:
+- Removed: it was never added to a space, or it was removed with `BlElement>>#removeFromParent` or `BlElement>>#removeChild:`.
+- Detached: it was taken out for a short time with `BlElement>>#detachChild:`, to be attached again or removed before the next drawing. Only then does `BlElement>>#isDetachedFromSceneGraph` answer true.
+
+See `BlSpaceReference` for these states and their events.
 ## Geometry and bounds
 Every element is responsible for drawing itself. At the same time, every element has a `BlElementGeometry` that defines the bounds and the clipping. There are many types of geometry available:
 
