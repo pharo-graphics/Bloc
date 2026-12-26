@@ -17,7 +17,10 @@ BlCommandApplicationTask >> applyAll [
 	self canApplyCommands ifFalse: [
 		postponedRequestTask ifNotNil: [ ^ self ].
 		postponedRequestTask := BlTaskAction new.
-		postponedRequestTask action: [ self privateApplyAll ].
+		postponedRequestTask action: [
+			"Forget the task, so that the commands can be postponed again the next time the element is detached"
+			postponedRequestTask := nil.
+			self privateApplyAll ].
 		element enqueueTask: postponedRequestTask.
 		^ self ].
 
