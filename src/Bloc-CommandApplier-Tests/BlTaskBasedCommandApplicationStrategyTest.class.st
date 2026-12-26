@@ -1,5 +1,5 @@
 "
-I test what is specific to `BlTaskBasedCommandApplicationStrategy`: one task for each command, applied even when the element is detached before the pulse.
+I test what is specific to `BlTaskBasedCommandApplicationStrategy`: one task for each command, applied even when the element is removed from its space before the pulse.
 "
 Class {
 	#name : #BlTaskBasedCommandApplicationStrategyTest,

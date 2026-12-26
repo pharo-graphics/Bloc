@@ -10,7 +10,7 @@ BlQueueBasedCommandApplicationStrategy instanceDefault
 ## Design Rationale
 
 - Many commands may be added between two pulses. One task applies them all, and is reused for the next ones.
-- The commands belong to the queue and not to the task. So when the element is detached before the pulse, they wait for its next attachment.
+- The commands belong to the queue and not to the task. So when the element is removed from its space before the pulse, they wait for its next attachment.
 
 ## Usage
 

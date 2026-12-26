@@ -10,7 +10,7 @@ BlCommandApplicationTask instanceDefault
 ## Design Rationale
 
 - I share the queue of the strategy that creates me instead of copying it. So a command added while I am applying the others is applied in the same run.
-- An element can be detached between the moment I am enqueued and the pulse. Then I do not apply the commands: I enqueue another task in the element, which applies them when it is attached again.
+- An element can be removed from its space between the moment I am enqueued and the pulse. Then I do not apply the commands: I enqueue another task in the element, which applies them when it is attached again.
 
 ## Usage
 

@@ -38,7 +38,7 @@ Class {
 
 { #category : #instances }
 BlCommandApplicationStrategy class >> instanceDefault [
-	"A strategy for a detached element. When I am abstract, I answer an instance of one of my subclasses."
+	"A strategy for an element that is in no space. When I am abstract, I answer an instance of one of my subclasses."
 
 	<sampleInstance>
 	| strategyClass |

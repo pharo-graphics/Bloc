@@ -1,5 +1,5 @@
 "
-I test what is specific to `BlQueueBasedCommandApplicationStrategy`: one task for all the commands, which wait for the next attachment when the element is detached before the pulse.
+I test what is specific to `BlQueueBasedCommandApplicationStrategy`: one task for all the commands, which wait for the next attachment when the element is removed from its space before the pulse.
 "
 Class {
 	#name : #BlQueueBasedCommandApplicationStrategyTest,

@@ -10,7 +10,7 @@ BlTaskBasedCommandApplicationStrategy instanceDefault
 ## Design Rationale
 
 - I count the waiting commands instead of keeping them: each task holds its command and its applier.
-- Once a command is in the queue of the space, it is applied in the next pulse even if the element was detached meanwhile. `BlQueueBasedCommandApplicationStrategy` waits for the next attachment instead.
+- Once a command is in the queue of the space, it is applied in the next pulse even if the element was removed from the space meanwhile. `BlQueueBasedCommandApplicationStrategy` waits for the next attachment instead.
 
 ## Usage
 
