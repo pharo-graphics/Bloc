@@ -96,6 +96,13 @@ BlElementGeometry >> hasJoins [
 	^ self subclassResponsibility
 ]
 
+{ #category : #testing }
+BlElementGeometry >> isRectangular [
+	"Answer whether I cover the whole bounds of my element. What is drawn inside these bounds then does not need to be clipped."
+
+	^ false
+]
+
 { #category : #geometry }
 BlElementGeometry >> matchElement: anElement [
 	"Adapt me to match the extent of a given element"
