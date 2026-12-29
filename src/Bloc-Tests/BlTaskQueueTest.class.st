@@ -8,6 +8,32 @@ Class {
 }
 
 { #category : #tests }
+BlTaskQueueTest >> testEnqueueWhileATaskIsWaiting [
+	"The queue must stay usable by the other processes while a task waits, for example in a debugger."
+
+	| queue started resume done runner enqueuer |
+	queue := BlTaskQueue new.
+	started := Semaphore new.
+	resume := Semaphore new.
+	done := Semaphore new.
+	queue enqueue: (BlTaskAction with: [
+		started signal.
+		resume wait ]).
+	runner := [ queue runOn: nil ] fork.
+	[
+		self deny: (started waitTimeoutMilliseconds: 1000).
+
+		enqueuer := [
+			queue enqueue: BlTaskAction new.
+			done signal ] fork.
+		[ self deny: (done waitTimeoutMilliseconds: 1000) ]
+			ensure: [ enqueuer terminate ] ]
+		ensure: [
+			resume signal.
+			runner terminate ]
+]
+
+{ #category : #tests }
 BlTaskQueueTest >> testIsEmptyAfterEnqueueAndDequeue [
 
 	| queue task |

@@ -143,28 +143,26 @@ BlTaskQueue >> requeue: aBlTask [
 
 { #category : #'api - running' }
 BlTaskQueue >> runOn: aSpace [
+	"The tasks run outside the lock: a task can wait or open a debugger, and another process must be able to use the queue meanwhile."
 
 	| theTasks |
-	self critical: [ "We store reference to the tasks Array because it is possible
-		that a random task is removed while enumerating a collection.
-		This switch can be made atomic without the lock, but is here since
-		the tasks shouldn't be updated while another process has the lock."
-		theTasks := tasks.
+	theTasks := self critical: [
+		"We store a reference to the tasks collection because it is possible
+		that a random task is removed while enumerating it."
+		| queuedTasks |
+		queuedTasks := tasks ifNil: [ #() ].
 		tasks := nil.
 		"Mark all tasks as pending"
-		theTasks ifNotNil: [
-			theTasks do: [ :task | task setPendingExecution ] ].
+		queuedTasks do: [ :task | task setPendingExecution ].
+		queuedTasks ].
 
-		"Since we have an immutable reference to original array, there is
-		need to execute task within a lock."
-		theTasks ifNotNil: [
-			theTasks do: [ :aTask |
-				(aTask
-					 setExecuting;
-					 run;
-					 requeueTaskAfterExecution)
-					ifTrue: [ self requeue: aTask ]
-					ifFalse: [ aTask setComplete ] ] ] ]
+	theTasks do: [ :aTask |
+		(aTask
+			setExecuting;
+			run;
+			requeueTaskAfterExecution)
+			ifTrue: [ self requeue: aTask ]
+			ifFalse: [ aTask setComplete ] ]
 ]
 
 { #category : #accessing }
