@@ -77,6 +77,12 @@ BlRectangleGeometry >> hasJoins [
 	^ true
 ]
 
+{ #category : #testing }
+BlRectangleGeometry >> isRectangular [
+
+	^ true
+]
+
 { #category : #geometry }
 BlRectangleGeometry >> matchElement: anElement [
 	"Adapt me to match the size of a given element"
