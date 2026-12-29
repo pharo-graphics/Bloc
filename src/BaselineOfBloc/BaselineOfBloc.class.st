@@ -312,7 +312,7 @@ BaselineOfBloc >> baseline: spec [
 BaselineOfBloc >> declareAlexandrieOn: spec [
 
 	spec baseline: 'Alexandrie' with: [
-		spec repository: 'github://pharo-graphics/Alexandrie:v2.12.0' ]
+		spec repository: 'github://pharo-graphics/Alexandrie:v2.13.0' ]
 ]
 
 { #category : #'external projects' }
@@ -320,6 +320,6 @@ BaselineOfBloc >> declareXMLParserOn: spec [
 
 	spec baseline: 'XMLParser' with: [
 		spec
-			repository: 'github://pharo-contributions/XML-XMLParser:v3.6.2';
+			repository: 'github://pharo-contributions/XML-XMLParser:v3.6.3';
 			loads: #( Core ) ]
 ]
