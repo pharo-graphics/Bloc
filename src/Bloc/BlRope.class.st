@@ -93,8 +93,14 @@ BlRope class >> subRope [
 
 { #category : #'rope - accessing' }
 BlRope >> allChildrenBreadthFirstDo: aBlock [ 
-	self children do: aBlock.
-	self children do: [ :eachRope | eachRope allChildrenBreadthFirstDo: aBlock ]
+
+	| queue |
+	queue := OrderedCollection withAll: self children.
+	[ queue isEmpty ] whileFalse: [
+		| current |
+		current := queue removeFirst.
+		aBlock value: current.
+		queue addAll: current children ]
 ]
 
 { #category : #'rope - accessing' }

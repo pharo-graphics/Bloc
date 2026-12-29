@@ -155,7 +155,7 @@ BlElementTest >> testAllChildrenBreadthFirstDepthDo2 [
 	parent allChildrenBreadthFirstWithDepthDo: [ :child :depth | idsAndDepths add: child id -> depth ].
 	self
 		assert: idsAndDepths asArray
-		equals: { #AA->1. #AB->1. #AAA->2. #AAB->2. #AAAA->3. #AAAB->3. #ABA->2. #ABB->2. #ABAA->3 }
+		equals: { #AA->1. #AB->1. #AAA->2. #AAB->2. #ABA->2. #ABB->2. #AAAA->3. #AAAB->3. #ABAA->3 }
 ]
 
 { #category : #'api - children enumeration' }
@@ -192,6 +192,17 @@ BlElementTest >> testAllChildrenBreadthFirstDoWhile [
 	self
 		assert: (allElements collect: [ :e | e id asSymbol ]) asArray
 		equals:  #(#AA #AB #AAA #ABA)
+]
+
+{ #category : #'api - children enumeration' }
+BlElementTest >> testAllChildrenBreadthFirstDoWhile2 [
+
+	self
+		assert: (Array streamContents: [ :stream |
+			self new4LevelsTreeRoot
+				allChildrenBreadthFirstDo: [ :aChild | stream nextPut: aChild id asSymbol ]
+				while: [ :aChild | aChild id asSymbol ~= #ABA ] ])
+		equals: #(#AA #AB #AAA #AAB #ABB #AAAA #AAAB)
 ]
 
 { #category : #'api - children enumeration' }

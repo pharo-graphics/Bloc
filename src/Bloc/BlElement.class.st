@@ -342,12 +342,13 @@ BlElement >> allChildrenBreadthFirstDo: aBlock while: aConditionBlock [
 	" run the block for all children breadth first while aConditionBlock value is true.
 	If aConditionBlock value is false, then the enumeration stops (the children are not enumerated) "
 
-	| allowedChildren |
-	allowedChildren := self children select: [ :each |
-		                   aConditionBlock value: each ].
-	allowedChildren do: [ :each | aBlock value: each ].
-	allowedChildren do: [ :each |
-		each allChildrenBreadthFirstDo: aBlock while: aConditionBlock ]
+	| queue |
+	queue := OrderedCollection withAll: (self children select: aConditionBlock).
+	[ queue isEmpty ] whileFalse: [
+		| current |
+		current := queue removeFirst.
+		aBlock value: current.
+		queue addAll: (current children select: aConditionBlock) ]
 ]
 
 { #category : #'api - children enumeration' }
@@ -355,9 +356,14 @@ BlElement >> allChildrenBreadthFirstDo: elementAndDepthBlock withDepth: aDepth [
 
 	" same as allChildrenBreadthFirstDo: except that 
 	aDepth supplies the second argument to the block"
-	
-	self childrenDo: [:child | elementAndDepthBlock value: child value: aDepth].
-	self childrenDo: [ :each | each allChildrenBreadthFirstDo: elementAndDepthBlock withDepth: aDepth + 1]
+
+	| level depth |
+	level := self children asArray.
+	depth := aDepth.
+	[ level isEmpty ] whileFalse: [
+		level do: [ :each | elementAndDepthBlock value: each value: depth ].
+		level := level flatCollect: [ :each | each children ].
+		depth := depth + 1 ]
 ]
 
 { #category : #'api - children enumeration' }

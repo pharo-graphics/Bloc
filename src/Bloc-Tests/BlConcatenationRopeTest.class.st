@@ -892,3 +892,25 @@ BlConcatenationRopeTest >> testSmallFrom9To10Do [
 
 	^ theIterated
 ]
+
+{ #category : #tests }
+BlConcatenationRopeTest >> testWithAllChildrenBreadthFirst [
+
+	| a b c d e aRope |
+	a := BlCollectionRope collection: 'a'.
+	b := BlCollectionRope collection: 'b'.
+	c := BlCollectionRope collection: 'c'.
+	d := BlCollectionRope collection: 'd'.
+	e := BlCollectionRope collection: 'e'.
+
+	"((a b) c) (d e)"
+	aRope := BlConcatenationRope
+		         left: (BlConcatenationRope
+				          left: (BlConcatenationRope left: a right: b)
+				          right: c)
+		         right: (BlConcatenationRope left: d right: e).
+
+	self
+		assert: (aRope withAllChildrenBreadthFirst collect: [ :each | each asString ])
+		equals: #( 'abcde' 'abc' 'de' 'ab' 'c' 'd' 'e' 'a' 'b' )
+]
