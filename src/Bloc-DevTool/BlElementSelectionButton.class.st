@@ -9,18 +9,18 @@ Class {
 }
 
 { #category : #'instance creation' }
-BlElementSelectionButton class >> icon: anSvgIcon [
+BlElementSelectionButton class >> icon: aGeometry [
 
 	^ self new
-		geometry: anSvgIcon;
+		geometry: aGeometry;
 		yourself
 ]
 
 { #category : #'instance creation' }
-BlElementSelectionButton class >> icon: anSvgIcon extent: aPoint [
+BlElementSelectionButton class >> icon: aGeometry extent: aPoint [
 
 	^ self new
-		geometry: anSvgIcon;
+		geometry: aGeometry;
 		extent: aPoint;
 		yourself
 ]
