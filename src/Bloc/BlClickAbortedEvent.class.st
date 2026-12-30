@@ -32,7 +32,7 @@ BlClickAbortedEvent >> upEvent [
 ]
 
 { #category : #accessing }
-BlClickAbortedEvent >> upEvent: anElement [
+BlClickAbortedEvent >> upEvent: aMouseUpEvent [
 
-	upEvent := anElement
+	upEvent := aMouseUpEvent
 ]
