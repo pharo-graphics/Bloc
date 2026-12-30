@@ -94,6 +94,7 @@ BlRope class >> subRope [
 { #category : #'rope - accessing' }
 BlRope >> allChildrenBreadthFirstDo: aBlock [ 
 
+	"Do the traversal iteratively, not recursively, to limit the use of the call stack"
 	| queue |
 	queue := OrderedCollection withAll: self children.
 	[ queue isEmpty ] whileFalse: [
