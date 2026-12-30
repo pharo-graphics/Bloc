@@ -27,11 +27,11 @@ BlAffineTransformationNormalizedPositionOrigin >> = anObject [
 ]
 
 { #category : #math }
-BlAffineTransformationNormalizedPositionOrigin >> originIn: anElement [
+BlAffineTransformationNormalizedPositionOrigin >> originIn: aRectangle [
 	"Return a point describing an origin of a transformation within a given element.
 	Origin can be either a 2D or 3D points and should be given in local coordinates of the element"
 
-	^ position * anElement extent
+	^ position * aRectangle extent
 ]
 
 { #category : #accessing }

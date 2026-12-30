@@ -18,7 +18,7 @@ BlAffineTransformationCenterOrigin class >> defaultInstance [
 ]
 
 { #category : #math }
-BlAffineTransformationCenterOrigin >> originIn: anElement [
+BlAffineTransformationCenterOrigin >> originIn: aRectangle [
 
-	^ anElement extent / 2.0
+	^ aRectangle extent / 2.0
 ]
