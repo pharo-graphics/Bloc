@@ -126,6 +126,18 @@ BlScrollBarTest >> testLayoutSettlesAfterATinyChangeOfExtent [
 ]
 
 { #category : #tests }
+BlScrollBarTest >> testShowScrolledElementAfterHidingIt [
+
+	largeElement visibility: BlVisibility gone.
+	space settle.
+	largeElement
+		visibility: BlVisibility visible;
+		extent: 300 @ 500.
+	space settle.
+	self assert: largeElement extent equals: 300 @ 500
+]
+
+{ #category : #tests }
 BlScrollBarTest >> testVerticalDragThumbBeyondBounds [
 
 	"Increase offset by a small distance"

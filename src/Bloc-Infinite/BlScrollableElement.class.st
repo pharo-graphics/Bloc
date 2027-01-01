@@ -244,12 +244,13 @@ BlScrollableElement >> onChildAdded: anElement [
 BlScrollableElement >> onLayout: aBounds context: aBlElementBoundsUpdater [
 
 	| aPreviousScrollPosition aLayoutNode scrollGap |
-	self scrollFlinger isIdle ifFalse: [
-		^ super onLayout: aBounds context: aBlElementBoundsUpdater ].
+	self scrollFlinger isIdle ifFalse: [ ^ super onLayout: aBounds context: aBlElementBoundsUpdater ].
 
 	self hasScrolledElement ifFalse: [ ^ self ].
 
 	aLayoutNode := self userData at: #layoutNode ifAbsent: [ ^ self ].
+	"The layout does not count a scrolled element that is gone"
+	aLayoutNode children ifEmpty: [ ^ super onLayout: aBounds context: aBlElementBoundsUpdater ].
 
 	aPreviousScrollPosition := scrollPosition.
 
@@ -265,8 +266,7 @@ BlScrollableElement >> onLayout: aBounds context: aBlElementBoundsUpdater [
 	super onLayout: aBounds context: aBlElementBoundsUpdater.
 
 	scrollGap := scrollPosition - aPreviousScrollPosition.
-	aBlElementBoundsUpdater hasChanges ifTrue: [
-		self dispatchEvent: BlBoundsHasChangedDuringScrollingEvent new ].
+	aBlElementBoundsUpdater hasChanges ifTrue: [ self dispatchEvent: BlBoundsHasChangedDuringScrollingEvent new ].
 	self dispatchOnScrolled: scrollGap
 ]
 
