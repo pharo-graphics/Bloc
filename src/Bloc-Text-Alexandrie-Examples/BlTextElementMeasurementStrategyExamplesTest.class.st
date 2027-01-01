@@ -18,7 +18,7 @@ However, sometimes we want to know the exact and precise text bounds. `BlTextEle
 Class {
 	#name : #BlTextElementMeasurementStrategyExamplesTest,
 	#superclass : #BlExamplesTest,
-	#category : #'Bloc-Text-Alexandrie-Examples'
+	#category : #'Bloc-Text-Alexandrie-Examples-Examples'
 }
 
 { #category : #example }

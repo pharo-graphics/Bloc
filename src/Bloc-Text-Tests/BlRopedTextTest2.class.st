@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlRopedTe
 Class {
 	#name : #BlRopedTextTest2,
 	#superclass : #TestCase,
-	#category : #'Bloc-Text-Tests'
+	#category : #'Bloc-Text-Tests-Text'
 }
 
 { #category : #tests }

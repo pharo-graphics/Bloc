@@ -4,7 +4,7 @@ In Bloc an element defines a width method. Redefining it can lead to difficult t
 Class {
 	#name : #ReBlocWidthShouldNotBeOverriddenRule,
 	#superclass : #ReBlocCompatibilityRule,
-	#category : #'Bloc-Rules'
+	#category : #'Bloc-Rules-Rules'
 }
 
 { #category : #'testing - interest' }

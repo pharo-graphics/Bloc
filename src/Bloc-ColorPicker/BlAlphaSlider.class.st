@@ -13,7 +13,7 @@ Class {
 		'alpha',
 		'cursor'
 	],
-	#category : #'Bloc-ColorPicker'
+	#category : #'Bloc-ColorPicker-Sliders'
 }
 
 { #category : #initialization }

@@ -13,7 +13,7 @@ Class {
 	#classInstVars : [
 		'uniqueInstance'
 	],
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Measurement'
 }
 
 { #category : #cleanup }

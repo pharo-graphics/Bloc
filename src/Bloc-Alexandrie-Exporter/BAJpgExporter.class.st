@@ -22,7 +22,7 @@ Class {
 		'isProgressive',
 		'quality'
 	],
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
 { #category : #accessing }

@@ -9,7 +9,7 @@ Class {
 	#instVars : [
 		'owner'
 	],
-	#category : #'Bloc-ColorPicker'
+	#category : #'Bloc-ColorPicker-Sliders'
 }
 
 { #category : #adding }

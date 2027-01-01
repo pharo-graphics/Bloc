@@ -17,7 +17,7 @@ Class {
 		'animationDuration',
 		'defaultScale'
 	],
-	#category : #'Bloc-LayoutZoomable'
+	#category : #'Bloc-LayoutZoomable-Core'
 }
 
 { #category : #constraints }

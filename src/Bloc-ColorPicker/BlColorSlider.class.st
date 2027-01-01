@@ -12,7 +12,7 @@ Class {
 		'owner',
 		'cursor'
 	],
-	#category : #'Bloc-ColorPicker'
+	#category : #'Bloc-ColorPicker-Sliders'
 }
 
 { #category : #accessing }

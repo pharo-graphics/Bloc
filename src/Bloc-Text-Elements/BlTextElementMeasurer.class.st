@@ -5,7 +5,7 @@ I fill the paragraph with its measures, then a `BlTextElementMeasurementStrategy
 Class {
 	#name : #BlTextElementMeasurer,
 	#superclass : #Object,
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Measurement'
 }
 
 { #category : #'host space - rendering' }

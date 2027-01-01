@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlWrapAro
 Class {
 	#name : #BlWrapAroundChildrenLayoutTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Fit'
 }
 
 { #category : #running }

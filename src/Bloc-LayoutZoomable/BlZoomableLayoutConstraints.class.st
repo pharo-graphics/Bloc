@@ -15,7 +15,7 @@ Class {
 		'scaleFactor',
 		'isDirty'
 	],
-	#category : #'Bloc-LayoutZoomable'
+	#category : #'Bloc-LayoutZoomable-Core'
 }
 
 { #category : #initialization }

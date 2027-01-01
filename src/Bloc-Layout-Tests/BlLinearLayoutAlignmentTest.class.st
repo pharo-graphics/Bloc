@@ -6,7 +6,7 @@ I also test `alignmentForLinearChild:`, which the orientations use to choose tha
 Class {
 	#name : #BlLinearLayoutAlignmentTest,
 	#superclass : #BlLinearLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Linear'
 }
 
 { #category : #helpers }

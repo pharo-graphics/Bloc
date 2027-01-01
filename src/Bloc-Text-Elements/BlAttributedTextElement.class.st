@@ -15,7 +15,7 @@ Class {
 	#instVars : [
 		'attributesBuilder'
 	],
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Elements'
 }
 
 { #category : #accessing }

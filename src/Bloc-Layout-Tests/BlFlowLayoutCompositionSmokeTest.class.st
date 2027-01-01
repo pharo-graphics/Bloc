@@ -4,7 +4,7 @@ Pay attention no assertion... smoke tests.
 Class {
 	#name : #BlFlowLayoutCompositionSmokeTest,
 	#superclass : #BlExamplesTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Flow'
 }
 
 { #category : #examples }

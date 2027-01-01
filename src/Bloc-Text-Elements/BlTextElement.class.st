@@ -23,7 +23,7 @@ Class {
 		'DefaultText',
 		'SelectionMatchParent'
 	],
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Elements'
 }
 
 { #category : #'class initialization' }

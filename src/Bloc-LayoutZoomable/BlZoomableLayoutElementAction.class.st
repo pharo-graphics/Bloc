@@ -14,7 +14,7 @@ Class {
 	#instVars : [
 		'animationDuration'
 	],
-	#category : #'Bloc-LayoutZoomable'
+	#category : #'Bloc-LayoutZoomable-Core'
 }
 
 { #category : #accessing }

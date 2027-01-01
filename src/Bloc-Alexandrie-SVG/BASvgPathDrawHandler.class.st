@@ -20,7 +20,7 @@ Class {
 		'currentPosition',
 		'isAbsolute'
 	],
-	#category : #'Bloc-Alexandrie-SVG'
+	#category : #'Bloc-Alexandrie-SVG-Core'
 }
 
 { #category : #'instance creation' }

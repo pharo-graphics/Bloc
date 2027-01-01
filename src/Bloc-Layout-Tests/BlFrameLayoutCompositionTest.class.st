@@ -7,7 +7,7 @@ Pay attention none of the methods contains assertions.
 Class {
 	#name : #BlFrameLayoutCompositionTest,
 	#superclass : #BlRootLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Frame'
 }
 
 { #category : #helpers }

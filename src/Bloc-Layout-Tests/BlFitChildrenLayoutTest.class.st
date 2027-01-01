@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlFitChil
 Class {
 	#name : #BlFitChildrenLayoutTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Fit'
 }
 
 { #category : #fixture }

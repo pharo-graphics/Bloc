@@ -6,7 +6,7 @@ I serve the text editors, and also `BlTextElement>>#labelMeasurement`.
 Class {
 	#name : #BlTextElementEditorMeasurementStrategy,
 	#superclass : #BlTextElementMeasurementStrategy,
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Measurement'
 }
 
 { #category : #measuring }

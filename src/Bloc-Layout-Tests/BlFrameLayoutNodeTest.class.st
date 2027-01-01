@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlFrameLa
 Class {
 	#name : #BlFrameLayoutNodeTest,
 	#superclass : #BlRootLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Frame'
 }
 
 { #category : #tests }

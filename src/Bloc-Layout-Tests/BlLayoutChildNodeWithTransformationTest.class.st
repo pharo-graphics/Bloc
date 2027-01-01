@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlLayoutC
 Class {
 	#name : #BlLayoutChildNodeWithTransformationTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Core'
 }
 
 { #category : #tests }

@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlTransfo
 Class {
 	#name : #BlTransformationAnimationTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Animation-Tests'
+	#category : #'Bloc-Animation-Tests-Core'
 }
 
 { #category : #helpers }

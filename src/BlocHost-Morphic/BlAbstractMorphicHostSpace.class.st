@@ -17,7 +17,7 @@ Class {
 		'backBuffer',
 		'frontBuffer'
 	],
-	#category : #'BlocHost-Morphic'
+	#category : #'BlocHost-Morphic-Common'
 }
 
 { #category : #initialization }

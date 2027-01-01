@@ -13,7 +13,7 @@
 Class {
 	#name : #ReBlocDoNotSendForceLayoutRule,
 	#superclass : #ReBlocCompatibilityRule,
-	#category : #'Bloc-Rules'
+	#category : #'Bloc-Rules-Rules'
 }
 
 { #category : #'testing - interest' }

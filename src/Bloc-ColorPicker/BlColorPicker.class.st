@@ -26,7 +26,7 @@ Class {
 		'alphaTextElt',
 		'colorPalette'
 	],
-	#category : #'Bloc-ColorPicker'
+	#category : #'Bloc-ColorPicker-Core'
 }
 
 { #category : #'instance creation' }

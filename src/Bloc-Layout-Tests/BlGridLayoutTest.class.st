@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlGridLay
 Class {
 	#name : #BlGridLayoutTest,
 	#superclass : #BlRootLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Grid'
 }
 
 { #category : #helpers }

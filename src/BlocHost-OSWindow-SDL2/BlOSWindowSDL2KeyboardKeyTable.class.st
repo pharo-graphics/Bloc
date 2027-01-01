@@ -18,7 +18,7 @@ Class {
 	#classInstVars : [
 		'default'
 	],
-	#category : #'BlocHost-OSWindow-SDL2'
+	#category : #'BlocHost-OSWindow-SDL2-Events'
 }
 
 { #category : #cleanup }

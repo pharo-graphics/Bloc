@@ -1,7 +1,7 @@
 Class {
 	#name : #BlFocusFinderTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-FocusFinder-Examples'
+	#category : #'Bloc-FocusFinder-Examples-Tests'
 }
 
 { #category : #'instance creation' }

@@ -27,7 +27,7 @@ Class {
 		'weak',
 		'enqueuedCount'
 	],
-	#category : #'Bloc-CommandApplier'
+	#category : #'Bloc-CommandApplier-Strategies'
 }
 
 { #category : #accessing }

@@ -20,7 +20,7 @@ Class {
 	#pools : [
 		'SDL2Constants'
 	],
-	#category : #'BlocHost-OSWindow-SDL2'
+	#category : #'BlocHost-OSWindow-SDL2-Host'
 }
 
 { #category : #'window - properties' }

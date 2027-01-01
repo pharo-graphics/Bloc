@@ -9,7 +9,7 @@ Class {
 		'window',
 		'space'
 	],
-	#category : #'Bloc-Spec2-Tests'
+	#category : #'Bloc-Spec2-Tests-Presenters'
 }
 
 { #category : #running }

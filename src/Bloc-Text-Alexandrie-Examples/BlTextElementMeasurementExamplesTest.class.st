@@ -1,7 +1,7 @@
 Class {
 	#name : #BlTextElementMeasurementExamplesTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Text-Alexandrie-Examples'
+	#category : #'Bloc-Text-Alexandrie-Examples-Examples'
 }
 
 { #category : #'font - metrics' }

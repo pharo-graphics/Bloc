@@ -5,7 +5,7 @@ I perform it on a new instance, then open the result in a space when it is a `Bl
 Class {
 	#name : #ClyGtExampleScript,
 	#superclass : #ClyClassScript,
-	#category : #'Bloc-PharoExtensions'
+	#category : #'Bloc-PharoExtensions-Calypso'
 }
 
 { #category : #'script detection' }

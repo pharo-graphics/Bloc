@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlTextOpe
 Class {
 	#name : #BlTextOperatorTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Text-Tests'
+	#category : #'Bloc-Text-Tests-Text-Operator'
 }
 
 { #category : #tests }

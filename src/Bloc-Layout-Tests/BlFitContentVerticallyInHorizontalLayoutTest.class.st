@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlFitCont
 Class {
 	#name : #BlFitContentVerticallyInHorizontalLayoutTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Linear'
 }
 
 { #category : #helpers }

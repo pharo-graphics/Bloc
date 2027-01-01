@@ -9,7 +9,7 @@ Class {
 	#classVars : [
 		'TestHostsMode'
 	],
-	#category : #'Bloc-Tests'
+	#category : #'Bloc-Tests-Host'
 }
 
 { #category : #accessing }

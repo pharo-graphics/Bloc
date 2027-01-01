@@ -4,7 +4,7 @@ I have been automatically converted and probably manually tweaked from FensterLo
 Class {
 	#name : #BlDisplayPositionsTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Display-Tests'
+	#category : #'Bloc-Display-Tests-Geometry'
 }
 
 { #category : #tests }

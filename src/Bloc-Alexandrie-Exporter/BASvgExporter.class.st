@@ -17,7 +17,7 @@ element size: 400@200.
 Class {
 	#name : #BASvgExporter,
 	#superclass : #BAFileExporter,
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
 { #category : #accessing }

@@ -8,7 +8,7 @@ Class {
 		'vBar',
 		'scrollPane'
 	],
-	#category : #'Bloc-Infinite-Tests'
+	#category : #'Bloc-Infinite-Tests-Scrollable'
 }
 
 { #category : #running }

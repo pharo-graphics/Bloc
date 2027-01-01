@@ -4,7 +4,7 @@ I check the conversions between a position and an index in a paragraph measured 
 Class {
 	#name : #BATextMeasurerTest,
 	#superclass : #BlTextParagraphExamplesTest,
-	#category : #'Bloc-Alexandrie-Tests'
+	#category : #'Bloc-Alexandrie-Tests-Core'
 }
 
 { #category : #'instance creation' }

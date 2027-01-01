@@ -1,7 +1,7 @@
 Class {
 	#name : #BlScalableElementExamples,
 	#superclass : #BlExamplesTest,
-	#category : #'Bloc-Scalable-Examples'
+	#category : #'Bloc-Scalable-Examples-Examples'
 }
 
 { #category : #'examples - instance creation' }

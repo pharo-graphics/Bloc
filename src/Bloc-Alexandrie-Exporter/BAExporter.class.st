@@ -9,7 +9,7 @@ Class {
 		'scale',
 		'background'
 	],
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
 { #category : #'instance creation' }

@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlOnceLay
 Class {
 	#name : #BlOnceLayoutTest,
 	#superclass : #BlRootLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Once'
 }
 
 { #category : #tests }

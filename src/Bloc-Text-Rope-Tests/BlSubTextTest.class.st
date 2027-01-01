@@ -1,7 +1,7 @@
 Class {
 	#name : #BlSubTextTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Text-Rope-Tests'
+	#category : #'Bloc-Text-Rope-Tests-Text'
 }
 
 { #category : #running }

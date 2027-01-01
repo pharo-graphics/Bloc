@@ -5,7 +5,7 @@ My height is the ascent plus the descent of the font, so it does not depend on t
 Class {
 	#name : #BlTextElementLabelMeasurementStrategy,
 	#superclass : #BlTextElementMeasurementStrategy,
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Measurement'
 }
 
 { #category : #measuring }

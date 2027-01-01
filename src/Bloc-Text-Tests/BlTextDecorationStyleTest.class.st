@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlTextDec
 Class {
 	#name : #BlTextDecorationStyleTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Text-Tests'
+	#category : #'Bloc-Text-Tests-Text-Decoration'
 }
 
 { #category : #tests }

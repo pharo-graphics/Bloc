@@ -10,7 +10,7 @@ I export an element as a Form.
 Class {
 	#name : #BAFormExporter,
 	#superclass : #BAExporter,
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
 { #category : #'api - exporting' }

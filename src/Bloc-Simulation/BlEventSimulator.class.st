@@ -43,7 +43,7 @@ Class {
 		'modifiers',
 		'pressedKeys'
 	],
-	#category : #'Bloc-Simulation'
+	#category : #'Bloc-Simulation-Core'
 }
 
 { #category : #'instance creation' }
