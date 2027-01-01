@@ -1,3 +1,7 @@
+"
+I am sent by an element when its layout has been computed.
+`BlElement>>#whenLayoutedDo:` and `BlElement>>#whenLayoutedDoOnce:` listen to me.
+"
 Class {
 	#name : #BlElementLayoutComputedEvent,
 	#superclass : #BlElementEvent,

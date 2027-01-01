@@ -1,3 +1,7 @@
+"
+I compute the vertices of a polygon that goes around a list of rectangles placed one under the other.
+At each height I only keep the leftmost and the rightmost coordinates, so a gap between two rectangles at the same height is inside the polygon.
+"
 Class {
 	#name : #BlVerticesFromRectanglesOperator,
 	#superclass : #Object,
@@ -63,20 +67,19 @@ BlVerticesFromRectanglesOperator >> verticesFromRectangles: aListOfRectangles [
 	yCoords := yCoords sort: [ :a :b | a < b ].
 	previousLeftCoord := 0.
 	previousRightCoord := 0.
-	yCoords do: [ :yCoord | 
-		| minimumXLeftCoord maximumXRightCoord first |
-		minimumXLeftCoord := self minXLeftCoord: yCoord fromRectangles: aListOfRectangles.
-		maximumXRightCoord := self maxXRightCoord: yCoord fromRectangles: aListOfRectangles.
-		first := yCoords first.
-		yCoord = yCoords first
-			ifTrue: [ ret add: minimumXLeftCoord @ yCoord ]
-			ifFalse: [ 
-				minimumXLeftCoord ~= previousLeftCoord ifTrue: [ ret add: previousLeftCoord @ yCoord beforeIndex: 1 ].
-				ret add: minimumXLeftCoord @ yCoord beforeIndex: 1.
-				maximumXRightCoord ~= previousRightCoord ifTrue: [ ret add: previousRightCoord @ yCoord ] ].
-		ret add: maximumXRightCoord @ yCoord.
-		previousLeftCoord := minimumXLeftCoord.
-		previousRightCoord := maximumXRightCoord ].
+	yCoords do: [ :yCoord |
+			| minimumXLeftCoord maximumXRightCoord |
+			minimumXLeftCoord := self minXLeftCoord: yCoord fromRectangles: aListOfRectangles.
+			maximumXRightCoord := self maxXRightCoord: yCoord fromRectangles: aListOfRectangles.
+			yCoord = yCoords first
+				ifTrue: [ ret add: minimumXLeftCoord @ yCoord ]
+				ifFalse: [
+						minimumXLeftCoord ~= previousLeftCoord ifTrue: [ ret add: previousLeftCoord @ yCoord beforeIndex: 1 ].
+						ret add: minimumXLeftCoord @ yCoord beforeIndex: 1.
+						maximumXRightCoord ~= previousRightCoord ifTrue: [ ret add: previousRightCoord @ yCoord ] ].
+			ret add: maximumXRightCoord @ yCoord.
+			previousLeftCoord := minimumXLeftCoord.
+			previousRightCoord := maximumXRightCoord ].
 	^ ret
 ]
 

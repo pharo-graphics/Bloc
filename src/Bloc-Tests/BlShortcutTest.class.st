@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Tests-KeyBinding'
 }
 
-{ #category : #initialization }
+{ #category : #running }
 BlShortcutTest >> setUp [
 	super setUp.
 	
@@ -18,8 +18,8 @@ BlShortcutTest >> setUp [
 BlShortcutTest >> testMatches [
 
 	shortcut combination: (BlMockedKeyCombination new shouldMatch: false).
-	self assert: (shortcut matches: Object new) not.
-	
+	self deny: (shortcut matches: Object new).
+
 	shortcut combination: (BlMockedKeyCombination new shouldMatch: true).
-	self assert: (shortcut matches: Object new).
+	self assert: (shortcut matches: Object new)
 ]

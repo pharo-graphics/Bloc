@@ -1,3 +1,13 @@
+"
+I evaluate a block when the action is performed.
+`BlBaseAnimation>>#onFinishedDo:` uses me.
+
+## Variables
+
+### Instance variables
+
+- **action** (`BlockClosure`): the block to evaluate, without argument.
+"
 Class {
 	#name : #BlOnActionHandler,
 	#superclass : #BlActionHandler,
@@ -7,7 +17,7 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 BlOnActionHandler class >> do: aBlock [
 	^ self new
 		action: aBlock;
@@ -24,7 +34,7 @@ BlOnActionHandler >> action: anObject [
 	action := anObject
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #actions }
 BlOnActionHandler >> actionPerformed [
 	action value
 ]

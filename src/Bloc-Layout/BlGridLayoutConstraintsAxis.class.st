@@ -1,3 +1,13 @@
+"
+I hold the constraints of a child of a `BlGridLayout` on one axis: the cells it covers, its alignment and its weight.
+They are in an immutable `BlGridLayoutSpec`, which I replace at each change.
+
+## Variables
+
+### Instance variables
+
+- **spec** (`BlGridLayoutSpec`): cells, alignment and weight of the child. It is undefined by default, which lets the grid choose the cell.
+"
 Class {
 	#name : #BlGridLayoutConstraintsAxis,
 	#superclass : #BlLayoutConstraintsAxis,
@@ -6,6 +16,12 @@ Class {
 	],
 	#category : #'Bloc-Layout-Grid'
 }
+
+{ #category : #testing }
+BlGridLayoutConstraintsAxis class >> isAbstract [
+
+	^ self == BlGridLayoutConstraintsAxis
+]
 
 { #category : #alignment }
 BlGridLayoutConstraintsAxis >> alignCenter [

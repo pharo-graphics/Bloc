@@ -3,29 +3,19 @@
 
 In this explanation we will take a look at what happens when mouse moves between elements and what is the difference between two families of mouse events: `enter/leave` and `over/out`.
 
-### Quick comparison:
-*(hover elements below to see the difference)*
-{{gtExample:BlMouseOverOutAndEnterLeaveEventExplanation>>#quickComparison|noCode=true|previewExpanded=true|previewShow=#gtLiveFor:|previewHeight=250}}
-
 ### `BlMouseEnterEvent` and `BlMouseLeaveEvent`
 
 If you are looking for the simplest way to detect when a user hovers an element with the mouse use a combination of `BlMouseEnterEvent` and `BlMouseLeaveEvent`.
-They trigger when the mouse pointer enters/leaves the element:
-*(mouse your mouse over the preview element below)*
-{{gtExample:BlMouseOverOutAndEnterLeaveEventExplanation>>#basicMouseEnterAndLeave|previewExpanded=true|previewShow=#gtLiveFor:|previewHeight=240}}
+They trigger when the mouse pointer enters/leaves the element.
 
-`BlMouseEnterEvent` and `BlMouseLeaveEvent` are sent directly (`dispatched`) to the element, ignoring any mouse transitions inside the element, therefore both mouse enter and leave events do not bubble. In the example below, notice how parent container does not receive mouse leave event when mouse transitions between children:
-{{gtExample:BlMouseOverOutAndEnterLeaveEventExplanation>>#mouseEnterAndLeaveConsumed|noCode=true|previewExpanded=true|previewShow=#gtLiveFor:|previewHeight=240}}
+`BlMouseEnterEvent` and `BlMouseLeaveEvent` are sent directly (`dispatched`) to the element, ignoring any mouse transitions inside the element, therefore both mouse enter and leave events do not bubble. In the example `BlMouseOverOutAndEnterLeaveEventExample>>#mouseEnterAndLeaveConsumed`, notice how parent container does not receive mouse leave event when mouse transitions between children.
 
 ### `BlMouseOverEvent` and `BlMouseOutEvent`
 
-Similar to the mouse enter but a bit more advanced, `BlMouseOverEvent` occurs when a mouse pointer comes over an element, and `BlMouseOutEvent` – when it leaves:
-{{gtExample:BlMouseOverOutAndEnterLeaveEventExplanation>>#basicMouseOverAndOut|previewExpanded=true|previewShow=#gtLiveFor:|previewHeight=240}}
+Similar to the mouse enter but a bit more advanced, `BlMouseOverEvent` occurs when a mouse pointer comes over an element, and `BlMouseOutEvent` – when it leaves.
 
 An important feature of mouseout – it triggers, when the pointer moves from an element to its descendant, e.g. from #parent to #child. It also means that mouse over/out events bubble.
-In the example below, notice how parent container receives mouse out event when mouse transitions from it to deeper child elements:
-{{gtExample:BlMouseOverOutAndEnterLeaveEventExplanation>>#mouseOverAndOutConsumed|noCode=true|previewExpanded=true|previewShow=#gtLiveFor:|previewHeight=240}}
-
+In the example `BlMouseOverOutAndEnterLeaveEventExample>>#mouseOverAndOutConsumed`, notice how parent container receives mouse out event when mouse transitions from it to deeper child elements.
 "
 Class {
 	#name : #BlMouseOverOutAndEnterLeaveEventExample,
@@ -33,7 +23,7 @@ Class {
 	#category : #'Bloc-Examples-Documentation'
 }
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> basicMouseEnterAndLeave [
 
 	<sampleInstance>
@@ -52,7 +42,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> basicMouseEnterAndLeave [
 	^ aContainer
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> basicMouseOverAndOut [
 
 	<sampleInstance>
@@ -119,7 +109,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> markElement: anElement [
 		border: (BlBorder paint: Color red width: 2)
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveConsumed [
 
 	<sampleInstance>
@@ -150,7 +140,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveNotConsumed [
 
 	<sampleInstance>
@@ -175,7 +165,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveNotConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutConsumed [
 
 	<sampleInstance>
@@ -206,7 +196,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutNotConsumed [
 
 	<sampleInstance>
@@ -235,7 +225,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutNotConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> quickComparison [
 
 	<sampleInstance>

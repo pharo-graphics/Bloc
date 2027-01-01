@@ -1,3 +1,14 @@
+"
+I define which edges of the children a `BlGridLayout` aligns: their bounds, or their bounds extended by their margins.
+For this, I answer the margin that the grid must count on each side of a child.
+
+## Variables
+
+### Shared variables
+
+- **ALIGN_BOUNDS** (`BlGridAlignBoundsMode`): shared instance answered by `alignBounds`.
+- **ALIGN_MARGINS** (`BlGridAlignMarginsMode`): shared instance answered by `alignMargins`, the default mode of a grid.
+"
 Class {
 	#name : #BlGridAlignmentMode,
 	#superclass : #Object,
@@ -23,6 +34,12 @@ BlGridAlignmentMode class >> initialize [
 	
 	ALIGN_MARGINS := BlGridAlignMarginsMode new.
 	ALIGN_BOUNDS := BlGridAlignBoundsMode new
+]
+
+{ #category : #testing }
+BlGridAlignmentMode class >> isAbstract [
+
+	^ self == BlGridAlignmentMode
 ]
 
 { #category : #comparing }

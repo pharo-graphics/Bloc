@@ -1,3 +1,6 @@
+"
+I am the command for items inserted in the data source. The items at or after my start position move forward.
+"
 Class {
 	#name : #BlInfiniteDataSourceAddCommand,
 	#superclass : #BlInfiniteDataSourceCommand,

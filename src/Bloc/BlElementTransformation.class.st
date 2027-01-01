@@ -10,6 +10,12 @@ Class {
 	#category : #'Bloc-Basic-Transformations'
 }
 
+{ #category : #testing }
+BlElementTransformation class >> isAbstract [
+
+	^ self == BlElementTransformation
+]
+
 { #category : #'instance creation' }
 BlElementTransformation class >> scale: aBlVector [
 

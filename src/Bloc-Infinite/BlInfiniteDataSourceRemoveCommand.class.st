@@ -1,3 +1,6 @@
+"
+I am the command for items removed from the data source. The items after the removed ones move backward, and a removed item no longer has a position.
+"
 Class {
 	#name : #BlInfiniteDataSourceRemoveCommand,
 	#superclass : #BlInfiniteDataSourceCommand,

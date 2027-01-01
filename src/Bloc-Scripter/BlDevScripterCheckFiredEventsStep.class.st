@@ -1,10 +1,5 @@
 "
 I check whether particular `BlEvent` events were fired on a `BlElement` target.
-
-## Example
-
-Here you can see how to configure a fire and check a click event on a child element:
-`BlDevScripterExamples>>#clickCheck`
 "
 Class {
 	#name : #BlDevScripterCheckFiredEventsStep,

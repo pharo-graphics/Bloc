@@ -1,3 +1,7 @@
+"
+I am the alignment on the start of an axis that is not known yet.
+I become the top on the vertical axis, and the start on the horizontal one.
+"
 Class {
 	#name : #BlStartAlignment,
 	#superclass : #BlRelativeAlignment,

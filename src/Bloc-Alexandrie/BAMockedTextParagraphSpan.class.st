@@ -1,3 +1,7 @@
+"
+I am a span measured by a `BAMockedTextMeasurer`.
+I draw each character alone, scaled to the fixed width of the measurer, with a border around it.
+"
 Class {
 	#name : #BAMockedTextParagraphSpan,
 	#superclass : #BATextParagraphLeaf,

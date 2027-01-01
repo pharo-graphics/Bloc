@@ -226,7 +226,7 @@ BlMatrix2D >> is2D [
 	^ true
 ]
 
-{ #category : #'matrix - testing' }
+{ #category : #testing }
 BlMatrix2D >> isIdentity [
 	"Return true if I represent an identity transformation, false otherwise"
 

@@ -14,7 +14,7 @@ I am a circle centered in my element, with the largest radius that fits in it.
 ```
 anElement geometry: BlCircleGeometry new.
 ```
-See `BlCircleGeometry class >> #exampleCircle`, and run `BlCircleGeometry class >> #scriptCircleVersusEllipse`.
+See `BlCircleGeometry class >> #exampleCircle`, and the demo `BlElementGeometryDemo >> #circleVersusEllipse`.
 
 ### Implementation Points
 - My radius and origin are computed from the extent; they cannot be set directly.
@@ -58,7 +58,7 @@ BlCircleGeometry >> containsPoint: aPoint alreadyInGeometryBoundsOf: aBlElement 
 	^ ((aPoint x - centerX) squared + (aPoint y - centerY) squared) < radius squared
 ]
 
-{ #category : #'geometry bounds' }
+{ #category : #'api - bounds' }
 BlCircleGeometry >> geometryBounds: aBlBounds [
 	"Load my bounds in mutable rectangle.
 	@see #geometryBounds for more info"

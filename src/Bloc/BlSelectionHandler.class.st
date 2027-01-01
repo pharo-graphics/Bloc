@@ -57,7 +57,7 @@ BlSelectionHandler >> dragStartEvent: anEvent [
 	origin := anEvent position
 ]
 
-{ #category : #accessing }
+{ #category : #'api - accessing' }
 BlSelectionHandler >> eventsToHandle [
 	^ {
 		BlDragEvent.
@@ -111,7 +111,7 @@ BlSelectionHandler >> intersect: aChildElement in: aSelectionBounds ifNone: aNon
 		ifNone: aNoneBlock
 ]
 
-{ #category : #installation }
+{ #category : #'api - hooks' }
 BlSelectionHandler >> onInstalledIn: anElement [
 	super onInstalledIn: anElement.
 	

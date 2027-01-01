@@ -1,3 +1,18 @@
+"
+I am the change of bounds of one element during a layout.
+I keep the first previous value and the last new one, and I notify the element only when they differ by more than `BlElement class>>#epsilon`.
+
+## Variables
+
+### Instance variables
+
+- **element** (`BlElement`): the element that changed.
+- **previousPosition** (`Point`): the position before the layout, nil when the position did not change.
+- **newPosition** (`Point`): the last position given by the layout.
+- **previousExtent** (`Point`): the extent before the layout, nil when the extent did not change.
+- **newExtent** (`Point`): the last extent given by the layout.
+- **compositionDepth** (`Integer`): the depth of the element in the tree, computed on the first use.
+"
 Class {
 	#name : #BlElementBoundsUpdaterChange,
 	#superclass : #Object,
@@ -75,7 +90,7 @@ BlElementBoundsUpdaterChange >> element: anObject [
 	element := anObject
 ]
 
-{ #category : #'api - changes' }
+{ #category : #testing }
 BlElementBoundsUpdaterChange >> isExtentChanged [
 	| aPreviousExtent |
 
@@ -86,7 +101,7 @@ BlElementBoundsUpdaterChange >> isExtentChanged [
 	^ (newExtent closeTo: aPreviousExtent epsilon: BlElement epsilon) not
 ]
 
-{ #category : #'api - changes' }
+{ #category : #testing }
 BlElementBoundsUpdaterChange >> isPositionChanged [
 	| aPreviousPosition |
 

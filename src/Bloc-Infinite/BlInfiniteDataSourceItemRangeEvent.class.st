@@ -1,3 +1,12 @@
+"
+I carry another event to consecutive items of a data source. `BlInfiniteDataSource>>#notifyItems:event:` sends me when the items did not change but must receive this event.
+
+## Variables
+
+### Instance variables
+
+- **event** (`BlEvent`): the event that the items must receive.
+"
 Class {
 	#name : #BlInfiniteDataSourceItemRangeEvent,
 	#superclass : #BlInfiniteDataSourceRangeChanged,

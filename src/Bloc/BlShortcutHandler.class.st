@@ -13,6 +13,12 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
+{ #category : #testing }
+BlShortcutHandler class >> isAbstract [
+
+	^ self == BlShortcutHandler
+]
+
 { #category : #'api - adding / removing' }
 BlShortcutHandler >> addShortcut: aBlShortcut [
 	"Return a shortcut handler with an added given shortcut.

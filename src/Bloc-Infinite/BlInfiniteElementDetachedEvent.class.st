@@ -1,5 +1,5 @@
 "
-Sent when an element is detached from InfiniteElement.
+Sent when an element is detached from `BlInfiniteElement`.
 
 Sent by:
   - BlInfiniteElement
@@ -7,9 +7,8 @@ Sent by:
 Example:
 
 infiniteElement
-	addEventHandlerOn: OBlInfiniteElementDetachedEvent
+	addEventHandlerOn: BlInfiniteElementDetachedEvent
 	do: [ :event | self inform: 'Detached: ', event element asString ]
-
 "
 Class {
 	#name : #BlInfiniteElementDetachedEvent,

@@ -1,3 +1,6 @@
+"
+I am the simplest layout based on nodes: I measure each child alone and place it at the position of its constraints.
+"
 Class {
 	#name : #BlBasicNodeBasedLayout,
 	#superclass : #BlNodeBasedLayout,

@@ -1,3 +1,12 @@
+"
+I am the error signaled when a position or a size is converted between logical and physical units with a scale factor that is zero, negative or infinite.
+
+## Variables
+
+### Instance variables
+
+- **scaleFactor** (`Number`): the scale factor that was refused, shown in my description.
+"
 Class {
 	#name : #BlWrongScaleFactor,
 	#superclass : #Error,

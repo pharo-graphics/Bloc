@@ -9,12 +9,12 @@ Public API and Key Messages
 - weight, proportional weight allowing to distribute cells proportionally. In order to work all cells in a group must have weight > 0.
 - alignment, specifies how cells should be aligned within row or column groups.
 - flexibility, dynamically determined based on current alignment and weight
-- startDefined, true if span first is undefined. Means that it is up to grid to determine indices
+- startDefined, true if span first is defined. When false, it is up to grid to determine indices
 
-	BlGridLayoutSpec new
-		setAlignment: BlGridAlignment fill
-		span:  (1 to: 2)
-		startDefined:  true
+	BlGridLayoutSpec
+		start: 1
+		size: 1
+		alignment: BlGridAlignment fill
 		weight: 1
  
 Internal Representation and Key Implementation Points.
@@ -25,6 +25,11 @@ Instance Variables
 	startDefined:		<Boolean>
 	weight:		<Number>
 
+Shared Variables
+	DefaultWeight:		<Number> weight of a spec created without weight, 0
+
+Class Instance Variables
+	undefined:		<BlGridLayoutSpec> cached spec without defined start, released by cleanUp
 "
 Class {
 	#name : #BlGridLayoutSpec,

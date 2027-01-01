@@ -1,3 +1,12 @@
+"
+I build a `BlPaintBackground`.
+
+## Variables
+
+### Instance variables
+
+- **paint** (`BlPaint` or `Color`): the paint of the background.
+"
 Class {
 	#name : #BlPaintBackgroundBuilder,
 	#superclass : #BlBackgroundBuilder,

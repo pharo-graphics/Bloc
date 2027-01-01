@@ -1,3 +1,7 @@
+"
+I am something that a `BlDevScripterStepExecutor` does before and after each step. By default I do nothing.
+I also choose the directory and the file name in which my subclasses export the data of a step, from the method that created this step.
+"
 Class {
 	#name : #BlDevScripterStepExecutorStepActivity,
 	#superclass : #Object,

@@ -1,3 +1,6 @@
+"
+I play a whole scenario and fail if one of its steps was already executed.
+"
 Class {
 	#name : #BlDevScripterStepPlayOnceExecutor,
 	#superclass : #BlDevScripterStepExecutor,

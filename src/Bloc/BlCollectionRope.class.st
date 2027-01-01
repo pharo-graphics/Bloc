@@ -23,18 +23,10 @@ BlCollectionRope class >> collection: aCollection [
 { #category : #'instance creation' }
 BlCollectionRope class >> from: leftCollectionRope and: rightCollectionRope [
 
-	| aNewSpecies |
-	aNewSpecies :=
-		leftCollectionRope collection species =  rightCollectionRope collection species
-			ifTrue: [ leftCollectionRope collection species ]
-			ifFalse: [ Array ].
-	
-	^ self collection: (aNewSpecies streamContents: [ :aStream |
-		leftCollectionRope do: [ :eachItem | aStream nextPut: eachItem ].
-		rightCollectionRope do: [ :eachItem | aStream nextPut: eachItem ] ])
+	^ self collection: leftCollectionRope collection , rightCollectionRope collection
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlCollectionRope >> at: anIndex [
 	"Return an item at a given index"
 	<return: #Object>
@@ -68,13 +60,6 @@ BlCollectionRope >> attributes: anAttributesCollection from: aStart to: anEnd [
 		ifTrue: [ ^ (self from: 0 to: aStart) append: anAttributeRope ].
 
 	^  (self from: 0 to: aStart) append: (anAttributeRope append: (self from: anEnd to: self size))
-]
-
-{ #category : #'rope - accessing' }
-BlCollectionRope >> children [
-	<return: #Collection of: #BlRope>
-
-	^ { }
 ]
 
 { #category : #'rope - attributes' }
@@ -346,7 +331,7 @@ BlCollectionRope >> simplified [
 	^ self
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlCollectionRope >> size [
 	"Return the amount of items in this rope, which is equal to the size of an underlying collection"
 	<return: #Number>

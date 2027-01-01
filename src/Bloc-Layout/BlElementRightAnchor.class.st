@@ -1,3 +1,6 @@
+"
+I am the anchor on the right edge of an element. I move a child horizontally.
+"
 Class {
 	#name : #BlElementRightAnchor,
 	#superclass : #BlElementEdgeAnchor,

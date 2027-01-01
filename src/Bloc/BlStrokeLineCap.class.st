@@ -43,6 +43,12 @@ BlStrokeLineCap class >> cleanUp [
 	square := round := butt := nil
 ]
 
+{ #category : #testing }
+BlStrokeLineCap class >> isAbstract [
+
+	^ self == BlStrokeLineCap
+]
+
 { #category : #'predefined instances' }
 BlStrokeLineCap class >> round [
 	^ round ifNil: [ round := BlStrokeLineRoundCap new ]

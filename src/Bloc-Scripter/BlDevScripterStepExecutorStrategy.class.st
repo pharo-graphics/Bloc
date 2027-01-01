@@ -1,3 +1,6 @@
+"
+I define how a `BlDevScripterStepExecutor` starts a scenario and plays each step.
+"
 Class {
 	#name : #BlDevScripterStepExecutorStrategy,
 	#superclass : #Object,

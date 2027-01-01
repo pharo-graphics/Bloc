@@ -1,3 +1,31 @@
+"
+I compute the scroll of `BlOvershootingScroller` along one axis. From the elapsed time I update the position and the velocity, for a scroll to a position or for a fling.
+A fling has three steps: it follows a spline, can go past the edge with a ballistic step, and comes back with a cubic one. The mode and the step do the computation that depends on them.
+
+## Variables
+
+### Instance variables
+
+- **startPosition** (`Number`): the position at the start of the current step.
+- **currentPosition** (`Number`): the position computed by the last update.
+- **finalPosition** (`Number`): the position at the end of the current step.
+- **startVelocity** (`Number`): the velocity at the start of the current step.
+- **currentVelocity** (`Number`): the velocity computed by the last update.
+- **deceleration** (`Number`): the constant deceleration of the current step.
+- **startTime** (`DateAndTime`): when the current step started.
+- **updateTime** (`DateAndTime`): when I was last updated.
+- **duration** (`Duration`): the duration of the current step.
+- **splineDuration** (`Duration`): the duration of the spline step.
+- **splineDistance** (`Number`): the distance to travel along the spline.
+- **isFinished** (`Boolean`): whether the animation is over, `true` before the first one.
+- **overshotDistance** (`Number`): how far the scroll can go past the edge.
+- **time** (`BlTime`): gives the current time.
+- **currentStep** (`BlSplineOverScrollerStep`): spline, ballistic or cubic.
+- **friction** (`Number`): the friction that slows down a fling, `0.015` by default.
+- **ppi** (`Number`): the number of pixels per inch, `96.0` by default, used for the physical computation of the deceleration.
+- **shouldRound** (`Boolean`): whether the values are rounded to integers, `true` by default.
+- **mode** (`BlSplineOverScrollerMode`): none, scroll or fling.
+"
 Class {
 	#name : #BlOvershootingSplineBasedScroller,
 	#superclass : #Object,

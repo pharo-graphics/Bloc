@@ -1,3 +1,13 @@
+"
+I compute an object from my target and keep it in the scripter for the next steps: as its element, its model or a user data.
+By default my target is the one of `BlDevScripterAsTarget`.
+
+## Variables
+
+### Instance variables
+
+- **storage** (`BlDevScripterSetStepStorage`): computes the object and stores it at the chosen place.
+"
 Class {
 	#name : #BlDevScripterSetStep,
 	#superclass : #BlDevScripterTargetedStep,

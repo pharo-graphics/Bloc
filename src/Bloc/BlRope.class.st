@@ -36,54 +36,46 @@ BlRope class >> combineLength [
 
 { #category : #rope }
 BlRope class >> concatenate: aLeftRope and: aRightRope [
-	| totalSize |
-	
-	aLeftRope isEmpty
-		ifTrue: [ ^ aRightRope ].
 
-	aRightRope isEmpty 
-		ifTrue: [ ^ aLeftRope ].
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
+	| totalSize |
+	aLeftRope isEmpty ifTrue: [ ^ aRightRope ].
+
+	aRightRope isEmpty ifTrue: [ ^ aLeftRope ].
 
 	totalSize := aLeftRope size + aRightRope size.
-	
+
 	"if both ropes are leafs we can simplify concatenation by merging them if combined length is small"
-	(aLeftRope isLeaf and: [ aRightRope isLeaf and: [ totalSize <= self combineLength ] ])
-		ifTrue: [ ^ self collectionRope from: aLeftRope and: aRightRope ].
-		
+	(aLeftRope isLeaf and: [ aRightRope isLeaf and: [ totalSize <= self combineLength ] ]) ifTrue: [ ^ self collectionRope from: aLeftRope and: aRightRope ].
+
 	"if both are attribute ropes we can extract common attributes and merge smartly"
-	(aLeftRope isAttributed and: [ aRightRope isAttributed and: [ aLeftRope attributes = aRightRope attributes ] ])
-		ifTrue: [ ^ self attributeRope combineAttributed: aLeftRope and: aRightRope ].
-		
+	(aLeftRope isAttributed and: [ aRightRope isAttributed and: [ aLeftRope attributes = aRightRope attributes ] ]) ifTrue: [ ^ self attributeRope combineAttributed: aLeftRope and: aRightRope ].
+
 	"if both are scoped ropes and represent a sequence they can be merged in one scoped rope"
-	(aLeftRope isScoped and: [ aRightRope isScoped and: [ aLeftRope rope == aRightRope rope and: [ aLeftRope end = aRightRope start ] ] ])
-		ifTrue: [ ^ self subRope combineScoped: aLeftRope and: aRightRope ].
+	(aLeftRope isScoped and: [ aRightRope isScoped and: [ aLeftRope rope == aRightRope rope and: [ aLeftRope end = aRightRope start ] ] ]) ifTrue: [
+		^ self subRope combineScoped: aLeftRope and: aRightRope ].
 
 	"balancing magic :) if the length of the left or right is twice as large as the other one"
-	((aLeftRope size + aRightRope size > (self combineLength))
-		and: [ ((aLeftRope size * 2) < aRightRope size)
-			or: [ aLeftRope size > (aRightRope size * 2) ] ])
-		ifTrue: [ 
+	(aLeftRope size + aRightRope size > self combineLength and: [ aLeftRope size * 2 < aRightRope size or: [ aLeftRope size > (aRightRope size * 2) ] ]) ifTrue: [
 			| aMiddle |
-			aMiddle := ((aLeftRope size + aRightRope size) / 2.0) floor asInteger - (aLeftRope size min: aRightRope size).
-			
+			aMiddle := (aLeftRope size + aRightRope size / 2.0) floor asInteger - (aLeftRope size min: aRightRope size).
+
 			^ aLeftRope size > aRightRope size
-				ifTrue: [
-					self concatenationRope
-						left: (aLeftRope from: 0 to: aMiddle)
-						right: ((aLeftRope from: aMiddle to: aLeftRope size) append: aRightRope ) ]
-				ifFalse: [
-					self concatenationRope
-						left: (aLeftRope append: (aRightRope from: 0 to: aMiddle))
-						right: (aRightRope from: aMiddle to: aRightRope size) ] ].
-	
-	^ self concatenationRope
-		left: aLeftRope
-		right: aRightRope
+				  ifTrue: [ self concatenationRope left: (aLeftRope from: 0 to: aMiddle) right: ((aLeftRope from: aMiddle to: aLeftRope size) append: aRightRope) ]
+				  ifFalse: [ self concatenationRope left: (aLeftRope append: (aRightRope from: 0 to: aMiddle)) right: (aRightRope from: aMiddle to: aRightRope size) ] ].
+
+	^ self concatenationRope left: aLeftRope right: aRightRope
 ]
 
 { #category : #types }
 BlRope class >> concatenationRope [
 	^ BlConcatenationRope
+]
+
+{ #category : #testing }
+BlRope class >> isAbstract [
+
+	^ self == BlRope
 ]
 
 { #category : #types }
@@ -141,7 +133,7 @@ BlRope >> assertIndexForInsert: anIndex [
 		ifTrue: [ self error: 'Insert index ', anIndex asString, ' is out of bounds' ]
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlRope >> at: anIndex [
 	"Return an item at an given index"
 	<return: #Object>
@@ -208,7 +200,7 @@ BlRope >> do: aBlock [
 	self from: 0 to: self size do: aBlock
 ]
 
-{ #category : #'rope - enumeration' }
+{ #category : #'rope - accessing' }
 BlRope >> empty [
 	"Create and return an empty version of this rope"
 	<return: #BlRope>
@@ -235,26 +227,21 @@ BlRope >> indexOfSubCollection: aCollection startingAt: aStart ifAbsent: excepti
 	the rest of the elements of aCollection. Begin the search at element 
 	aStart of the receiver. If no such match is found, answer the result of 
 	evaluating argument, exceptionBlock."
-	| first iterator |
 
-	aCollection isEmpty
-		ifTrue: [^ exceptionBlock value].
-	
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
+	| first iterator |
+	aCollection isEmpty ifTrue: [ ^ exceptionBlock value ].
+
 	first := aCollection first.
 	iterator := self iterator: aStart to: self size - aCollection size + 1.
-	[ iterator hasNext ]
-		whileTrue: [
-			iterator next = first
-				ifTrue: [
+	[ iterator hasNext ] whileTrue: [
+			iterator next = first ifTrue: [
 					| aSubIterator anIndex |
-					aCollection size = 1
-						ifTrue: [ ^ iterator position - 1 ].
+					aCollection size = 1 ifTrue: [ ^ iterator position - 1 ].
 					anIndex := 2.
 					aSubIterator := self iterator: iterator position to: self size.
-					[ (aSubIterator next) = (aCollection at: anIndex) ]
-						whileTrue: [
-							anIndex = aCollection size
-								ifTrue: [ ^ iterator position - 1 ].
+					[ aSubIterator next = (aCollection at: anIndex) ] whileTrue: [
+							anIndex = aCollection size ifTrue: [ ^ iterator position - 1 ].
 							anIndex := anIndex + 1 ] ] ].
 
 	^ exceptionBlock value
@@ -347,7 +334,7 @@ BlRope >> last [
 	^ self at: self size
 ]
 
-{ #category : #'rope - printing' }
+{ #category : #printing }
 BlRope >> printOn: aStream [
 	
 	self do: [ :anItem | anItem isCharacter
@@ -355,7 +342,7 @@ BlRope >> printOn: aStream [
 		ifFalse: [ aStream nextPutAll: anItem asString ] ]
 ]
 
-{ #category : #'rope - streaming' }
+{ #category : #streaming }
 BlRope >> putOn: aStream [
 	self putOn: aStream from: 0 to: self size
 ]
@@ -427,7 +414,7 @@ BlRope >> simplified [
 	^ self subclassResponsibility
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlRope >> size [
 	<return: #Number>
 

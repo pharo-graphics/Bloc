@@ -1,3 +1,14 @@
+"
+I collect the changes of position and extent of the elements during a layout, to notify each element once.
+An element that changes several times has only one `BlElementBoundsUpdaterChange`.
+`commitChanges` notifies the deepest elements first, then tells the moved elements and all the elements below them that their position in the space changed.
+
+## Variables
+
+### Instance variables
+
+- **changes** (`IdentityDictionary`): the `BlElementBoundsUpdaterChange` of each changed `BlElement`.
+"
 Class {
 	#name : #BlElementBoundsUpdater,
 	#superclass : #Object,
@@ -45,17 +56,18 @@ BlElementBoundsUpdater >> commitChanges [
 
 { #category : #'private - changes' }
 BlElementBoundsUpdater >> extractRoots: aSetOfElements [
+
 	| roots |
 	roots := IdentitySet withAll: aSetOfElements.
-	aSetOfElements do: [ :each | 
-		| current |
-		current := each parent.
-		[ current isNil ] whileFalse: [
-			(roots includes: current)
-				ifTrue: [ 
-					roots remove: each ifAbsent: [  ].
-					current := nil ]
-				ifFalse: [ current := current parent ] ] ].
+	aSetOfElements do: [ :each |
+			| current |
+			current := each parent.
+			[ current isNil ] whileFalse: [
+					current := (roots includes: current)
+						           ifTrue: [
+								           roots remove: each ifAbsent: [ ].
+								           nil ]
+						           ifFalse: [ current parent ] ] ].
 	^ roots
 ]
 

@@ -1,3 +1,7 @@
+"
+I let a step that holds other steps give its new sub-step the same target as the previous one, with `#onSameTargetAsPreviousStep`.
+My users say what the previous target is by implementing `#previousTarget`.
+"
 Trait {
 	#name : #TBlDevScripterCompositeStepTarget,
 	#category : #'Bloc-Scripter-Scripter'

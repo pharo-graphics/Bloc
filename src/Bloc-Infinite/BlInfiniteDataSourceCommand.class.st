@@ -22,6 +22,12 @@ Class {
 	#category : #'Bloc-Infinite-DataSource'
 }
 
+{ #category : #testing }
+BlInfiniteDataSourceCommand class >> isAbstract [
+
+	^ self == BlInfiniteDataSourceCommand
+]
+
 { #category : #commands }
 BlInfiniteDataSourceCommand >> applyOnPosition: aPosition [
 	"When the position of an ElementHolder is required.

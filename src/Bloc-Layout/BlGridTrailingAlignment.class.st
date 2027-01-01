@@ -1,3 +1,6 @@
+"
+I align an element on the trailing edge of its cell: the right side on the horizontal axis, the bottom on the vertical one.
+"
 Class {
 	#name : #BlGridTrailingAlignment,
 	#superclass : #BlGridAlignment,

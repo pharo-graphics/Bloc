@@ -1,3 +1,6 @@
+"
+I draw the border inside the geometry, so it does not make the element look bigger.
+"
 Class {
 	#name : #BlOutskirtsInside,
 	#superclass : #BlOutskirts,

@@ -1,3 +1,12 @@
+"
+I am a delayed task that evaluates an action once its delay is over.
+
+## Variables
+
+### Instance variables
+
+- **action** (`BlockClosure`): the valuable to evaluate. A block can take me as argument.
+"
 Class {
 	#name : #BlDelayedTaskAction,
 	#superclass : #BlDelayedTask,

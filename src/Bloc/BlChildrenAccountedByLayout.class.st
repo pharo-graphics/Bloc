@@ -1,9 +1,5 @@
 "
 I represent a subset of children that are accounted (not ignored) by layout.
-
-{{gtExample:BlChildrenSubsetExamples>>#accountedByLayoutChildrenFromElement}}
-
-
 "
 Class {
 	#name : #BlChildrenAccountedByLayout,

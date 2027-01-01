@@ -43,8 +43,8 @@ BlAbstractEventProcessingTest >> assertFiredEventIs: anEventClass target: aTarge
 BlAbstractEventProcessingTest >> assertNextFiredEventIs: anEventClass target: aTarget [
 
 	| nextEvent |
-	self deny: self firedEvents isEmpty.
-	
+	self denyEmpty: self firedEvents.
+
 	nextEvent := self firedEvents removeFirst.
 	self assert: nextEvent class equals: anEventClass.
 	self assert: nextEvent target equals: aTarget

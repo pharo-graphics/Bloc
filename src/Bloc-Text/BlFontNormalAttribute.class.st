@@ -1,3 +1,6 @@
+"
+I make the font upright, without slant.
+"
 Class {
 	#name : #BlFontNormalAttribute,
 	#superclass : #BlFontEmphasisAttribute,

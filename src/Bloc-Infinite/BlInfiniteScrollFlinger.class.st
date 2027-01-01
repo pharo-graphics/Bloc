@@ -1,3 +1,6 @@
+"
+I am the scroll flinger of a `BlInfiniteElement`. Before each step I process the pending commands of the data source, and I tell the element when the scroll enters and leaves its layout.
+"
 Class {
 	#name : #BlInfiniteScrollFlinger,
 	#superclass : #BlScrollFlinger,

@@ -76,7 +76,7 @@ BlEventListener >> focusOutEvent: anEvent [
 BlEventListener >> focusTransferEvent: anEvent [
 ]
 
-{ #category : #'event handling' }
+{ #category : #'api - event managing' }
 BlEventListener >> handleEvent: anEvent [
 	anEvent sendTo: self
 ]

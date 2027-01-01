@@ -1,7 +1,7 @@
 "
-# Solid style
-{{gtExample:BlTextDecorationStyleExamples>>#solid|codeExpanded=false|previewExpanded=true|previewShow=#gtPreviewFor:|previewHeight=50}}
-
+I am the style of a `BlTextDecoration` whose line is one continuous line.
+I am the default style of a decoration.
+Get an instance with `BlTextDecorationStyle class>>#solid`.
 "
 Class {
 	#name : #BlTextDecorationSolidStyle,

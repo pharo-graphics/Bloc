@@ -22,7 +22,7 @@ Class {
 		'command',
 		'applier'
 	],
-	#category : #'Bloc-CommandApplier'
+	#category : #'Bloc-CommandApplier-Tasks'
 }
 
 { #category : #instances }

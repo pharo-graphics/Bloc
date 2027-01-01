@@ -6,7 +6,7 @@ Class {
 	#superclass : #BlSDLHost,
 	#traits : 'TBlSingletonHost',
 	#classTraits : 'TBlSingletonHost classTrait',
-	#category : #'BlocHost-OSWindow-SDL2'
+	#category : #'BlocHost-OSWindow-SDL2-Host'
 }
 
 { #category : #'driver selection' }

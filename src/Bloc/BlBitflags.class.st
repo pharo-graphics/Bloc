@@ -1,3 +1,19 @@
+"
+I am a set of boolean flags kept in the bits of one integer, to use less memory than one variable for each flag.
+A subclass declares its flags in `flagsDecl` on its class side.
+Each flag is a shared variable of the subclass, and `rebuildFlagsAccessors` generates the methods to read, add, test and clear it.
+
+## Implementation Notes
+
+In `flagsDecl`, a symbol alone takes the bit of its position.
+An association gives the value of the flag, or a block that receives the values already declared.
+
+## Variables
+
+### Instance variables
+
+- **value** (`Integer`): the bits of all the flags, 0 when no flag is set.
+"
 Class {
 	#name : #BlBitflags,
 	#superclass : #Object,
@@ -78,32 +94,30 @@ BlBitflags class >> flagsDecl [
 
 { #category : #private }
 BlBitflags class >> flagsDictionary [
+
 	| decl theCurrentDeclarations |
-	
-	self = BlBitflags
-		ifTrue: [ ^ Dictionary new ].
-	
+	self = BlBitflags ifTrue: [ ^ Dictionary new ].
+
 	theCurrentDeclarations := Dictionary new.
-	
+
 	self flagsDecl doWithIndex: [ :eachDeclaration :eachIndex |
-		| aKey aValue |
-		
-		(eachDeclaration isKindOf: Association)
-			ifTrue: [
-				aKey := eachDeclaration key.
-				aValue := eachDeclaration value isClosure
-					ifTrue: [ eachDeclaration value cull: theCurrentDeclarations ]
-					ifFalse: [ eachDeclaration value value ] ]
-			ifFalse: [
-				aKey := eachDeclaration.
-				aValue := (1 << (eachIndex - 1)) ].
-		theCurrentDeclarations at: aKey put: aValue ].
+			| aKey aValue |
+			aValue := (eachDeclaration isKindOf: Association)
+				          ifTrue: [
+						          aKey := eachDeclaration key.
+						          eachDeclaration value isClosure
+							          ifTrue: [ eachDeclaration value cull: theCurrentDeclarations ]
+							          ifFalse: [ eachDeclaration value value ] ]
+				          ifFalse: [
+						          aKey := eachDeclaration.
+						          1 << (eachIndex - 1) ].
+			theCurrentDeclarations at: aKey put: aValue ].
 
 	decl := theCurrentDeclarations.
 	decl := (decl associations collect: [ :each |
-		| key |
-		key := self generateFlagName: each key.
-		key -> each value ]) asDictionary.
+			         | key |
+			         key := self generateFlagName: each key.
+			         key -> each value ]) asDictionary.
 	^ decl
 ]
 
@@ -172,6 +186,12 @@ BlBitflags class >> initializeFlags [
 				self classPool add: (ClassVariable 
 					key: eachName asSymbol 
 					value: flagValue ) ] ]
+]
+
+{ #category : #testing }
+BlBitflags class >> isAbstract [
+
+	^ self == BlBitflags
 ]
 
 { #category : #private }

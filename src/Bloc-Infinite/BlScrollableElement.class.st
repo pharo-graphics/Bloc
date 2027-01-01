@@ -244,12 +244,13 @@ BlScrollableElement >> onChildAdded: anElement [
 BlScrollableElement >> onLayout: aBounds context: aBlElementBoundsUpdater [
 
 	| aPreviousScrollPosition aLayoutNode scrollGap |
-	self scrollFlinger isIdle ifFalse: [
-		^ super onLayout: aBounds context: aBlElementBoundsUpdater ].
+	self scrollFlinger isIdle ifFalse: [ ^ super onLayout: aBounds context: aBlElementBoundsUpdater ].
 
 	self hasScrolledElement ifFalse: [ ^ self ].
 
 	aLayoutNode := self userData at: #layoutNode ifAbsent: [ ^ self ].
+	"The layout does not count a scrolled element that is gone"
+	aLayoutNode children ifEmpty: [ ^ super onLayout: aBounds context: aBlElementBoundsUpdater ].
 
 	aPreviousScrollPosition := scrollPosition.
 
@@ -265,8 +266,7 @@ BlScrollableElement >> onLayout: aBounds context: aBlElementBoundsUpdater [
 	super onLayout: aBounds context: aBlElementBoundsUpdater.
 
 	scrollGap := scrollPosition - aPreviousScrollPosition.
-	aBlElementBoundsUpdater hasChanges ifTrue: [
-		self dispatchEvent: BlBoundsHasChangedDuringScrollingEvent new ].
+	aBlElementBoundsUpdater hasChanges ifTrue: [ self dispatchEvent: BlBoundsHasChangedDuringScrollingEvent new ].
 	self dispatchOnScrolled: scrollGap
 ]
 
@@ -274,48 +274,41 @@ BlScrollableElement >> onLayout: aBounds context: aBlElementBoundsUpdater [
 BlScrollableElement >> scrollBy: aPoint [
 	"Instant scroll by the given amount of pixels along either axis.
 	Return true if a scroll happens."
+
 	<return: #Boolean>
 	| aContent dX dY |
-
-	self hasScrolledElement
-		ifFalse: [ ^ false ].
+	self hasScrolledElement ifFalse: [ ^ false ].
 
 	aContent := self scrolledElement.
 
 	dX := aPoint x.
 	dY := aPoint y negated.
-	
-	self canScrollHorizontally
-		ifTrue: [
-			| aNewPosition aMinPosition aMaxPosition aNewClampedPosition |
-			
-			aNewPosition := self scrollPosition x + dX.
-			aMinPosition := (self width - aContent width) min: 0.0.
-			aMaxPosition := 0.0.
-			aNewClampedPosition := (aNewPosition max: aMinPosition) min: aMaxPosition.
-			
-			dX := aNewClampedPosition - self scrollPosition x ]
-		ifFalse: [ dX := 0.0 ].
-	
-	self canScrollVertically
-		ifTrue: [
-			| aNewPosition aMinPosition aMaxPosition aNewClampedPosition |
-			
-			aNewPosition := self scrollPosition y + dY.
-			aMinPosition := (self height - aContent height) min: 0.0.
-			aMaxPosition := 0.0.
-			aNewClampedPosition := (aNewPosition max: aMinPosition) min: aMaxPosition.
-			
-			dY := aNewClampedPosition - self scrollPosition y ]
-		ifFalse: [ dY := 0.0 ].
-	
-	dX isZero
-		ifFalse: [self scrollHorizontallyBy: dX  ].
 
-	dY isZero
-		ifFalse: [ self scrollVerticallyBy: dY ].
-		
-	^ ((dX isZero not) or: [ dY isZero not ])
+	dX := self canScrollHorizontally
+		      ifTrue: [
+				      | aNewPosition aMinPosition aMaxPosition aNewClampedPosition |
+				      aNewPosition := self scrollPosition x + dX.
+				      aMinPosition := self width - aContent width min: 0.0.
+				      aMaxPosition := 0.0.
+				      aNewClampedPosition := (aNewPosition max: aMinPosition) min: aMaxPosition.
+				      aNewClampedPosition - self scrollPosition x ]
+		      ifFalse: [ 0.0 ].
+
+	dY := self canScrollVertically
+		      ifTrue: [
+				      | aNewPosition aMinPosition aMaxPosition aNewClampedPosition |
+				      aNewPosition := self scrollPosition y + dY.
+				      aMinPosition := self height - aContent height min: 0.0.
+				      aMaxPosition := 0.0.
+				      aNewClampedPosition := (aNewPosition max: aMinPosition) min: aMaxPosition.
+				      aNewClampedPosition - self scrollPosition y ]
+		      ifFalse: [ 0.0 ].
+
+	dX isZero ifFalse: [ self scrollHorizontallyBy: dX ].
+
+	dY isZero ifFalse: [ self scrollVerticallyBy: dY ].
+
+	^ dX isZero not or: [ dY isZero not ]
 ]
 
 { #category : #'api - scrolling accessing' }

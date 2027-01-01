@@ -65,7 +65,7 @@ BlSharedEventDistributorTest >> newSquaredElement [
 	^ anElement
 ]
 
-{ #category : #'examples - basic' }
+{ #category : #tests }
 BlSharedEventDistributorTest >> testInstallTwoElements [
 
 	| aHandler |
@@ -78,7 +78,7 @@ BlSharedEventDistributorTest >> testInstallTwoElements [
 	self assert: aHandler elements size equals: 2
 ]
 
-{ #category : #'examples - sharing events' }
+{ #category : #tests }
 BlSharedEventDistributorTest >> testMouseEnterEventOneOutOfTwoElements [
 
 	| aHandler aContainer countB countA elementA elementB aSpace |
@@ -113,7 +113,7 @@ BlSharedEventDistributorTest >> testMouseEnterEventOneOutOfTwoElements [
 	self assert: countB equals: 1
 ]
 
-{ #category : #'examples - sharing events' }
+{ #category : #tests }
 BlSharedEventDistributorTest >> testMouseLeaveEventOneOutOfTwoElements [
 
 	| aHandler aContainer countB countA elementA elementB aSpace |
@@ -150,7 +150,7 @@ BlSharedEventDistributorTest >> testMouseLeaveEventOneOutOfTwoElements [
 	self assert: countB equals: 1
 ]
 
-{ #category : #'examples - basic' }
+{ #category : #tests }
 BlSharedEventDistributorTest >> testUninstallOneElement [
 
 	| aHandler anElement |

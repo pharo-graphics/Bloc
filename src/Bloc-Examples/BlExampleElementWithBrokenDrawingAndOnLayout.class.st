@@ -1,6 +1,5 @@
 "
-I am an element with broken drawing and onLayout methods
-
+I am an element with broken drawing and `onLayout:context:` methods
 "
 Class {
 	#name : #BlExampleElementWithBrokenDrawingAndOnLayout,

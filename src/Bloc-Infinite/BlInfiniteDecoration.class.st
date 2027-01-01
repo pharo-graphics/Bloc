@@ -1,3 +1,14 @@
+"
+I draw something beneath or over the children of a `BlInfiniteElement`, without being an element myself. I can also ask for space around each child, with insets that the layout adds to the child.
+
+## Variables
+
+### Instance variables
+
+- **computedBounds** (`Rectangle`): the bounds of the decoration in the infinite element, `nil` until they are computed.
+- **decorationInsets** (`BlInsets`): the last space required around a child. Only one side is used.
+- **priority** (`Integer`): the order among the decorations of the element, the lowest first, `0` by default.
+"
 Class {
 	#name : #BlInfiniteDecoration,
 	#superclass : #Object,

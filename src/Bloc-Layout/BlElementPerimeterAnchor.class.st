@@ -1,3 +1,12 @@
+"
+I am the anchor on the point of the perimeter of an element at a given angle. The geometry of the element computes this point. Applied to a child, I put its center at the value.
+
+## Variables
+
+### Instance variables
+
+- **radians** (`Number`): the angle of the point, in radians.
+"
 Class {
 	#name : #BlElementPerimeterAnchor,
 	#superclass : #BlElementLocationAnchor,
@@ -8,15 +17,12 @@ Class {
 }
 
 { #category : #applying }
-BlElementPerimeterAnchor >> appliedOnRectangle: aRectangle withValue: aValue [ 
+BlElementPerimeterAnchor >> appliedOnRectangle: aRectangle withValue: aValue [
 
-	| x y pt |
-	pt := self valueInBounds: aRectangle.
+	| x y |
 	x := aValue x - (aRectangle width / 2).
-	y := aValue y  - (aRectangle height / 2).
-	^ BlBounds
-		  origin: x @ y
-		  extent: aRectangle extent
+	y := aValue y - (aRectangle height / 2).
+	^ BlBounds origin: x @ y extent: aRectangle extent
 ]
 
 { #category : #accessing }

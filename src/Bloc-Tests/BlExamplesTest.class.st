@@ -9,10 +9,10 @@ These are the rules for test in subclasses:
 Class {
 	#name : #BlExamplesTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Tests'
+	#category : #'Bloc-Tests-Utilities'
 }
 
-{ #category : #tests }
+{ #category : #accessing }
 BlExamplesTest class >> testSelectors [
 	| pragmas |
 	pragmas := #(#sampleInstance #gtExample).

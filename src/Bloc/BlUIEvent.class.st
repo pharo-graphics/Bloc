@@ -1,3 +1,13 @@
+"
+I am the abstract superclass of the events that come from the user: mouse, keyboard, text input, shortcut and focus.
+I keep the modifier keys that were pressed at that time.
+
+## Variables
+
+### Instance variables
+
+- **modifiers** (`BlKeyModifiers`): the modifier keys pressed when the event happened, none by default.
+"
 Class {
 	#name : #BlUIEvent,
 	#superclass : #BlEvent,
@@ -41,10 +51,11 @@ BlUIEvent >> modifiers: aBlKeyModifiers [
 { #category : #printing }
 BlUIEvent >> printExtraDetailsOn: aStream [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	super printExtraDetailsOn: aStream.
-	
+
 	modifiers isEmpty ifFalse: [
-		aStream
-			nextPutAll: ' modifiers: ';
-			print: modifiers ]
+			aStream
+				nextPutAll: ' modifiers: ';
+				print: modifiers ]
 ]

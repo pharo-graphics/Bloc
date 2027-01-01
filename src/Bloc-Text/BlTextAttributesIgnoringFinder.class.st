@@ -1,3 +1,7 @@
+"
+I never find any attribute.
+`BlEmptyText` uses me, because it has no character to style.
+"
 Class {
 	#name : #BlTextAttributesIgnoringFinder,
 	#superclass : #Object,

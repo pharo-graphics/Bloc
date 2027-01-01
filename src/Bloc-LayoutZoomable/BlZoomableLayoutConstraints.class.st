@@ -1,3 +1,13 @@
+"
+I hold the scale that a `BlZoomableLayout` computed for a child.
+
+## Variables
+
+### Instance variables
+
+- **scaleFactor** (`Number`): scale to apply to the child, 1 by default.
+- **isDirty** (`Boolean`): true when the scale changed and is not applied to the element yet.
+"
 Class {
 	#name : #BlZoomableLayoutConstraints,
 	#superclass : #BlLayoutConstraints,
@@ -5,7 +15,7 @@ Class {
 		'scaleFactor',
 		'isDirty'
 	],
-	#category : #'Bloc-LayoutZoomable'
+	#category : #'Bloc-LayoutZoomable-Core'
 }
 
 { #category : #initialization }
@@ -16,7 +26,7 @@ BlZoomableLayoutConstraints >> initialize [
 	isDirty := false
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlZoomableLayoutConstraints >> isDirty [
 	<return: #Boolean>
 

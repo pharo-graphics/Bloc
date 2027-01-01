@@ -27,6 +27,12 @@ Class {
 	#category : #'Bloc-Space - Tasks'
 }
 
+{ #category : #testing }
+BlTask class >> isAbstract [
+
+	^ self == BlTask
+]
+
 { #category : #initialization }
 BlTask >> initialize [
 
@@ -128,7 +134,7 @@ BlTask >> setQueued [
 	state := #queued
 ]
 
-{ #category : #'api - running' }
+{ #category : #evaluating }
 BlTask >> value [
 	"To support defer:"
 	self run

@@ -1,3 +1,17 @@
+"
+I am a small round button on the edge of a `BlHaloContainer`, which acts on the decorated element.
+My class side creates the halos that inspect, delete and resize the element.
+
+## Variables
+
+### Instance variables
+
+- **paint** (`Color`): my background color.
+- **name** (`String`): the name of my action.
+- **description** (`String`): explains what my action does.
+- **actionBlock** (`BlockClosure`): evaluated with the event when I am clicked.
+- **container** (`BlHaloContainer`): the container that shows me and knows the decorated element.
+"
 Class {
 	#name : #BlHalo,
 	#superclass : #BlElement,

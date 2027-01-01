@@ -1,14 +1,14 @@
 "
-I have been automatically converted and probably manually tweaked from BlFitContentVerticallyInHorizontalLayoutsExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
+I have been automatically converted and probably manually tweaked from BlFitContentVerticallyInHorizontalLayoutsExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <sampleInstance> do not remove them.
 	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlFitContentVerticallyInHorizontalLayoutTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Linear'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> blue [
 
 	<sampleInstance>
@@ -38,7 +38,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> blueWidth [
 	^ 75
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> box [
 
 	<sampleInstance>
@@ -52,7 +52,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> boxMargin [
 	^ 15
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> container [
 
 	<sampleInstance>
@@ -71,7 +71,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> containerPadding [
 	^ 25
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> flow [
 
 	<sampleInstance>
@@ -81,7 +81,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> flow [
 		  addChild: (self layoutLabel: 'Flow')
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> green [
 
 	<sampleInstance>
@@ -112,7 +112,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> greenWidth [
 	^ 150
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> grid [
 
 	<sampleInstance>
@@ -134,7 +134,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> layoutLabel: aString [
 		  yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> list [
 
 	<sampleInstance>
@@ -181,7 +181,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> oneColumnWidthDepth: aNumber [
 	^ self oneColumnWidth + (self containerPadding * 2 * aNumber)
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> red [
 
 	<sampleInstance>

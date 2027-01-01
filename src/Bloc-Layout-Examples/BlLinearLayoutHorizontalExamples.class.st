@@ -1,3 +1,7 @@
+"
+I show a row laid out by a `BlLinearLayout`: children with an exact size or that match their parent, parents with an exact size or that fit their content, padding, margin and right to left direction.
+Each example answers the parent element and asserts its expected bounds.
+"
 Class {
 	#name : #BlLinearLayoutHorizontalExamples,
 	#superclass : #BlLinearLayoutExamples,

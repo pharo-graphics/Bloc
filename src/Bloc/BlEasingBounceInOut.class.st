@@ -1,3 +1,6 @@
+"
+I bounce at the start and at the end of the animation: each half of the progress has its own bounce.
+"
 Class {
 	#name : #BlEasingBounceInOut,
 	#superclass : #BlEasingBaseBounce,

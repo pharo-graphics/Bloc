@@ -1,3 +1,7 @@
+"
+I hold the tests that every collection of children must pass, such as the access by index, the additions and the removals.
+My users say which collection is under test by implementing `#newChildrenCollection`.
+"
 Trait {
 	#name : #TBlChildrenTest,
 	#category : #'Bloc-UnitedTests-Children'
@@ -138,7 +142,7 @@ TBlChildrenTest >> testEmptyChildren [
 	theChildren := self newChildrenCollection.
 	self assert: theChildren size equals: 0.
 	self assert: theChildren isEmpty.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	^ theChildren
 ]
 
@@ -204,7 +208,7 @@ TBlChildrenTest >> testIsNotEmpty [
 
 	| theChildren |
 	theChildren := self fill: 0.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	theChildren := self fill: 5.
 	self assert: theChildren isNotEmpty.
 	^ theChildren

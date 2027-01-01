@@ -475,6 +475,7 @@ BlTextParagraphExamplesTest >> testIndexAtRightHalfOfFirstCharacterInHaba [
 BlTextParagraphExamplesTest >> testMeasuredEmoji [
 
 	<sampleInstance>
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	| aParagraph aLine aSpan |
 	aParagraph := self emojiParagraph.
 	aParagraph measureOn: self testMeasurer.
@@ -521,6 +522,7 @@ BlTextParagraphExamplesTest >> testMeasuredEmoji [
 BlTextParagraphExamplesTest >> testMeasuredEmpty [
 
 	<sampleInstance>
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	| aParagraph aLine aSpan |
 	aParagraph := self emptyParagraph.
 	aParagraph measureOn: self testMeasurer.
@@ -613,6 +615,7 @@ BlTextParagraphExamplesTest >> testMeasuredHaba [
 BlTextParagraphExamplesTest >> testMeasuredHelloWorld [
 
 	<sampleInstance>
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	| aParagraph aLine aFirstSpan aSecondSpan aText aHello aWorld |
 	aParagraph := self helloWorldParagraph.
 	aParagraph measureOn: self testMeasurer.
@@ -658,13 +661,9 @@ BlTextParagraphExamplesTest >> testMeasuredHelloWorld [
 
 	"second span"
 	aSecondSpan := aLine spans second.
-	self
-		assert: aSecondSpan advance
-		equals: aWorld size * self glyphWidth.
+	self assert: aSecondSpan advance equals: aWorld size * self glyphWidth.
 	self assert: aSecondSpan ascent equals: self ascent.
-	self
-		assert: aSecondSpan baseline
-		equals: aFirstSpan width @ self ascent abs.
+	self assert: aSecondSpan baseline equals: aFirstSpan width @ self ascent abs.
 	self assert: aSecondSpan descent equals: self descent.
 	self assert: aSecondSpan from equals: aHello size + 1.
 	self assert: aSecondSpan to equals: aHello size + aWorld size.

@@ -1,3 +1,6 @@
+"
+I am the anchor on the bottom left corner of an element.
+"
 Class {
 	#name : #BlElementBottomLeftAnchor,
 	#superclass : #BlElementCornerAnchor,

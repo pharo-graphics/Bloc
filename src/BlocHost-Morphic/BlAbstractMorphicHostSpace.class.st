@@ -1,3 +1,13 @@
+"
+I am the abstract superclass of the host spaces that display their space in a morph.
+I render in a back buffer, then exchange it with the front one, so the morph never shows a half drawn frame.
+My subclasses say which morph displays the space with `#spaceHostMorph`.
+
+## Variables
+### Instance variables
+- **backBuffer** (`BlExternalForm`): the form in which the next frame is rendered.
+- **frontBuffer** (`BlExternalForm`): the form with the last complete frame, shown by the morph.
+"
 Class {
 	#name : #BlAbstractMorphicHostSpace,
 	#superclass : #BlHostSpace,
@@ -7,8 +17,14 @@ Class {
 		'backBuffer',
 		'frontBuffer'
 	],
-	#category : #'BlocHost-Morphic'
+	#category : #'BlocHost-Morphic-Common'
 }
+
+{ #category : #testing }
+BlAbstractMorphicHostSpace class >> isAbstract [
+
+	^ self == BlAbstractMorphicHostSpace
+]
 
 { #category : #initialization }
 BlAbstractMorphicHostSpace >> initializeRenderer [

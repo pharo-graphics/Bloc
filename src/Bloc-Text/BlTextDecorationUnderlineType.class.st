@@ -1,3 +1,6 @@
+"
+I put the decoration line under the text.
+"
 Class {
 	#name : #BlTextDecorationUnderlineType,
 	#superclass : #BlTextDecorationSingleType,

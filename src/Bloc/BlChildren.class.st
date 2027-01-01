@@ -28,21 +28,17 @@ Class {
 	#category : #'Bloc-Basic-Children'
 }
 
+{ #category : #testing }
+BlChildren class >> isAbstract [
+
+	^ self == BlChildren
+]
+
 { #category : #'children - subsets' }
 BlChildren >> accountedByLayout [
 	<return: #BlChildren>
 	
 	^ BlChildrenAccountedByLayout on: self
-]
-
-{ #category : #'children - enumerating' }
-BlChildren >> anySatisfy: aBlock [
-	"Evaluate aBlock with the elements of the receiver.
-	If aBlock returns true for any element return true.
-	Otherwise return false."
-
-	self do: [:each | (aBlock value: each) ifTrue: [ ^ true ] ].
-	^ false
 ]
 
 { #category : #'children - converting' }
@@ -57,7 +53,7 @@ BlChildren >> asArray [
 			self do: [ :anElement | aStream nextPut: anElement ] ]
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildren >> at: anIndex [
 	"Return an element at a given index without taking zIndex into account"
 	<return: #BlElement>
@@ -75,7 +71,7 @@ BlChildren >> at: anIndex ifAbsent: exceptionBlock [
 	^ exceptionBlock value
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> collect: aBlock [ 
 	"Evaluate aBlock with each of the receiver's elements as the argument.  
 	Collect the resulting values into a collection like the receiver. Answer  
@@ -86,7 +82,7 @@ BlChildren >> collect: aBlock [
 		self do: [ :anElement | aStream nextPut: (aBlock value: anElement) ] ]
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> detect: aBlock ifFound: foundBlock [
 	"Evaluate aBlock with each of the receiver's elements as the argument.  
 	If some element evaluates aBlock to true, then cull this element into 
@@ -101,7 +97,7 @@ BlChildren >> detect: aBlock ifFound: foundBlock [
 		ifNone: [ "Do nothing on purpose" ]
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> detect: aBlock ifFound: foundBlock ifNone: exceptionBlock [
 	"Evaluate aBlock with each of the receiver's elements as the argument.  
 	If some element evaluates aBlock to true, then cull this element into 
@@ -115,7 +111,7 @@ BlChildren >> detect: aBlock ifFound: foundBlock ifNone: exceptionBlock [
 	^ exceptionBlock value
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> detect: aBlock ifNone: exceptionBlock [
 	"Evaluate aBlock with each of the receiver's elements as the argument.  
 	Answer the first element for which aBlock evaluates to true. If none  
@@ -128,20 +124,8 @@ BlChildren >> detect: aBlock ifNone: exceptionBlock [
 		ifNone: exceptionBlock
 ]
 
-{ #category : #'children - enumerating' }
-BlChildren >> do: aBlock [
-	self subclassResponsibility
-]
-
 { #category : #caching }
 BlChildren >> elevationChanged [
-]
-
-{ #category : #private }
-BlChildren >> errorNotFound: anObject [
-	"Raise a NotFound exception."
-
-	NotFound signalFor: anObject
 ]
 
 { #category : #'children - accessing' }
@@ -158,7 +142,7 @@ BlChildren >> first [
 	^ self at: 1
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> flatCollect: aBlock [
 	"Evaluate aBlock for each of the receiver's elements and answer the
 	list of all resulting values flatten one level. Assumes that aBlock returns some kind
@@ -183,15 +167,15 @@ BlChildren >> hasSuperset [
 	 ^ false
 ]
 
-{ #category : #'children - testing' }
+{ #category : #testing }
 BlChildren >> ifEmpty: aBlock [
 	"Evaluate the given block, answering its value if the receiver is empty, otherwise answer the receiver."
-	
+
 	"Note that the fact that this method returns its receiver in case the receiver is not empty allows one to write expressions like the following ones: self classifyMethodAs: (myProtocol ifEmpty: ['As yet unclassified'])"
 
-	^ self isEmpty 
-		ifTrue: [ aBlock value ]
-		ifFalse: [ self ]
+	^ self
+		  ifEmpty: [ aBlock value ]
+		  ifNotEmpty: [ self ]
 ]
 
 { #category : #'children - subsets' }
@@ -222,7 +206,7 @@ BlChildren >> indexOf: anElement ifAbsent: exceptionBlock [
 	^ exceptionBlock value
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> inject: thisValue into: binaryBlock [
 	"Accumulate a running value associated with evaluating the argument, 
 	binaryBlock, with the current value of the argument, thisValue, and the 
@@ -237,17 +221,12 @@ BlChildren >> inject: thisValue into: binaryBlock [
 ]
 
 { #category : #testing }
-BlChildren >> isCollection [
-	^ true
-]
-
-{ #category : #'children - testing' }
 BlChildren >> isEmpty [
 
 	^ self size isZero
 ]
 
-{ #category : #'children - testing' }
+{ #category : #testing }
 BlChildren >> isNotEmpty [
 	<return: #Boolean>
 
@@ -276,7 +255,7 @@ BlChildren >> printOn: aStream [
 		nextPut: $)
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> reject: aBlock [ 
 	"Evaluate aBlock with each of the receiver's elements as the argument. 
 	Collect into a new collection like the receiver only those elements for 
@@ -305,7 +284,7 @@ BlChildren >> second [
 	^ self at: 2
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> select: aBlock [ 
 	"Evaluate aBlock with each of the receiver's elements as the argument. 
 	Collect into a new collection like the receiver, only those elements for 
@@ -318,7 +297,7 @@ BlChildren >> select: aBlock [
 					ifTrue: [ aStream nextPut: anElement ] ] ]
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> select: selectBlock thenDo: doBlock [
 	"Utility method to improve readability.
 	Do not create the intermediate collection."
@@ -328,7 +307,7 @@ BlChildren >> select: selectBlock thenDo: doBlock [
 			ifTrue: [ doBlock value: anElement ] ]
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildren >> size [
 	<return: #Number>
 	
@@ -360,7 +339,7 @@ BlChildren >> third [
 	^ self at: 3
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildren >> withIndexDo: elementAndIndexBlock [ 
 	"Just like with:do: except that the iteration index supplies the second argument to the block."
 	| anIndex |

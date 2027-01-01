@@ -4,7 +4,7 @@ A BlSequentialAnimationTest is a test class for testing the behavior of BlSequen
 Class {
 	#name : #BlSequentialAnimationTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Animation-Tests'
+	#category : #'Bloc-Animation-Tests-Core'
 }
 
 { #category : #tests }

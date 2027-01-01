@@ -1,3 +1,6 @@
+"
+I hold demo methods with two different pragmas, for the tests of the demo nodes.
+"
 Class {
 	#name : #BlFakeDemo,
 	#superclass : #Object,

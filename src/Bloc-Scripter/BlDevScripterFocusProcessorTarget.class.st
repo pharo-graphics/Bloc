@@ -1,3 +1,6 @@
+"
+I find the focus processor of the space.
+"
 Class {
 	#name : #BlDevScripterFocusProcessorTarget,
 	#superclass : #BlDevScripterEventProcessorTarget,

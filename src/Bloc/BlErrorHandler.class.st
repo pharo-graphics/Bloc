@@ -9,6 +9,12 @@ Class {
 	#category : #'Bloc-Basic-Errors'
 }
 
+{ #category : #testing }
+BlErrorHandler class >> isAbstract [
+
+	^ self == BlErrorHandler
+]
+
 { #category : #private }
 BlErrorHandler >> convertToHandledError: anError in: anElement [
 

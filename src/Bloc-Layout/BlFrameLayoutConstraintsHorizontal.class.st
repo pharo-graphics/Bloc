@@ -1,3 +1,13 @@
+"
+I place a child horizontally in a `BlFrameLayout`: aligned on a side or on the center of the parent, or on a coordinate relative to the width of the parent (`alignLeftAt:`, `alignCenterAt:`, `alignRightAt:`).
+
+## Variables
+
+### Instance variables
+
+- **alignment** (`BlElementAlignment`): horizontal alignment of the child, left by default.
+- **weight** (`Number`): part of the parent width taken by a child that matches its parent, 1.0 by default.
+"
 Class {
 	#name : #BlFrameLayoutConstraintsHorizontal,
 	#superclass : #BlLayoutConstraintsAxis,

@@ -1,3 +1,6 @@
+"
+I am the command for items whose content changed in the data source. No item changes position.
+"
 Class {
 	#name : #BlInfiniteDataSourceUpdateCommand,
 	#superclass : #BlInfiniteDataSourceCommand,

@@ -5,7 +5,7 @@ The commands are added inside `deferAndSettle:`, so that no pulse happens before
 Class {
 	#name : #BlDeferredCommandApplicationStrategyTest,
 	#superclass : #BlCommandApplicationStrategyTest,
-	#category : #'Bloc-CommandApplier-Tests'
+	#category : #'Bloc-CommandApplier-Tests-Strategies'
 }
 
 { #category : #testing }

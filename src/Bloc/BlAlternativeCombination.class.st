@@ -63,7 +63,7 @@ BlAlternativeCombination >> hash [
 	^ combinations hash
 ]
 
-{ #category : #testing }
+{ #category : #'key matching' }
 BlAlternativeCombination >> includes: aKey [
 	^ self combinations anySatisfy: [ :aCombination | aCombination includes: aKey ]
 ]

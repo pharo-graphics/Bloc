@@ -1,3 +1,6 @@
+"
+I place a fired event in the center of its target element.
+"
 Class {
 	#name : #BlDevScripterEventCenteredPosition,
 	#superclass : #BlDevScripterEventPosition,

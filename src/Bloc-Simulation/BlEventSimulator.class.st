@@ -6,7 +6,7 @@ I provide a high-level API to simulate user interactions such as mouse clicks, d
 ### Key Responsibilities
 - **Realistic Event Generation**: Constructs low-level UI events (`BlMouseDownEvent`, `BlMouseUpEvent`, `BlMouseMoveEvent`, `BlKeyDownEvent`, `BlKeyUpEvent`, `BlTextInputEvent`, `BlMouseWheelEvent`) with timestamps and modifier state.
 - **Pulse Synchronization**: Enqueues events directly into the target's `BlHostSpace` event queue and sends `space settle` so that event handlers, layout changes, and frame passes complete before returning control to the sender.
-- **Stateful Modifiers**: Maintains modifier state (`modifiers`) and pressed keys (`pressedKeys`) across multi-step sequences.
+- **Stateful Modifiers**: Maintains modifier state (`modifiers`) and pressed keys (`pressedKeys`) across multi-step sequences. Pressing a modifier also simulates the key itself, so that it counts for the shortcuts.
 
 ### Typical Usage
 
@@ -43,7 +43,7 @@ Class {
 		'modifiers',
 		'pressedKeys'
 	],
-	#category : #'Bloc-Simulation'
+	#category : #'Bloc-Simulation-Core'
 }
 
 { #category : #'instance creation' }
@@ -59,14 +59,16 @@ BlEventSimulator class >> forElement: anElement [
 BlEventSimulator >> altDown [
 	"Press and hold the Alt modifier key for subsequent simulated events."
 
-	modifiers alt: true
+	modifiers alt: true.
+	self keyDown: KeyboardKey altLeft
 ]
 
 { #category : #simulation }
 BlEventSimulator >> altUp [
 	"Release the Alt modifier key."
 
-	modifiers alt: false
+	modifiers alt: false.
+	self keyUp: KeyboardKey altLeft
 ]
 
 { #category : #simulation }
@@ -118,28 +120,32 @@ BlEventSimulator >> clickOutside [
 BlEventSimulator >> cmdDown [
 	"Press and hold the Command modifier key for subsequent simulated events."
 
-	modifiers cmd: true
+	modifiers cmd: true.
+	self keyDown: KeyboardKey metaLeft
 ]
 
 { #category : #simulation }
 BlEventSimulator >> cmdUp [
 	"Release the Command modifier key."
 
-	modifiers cmd: false
+	modifiers cmd: false.
+	self keyUp: KeyboardKey metaLeft
 ]
 
 { #category : #simulation }
 BlEventSimulator >> ctrlDown [
 	"Press and hold the Control modifier key for subsequent simulated events."
 
-	modifiers ctrl: true
+	modifiers ctrl: true.
+	self keyDown: KeyboardKey controlLeft
 ]
 
 { #category : #simulation }
 BlEventSimulator >> ctrlUp [
 	"Release the Control modifier key."
 
-	modifiers ctrl: false
+	modifiers ctrl: false.
+	self keyUp: KeyboardKey controlLeft
 ]
 
 { #category : #simulation }
@@ -215,6 +221,7 @@ BlEventSimulator >> events: aCollectionOfEvents [
 	Events are enqueued into the host space and synchronized with the space's pulse loop.
 	The screen position of a mouse event is the position of the window of the space on the desktop plus the position of the event in the space: the constructors of the events set it to 0@0 whatever the position."
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| aSpace |
 	self assert: [ target isAttachedToSceneGraph ] description: [ 'Elements must be attached to a space before simulating events.' ].
 	aSpace := target space.
@@ -423,14 +430,16 @@ BlEventSimulator >> secondaryClick [
 BlEventSimulator >> shiftDown [
 	"Press and hold the Shift modifier key for subsequent simulated events."
 
-	modifiers shift: true
+	modifiers shift: true.
+	self keyDown: KeyboardKey shiftLeft
 ]
 
 { #category : #simulation }
 BlEventSimulator >> shiftUp [
 	"Release the Shift modifier key."
 
-	modifiers shift: false
+	modifiers shift: false.
+	self keyUp: KeyboardKey shiftLeft
 ]
 
 { #category : #accessing }

@@ -232,7 +232,7 @@ BlOSWindowEventHandler >> visitWindowCloseEvent: anEvent [
 	self enqueue: BlSpaceCloseRequest new
 ]
 
-{ #category : #'visiting - window' }
+{ #category : #visiting }
 BlOSWindowEventHandler >> visitWindowExposeEvent: anEvent [
 	self flag: 'ToDo: Make dirty the exposed area.'.
 	^ nil
@@ -297,7 +297,7 @@ BlOSWindowEventHandler >> visitWindowResizeEvent: anEvent [
 		extent: anEvent width @ anEvent height
 ]
 
-{ #category : #'visiting - window' }
+{ #category : #visiting }
 BlOSWindowEventHandler >> visitWindowResolutionChangeEvent: anEvent [
 
 	self

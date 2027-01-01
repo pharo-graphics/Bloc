@@ -1,3 +1,14 @@
+"
+I am the abstract superclass of the events of a physical key.
+I do not carry text: `BlTextInputEvent` does.
+
+## Variables
+
+### Instance variables
+
+- **scanCode** (`Number`): the code that the keyboard sends for the key.
+- **key** (`KeyboardKey`): the key pressed or released.
+"
 Class {
 	#name : #BlKeyboardEvent,
 	#superclass : #BlUIEvent,

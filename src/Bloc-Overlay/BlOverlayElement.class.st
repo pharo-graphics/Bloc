@@ -14,7 +14,7 @@ Class {
 	#superclass : #BlElement,
 	#traits : 'TBlOverlayElement',
 	#classTraits : 'TBlOverlayElement classTrait',
-	#category : #'Bloc-Overlay'
+	#category : #'Bloc-Overlay-Core'
 }
 
 { #category : #'instance creation' }

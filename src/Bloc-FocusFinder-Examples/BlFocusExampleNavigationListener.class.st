@@ -5,7 +5,7 @@ I am a keyboard arrow press listener used by focus examples in order to move foc
 Class {
 	#name : #BlFocusExampleNavigationListener,
 	#superclass : #BlEventListener,
-	#category : #'Bloc-FocusFinder-Examples'
+	#category : #'Bloc-FocusFinder-Examples-Examples'
 }
 
 { #category : #'keyboard handlers' }

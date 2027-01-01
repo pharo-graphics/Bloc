@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Tests-Basic-Background'
 }
 
-{ #category : #'background - color' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testGrayColorBackground [
 
 	| aBackground |
@@ -17,7 +17,7 @@ BlPaintBackgroundTest >> testGrayColorBackground [
 	self assert: aBackground paint color equals: Color gray
 ]
 
-{ #category : #'background - color' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testGrayColorBackgroundExplicitInitializationWithPaint [
 
 	| aBackground |
@@ -32,7 +32,7 @@ BlPaintBackgroundTest >> testGrayColorBackgroundExplicitInitializationWithPaint 
 	self assert: aBackground paint color equals: Color gray
 ]
 
-{ #category : #'background - color' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testGrayColorBackgroundExplicitInstantiationWithColor [
 
 	| aBackground |
@@ -44,7 +44,7 @@ BlPaintBackgroundTest >> testGrayColorBackgroundExplicitInstantiationWithColor [
 	self assert: aBackground paint color equals: Color gray
 ]
 
-{ #category : #'background - color' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testGrayColorBackgroundExplicitInstantiationWithPaint [
 
 	| aBackground |
@@ -56,7 +56,7 @@ BlPaintBackgroundTest >> testGrayColorBackgroundExplicitInstantiationWithPaint [
 	self assert: aBackground paint color equals: Color gray
 ]
 
-{ #category : #'background - color' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testGrayColorWithLowOpacityBackground [
 	
 	| aBackground |
@@ -70,7 +70,7 @@ BlPaintBackgroundTest >> testGrayColorWithLowOpacityBackground [
 	self assert: aBackground paint color equals: Color blue
 ]
 
-{ #category : #'background - color' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testGrayColorWithZeroOpacityBackground [
 
 	| aBackground |
@@ -84,7 +84,7 @@ BlPaintBackgroundTest >> testGrayColorWithZeroOpacityBackground [
 	self assert: aBackground paint color equals: Color blue
 ]
 
-{ #category : #'background - gradient' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testLinearGradientBackground [
 
 	| aBackground |
@@ -103,7 +103,7 @@ BlPaintBackgroundTest >> testLinearGradientBackground [
 	self assert: aBackground paint stops size equals: 2
 ]
 
-{ #category : #'background - gradient' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testLinearGradientBackgroundWithOpacity [
 
 	| aBackground |
@@ -125,7 +125,7 @@ BlPaintBackgroundTest >> testLinearGradientBackgroundWithOpacity [
 	self assert: aBackground paint stops size equals: 2
 ]
 
-{ #category : #'background - gradient' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testLinearPaintBackground [
 
 	| aBackground |
@@ -146,7 +146,7 @@ BlPaintBackgroundTest >> testLinearPaintBackground [
 	self assert: aBackground paint stops size equals: 2
 ]
 
-{ #category : #'background - gradient' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testRadiusGradientBackground [
 
 	| aBackground |
@@ -169,7 +169,7 @@ BlPaintBackgroundTest >> testRadiusGradientBackground [
 	self assert: aBackground paint stops size equals: 2
 ]
 
-{ #category : #'background - color' }
+{ #category : #tests }
 BlPaintBackgroundTest >> testTransparentColorBackground [
 	
 	| aBackground |

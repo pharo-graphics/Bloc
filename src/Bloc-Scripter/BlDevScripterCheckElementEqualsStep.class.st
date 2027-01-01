@@ -1,3 +1,12 @@
+"
+I check that my target is equal to an expected object.
+
+## Variables
+
+### Instance variables
+
+- **equalsBlock** (`Object`): expected object, or a block that computes it from the target and the user data.
+"
 Class {
 	#name : #BlDevScripterCheckElementEqualsStep,
 	#superclass : #BlDevScripterCheckStep,

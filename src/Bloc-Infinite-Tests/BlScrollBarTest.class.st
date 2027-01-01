@@ -8,7 +8,7 @@ Class {
 		'vBar',
 		'scrollPane'
 	],
-	#category : #'Bloc-Infinite-Tests'
+	#category : #'Bloc-Infinite-Tests-Scrollable'
 }
 
 { #category : #running }
@@ -123,6 +123,18 @@ BlScrollBarTest >> testLayoutSettlesAfterATinyChangeOfExtent [
 	space deferAndSettle: [ scrollPane extent: 90 @ 90 ].
 	scrollPane width: 90.001.
 	self assert: (space settleForMilliseconds: 500)
+]
+
+{ #category : #tests }
+BlScrollBarTest >> testShowScrolledElementAfterHidingIt [
+
+	largeElement visibility: BlVisibility gone.
+	space settle.
+	largeElement
+		visibility: BlVisibility visible;
+		extent: 300 @ 500.
+	space settle.
+	self assert: largeElement extent equals: 300 @ 500
 ]
 
 { #category : #tests }

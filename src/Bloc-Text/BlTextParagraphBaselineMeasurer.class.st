@@ -21,6 +21,12 @@ BlTextParagraphBaselineMeasurer class >> cleanUp [
 	uniqueInstance := nil
 ]
 
+{ #category : #testing }
+BlTextParagraphBaselineMeasurer class >> isAbstract [
+
+	^ self == BlTextParagraphBaselineMeasurer
+]
+
 { #category : #accessing }
 BlTextParagraphBaselineMeasurer class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]

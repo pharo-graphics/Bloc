@@ -1,3 +1,6 @@
+"
+I find the model of the scripter. Another target given after me starts from this model.
+"
 Class {
 	#name : #BlDevScripterModelTarget,
 	#superclass : #BlDevScripterTarget,

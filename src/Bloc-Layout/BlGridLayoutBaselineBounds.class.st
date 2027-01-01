@@ -1,3 +1,13 @@
+"
+I am the bounds of a group of cells aligned on their baseline.
+Unlike my superclass, I also remember the largest full size of the elements and I am never smaller than it. I never answer a negative offset.
+
+## Variables
+
+### Instance variables
+
+- **size** (`Number`): largest full size of the included elements, before and after the baseline together.
+"
 Class {
 	#name : #BlGridLayoutBaselineBounds,
 	#superclass : #BlGridLayoutBounds,

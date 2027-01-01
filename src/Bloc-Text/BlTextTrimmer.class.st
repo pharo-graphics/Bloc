@@ -1,3 +1,12 @@
+"
+I remove the characters at the start and at the end of a text while they satisfy one of my patterns.
+`#trim` changes the text itself, while `#trimmed` answers a trimmed copy.
+
+## Variables
+### Instance variables
+- **leftTrimPatterns** (`OrderedCollection` of `BlockClosure`): the conditions that remove a character at the start of the text.
+- **rightTrimPatterns** (`OrderedCollection` of `BlockClosure`): the conditions that remove a character at the end of the text.
+"
 Class {
 	#name : #BlTextTrimmer,
 	#superclass : #BlTextOperator,

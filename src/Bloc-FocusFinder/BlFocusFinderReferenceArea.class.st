@@ -1,3 +1,12 @@
+"
+I am a reference given by a rectangle, for a search that does not start from a focused element. I use the root element itself as the current focus.
+
+## Variables
+
+### Instance variables
+
+- **bounds** (`Rectangle`): the area from which the search starts, in the coordinates of the root element.
+"
 Class {
 	#name : #BlFocusFinderReferenceArea,
 	#superclass : #BlFocusFinderReference,

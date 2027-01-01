@@ -6,7 +6,7 @@ Transform animation can be absolute or relative.
  - #relative builds on existing element transformation
  - #absolute defines new element independent transformation
 
-`BlTransformAnimation` uses `BlElementAbsoluteTransformation` to manage the transformation matrix, even if each transformation uses `BlElementLocalTransformation` for its defintion.  This transformation works by updating its transformation matrix from the identity matrix to target matrix. This is done through interpolation computed at each animation step (fromMatrix interpolate: aNumber to: toMatrix). 
+`BlTransformAnimation` uses `BlElementAbsoluteTransformation` to manage the transformation matrix, even if each transformation uses `BlElementLocalTransformation` for its defintion.  This transformation works by updating its transformation matrix from the current matrix of the target to the final matrix. This is done through interpolation computed at each animation step (fromDecomposition interpolate: aNumber to: toDecomposition). 
 
 This transformation doesn't use an origin point. Instead, It'll apply a translation, so that your shape still look like it's in the element bound. This translation is added to your transformation definition (boundingRectangle:)
 "

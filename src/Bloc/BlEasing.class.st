@@ -1,3 +1,7 @@
+"
+I am the superclass of the easing functions, which change the speed of an animation along its progress.
+My class side gives access to the easings by name, such as `#bounceOut` or `#linear`.
+"
 Class {
 	#name : #BlEasing,
 	#superclass : #BlInterpolator,
@@ -17,6 +21,12 @@ BlEasing class >> bounceInOut [
 { #category : #factory }
 BlEasing class >> bounceOut [
 	^ BlEasingBounceOut default
+]
+
+{ #category : #testing }
+BlEasing class >> isAbstract [
+
+	^ self == BlEasing
 ]
 
 { #category : #factory }

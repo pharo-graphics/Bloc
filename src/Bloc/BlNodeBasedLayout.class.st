@@ -1,8 +1,19 @@
+"
+I am the superclass of the layouts that work on a graph of nodes instead of working directly on the elements.
+I build a `BlLayoutParentNode` for the element when I measure it, and I keep it in the user data of the element under `#layoutNode` until the layout pass.
+My subclasses implement `#measure:` and `#layout:`, which only see the nodes. I then copy the result back to the elements.
+"
 Class {
 	#name : #BlNodeBasedLayout,
 	#superclass : #BlLayout,
 	#category : #'Bloc-Layouts-Basic'
 }
+
+{ #category : #testing }
+BlNodeBasedLayout class >> isAbstract [
+
+	^ self == BlNodeBasedLayout
+]
 
 { #category : #layout }
 BlNodeBasedLayout >> layout: aParentLayoutNode [

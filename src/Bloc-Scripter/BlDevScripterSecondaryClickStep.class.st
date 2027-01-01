@@ -1,3 +1,6 @@
+"
+I simulate a click with the secondary button of the mouse on my target and remember the position of the mouse.
+"
 Class {
 	#name : #BlDevScripterSecondaryClickStep,
 	#superclass : #BlDevScripterInteractionStep,

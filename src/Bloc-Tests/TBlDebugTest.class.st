@@ -8,7 +8,7 @@ Class {
 		'previousAssertionsEnabled',
 		'assertionObject'
 	],
-	#category : #'Bloc-Tests'
+	#category : #'Bloc-Tests-Utilities'
 }
 
 { #category : #running }

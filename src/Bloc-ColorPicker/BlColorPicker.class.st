@@ -26,7 +26,7 @@ Class {
 		'alphaTextElt',
 		'colorPalette'
 	],
-	#category : #'Bloc-ColorPicker'
+	#category : #'Bloc-ColorPicker-Core'
 }
 
 { #category : #'instance creation' }
@@ -37,7 +37,7 @@ BlColorPicker class >> open [
 	self new openInSpace
 ]
 
-{ #category : #'instance creation' }
+{ #category : #opening }
 BlColorPicker class >> openPaint [
 	<script> 
 

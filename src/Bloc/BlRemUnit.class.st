@@ -1,3 +1,6 @@
+"
+I am the `rem` unit: a multiple of the global value.
+"
 Class {
 	#name : #BlRemUnit,
 	#superclass : #BlUnit,

@@ -8,6 +8,15 @@ Class {
 }
 
 { #category : #tests }
+BlMatrix3DTest >> testHashOfEqualMatrices [
+
+	| matrix |
+	matrix := BlMatrix3D new translateBy: (BlVector x: 1 y: 2 z: 3).
+	self assert: matrix equals: (BlMatrix3D new translateBy: (BlVector x: 1 y: 2 z: 3)).
+	self assert: matrix hash equals: (BlMatrix3D new translateBy: (BlVector x: 1 y: 2 z: 3)) hash
+]
+
+{ #category : #tests }
 BlMatrix3DTest >> testInitialize [
 
 	| matrix |

@@ -14,7 +14,7 @@ I am the default geometry of an element: a rectangle covering the whole element.
 ```
 anElement geometry: BlRectangleGeometry new.
 ```
-See `BlRectangleGeometry class >> #exampleRectangle`, and run `BlSquareGeometry class >> #scriptSquareVersusRectangle`.
+See `BlRectangleGeometry class >> #exampleRectangle`, and the demo `BlElementGeometryDemo >> #squareVersusRectangle`.
 
 ### Implementation Points
 - I keep no state: I read the extent of the element each time, so `matchElement:` does nothing. Two rectangle geometries are equal.

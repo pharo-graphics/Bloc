@@ -1,12 +1,5 @@
 "
 I fire a `BlMouseDownEvent`, `BlMouseUpEvent`, and `BlClickEvent`.
-
-## Example
-
-Here you can see how to configure a fire and check a click event on a child element:
-{{gtExample:BlDevScripterExamples>>#clickCheck|previewExpanded=true|previewHeight=400}}
-
-
 "
 Class {
 	#name : #BlDevScripterClickStep,

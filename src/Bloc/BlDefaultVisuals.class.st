@@ -40,7 +40,7 @@ Class {
 	#category : #'Bloc-Basic'
 }
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlDefaultVisuals class >> cleanUp [
 	uniqueInstance := nil
 ]

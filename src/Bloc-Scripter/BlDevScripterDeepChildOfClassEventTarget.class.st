@@ -1,3 +1,12 @@
+"
+I find the first child of a given class at any level, in breadth first order. `BlDevScripterElementClassEventTarget` searches only the direct children.
+
+## Variables
+
+### Instance variables
+
+- **elementClass** (`Class`): exact class of the child, `BlElement` or one of its subclasses.
+"
 Class {
 	#name : #BlDevScripterDeepChildOfClassEventTarget,
 	#superclass : #BlDevScripterEventTarget,
@@ -7,13 +16,13 @@ Class {
 	#category : #'Bloc-Scripter-Scripter-Targets'
 }
 
-{ #category : #accessing }
+{ #category : #testing }
 BlDevScripterDeepChildOfClassEventTarget class >> matchesWithInput: anObject [
 	<return: #Boolean>
 	^ anObject isClass
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlDevScripterDeepChildOfClassEventTarget class >> newFromInput: anObject [
 	^ self new elementClass: anObject
 ]
@@ -45,7 +54,7 @@ BlDevScripterDeepChildOfClassEventTarget >> elementClass: aClass [
 	elementClass := aClass
 ]
 
-{ #category : #accessing }
+{ #category : #searching }
 BlDevScripterDeepChildOfClassEventTarget >> findTargetIn: anElement [
 	<return: #BlElement>
 

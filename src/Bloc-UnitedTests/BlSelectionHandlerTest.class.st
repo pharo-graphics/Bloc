@@ -1,6 +1,5 @@
 "
-I have been automatically converted and probably manually tweaked from BlSelectionHandlerExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
-	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
+I have been automatically converted and probably manually tweaked from BlSelectionHandlerExamples. Pay attention there is an important design decision in such tests. Such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlSelectionHandlerTest,
@@ -40,7 +39,7 @@ BlSelectionHandlerTest >> originClassName [
 	^ 'BlSelectionHandlerExamples'
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testCell [
 
 	^ BlElement new
@@ -57,7 +56,7 @@ BlSelectionHandlerTest >> testCell [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainer [
 
 	^ BlElement new
@@ -68,7 +67,7 @@ BlSelectionHandlerTest >> testContainer [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithOneGrid [
 
 	^ self testContainer
@@ -76,7 +75,7 @@ BlSelectionHandlerTest >> testContainerWithOneGrid [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithOneGridAndVisualHandler [
 
 	^ self testContainerWithOneGrid
@@ -84,7 +83,7 @@ BlSelectionHandlerTest >> testContainerWithOneGridAndVisualHandler [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithThreeGrids [
 
 	^ self testContainer
@@ -92,7 +91,7 @@ BlSelectionHandlerTest >> testContainerWithThreeGrids [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithThreeGridsAndVisualHandler [
 
 	^ self testContainerWithThreeGrids
@@ -100,7 +99,7 @@ BlSelectionHandlerTest >> testContainerWithThreeGridsAndVisualHandler [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testGrid [
 
 	^ BlElement new
@@ -116,7 +115,7 @@ BlSelectionHandlerTest >> testGrid [
 			yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testGridWith11Cells [
 
 	^ self testGrid
@@ -124,7 +123,7 @@ BlSelectionHandlerTest >> testGridWith11Cells [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testThreeGrids [
 
 	^ self testContainer
@@ -137,7 +136,7 @@ BlSelectionHandlerTest >> testThreeGrids [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testVisualHandler [
 
 	^ BlVisualSelectionHandler new

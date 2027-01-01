@@ -20,7 +20,7 @@ BlHandlerRegistryTest >> newRegistryToTest [
 	^ self subclassResponsibility
 ]
 
-{ #category : #'examples - add' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testAddMouseDown [
 	
 	| aRegistry |
@@ -33,7 +33,7 @@ BlHandlerRegistryTest >> testAddMouseDown [
 	self assert: aRegistry numberOfHandlers equals: 1
 ]
 
-{ #category : #'examples - add' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testAddMouseDownAndMouseUp [
 	
 	| aRegistry |
@@ -44,7 +44,7 @@ BlHandlerRegistryTest >> testAddMouseDownAndMouseUp [
 	self assert: aRegistry numberOfHandlers equals: 2
 ]
 
-{ #category : #'examples - add' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testAddMouseDownTwice [
 		
 	| aRegistry |
@@ -55,7 +55,7 @@ BlHandlerRegistryTest >> testAddMouseDownTwice [
 	self assert: aRegistry numberOfHandlers equals: 2
 ]
 
-{ #category : #'examples - add' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testAddMouseDownTwiceAndMouseUp [
 	
 	| aRegistry |
@@ -67,7 +67,7 @@ BlHandlerRegistryTest >> testAddMouseDownTwiceAndMouseUp [
 	self assert: aRegistry numberOfHandlers equals: 3
 ]
 
-{ #category : #'examples - remove' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testRemoveAllMouseDownFromTwice [
 	
 	| aRegistry |
@@ -82,7 +82,7 @@ BlHandlerRegistryTest >> testRemoveAllMouseDownFromTwice [
 	self assert: aRegistry numberOfHandlers equals: 0
 ]
 
-{ #category : #'examples - remove' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testRemoveAllMouseDownFromTwiceLeaveUp [
 	
 	| aRegistry |
@@ -98,7 +98,7 @@ BlHandlerRegistryTest >> testRemoveAllMouseDownFromTwiceLeaveUp [
 	self assert: aRegistry numberOfHandlers equals: 1
 ]
 
-{ #category : #'examples - remove' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testRemoveMouseDownLeaveEmpty [
 
 	| aRegistry |
@@ -116,7 +116,7 @@ BlHandlerRegistryTest >> testRemoveMouseDownLeaveEmpty [
 	self assert: aRegistry numberOfHandlers equals: 0
 ]
 
-{ #category : #'examples - remove' }
+{ #category : #tests }
 BlHandlerRegistryTest >> testRemoveMouseUpLeaveMouseDown [
 	
 	| aRegistry |

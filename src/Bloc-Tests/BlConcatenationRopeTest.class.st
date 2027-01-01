@@ -1,11 +1,11 @@
 "
-I have been automatically converted and probably manually tweaked from BlConcatenationRopeExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
+I have been automatically converted and probably manually tweaked from BlConcatenationRopeExamples. Pay attention there is an important design decision in such tests. First to let people execute them, the tests and helpers are tagged with <sampleInstance> do not remove them.
 	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlConcatenationRopeTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Tests'
+	#category : #'Bloc-Tests-Rope'
 }
 
 { #category : #tests }
@@ -19,9 +19,9 @@ BlConcatenationRopeTest >> testAttributesSmall0To0 [
 	self assert: anAttributedRope left left rope collection equals: ''.
 	self assert: anAttributedRope left left attributes equals: { 1 }.
 
-	self assert: anAttributedRope left right == aRope left.
+	self assert: anAttributedRope left right identicalTo: aRope left.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
@@ -53,7 +53,7 @@ BlConcatenationRopeTest >> testAttributesSmall0To10 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 10.
 
-	self assert: anAttributedRope rope == aRope.
+	self assert: anAttributedRope rope identicalTo: aRope.
 	self assert: anAttributedRope attributes equals: { 1 }.
 
 	^ anAttributedRope
@@ -68,10 +68,10 @@ BlConcatenationRopeTest >> testAttributesSmall0To5 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 5.
 
-	self assert: anAttributedRope left rope == aRope left.
+	self assert: anAttributedRope left rope identicalTo: aRope left.
 	self assert: anAttributedRope left attributes equals: { 1 }.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
@@ -87,18 +87,12 @@ BlConcatenationRopeTest >> testAttributesSmall2To2 [
 
 	self assert: anAttributedRope left left collection equals: 'He'.
 
-	self
-		assert: anAttributedRope left right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope left right left rope collection
-		equals: ''.
+	self assert: anAttributedRope left right left attributes equals: { 1 }.
+	self assert: anAttributedRope left right left rope collection equals: ''.
 
-	self
-		assert: anAttributedRope left right right collection
-		equals: 'llo'.
+	self assert: anAttributedRope left right right collection equals: 'llo'.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
@@ -114,18 +108,12 @@ BlConcatenationRopeTest >> testAttributesSmall2To3 [
 
 	self assert: anAttributedRope left left collection equals: 'He'.
 
-	self
-		assert: anAttributedRope left right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope left right left rope collection
-		equals: 'l'.
+	self assert: anAttributedRope left right left attributes equals: { 1 }.
+	self assert: anAttributedRope left right left rope collection equals: 'l'.
 
-	self
-		assert: anAttributedRope left right right collection
-		equals: 'lo'.
+	self assert: anAttributedRope left right right collection equals: 'lo'.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
@@ -144,7 +132,7 @@ BlConcatenationRopeTest >> testAttributesSmall4To5 [
 	self assert: anAttributedRope left right rope collection equals: 'o'.
 	self assert: anAttributedRope left right attributes equals: { 1 }.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
@@ -179,9 +167,9 @@ BlConcatenationRopeTest >> testAttributesSmall5To10 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 5 to: 10.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
-	self assert: anAttributedRope right rope == aRope right.
+	self assert: anAttributedRope right rope identicalTo: aRope right.
 	self assert: anAttributedRope right attributes equals: { 1 }.
 
 	^ anAttributedRope
@@ -196,7 +184,7 @@ BlConcatenationRopeTest >> testAttributesSmall5To6 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 5 to: 6.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left rope collection equals: 'W'.
 	self assert: anAttributedRope right left attributes equals: { 1 }.
@@ -215,20 +203,14 @@ BlConcatenationRopeTest >> testAttributesSmall6To6 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 6 to: 6.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left collection equals: 'W'.
 
-	self
-		assert: anAttributedRope right right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope right right left rope collection
-		equals: ''.
+	self assert: anAttributedRope right right left attributes equals: { 1 }.
+	self assert: anAttributedRope right right left rope collection equals: ''.
 
-	self
-		assert: anAttributedRope right right right collection
-		equals: 'orld'.
+	self assert: anAttributedRope right right right collection equals: 'orld'.
 
 	^ anAttributedRope
 ]
@@ -242,20 +224,14 @@ BlConcatenationRopeTest >> testAttributesSmall6To7 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 6 to: 7.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left collection equals: 'W'.
 
-	self
-		assert: anAttributedRope right right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope right right left rope collection
-		equals: 'o'.
+	self assert: anAttributedRope right right left attributes equals: { 1 }.
+	self assert: anAttributedRope right right left rope collection equals: 'o'.
 
-	self
-		assert: anAttributedRope right right right collection
-		equals: 'rld'.
+	self assert: anAttributedRope right right right collection equals: 'rld'.
 
 	^ anAttributedRope
 ]
@@ -268,7 +244,7 @@ BlConcatenationRopeTest >> testAttributesSmall9To10 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 9 to: 10.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left collection equals: 'Worl'.
 
@@ -293,20 +269,17 @@ BlConcatenationRopeTest >> testReadStreamSmall [
 { #category : #tests }
 BlConcatenationRopeTest >> testSmall [
 	"Creates an instance of the rope of size smaller than combineLength"
-	
-	<sampleInstance>	
+
+	<sampleInstance>
 	| aRope |
-	aRope := BlConcatenationRope
-		         left: (BlCollectionRope collection: 'Hello')
-		         right: (BlCollectionRope collection: 'World').
+	aRope := BlConcatenationRope left: (BlCollectionRope collection: 'Hello') right: (BlCollectionRope collection: 'World').
 
 	self assert: aRope depth equals: 2.
 	self assert: aRope size equals: 10.
 
 	self assert: aRope left collection equals: 'Hello'.
 	self assert: aRope right collection equals: 'World'.
-
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 
 	self assert: aRope size <= BlRope combineLength.
 
@@ -321,7 +294,7 @@ BlConcatenationRopeTest >> testSmallDelete0To0 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 0.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -347,7 +320,7 @@ BlConcatenationRopeTest >> testSmallDelete0To10 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 10.
 
-	self assert: aNewRope isEmpty.
+	self assertEmpty: aNewRope.
 	self assert: aNewRope collection equals: ''.
 
 	^ aNewRope
@@ -361,7 +334,7 @@ BlConcatenationRopeTest >> testSmallDelete0To5 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 5.
 
-	self assert: aNewRope == aRope right.
+	self assert: aNewRope identicalTo: aRope right.
 
 	^ aNewRope
 ]
@@ -374,7 +347,7 @@ BlConcatenationRopeTest >> testSmallDelete10To10 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 10 to: 10.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -440,7 +413,7 @@ BlConcatenationRopeTest >> testSmallDelete5To10 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 5 to: 10.
 
-	self assert: aNewRope == aRope left.
+	self assert: aNewRope identicalTo: aRope left.
 
 	^ aNewRope
 ]
@@ -566,7 +539,7 @@ BlConcatenationRopeTest >> testSmallFrom0To10 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 10.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -615,7 +588,7 @@ BlConcatenationRopeTest >> testSmallFrom0To5 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 5.
 
-	self assert: aNewRope == aRope left.
+	self assert: aNewRope identicalTo: aRope left.
 
 	^ aNewRope
 ]
@@ -789,7 +762,7 @@ BlConcatenationRopeTest >> testSmallFrom5To10 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 5 to: 10.
 
-	self assert: aNewRope == aRope right.
+	self assert: aNewRope identicalTo: aRope right.
 
 	^ aNewRope
 ]

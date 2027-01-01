@@ -12,7 +12,7 @@ BlImageBackgroundTest >> newBlueForm [
 			yourself
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlImageBackgroundTest >> testBlueImageBackgroundExplicitInitialization [
 
 	| aBackground |
@@ -26,7 +26,7 @@ BlImageBackgroundTest >> testBlueImageBackgroundExplicitInitialization [
 	self assert: aBackground image bits equals: self newBlueForm bits
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlImageBackgroundTest >> testBlueImageBackgroundExplicitInstantiation [
 
 	| aBackground |
@@ -37,7 +37,7 @@ BlImageBackgroundTest >> testBlueImageBackgroundExplicitInstantiation [
 	self assert: aBackground image bits equals: self newBlueForm bits
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlImageBackgroundTest >> testBlueImageWithPositiveExtentBackground [
 
 	| aBackground |
@@ -49,7 +49,7 @@ BlImageBackgroundTest >> testBlueImageWithPositiveExtentBackground [
 	self assert: aBackground image bits equals: self newBlueForm bits
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlImageBackgroundTest >> testEmptyImageBackground [
 
 	| aBackground |
@@ -61,7 +61,7 @@ BlImageBackgroundTest >> testEmptyImageBackground [
 	self assert: aBackground image bits equals: (Form extent: 0@0) bits
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlImageBackgroundTest >> testEmptyImageWithPositiveExtentBackground [
 
 	| aBackground |
@@ -73,7 +73,7 @@ BlImageBackgroundTest >> testEmptyImageWithPositiveExtentBackground [
 	self assert: aBackground image bits equals: (Form extent: 50@50) bits
 ]
 
-{ #category : #'background - icon' }
+{ #category : #tests }
 BlImageBackgroundTest >> testIconImageBackground [
 
 	| aBackground |
@@ -85,7 +85,7 @@ BlImageBackgroundTest >> testIconImageBackground [
 	self assert: aBackground image bits equals: self newBlueForm bits
 ]
 
-{ #category : #'background - icon' }
+{ #category : #tests }
 BlImageBackgroundTest >> testImageWithOpacityBackground [
 
 	| aBackground |
@@ -98,7 +98,7 @@ BlImageBackgroundTest >> testImageWithOpacityBackground [
 	self assert: aBackground image bits equals: self newBlueForm bits
 ]
 
-{ #category : #'background - icon' }
+{ #category : #tests }
 BlImageBackgroundTest >> testImageWithZeroOpacityBackground [
 
 	| aBackground |

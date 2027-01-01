@@ -1,3 +1,12 @@
+"
+I decorate a child node: I forward its interface to it, and my subclasses add one property, such as edges, an element or a transformation.
+
+## Variables
+
+### Instance variables
+
+- **childNode** (`BlAbstractLayoutChildNode`): the decorated node.
+"
 Class {
 	#name : #BlLayoutNonLeafChildNode,
 	#superclass : #BlAbstractLayoutChildNode,
@@ -6,6 +15,12 @@ Class {
 	],
 	#category : #'Bloc-Layouts-Model'
 }
+
+{ #category : #testing }
+BlLayoutNonLeafChildNode class >> isAbstract [
+
+	^ self == BlLayoutNonLeafChildNode
+]
 
 { #category : #accessing }
 BlLayoutNonLeafChildNode >> childNode: aBlLayoutChildNode [
@@ -110,25 +125,4 @@ BlLayoutNonLeafChildNode >> transformationDo: aBlock [
 BlLayoutNonLeafChildNode >> userData [
 	
 	^ childNode userData
-]
-
-{ #category : #converting }
-BlLayoutNonLeafChildNode >> withElement: aBlElement [
-
-	^ BlLayoutChildNodeWithElement new
-		  childNode: self;
-		  element: aBlElement;
-		  yourself
-]
-
-{ #category : #converting }
-BlLayoutNonLeafChildNode >> withTransformation: aBlElementTransformation [
-
-	^ self subclassResponsibility
-]
-
-{ #category : #converting }
-BlLayoutNonLeafChildNode >> withoutTransformation [
-
-	^ self subclassResponsibility
 ]
