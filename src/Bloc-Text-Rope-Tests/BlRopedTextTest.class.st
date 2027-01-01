@@ -32,3 +32,12 @@ BlRopedTextTest >> testUtf8Encoded [
 		assert: aRopedText utf8Encoded
 		equals: aString utf8Encoded
 ]
+
+{ #category : #tests }
+BlRopedTextTest >> testUtf8EncodedWithWideAndByteStrings [
+
+	| text |
+	text := '漢字' asRopedText.
+	text append: 'ab' asRopedText.
+	self assert: text utf8Encoded equals: '漢字ab' utf8Encoded
+]
