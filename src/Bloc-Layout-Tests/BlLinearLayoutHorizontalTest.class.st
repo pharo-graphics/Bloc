@@ -8,6 +8,67 @@ Class {
 	#category : #'Bloc-Layout-Tests'
 }
 
+{ #category : #helpers }
+BlLinearLayoutHorizontalTest >> newRowOf: elements [
+
+	^ BlElement new
+		  layout: BlLinearLayout horizontal;
+		  hFitContent;
+		  vFitContent;
+		  addChildren: elements;
+		  yourself
+]
+
+{ #category : #helpers }
+BlLinearLayoutHorizontalTest >> newWrappingElementOf: numberOfSquares [
+	"An element that wraps its squares, like a label wraps its words"
+
+	| element |
+	element := BlElement new
+		           layout: BlFlowLayout horizontal;
+		           hFitContentLimited;
+		           vFitContent;
+		           yourself.
+	numberOfSquares timesRepeat: [ element addChild: (BlElement new extent: 50 @ 50) ].
+	^ element
+]
+
+{ #category : #tests }
+BlLinearLayoutHorizontalTest >> testElementThatExpandsKeepsAShareOfTheRoom [
+
+	| long expanding row |
+	long := self newWrappingElementOf: 8.
+	expanding := BlElement new
+		             hMatchParent;
+		             height: 50;
+		             yourself.
+	row := self newRowOf: {
+		       long.
+		       expanding }.
+	row measure: (BlMeasurementSpec exact: 400) @ BlMeasurementSpec unspecified.
+
+	self assert: long measuredExtent equals: 200 @ 100.
+	self assert: expanding measuredWidth equals: 200
+]
+
+{ #category : #tests }
+BlLinearLayoutHorizontalTest >> testElementThatExpandsLeavesTheRoomThatItsContentDoesNotNeed [
+
+	| wrapping expanding row |
+	wrapping := self newWrappingElementOf: 4.
+	expanding := BlElement new
+		             hMatchParent;
+		             height: 50;
+		             yourself.
+	row := self newRowOf: {
+		       wrapping.
+		       expanding }.
+	row measure: (BlMeasurementSpec atMost: 300) @ BlMeasurementSpec unspecified.
+
+	self assert: wrapping measuredExtent equals: 200 @ 50.
+	self assert: row measuredExtent equals: 200 @ 50
+]
+
 { #category : #tests }
 BlLinearLayoutHorizontalTest >> testElementWithOneChildMatchInExactParentPadding [
 
@@ -216,6 +277,35 @@ BlLinearLayoutHorizontalTest >> testElementWithTwoMatchChildrenInExactParent [
 ]
 
 { #category : #tests }
+BlLinearLayoutHorizontalTest >> testElementWithoutWidthDoesNotCountInTheHeight [
+
+	| squeezed row |
+	squeezed := self newWrappingElementOf: 4.
+	row := self newRowOf: {
+		       squeezed.
+		       (BlElement new extent: 350 @ 50) }.
+	row measure: (BlMeasurementSpec exact: 350) @ BlMeasurementSpec unspecified.
+
+	self assert: squeezed measuredWidth equals: 0.
+	self assert: row measuredHeight equals: 50
+]
+
+{ #category : #tests }
+BlLinearLayoutHorizontalTest >> testElementsShareTheRoomLeftByTheShortestOnes [
+
+	| elements row |
+	elements := #( 6 1 4 ) collect: [ :numberOfSquares | self newWrappingElementOf: numberOfSquares ].
+	row := self newRowOf: elements.
+	row measure: (BlMeasurementSpec exact: 350) @ BlMeasurementSpec unspecified.
+
+	self assertCollection: (elements collect: [ :element | element measuredExtent ]) equals: {
+		(150 @ 100).
+		(50 @ 50).
+		(150 @ 100) }.
+	self assert: row measuredHeight equals: 100
+]
+
+{ #category : #tests }
 BlLinearLayoutHorizontalTest >> testOneChildSetVisibilityGone [
 
 	| aContainer aRed aBlue |
@@ -405,4 +495,30 @@ BlLinearLayoutHorizontalTest >> testParentWithLinearVerticalLayoutWithCellSpacin
 	element forceLayout.
 	self assert: child1 position y equals: 5.
 	self assert: child2 position y equals: 10
+]
+
+{ #category : #tests }
+BlLinearLayoutHorizontalTest >> testRowIsAsHighAsAnElementThatItShrinks [
+
+	| wrapping row |
+	wrapping := self newWrappingElementOf: 4.
+	row := self newRowOf: {
+		       wrapping.
+		       (BlElement new extent: 200 @ 50) }.
+	row measure: (BlMeasurementSpec exact: 350) @ BlMeasurementSpec unspecified.
+
+	self assert: wrapping measuredExtent equals: 150 @ 100.
+	self assert: row measuredHeight equals: 100
+]
+
+{ #category : #tests }
+BlLinearLayoutHorizontalTest >> testRowWithoutLimitGivesTheWidthThatItsElementsNeed [
+
+	| wrapping row |
+	wrapping := self newWrappingElementOf: 6.
+	row := self newRowOf: { wrapping }.
+	row measure: BlMeasurementSpec unspecified @ BlMeasurementSpec unspecified.
+
+	self assert: wrapping measuredExtent equals: 300 @ 50.
+	self assert: row measuredExtent equals: 300 @ 50
 ]
