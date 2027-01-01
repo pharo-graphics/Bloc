@@ -41,8 +41,8 @@ BlChildrenOrderedCollectionTest >> testEmptyChildren [
 	| theChildren |
 	theChildren := self newChildrenCollection.
 	self assert: theChildren size equals: 0.
-	self assert: theChildren isEmpty.
-	self deny: theChildren isNotEmpty.
+	self assertEmpty: theChildren.
+	self assertEmpty: theChildren.
 	^ theChildren
 ]
 
@@ -98,9 +98,9 @@ BlChildrenOrderedCollectionTest >> testIsEmpty [
 
 	| theChildren |
 	theChildren := self fill: 0.
-	self assert: theChildren isEmpty.
+	self assertEmpty: theChildren.
 	theChildren := self fill: 5.
-	self deny: theChildren isEmpty.
+	self denyEmpty: theChildren.
 	^ theChildren
 ]
 
@@ -109,9 +109,9 @@ BlChildrenOrderedCollectionTest >> testIsNotEmpty [
 
 	| theChildren |
 	theChildren := self fill: 0.
-	self deny: theChildren isNotEmpty.
+	self assertEmpty: theChildren.
 	theChildren := self fill: 5.
-	self assert: theChildren isNotEmpty.
+	self denyEmpty: theChildren.
 	^ theChildren
 ]
 

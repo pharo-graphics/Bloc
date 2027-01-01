@@ -390,7 +390,7 @@ BlZoomAndPanElementTest >> testZoomInAndOutKeepTheCenter [
 	self assert: element zoom > (1 / 2).
 	self assert: (self contentPointAt: 100 @ 100) isCloseTo: center.
 	element zoomOut.
-	self assert: (element zoom closeTo: 1 / 2)
+	self assert: element zoom closeTo: 1 / 2
 ]
 
 { #category : #'tests - zooming' }

@@ -24,12 +24,11 @@ BlElementLayoutBoundaryTest >> testExactLayoutBoundary [
 	space extent: 500 @ 400.
 	aContainer := BlElement new extent: 400 @ 300.
 	aLayoutBoundary := BlElement new extent: 300 @ 200.
-	aChild :=
-		BlElement new
-			constraintsDo: [ :c |
-				c horizontal matchParent.
-				c vertical matchParent ];
-			yourself.
+	aChild := BlElement new
+		          constraintsDo: [ :c |
+				          c horizontal matchParent.
+				          c vertical matchParent ];
+		          yourself.
 
 	self assert: aLayoutBoundary isLayoutBoundary.
 	self assert: aChild isLayoutBoundary.
@@ -43,7 +42,7 @@ BlElementLayoutBoundaryTest >> testExactLayoutBoundary [
 	self assert: (space root childWithId: #boundary) extent equals: 300 @ 200.
 	self assert: (space root childWithId: #child) extent equals: 300 @ 200.
 	self deny: space isLayoutRequested.
-	self assert: space elementsNeedingLayout isEmpty
+	self assertEmpty: space elementsNeedingLayout
 ]
 
 { #category : #tests }
@@ -53,12 +52,11 @@ BlElementLayoutBoundaryTest >> testExactLayoutBoundaryRequestLayoutChild [
 	space extent: 500 @ 400.
 	aContainer := BlElement new extent: 400 @ 300.
 	aLayoutBoundary := BlElement new extent: 300 @ 200.
-	aChild :=
-		BlElement new
-			constraintsDo: [ :c |
-				c horizontal matchParent.
-				c vertical matchParent ];
-			yourself.
+	aChild := BlElement new
+		          constraintsDo: [ :c |
+				          c horizontal matchParent.
+				          c vertical matchParent ];
+		          yourself.
 
 	aLayoutBoundary addChild: aChild as: #child.
 	aContainer addChild: aLayoutBoundary as: #boundary.
@@ -70,7 +68,7 @@ BlElementLayoutBoundaryTest >> testExactLayoutBoundaryRequestLayoutChild [
 
 	space settle.
 	self deny: space isLayoutRequested.
-	self assert: space elementsNeedingLayout isEmpty
+	self assertEmpty: space elementsNeedingLayout
 ]
 
 { #category : #tests }

@@ -19,13 +19,15 @@ BlIntervalCollectorTest >> setUp [
 
 { #category : #tests }
 BlIntervalCollectorTest >> testWithNoText [
-	self assert: (collector searchAll:'AA') isEmpty
+
+	self assertEmpty: (collector searchAll: 'AA')
 ]
 
 { #category : #tests }
 BlIntervalCollectorTest >> testWithTextNoSubstring [
+
 	collector text: 'XXXXXXXXX'.
-	self assert: (collector searchAll: 'AA') isEmpty
+	self assertEmpty: (collector searchAll: 'AA')
 ]
 
 { #category : #tests }

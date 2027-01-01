@@ -20,33 +20,27 @@ BlCompulsoryCombinationTest >> setUp [
 { #category : #tests }
 BlCompulsoryCombinationTest >> testInitialize [
 
-	self assert: combination combinations isEmpty
+	self assertEmpty: combination combinations
 ]
 
 { #category : #tests }
 BlCompulsoryCombinationTest >> testKey [
 
-	self assert: combination combinations isEmpty.
+	self assertEmpty: combination combinations.
 
 	combination key: KeyboardKey A.
-	self
-		assert: (combination combinations asArray collect: #key)
-		equals: { KeyboardKey A }.
+	self assert: (combination combinations asArray collect: #key) equals: { KeyboardKey A }.
 
 	combination key: KeyboardKey B.
-	self
-		assert: (combination combinations asArray collect: #key)
-		equals: {
-				KeyboardKey A.
-				KeyboardKey B }.
+	self assert: (combination combinations asArray collect: #key) equals: {
+			KeyboardKey A.
+			KeyboardKey B }.
 
 	combination key: KeyboardKey C.
-	self
-		assert: (combination combinations asArray collect: #key)
-		equals: {
-				KeyboardKey A.
-				KeyboardKey B.
-				KeyboardKey C }
+	self assert: (combination combinations asArray collect: #key) equals: {
+			KeyboardKey A.
+			KeyboardKey B.
+			KeyboardKey C }
 ]
 
 { #category : #tests }

@@ -105,7 +105,7 @@ BlSpaceExamplesMigratedTest >> testEmptySpace [
 	self deny: aSpace hasLayoutError.
 	self assert: aSpace isLayoutRequested.
 	self deny: aSpace isVisible.
-	self assert: aSpace title isEmpty.
+	self assertEmpty: aSpace title.
 	self assert: aSpace icon isNil
 ]
 

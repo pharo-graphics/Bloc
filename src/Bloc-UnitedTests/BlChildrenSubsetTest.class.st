@@ -124,12 +124,11 @@ BlChildrenSubsetTest >> testAccountedByLayoutChildrenFromElement [
 
 { #category : #tests }
 BlChildrenSubsetTest >> testAccountedByLayoutTwice [
-	
+
 	| childrenIterator childrenIteratorAccountedByLayout |
 	childrenIterator := self accountedByLayout.
-	childrenIteratorAccountedByLayout := childrenIterator
-		accountedByLayout.
-	self assert: childrenIteratorAccountedByLayout == childrenIterator.
+	childrenIteratorAccountedByLayout := childrenIterator accountedByLayout.
+	self assert: childrenIteratorAccountedByLayout identicalTo: childrenIterator.
 	^ childrenIteratorAccountedByLayout
 ]
 
@@ -144,7 +143,7 @@ BlChildrenSubsetTest >> testChildrenArrayWith5Elements [
 	zIndex := #( 1 5 3 2 4 ).
 	zIndex withIndexDo: [ :aZIndex :index | (childrenArray at: index) zIndex: aZIndex ].
 	self assert: childrenArray size equals: 5.
-	self assert: childrenArray isNotEmpty.
+	self denyEmpty: childrenArray.
 	self deny: (childrenArray at: 1) constraints ignoredByLayout.
 	self deny: (childrenArray at: 3) constraints ignoredByLayout.
 	self deny: (childrenArray at: 5) constraints ignoredByLayout.

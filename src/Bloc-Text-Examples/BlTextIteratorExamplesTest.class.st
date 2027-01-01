@@ -136,17 +136,14 @@ BlTextIteratorExamplesTest >> testAttributed_middle_next_attributed_end_at_10 [
 	| anIterator aStart anEnd theAdornmentAttributes |
 	anIterator := self testAttributed_middle_next_attributed_end_at_1.
 
-	anIterator
-		nextAttributedEnd: [ :eachAttribute |
-			eachAttribute = self newTextSizeTenAttribute ]
-		indicesDo: [ :indexStart :indexEnd :theAttributes |
+	anIterator nextAttributedEnd: [ :eachAttribute | eachAttribute = self newTextSizeTenAttribute ] indicesDo: [ :indexStart :indexEnd :theAttributes |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			theAdornmentAttributes := theAttributes ].
 
 	self assert: aStart equals: 11.
 	self assert: anEnd equals: 15.
-	self assert: theAdornmentAttributes isEmpty.
+	self assertEmpty: theAdornmentAttributes.
 	self assert: anIterator position equals: 15.
 
 	^ anIterator
@@ -260,17 +257,14 @@ BlTextIteratorExamplesTest >> testAttributed_start_next_attributed_end_at_5 [
 	| anIterator aStart anEnd theAdornmentAttributes |
 	anIterator := self testAttributed_start_next_attributed_end_at_1.
 
-	anIterator
-		nextAttributedEnd: [ :eachAttribute |
-			eachAttribute = self newTextSizeTenAttribute ]
-		indicesDo: [ :indexStart :indexEnd :theAttributes |
+	anIterator nextAttributedEnd: [ :eachAttribute | eachAttribute = self newTextSizeTenAttribute ] indicesDo: [ :indexStart :indexEnd :theAttributes |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			theAdornmentAttributes := theAttributes ].
 
 	self assert: aStart equals: 6.
 	self assert: anEnd equals: 15.
-	self assert: theAdornmentAttributes isEmpty.
+	self assertEmpty: theAdornmentAttributes.
 	self assert: anIterator position equals: 15.
 
 	^ anIterator
@@ -510,16 +504,14 @@ BlTextIteratorExamplesTest >> testSimple_next_attributed_end_at_0 [
 	| anIterator aStart anEnd theAdornmentAttributes |
 	anIterator := self testSimple.
 
-	anIterator
-		nextAttributedEnd: [ :eachAttribute | eachAttribute isAdornment ]
-		indicesDo: [ :indexStart :indexEnd :theAttributes |
+	anIterator nextAttributedEnd: [ :eachAttribute | eachAttribute isAdornment ] indicesDo: [ :indexStart :indexEnd :theAttributes |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			theAdornmentAttributes := theAttributes ].
 
 	self assert: aStart equals: 1.
 	self assert: anEnd equals: 10.
-	self assert: theAdornmentAttributes isEmpty.
+	self assertEmpty: theAdornmentAttributes.
 	self assert: anIterator position equals: 10.
 
 	^ anIterator

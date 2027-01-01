@@ -689,21 +689,21 @@ BlElementChildrenTest >> testIsFirstChild [
 	| aContainer aChild |
 	aContainer := self multipleChildren.
 	aChild := aContainer childWithId: #'shape-1'.
-	self assert: aChild isFirstChild equals: true.
+	self assert: aChild isFirstChild.
 
 	aChild := aContainer childWithId: #'shape-2'.
-	self assert: aChild isFirstChild equals: false.
+	self deny: aChild isFirstChild.
 
 	aChild := aContainer childWithId: #'shape-9'.
-	self assert: aChild isFirstChild equals: false.
+	self deny: aChild isFirstChild.
 
 	aChild := aContainer childWithId: #'shape-10'.
-	self assert: aChild isFirstChild equals: false.
+	self deny: aChild isFirstChild.
 
 	aChild := BlElement new.
 	[
-	aChild isFirstChild.
-	self assert: false ] onErrorDo: [ self assert: true ]
+		aChild isFirstChild.
+		self assert: false ] onErrorDo: [ self assert: true ]
 ]
 
 { #category : #tests }
@@ -712,21 +712,21 @@ BlElementChildrenTest >> testIsLastChild [
 	| aContainer aChild |
 	aContainer := self multipleChildren.
 	aChild := aContainer childWithId: #'shape-1'.
-	self assert: aChild isLastChild equals: false.
+	self deny: aChild isLastChild.
 
 	aChild := aContainer childWithId: #'shape-2'.
-	self assert: aChild isLastChild equals: false.
+	self deny: aChild isLastChild.
 
 	aChild := aContainer childWithId: #'shape-9'.
-	self assert: aChild isLastChild equals: false.
+	self deny: aChild isLastChild.
 
 	aChild := aContainer childWithId: #'shape-10'.
-	self assert: aChild isLastChild equals: true.
+	self assert: aChild isLastChild.
 
 	aChild := BlElement new.
 	[
-	aChild isLastChild.
-	self assert: false ] onErrorDo: [ self assert: true ]
+		aChild isLastChild.
+		self assert: false ] onErrorDo: [ self assert: true ]
 ]
 
 { #category : #tests }
@@ -1029,7 +1029,7 @@ BlElementChildrenTest >> testWithAllParentsUpTodetectifFoundIfNone [
 		detect: [ :parent | parent = (aContainer childWithId: #'shape-7') ]
 		ifFound: [ :parent | res := false ]
 		ifNone: [ self assert: true ].
-	self assert: res equals: false.
+	self deny: res.
 
 	res := true.
 	(aContainer childWithId: #'shape-10')
@@ -1037,7 +1037,7 @@ BlElementChildrenTest >> testWithAllParentsUpTodetectifFoundIfNone [
 		detect: [ :parent | true ]
 		ifFound: [ :parent | res := false ]
 		ifNone: [ self assert: true ].
-	self assert: res equals: false.
+	self deny: res.
 
 	res := true.
 	(aContainer childWithId: #'shape-10')
@@ -1045,5 +1045,5 @@ BlElementChildrenTest >> testWithAllParentsUpTodetectifFoundIfNone [
 		detect: [ :parent | false ]
 		ifFound: [ :parent | res := false ]
 		ifNone: [ self assert: true ].
-	self assert: res equals: true
+	self assert: res
 ]

@@ -23,7 +23,7 @@ BlTaskTest >> newDetachedElementWithTaskAction [
 
 { #category : #tests }
 BlTaskTest >> testAddElementWithTaskToSpace [
-	
+
 	| anElement aTask aSpace |
 	aTask := BlTaskAction new.
 	aTask action: [ aTask action: #done ].
@@ -33,9 +33,9 @@ BlTaskTest >> testAddElementWithTaskToSpace [
 
 	aSpace := anElement inSpace.
 	aSpace host: BlHeadlessHost default.
-	
+
 	"task were moved to the space"
-	self assert: anElement taskQueue tasks isEmpty.
+	self assertEmpty: anElement taskQueue tasks.
 	self assert: aSpace taskQueue tasks size equals: 1.
 
 	"it was not executed yet"
@@ -76,10 +76,9 @@ BlTaskTest >> testPulseSpaceWithTask [
 
 	aTask := anElement taskQueue tasks first.
 
-	anElement inNewHeadlessSpaceDo: [ :aSpace |
-		"task was run and queue is empty now"
-		self assert: aSpace taskQueue tasks isEmpty.
+	anElement inNewHeadlessSpaceDo: [ :aSpace | "task was run and queue is empty now"
+			self assertEmpty: aSpace taskQueue tasks.
 
-		"action was executed"
-		self assert: aTask action equals: #done ]
+			"action was executed"
+			self assert: aTask action equals: #done ]
 ]

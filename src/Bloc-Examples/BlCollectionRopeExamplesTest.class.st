@@ -16,9 +16,9 @@ BlCollectionRopeExamplesTest >> testAttributes_empty_0_to_0 [
 	aRope := self testSmall_empty.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 0.
 
-	self assert: anAttributedRope isNotEmpty.
+	self denyEmpty: anAttributedRope.
 	self assert: anAttributedRope attributes equals: { 1 }.
-	self assert: anAttributedRope rope == aRope.
+	self assert: anAttributedRope rope identicalTo: aRope.
 
 	^ anAttributedRope
 ]
@@ -34,7 +34,7 @@ BlCollectionRopeExamplesTest >> testAttributes_small_0_to_0 [
 	self assert: anAttributedRope left attributes equals: { 1 }.
 	self assert: anAttributedRope left rope asString equals: ''.
 
-	self assert: anAttributedRope right == aRope.
+	self assert: anAttributedRope right identicalTo: aRope.
 
 	^ anAttributedRope
 ]
@@ -63,7 +63,7 @@ BlCollectionRopeExamplesTest >> testAttributes_small_0_to_5 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 5.
 
-	self assert: anAttributedRope rope == aRope.
+	self assert: anAttributedRope rope identicalTo: aRope.
 	self assert: anAttributedRope attributes equals: { 1 }.
 
 	^ anAttributedRope
@@ -127,8 +127,8 @@ BlCollectionRopeExamplesTest >> testClear_attributes_empty_0_to_0 [
 	anEmptyRope := self testSmall_empty.
 	aRopeWithoutAttributes := anEmptyRope clearAttributes: 0 to: 0.
 
-	self assert: aRopeWithoutAttributes isEmpty.
-	self assert: aRopeWithoutAttributes == anEmptyRope.
+	self assertEmpty: aRopeWithoutAttributes.
+	self assert: aRopeWithoutAttributes identicalTo: anEmptyRope.
 
 	^ aRopeWithoutAttributes
 ]
@@ -186,7 +186,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_0_to_0 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 0.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -227,7 +227,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_1_to_1 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 1 to: 1.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -282,7 +282,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_5_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 5 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -400,7 +400,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_0_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -725,7 +725,7 @@ BlCollectionRopeExamplesTest >> testSmall_isEmpty [
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-	self deny: aRope isEmpty.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]
@@ -749,7 +749,7 @@ BlCollectionRopeExamplesTest >> testSmall_isNotEmpty [
 	| aRope |
 	aRope := self testSmall.
 
-	self assert: aRope isNotEmpty.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]

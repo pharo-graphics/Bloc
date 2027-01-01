@@ -103,7 +103,8 @@ BlTransformationTest >> testReflection [
 
 { #category : #tests }
 BlTransformationTest >> testRotate [
-	
+
+	<ignoreChanelCleaners: #( #ChanelTestEqualityCleaner )>
 	| element expectedOrigin expectedExtent |
 	element := self element.
 	element transform
@@ -113,21 +114,16 @@ BlTransformationTest >> testRotate [
 	self assert: element position equals: self position.
 	expectedOrigin := self extent / 2.0 * (1 - 2 sqrt).
 	expectedExtent := self extent * 2 sqrt.
-	self
-		assert:
-			(element bounds transformed bounds
-				closeTo: (expectedOrigin extent: expectedExtent)).
+	self assert: (element bounds transformed bounds closeTo: (expectedOrigin extent: expectedExtent)).
 	"transformed bounds, are local bounds with applied transformation matrix on top"
-	self
-		assert:
-			(element bounds inParent bounds
-				closeTo: (expectedOrigin + self position extent: expectedExtent))
+	self assert: (element bounds inParent bounds closeTo: (expectedOrigin + self position extent: expectedExtent))
 	"bounds in parent are transformed bounds additionally translated by #position in parent"
 ]
 
 { #category : #tests }
 BlTransformationTest >> testScale [
-	
+
+	<ignoreChanelCleaners: #( #ChanelTestEqualityCleaner )>
 	| element expectedOrigin expectedExtent |
 	element := self element.
 	element transform
@@ -135,15 +131,9 @@ BlTransformationTest >> testScale [
 		apply.
 	expectedOrigin := (self extent / 2.0) negated.
 	expectedExtent := self extent * 2.
-	self
-		assert:
-			(element bounds transformed bounds
-				closeTo: (expectedOrigin extent: expectedExtent)).
+	self assert: (element bounds transformed bounds closeTo: (expectedOrigin extent: expectedExtent)).
 	"transformed bounds, are local bounds with applied transformation matrix on top"
-	self
-		assert:
-			(element bounds inParent bounds
-				closeTo: (expectedOrigin + self position extent: expectedExtent))
+	self assert: (element bounds inParent bounds closeTo: (expectedOrigin + self position extent: expectedExtent))
 	"bounds in parent are transformed bounds additionally translated by #position in parent"
 ]
 
@@ -204,6 +194,7 @@ BlTransformationTest >> testScaleTo [
 { #category : #tests }
 BlTransformationTest >> testTranslate [
 
+	<ignoreChanelCleaners: #( #ChanelTestEqualityCleaner )>
 	| element expectedOrigin expectedExtent |
 	element := self element.
 	element transform
@@ -211,15 +202,9 @@ BlTransformationTest >> testTranslate [
 		apply.
 	expectedOrigin := 50 @ 50.
 	expectedExtent := self extent.
-	self
-		assert:
-			(element bounds transformed bounds
-				closeTo: (expectedOrigin extent: expectedExtent)).
+	self assert: (element bounds transformed bounds closeTo: (expectedOrigin extent: expectedExtent)).
 	"transformed bounds, are local bounds with applied transformation matrix on top"
-	self
-		assert:
-			(element bounds inParent bounds
-				closeTo: (expectedOrigin + self position extent: expectedExtent))
+	self assert: (element bounds inParent bounds closeTo: (expectedOrigin + self position extent: expectedExtent))
 	"bounds in parent are transformed bounds additionally translated by #position in parent"
 ]
 

@@ -1383,18 +1383,14 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 
 	aSequentialAnimation run.
 
-	self assert: (aSequentialAnimation progress closeTo: 0.545454545).
-	self
-		assert: aSequentialAnimation elapsedTime
-		equals: self firstSequentialDuration + (self firstSequentialDuration / 2.0).
+	self assert: aSequentialAnimation progress closeTo: 0.545454545.
+	self assert: aSequentialAnimation elapsedTime equals: self firstSequentialDuration + (self firstSequentialDuration / 2.0).
 
 	self assert: aSequentialAnimation isStarted.
 	self assert: aSequentialAnimation isRunning.
 
 	self assert: aSequentialAnimation startTime equals: self exampleDate.
-	self
-		assert: aSequentialAnimation delayedStartTime
-		equals: self exampleDate + self exampleDelay.
+	self assert: aSequentialAnimation delayedStartTime equals: self exampleDate + self exampleDelay.
 
 	self assert: aSequentialAnimation loops equals: 2.
 	self assert: aSequentialAnimation delay equals: self exampleDelay.
@@ -1402,19 +1398,13 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 	aFirstAnimation := aSequentialAnimation animations first.
 
 	self assert: aFirstAnimation progress equals: 0.5.
-	self
-		assert: aFirstAnimation elapsedTime
-		equals: self firstSequentialDuration / 2.0.
+	self assert: aFirstAnimation elapsedTime equals: self firstSequentialDuration / 2.0.
 
 	self assert: aFirstAnimation isStarted.
 	self assert: aFirstAnimation isRunning.
 
-	self
-		assert: aFirstAnimation startTime
-		equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
-	self
-		assert: aFirstAnimation delayedStartTime
-		equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
+	self assert: aFirstAnimation startTime equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
+	self assert: aFirstAnimation delayedStartTime equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
 
 	self assert: aFirstAnimation loops equals: self firstSequentialLoops.
 	self assert: aFirstAnimation delay equals: 0 seconds.
@@ -1426,12 +1416,8 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 	self deny: aSecondAnimation isStarted.
 	self deny: aSecondAnimation isRunning.
 
-	self
-		assert: aSecondAnimation loops
-		equals: self secondSequentialLoops.
-	self
-		assert: aSecondAnimation delay
-		equals: self secondSequentialDelay.
+	self assert: aSecondAnimation loops equals: self secondSequentialLoops.
+	self assert: aSecondAnimation delay equals: self secondSequentialDelay.
 
 	^ aSequentialAnimation
 ]
@@ -1542,7 +1528,7 @@ BlAnimationExamplesTest >> test_5_1_sequential_first_secondStep_halfDuration [
 
 	aSequentialAnimation run.
 
-	self assert: (aSequentialAnimation progress closeTo: 0.545454545).
+	self assert: aSequentialAnimation progress closeTo: 0.545454545.
 	self assert: aSequentialAnimation elapsedTime equals: self firstSequentialDuration + (self firstSequentialDuration / 2.0).
 
 	self assert: aSequentialAnimation isStarted.

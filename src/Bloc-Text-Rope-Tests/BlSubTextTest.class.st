@@ -18,10 +18,9 @@ BlSubTextTest >> testFromOneToZeroRepresentsEmptyText [
 
 	self assert: aSubText start equals: 1.
 	self assert: aSubText end equals: 0.
-	self assert: aSubText isEmpty.
+	self assertEmpty: aSubText.
 	self assert: aSubText size equals: 0.
-	self assert: aSubText asString equals: ''.
-
+	self assert: aSubText asString equals: ''
 ]
 
 { #category : #tests }
@@ -44,14 +43,14 @@ BlSubTextTest >> testInsertAtZero [
 	| aSubText |
 	aSubText := self helloWorldText from: 1 to: 0.
 	aSubText insertString: '0' at: 0.
-	
+
 	self assert: aSubText text asString equals: '0HelloWorld'.
 	self assert: aSubText asString equals: '0'.
 
 	self assert: aSubText start equals: 1.
 	self assert: aSubText end equals: 1.
-	self deny: aSubText isEmpty.
-	self assert: aSubText size equals: 1.
+	self denyEmpty: aSubText.
+	self assert: aSubText size equals: 1
 ]
 
 { #category : #tests }
@@ -59,20 +58,19 @@ BlSubTextTest >> testInsertOutOfBoundsSignalsError [
 
 	| aSubText anError |
 	aSubText := self helloWorldText from: 1 to: 0.
-	
+
 	[ aSubText insertString: '1' at: 1 ]
 		on: BlTextOutOfBoundsError
-		do: [ :e | anError := e ].	
-	
+		do: [ :e | anError := e ].
+
 	self assert: anError isNotNil.
 	self assert: aSubText text asString equals: 'HelloWorld'.
 	self assert: aSubText asString equals: ''.
-	
+
 	self assert: aSubText start equals: 1.
 	self assert: aSubText end equals: 0.
-	self assert: aSubText isEmpty.
-	self assert: aSubText size equals: 0.
-
+	self assertEmpty: aSubText.
+	self assert: aSubText size equals: 0
 ]
 
 { #category : #tests }

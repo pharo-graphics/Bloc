@@ -969,19 +969,18 @@ BlFocusFinderTest >> testFocusFinderUpOnSegmentsAt_minus10x60 [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusedElementAbove_90 [
-	
-	| aContainer |
-	
-	aContainer := self container.
-	
-	0 to: 500 do: [ :eachX |
-		| aFocusFinder aFocusedElement |
-		aFocusFinder := BlFocusFinder new.
-		aFocusedElement := aFocusFinder
-			up;
-			root: aContainer;
-			referenceArea: (eachX @ 90 extent: 0@0);
-			nextFocusDo: #yourself ifNone: [ nil ].
 
-		self assert: aFocusedElement == aContainer children third children first 	]
+	| aContainer |
+	aContainer := self container.
+
+	0 to: 500 do: [ :eachX |
+			| aFocusFinder aFocusedElement |
+			aFocusFinder := BlFocusFinder new.
+			aFocusedElement := aFocusFinder
+				                   up;
+				                   root: aContainer;
+				                   referenceArea: (eachX @ 90 extent: 0 @ 0);
+				                   nextFocusDo: #yourself ifNone: [ nil ].
+
+			self assert: aFocusedElement identicalTo: aContainer children third children first ]
 ]

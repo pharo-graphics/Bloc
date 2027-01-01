@@ -65,7 +65,7 @@ BlCompulsoryCombinationExamples >> testEmptyCombination [
 	aCombination := BlCompulsoryCombination new.
 
 	self assert: aCombination isCompulsory.
-	self assert: aCombination combinations isEmpty.
+	self assertEmpty: aCombination combinations.
 	self assert: aCombination printString equals: '()'.
 
 	^ aCombination

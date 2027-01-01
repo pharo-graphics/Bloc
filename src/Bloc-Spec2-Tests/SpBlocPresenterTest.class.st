@@ -78,8 +78,12 @@ SpBlocPresenterTest >> testOpenWithBlocElement [
 SpBlocPresenterTest >> testReplaceAndClearBlocElement [
 
 	| firstElement secondElement |
-	firstElement := BlElement new extent: 100 @ 50; yourself.
-	secondElement := BlElement new extent: 120 @ 60; yourself.
+	firstElement := BlElement new
+		                extent: 100 @ 50;
+		                yourself.
+	secondElement := BlElement new
+		                 extent: 120 @ 60;
+		                 yourself.
 	presenter blocElement: firstElement.
 	window := presenter open.
 	space := firstElement space.
@@ -99,7 +103,7 @@ SpBlocPresenterTest >> testReplaceAndClearBlocElement [
 	space deferAndSettle: [ presenter blocElement: nil ].
 	self deny: secondElement isAttachedToSceneGraph.
 	self deny: secondElement hasParent.
-	self assert: space root children isEmpty
+	self assertEmpty: space root children
 ]
 
 { #category : #tests }

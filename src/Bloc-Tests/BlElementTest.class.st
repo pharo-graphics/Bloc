@@ -371,7 +371,7 @@ BlElementTest >> testDeferIfAttachedToSceneGraphWhenDetachedDoesNothing [
 
 	element deferIfAttachedToSceneGraph: [ executed := true ].
 	self deny: executed.
-	self assert: element taskQueue tasks isEmpty
+	self assertEmpty: element taskQueue tasks
 ]
 
 { #category : #tests }
@@ -615,7 +615,7 @@ BlElementTest >> testRequestFocus [
 	self deny: another isFocused.
 	self assert: elementEvents size equals: 1.
 	self assert: elementEvents first isFocus.
-	self assert: elementEvents first target == element.
+	self assert: elementEvents first target identicalTo: element.
 	self assert: anotherEvents size equals: 0.
 	self assert: childEvents size equals: 0.
 	elementEvents removeAll.
@@ -626,10 +626,10 @@ BlElementTest >> testRequestFocus [
 	self assert: another isFocused.
 	self assert: elementEvents size equals: 1.
 	self assert: elementEvents first isBlur.
-	self assert: elementEvents first target == element.
+	self assert: elementEvents first target identicalTo: element.
 	self assert: anotherEvents size equals: 1.
 	self assert: anotherEvents first isFocus.
-	self assert: anotherEvents first target == another.
+	self assert: anotherEvents first target identicalTo: another.
 	self assert: childEvents size equals: 0.
 	elementEvents removeAll.
 	anotherEvents removeAll.
@@ -641,10 +641,10 @@ BlElementTest >> testRequestFocus [
 	self assert: elementEvents size equals: 0.
 	self assert: anotherEvents size equals: 1.
 	self assert: anotherEvents first isBlur.
-	self assert: anotherEvents first target == another.
+	self assert: anotherEvents first target identicalTo: another.
 	self assert: childEvents size equals: 1.
 	self assert: childEvents first isFocus.
-	self assert: childEvents first target == child
+	self assert: childEvents first target identicalTo: child
 ]
 
 { #category : #tests }
@@ -653,20 +653,20 @@ BlElementTest >> testSelectChildrenWithId [
 	| element child list child2 |
 	element := self newElement.
 	list := element selectChildrenWithId: #child1.
-	self assert: list isEmpty.
-	
+	self assertEmpty: list.
+
 	child := BlElement id: #child1.
 	element addChild: child.
 	list := element selectChildrenWithId: #child1.
 	self assert: list size equals: 1.
 	self assert: list first identicalTo: child.
-	
+
 	child2 := BlElement id: #child1.
 	element addChild: child2.
 	list := element selectChildrenWithId: #child1.
 	self assert: list size equals: 2.
 	self assert: list first identicalTo: child.
-	self assert: list second identicalTo: child2.
+	self assert: list second identicalTo: child2
 ]
 
 { #category : #tests }

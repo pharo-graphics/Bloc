@@ -65,7 +65,7 @@ BlAlternativeCombinationExamples >> testEmptyCombination [
 	aCombination := BlAlternativeCombination new.
 
 	self assert: aCombination isAlternative.
-	self assert: aCombination combinations isEmpty.
+	self assertEmpty: aCombination combinations.
 	self assert: aCombination printString equals: '()'.
 
 	^ aCombination

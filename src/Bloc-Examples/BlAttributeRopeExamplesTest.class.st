@@ -16,9 +16,9 @@ BlAttributeRopeExamplesTest >> testAttributes_empty_0_to_0 [
 	aRope := self testSmall_empty.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 0.
 
-	self assert: anAttributedRope isNotEmpty.
+	self denyEmpty: anAttributedRope.
 	self assert: anAttributedRope attributes equals: { 0. 1 }.
-	self assert: anAttributedRope rope == aRope rope.
+	self assert: anAttributedRope rope identicalTo: aRope rope.
 
 	^ anAttributedRope
 ]
@@ -34,7 +34,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_0_to_0 [
 	self assert: anAttributedRope left attributes equals: { 0. 1 }.
 	self assert: anAttributedRope left rope collection equals: ''.
 
-	self assert: anAttributedRope right == aRope.
+	self assert: anAttributedRope right identicalTo: aRope.
 
 	^ anAttributedRope
 ]
@@ -64,7 +64,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_0_to_5 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 5.
 
-	self assert: anAttributedRope rope == aRope rope.
+	self assert: anAttributedRope rope identicalTo: aRope rope.
 	self assert: anAttributedRope attributes equals: { 0. 1 }.
 
 	^ anAttributedRope
@@ -117,7 +117,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_5_to_5 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 5 to: 5.
 
-	self assert: anAttributedRope left == aRope.
+	self assert: anAttributedRope left identicalTo: aRope.
 
 	self assert: anAttributedRope right attributes equals: { 0. 1 }.
 	self assert: anAttributedRope right rope collection equals: ''.
@@ -135,9 +135,9 @@ BlAttributeRopeExamplesTest >> testClear_attributes_empty_0_to_0 [
 	"clearing attributes on the empty attributed rope actually completely removes attributes"
 	aRopeWithoutAttributes := anEmptyRope clearAttributes: 0 to: 0.
 
-	self assert: aRopeWithoutAttributes isEmpty.
+	self assertEmpty: aRopeWithoutAttributes.
 	self assert: aRopeWithoutAttributes collection equals: ''.
-	self assert: aRopeWithoutAttributes == anEmptyRope rope.
+	self assert: aRopeWithoutAttributes identicalTo: anEmptyRope rope.
 
 	^ aRopeWithoutAttributes
 ]
@@ -150,7 +150,7 @@ BlAttributeRopeExamplesTest >> testClear_attributes_small_0_to_0 [
 	aRope := self testSmall.
 	aRopeWithoutAttributes := aRope clearAttributes: 0 to: 0.
 
-	self assert: aRopeWithoutAttributes == aRope.
+	self assert: aRopeWithoutAttributes identicalTo: aRope.
 
 	^ aRopeWithoutAttributes
 ]
@@ -183,7 +183,7 @@ BlAttributeRopeExamplesTest >> testMergeAttributes [
 	secondDuplicate := String fromString: 'Haba'.
 
 	self assert: firstDuplicate equals: secondDuplicate.
-	self deny: firstDuplicate == secondDuplicate.
+	self deny: firstDuplicate identicalTo: secondDuplicate.
 
 	theOriginalAttributes := {
 		                         firstDuplicate.
@@ -217,7 +217,7 @@ BlAttributeRopeExamplesTest >> testRemoveDuplicates [
 	secondDuplicate := String fromString: 'Haba'.
 
 	self assert: firstDuplicate equals: secondDuplicate.
-	self deny: firstDuplicate == secondDuplicate.
+	self deny: firstDuplicate identicalTo: secondDuplicate.
 
 	theOriginalAttributes := {
 		                         firstDuplicate.
@@ -291,7 +291,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_0_to_0 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 0.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -334,7 +334,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_1_to_1 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 1 to: 1.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -392,7 +392,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_5_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 5 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -434,7 +434,7 @@ BlAttributeRopeExamplesTest >> testSmall_empty [
 
 	self assert: anEmpty size equals: 0.
 	"is not actually empty, because it preserves the attributes of the original rope"
-	self assert: anEmpty isNotEmpty.
+	self denyEmpty: anEmpty.
 	self assert: anEmpty attributes equals: { 0 }.
 	self assert: anEmpty rope collection equals: ''.
 
@@ -515,7 +515,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_0_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
@@ -676,7 +676,7 @@ BlAttributeRopeExamplesTest >> testSmall_isEmpty [
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-	self deny: aRope isEmpty.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]
@@ -699,7 +699,7 @@ BlAttributeRopeExamplesTest >> testSmall_isNotEmpty [
 	| aRope |
 	aRope := self testSmall.
 
-	self assert: aRope isNotEmpty.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]

@@ -17,7 +17,7 @@ BlRopeIteratorExamplesTest >> testNextSpanFontColorOnA [
 	anIterator := aRope iterator.
 	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 
-	self assert: aSpan == aRope.
+	self assert: aSpan identicalTo: aRope.
 	self deny: anIterator hasNext.
 
 	^ aSpan
@@ -33,7 +33,7 @@ BlRopeIteratorExamplesTest >> testNextSpanFontColorOnAWithColor [
 	anIterator := aRope iterator.
 	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 
-	self assert: aSpan == aRope.
+	self assert: aSpan identicalTo: aRope.
 	self deny: anIterator hasNext.
 
 	^ aSpan
@@ -51,17 +51,17 @@ BlRopeIteratorExamplesTest >> testNextSpanFontColorOnHelloWorldWithColor [
 	anIterator := aRope iterator.
 
 	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
-	self assert: aSpan == aRope left.
+	self assert: aSpan identicalTo: aRope left.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: 'Hello'.
 
 	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
-	self assert: aSpan == aRope right left.
+	self assert: aSpan identicalTo: aRope right left.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: ' '.
 
 	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
-	self assert: aSpan == aRope right right.
+	self assert: aSpan identicalTo: aRope right right.
 	self deny: anIterator hasNext.
 	self assert: aSpan asString equals: 'World'.
 

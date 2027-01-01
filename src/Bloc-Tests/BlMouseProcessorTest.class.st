@@ -100,7 +100,7 @@ BlMouseProcessorTest >> testClick [
 
 	self createAndHandlePrimaryMouseDown.
 	self createAndHandlePrimaryMouseUp.
-	self assert: mouseProcessor pressedButtons isEmpty.
+	self assertEmpty: mouseProcessor pressedButtons
 ]
 
 { #category : #tests }
@@ -120,7 +120,7 @@ BlMouseProcessorTest >> testMouseProcessorInitializedEmptyAndWithCorrectSpace [
 	aMouseProcessor := BlMouseProcessor space: aSpace.
 
 	self assert: aMouseProcessor space equals: aSpace.
-	self assert: aMouseProcessor pressedButtons isEmpty
+	self assertEmpty: aMouseProcessor pressedButtons
 ]
 
 { #category : #tests }
@@ -165,8 +165,8 @@ BlMouseProcessorTest >> testPrimaryDownSecondaryDownPrimaryUpSecondaryUpCorrectl
 	self createAndHandleSecondaryMouseDown.
 	self createAndHandlePrimaryMouseUp.
 	self createAndHandleSecondaryMouseUp.
-	
-	self assert: mouseProcessor pressedButtons isEmpty
+
+	self assertEmpty: mouseProcessor pressedButtons
 ]
 
 { #category : #tests }
