@@ -22,7 +22,7 @@ BlBackground formSet: aFormSet.
 (BlFormSetBackground formSet: aFormSet) opacity: 0.5.
 anElement background: aFormSet.
 ```
-See `BlFormSetBackground class >> #exampleFormSet`, and run `BlFormSetBackground class >> #scriptFormSetPlacement`.
+See `BlFormSetBackground class >> #exampleFormSet` and `BlBackgroundDemo >> #formSetPlacement`.
 
 ### Implementation Points
 - I am transparent only when my opacity is 0 or my form set has an empty extent, never because all its pixels are transparent.

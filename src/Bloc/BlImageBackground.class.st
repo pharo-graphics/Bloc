@@ -22,7 +22,7 @@ BlImageBackground image: aForm.
 anElement background: aForm.
 ```
 
-See `BlImageBackground class >> #exampleImage`, and run `BlImageBackground class >> #scriptImagePlacement`.
+See `BlImageBackground class >> #exampleImage` and `BlBackgroundDemo >> #imagePlacement`.
 
 ### Implementation Points
 

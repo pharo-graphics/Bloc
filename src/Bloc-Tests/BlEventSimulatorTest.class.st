@@ -93,6 +93,36 @@ BlEventSimulatorTest >> testKeyboardEvents [
 ]
 
 { #category : #tests }
+BlEventSimulatorTest >> testModifiersRunAShortcut [
+
+	| runs |
+	runs := 0.
+	element addShortcut: (BlShortcutWithAction new
+		 combination: (BlKeyCombination builder
+			  alt;
+			  meta;
+			  control;
+			  shift;
+			  key: KeyboardKey Z;
+			  build);
+		 action: [ runs := runs + 1 ];
+		 yourself).
+	element requestFocus.
+	element eventSimulator
+		altDown;
+		cmdDown;
+		ctrlDown;
+		shiftDown;
+		keyPress: KeyboardKey Z;
+		shiftUp;
+		ctrlUp;
+		cmdUp;
+		altUp;
+		keyPress: KeyboardKey Z.
+	self assert: runs equals: 1
+]
+
+{ #category : #tests }
 BlEventSimulatorTest >> testMouseDownAndUp [
 	| downCount upCount eventSimulator |
 	downCount := 0.

@@ -21,11 +21,33 @@ BATextDecorationTest >> lineColorsOf: aText [
 ]
 
 { #category : #helpers }
+BATextDecorationTest >> lineHeightOf: aText [
+	"The background is white, so the other rows are the ones of the line"
+
+	| form |
+	form := (aText asElement
+		         editorMeasurement;
+		         background: Color white;
+		         yourself) exportAsForm.
+	^ (0 to: form height - 1) count: [ :row | (form colorAt: 1 @ row) ~= Color white ]
+]
+
+{ #category : #helpers }
 BATextDecorationTest >> newText [
 
 	^ '     ' asRopedText
 		  fontSize: 20;
 		  yourself
+]
+
+{ #category : #tests }
+BATextDecorationTest >> testLineThroughHasTheAskedThickness [
+
+	| text |
+	text := self newText
+		        lineThroughDo: [ :decoration | decoration thickness: 2 ];
+		        yourself.
+	self assert: (self lineHeightOf: text) equals: 2
 ]
 
 { #category : #tests }
@@ -37,6 +59,16 @@ BATextDecorationTest >> testLineThroughHasTheColorOfTheText [
 		        lineThroughDo: [ :decoration |  ];
 		        yourself.
 	self assertCollection: (self lineColorsOf: text) hasSameElements: { Color red }
+]
+
+{ #category : #tests }
+BATextDecorationTest >> testUnderlineHasTheAskedThickness [
+
+	| text |
+	text := self newText
+		        underlineColor: Color blue thickness: 2;
+		        yourself.
+	self assert: (self lineHeightOf: text) equals: 2
 ]
 
 { #category : #tests }

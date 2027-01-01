@@ -276,6 +276,50 @@ BlFocusProcessingTest >> testHasFocus [
 ]
 
 { #category : #tests }
+BlFocusProcessingTest >> testHideFocusedLeaf [
+
+	self childBA requestFocus.
+	self clearFiredEvents.
+	self childBA visibility: BlVisibility gone.
+
+	self assertNextFiredEventIs: BlBlurEvent target: self childBA.
+	self assertNextFiredEventIs: BlFocusOutEvent target: self childBA.
+	self assertNextFiredEventIs: BlFocusEvent target: self childB.
+	self assertEmpty: self firedEvents.
+	self assert: self childB isFocusOwner.
+	self deny: self childBA isFocused
+]
+
+{ #category : #tests }
+BlFocusProcessingTest >> testHideFocusedLeafOfUnfocusableParent [
+
+	self childBA requestFocus.
+	self childB focusability: BlFocusability none.
+	self childBA visibility: BlVisibility gone.
+
+	self assert: self root isFocusOwner
+]
+
+{ #category : #tests }
+BlFocusProcessingTest >> testHideParentOfFocusedLeaf [
+
+	self childBA requestFocus.
+	self childB visibility: BlVisibility hidden.
+
+	self assert: self root isFocusOwner.
+	self deny: self childBA isFocused
+]
+
+{ #category : #tests }
+BlFocusProcessingTest >> testHideUnfocusedElementKeepsTheFocus [
+
+	self childBA requestFocus.
+	self childA visibility: BlVisibility gone.
+
+	self assert: self childBA isFocusOwner
+]
+
+{ #category : #tests }
 BlFocusProcessingTest >> testInitiallyRootIsFocused [
 	"Root receives the focus initially"
 

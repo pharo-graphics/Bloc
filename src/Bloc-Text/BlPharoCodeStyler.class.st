@@ -101,12 +101,11 @@ BlPharoCodeStyler >> privateStyle: aText [
 	ast := compiler
 		       source: aText asString;
 		       "isScripting: self isForWorkspace;"
-		       options:
-			       #( #+ optionParseErrors #+ optionSkipSemanticWarnings );
+		       options: #( #+ optionParseErrors #+ optionSkipSemanticWarnings );
 		       requestor: workspace;
 		       bindings: (workspace
-				        ifNotNil: [ workspace bindings ]
-				        ifNil: [ SystemDictionary new ]);
+			        ifNotNil: [ workspace bindings ]
+			        ifNil: [ SystemEnvironment new ]);
 		       parse.
 
 

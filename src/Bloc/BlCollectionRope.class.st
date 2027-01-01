@@ -23,15 +23,7 @@ BlCollectionRope class >> collection: aCollection [
 { #category : #'instance creation' }
 BlCollectionRope class >> from: leftCollectionRope and: rightCollectionRope [
 
-	| aNewSpecies |
-	aNewSpecies :=
-		leftCollectionRope collection species =  rightCollectionRope collection species
-			ifTrue: [ leftCollectionRope collection species ]
-			ifFalse: [ Array ].
-	
-	^ self collection: (aNewSpecies streamContents: [ :aStream |
-		leftCollectionRope do: [ :eachItem | aStream nextPut: eachItem ].
-		rightCollectionRope do: [ :eachItem | aStream nextPut: eachItem ] ])
+	^ self collection: leftCollectionRope collection , rightCollectionRope collection
 ]
 
 { #category : #'rope - accessing' }
