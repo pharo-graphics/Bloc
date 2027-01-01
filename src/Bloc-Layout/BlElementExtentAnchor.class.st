@@ -1,3 +1,6 @@
+"
+I am the anchor on the extent of an element. I change the width and the height of a child and keep its origin.
+"
 Class {
 	#name : #BlElementExtentAnchor,
 	#superclass : #BlElementGeometryAnchor,

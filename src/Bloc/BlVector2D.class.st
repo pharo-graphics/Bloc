@@ -5,15 +5,7 @@ https://en.wikipedia.org/wiki/Euclidean_vector
 
 Instance creation:
 
-	vector := (2, 3).
-	
-## Examples
-### 45 Degrees
-{{gtExample:BlVector2DExamples>>#vector_45degrees|codeExpanded=false|previewExpanded=true}}
-### 346 Degrees
-{{gtExample:BlVector2DExamples>>#vector_346degrees|codeExpanded=false|previewExpanded=true}}
-
-
+	vector := BlVector x: 2 y: 3.
 "
 Class {
 	#name : #BlVector2D,

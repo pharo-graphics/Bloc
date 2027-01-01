@@ -1,5 +1,5 @@
 "
-I am an observer for watching changes to an DataSource
+I am an observer for watching changes to a `BlInfiniteDataSource`
 "
 Class {
 	#name : #BlInfiniteDataSourceObserver,

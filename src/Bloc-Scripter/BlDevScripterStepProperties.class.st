@@ -1,3 +1,12 @@
+"
+I hold the optional information attached to a `BlDevScripterStep`: screenshots and at most one reference to the code that created it.
+
+## Variables
+
+### Instance variables
+
+- **properties** (`OrderedCollection of BlDevScripterStepProperty`): the attached information.
+"
 Class {
 	#name : #BlDevScripterStepProperties,
 	#superclass : #Object,

@@ -1,3 +1,13 @@
+"
+I fire one event directly on my target. Other interactions simulate the input of the user instead, and let Bloc create the events.
+
+## Variables
+
+### Instance variables
+
+- **event** (`BlEvent`): event to fire.
+- **position** (`BlDevScripterEventPosition`): gives its position to the event just before it is fired. By default it does not change it.
+"
 Class {
 	#name : #BlDevScripterFireEventStep,
 	#superclass : #BlDevScripterInteractionStep,

@@ -1,3 +1,12 @@
+"
+I decorate a child node with the edges that connect it to other nodes of the layout graph.
+
+## Variables
+
+### Instance variables
+
+- **connectedEdges** (`OrderedCollection of BlLayoutEdge`): the edges that start from me or end at me.
+"
 Class {
 	#name : #BlLayoutChildNodeWithEdges,
 	#superclass : #BlLayoutNonLeafChildNode,

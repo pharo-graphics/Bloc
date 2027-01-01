@@ -1,3 +1,13 @@
+"
+I make another pool of objects safe to use from several processes.
+
+## Variables
+
+### Instance variables
+
+- **pool** (`BlObjectPool`): the pool that holds the objects.
+- **monitor** (`Mutex`): protects the access to the pool.
+"
 Class {
 	#name : #BlSynchronizedObjectPool,
 	#superclass : #BlObjectPool,

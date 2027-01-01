@@ -1,3 +1,6 @@
+"
+I am the vertical axis of `BlAnchorLayoutConstraints`. My breadth is the height of the element, and I create the anchors of this height and of the vertical center.
+"
 Class {
 	#name : #BlAnchorLayoutConstraintsVertical,
 	#superclass : #BlLayoutConstraintsAxis,

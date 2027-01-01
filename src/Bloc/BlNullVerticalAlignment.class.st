@@ -1,3 +1,7 @@
+"
+I am the absence of a vertical alignment: I do not move the element.
+In a linear layout, each child then uses its own vertical alignment.
+"
 Class {
 	#name : #BlNullVerticalAlignment,
 	#superclass : #BlNullAlignment,

@@ -1,3 +1,13 @@
+"
+I decide if an element accepts the dragged items, and I tell the element about them. I am created by `BlDropHandler>>#createDropDelegate`.
+During the drag I dispatch a `BlItemsDraggedEvent` to the drop target. On a drop, I send a `BlAboutToBeDroppedEvent` to the source element of each accepted item and a `BlItemsDroppedEvent` to the drop target, and I answer the rejected items.
+
+## Variables
+
+### Instance variables
+
+- **acceptConditions** (`Collection of BlockClosure`): the conditions that an item must all satisfy, evaluated with the `BlDragItem` and the drop target.
+"
 Class {
 	#name : #BlDropDelegate,
 	#superclass : #Object,

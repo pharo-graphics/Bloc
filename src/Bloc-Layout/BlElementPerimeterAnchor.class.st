@@ -1,3 +1,12 @@
+"
+I am the anchor on the point of the perimeter of an element at a given angle. The geometry of the element computes this point. Applied to a child, I put its center at the value.
+
+## Variables
+
+### Instance variables
+
+- **radians** (`Number`): the angle of the point, in radians.
+"
 Class {
 	#name : #BlElementPerimeterAnchor,
 	#superclass : #BlElementLocationAnchor,

@@ -4,30 +4,27 @@ I am text paragraph. My main role is to measure text according to given properti
 The most important properties are maximal width and height. Maximal width is used to wrap a line of text in multiple lines while maximal height prevents text from exceeding an element's boundaries.
 
 Once measurement is done users may ask for computed text extent by sending #extent message.
-The measured text layout can be rendered on Canvas by sending #renderOn: with canvas as argument to me.
+The measured text layout can be rendered on Canvas by sending #aeDrawOn: with canvas as argument to me.
 
 Public API and Key Messages
 
 - text: initialize me with a given text
-- measureOn: measure given rope using provided canvas
-- renderOn: render text layout on given canvas
+- measureOn: measure given rope using provided host text measurer
+- aeDrawOn: render text layout on given canvas
 - extent - return measured text extent
 - width - return measured text width
 - height - return measured text height
-- selection - return text selection interval (used to render selction during renderOn:)
  
 Internal Representation and Key Implementation Points.
 
     Instance Variables
 	text:		<BlText>
+	line:		<BlTextParagraphLine>
 	maxHeight:		<Number>
 	maxWidth:		<Number>
-	height:		<Number>
-	width:		<Number>
-	end:		<Number>
-	autoRelease:		<Boolean>
-	selection: 	<Interval>
-
+	end:		<Number> index of the last measured character
+	session:		<Object> Pharo session of the last successful measurement
+	baselineMeasurer:		<BlTextParagraphBaselineMeasurer> or nil
 "
 Class {
 	#name : #BlTextParagraph,

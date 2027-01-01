@@ -1,3 +1,21 @@
+"
+I do the computation of a `BlFlowLayout`: I measure the children, distribute them into lines, align them and give them their position.
+I work with length and breadth, and my orientation translates them into width and height.
+
+## Variables
+
+### Instance variables
+
+- **layout** (`BlFlowLayout`): the layout that created me.
+- **children** (`OrderedCollection of BlFlowLayoutChild`): the children to place.
+- **lines** (`OrderedCollection of BlFlowLayoutLine`): the lines of the last measure.
+- **orientation** (`BlFlowLayoutOrientation`): horizontal or vertical.
+- **maxWidth** (`Number`): the width available without the padding, infinity when there is no limit.
+- **maxHeight** (`Number`): the height available without the padding, infinity when there is no limit.
+- **widthMode** (`BlMeasurementSpec`): the width specification given by the parent.
+- **heightMode** (`BlMeasurementSpec`): the height specification given by the parent.
+- **checkCanFit** (`Boolean`): whether a child that does not fit in the line goes to a new one. It is false when the length has no limit.
+"
 Class {
 	#name : #BlFlowLayoutMeasurer,
 	#superclass : #Object,

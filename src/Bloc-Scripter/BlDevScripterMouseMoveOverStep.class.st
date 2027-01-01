@@ -1,3 +1,6 @@
+"
+I move the mouse from its last position to the center of my target.
+"
 Class {
 	#name : #BlDevScripterMouseMoveOverStep,
 	#superclass : #BlDevScripterInteractionStep,

@@ -1,3 +1,12 @@
+"
+I am a paint that fills with an image. `BlSvgConverter` uses me for the images of a SVG document.
+
+## Variables
+
+### Instance variables
+
+- **form** (`Form`): the image.
+"
 Class {
 	#name : #BlImagePatternPaint,
 	#superclass : #BlPaint,

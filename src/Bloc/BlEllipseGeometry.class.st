@@ -14,7 +14,7 @@ I am an ellipse filling the extent of my element.
 anElement geometry: BlEllipseGeometry new.
 BlEllipseGeometry new extent: 50 @ 30; yourself. ""the element sets my extent anyway""
 ```
-See `BlEllipseGeometry class >> #exampleEllipse`, and run `BlCircleGeometry class >> #scriptCircleVersusEllipse`.
+See `BlEllipseGeometry class >> #exampleEllipse`, and the demo `BlElementGeometryDemo >> #circleVersusEllipse`.
 
 ### Implementation Points
 - I have no state besides my extent, so two ellipse geometries are equal.

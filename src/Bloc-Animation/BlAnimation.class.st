@@ -1,3 +1,14 @@
+"
+I am an animation with a fixed duration, whose progress goes from 0 to 1 and is changed by an easing.
+At each step, my subclasses convert the progress into a value in `#valueForStep:`, and use it in `#applyValue:`.
+
+## Variables
+
+### Instance variables
+
+- **duration** (`Duration`): the time of one loop, 1 second by default.
+- **easing** (`BlEasing`): the function that changes the speed along the progress, linear by default.
+"
 Class {
 	#name : #BlAnimation,
 	#superclass : #BlBaseAnimation,

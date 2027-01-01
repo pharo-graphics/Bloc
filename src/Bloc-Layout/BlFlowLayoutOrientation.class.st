@@ -1,3 +1,6 @@
+"
+I translate the length and the breadth of a flow layout into width and height. The length goes along a line and the breadth across the lines.
+"
 Class {
 	#name : #BlFlowLayoutOrientation,
 	#superclass : #Object,

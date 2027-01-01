@@ -1,3 +1,6 @@
+"
+I am the orientation of a layout that places its items from left to right. Start and end are the left and right sides.
+"
 Class {
 	#name : #BlInfiniteHorizontalOrientation,
 	#superclass : #BlInfiniteLayoutOrientation,

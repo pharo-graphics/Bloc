@@ -1,3 +1,7 @@
+"
+I compute the vertices of a polygon that goes around a list of rectangles placed one under the other.
+At each height I only keep the leftmost and the rightmost coordinates, so a gap between two rectangles at the same height is inside the polygon.
+"
 Class {
 	#name : #BlVerticesFromRectanglesOperator,
 	#superclass : #Object,

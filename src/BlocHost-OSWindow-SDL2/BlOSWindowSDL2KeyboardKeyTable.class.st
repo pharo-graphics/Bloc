@@ -1,3 +1,14 @@
+"
+I convert the virtual key codes of SDL2 to the `KeyboardKey` of Pharo.
+For a code that I do not know, I answer a new `KeyboardKey` with this code as value.
+
+## Variables
+### Instance variables
+- **virtualKeyTable** (`Dictionary` of `Integer` to `KeyboardKey`): the key for each known virtual code.
+
+### Class instance variables
+- **default** (`BlOSWindowSDL2KeyboardKeyTable`): the shared table, created on demand and released at clean up.
+"
 Class {
 	#name : #BlOSWindowSDL2KeyboardKeyTable,
 	#superclass : #BlKeyboardKeyTable,

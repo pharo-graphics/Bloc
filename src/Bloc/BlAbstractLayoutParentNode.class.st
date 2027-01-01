@@ -1,3 +1,6 @@
+"
+I define the interface of the node that represents the laid out element, which holds the nodes of its children.
+"
 Class {
 	#name : #BlAbstractLayoutParentNode,
 	#superclass : #BlLayoutNode,

@@ -30,7 +30,7 @@ BlElement >> opacity: aNumber
 
 You normally do not use me directly: send the corresponding messages to the element
 (`anElement opacity: 0.5`, `anElement background: Color red`).
-Run `BlCustomVisuals class >> #scriptElementVisuals`.
+Run `BlCustomVisualsDemo exampleShowAll`.
 
 ### Implementation Points
 
@@ -40,6 +40,21 @@ pay for a `BlCustomVisuals`.
 
 The defaults are shared variables read at access time. Changing one (e.g. by re-running
 `BlElementVisuals class >> #initialize`) affects every element that has not set that property.
+
+**Shared Variables**
+- DefaultBackground: a transparent background.
+- DefaultGeometry: a `BlRectangleGeometry`.
+- DefaultBorder: an empty `BlBorder`.
+- DefaultEffect: a `BlNullEffect`.
+- DefaultOpacity: 1.0.
+- DefaultVisibility: visible.
+- DefaultOutskirts: inside.
+- DefaultClipChildren: true.
+- DefaultCompositingMode: the `BlCompositingWithoutLayerMode`.
+- DefaultFocusability: `BlFocusability before`.
+- DefaultElevation: a zero `BlRelativeElevation`.
+- DefaultFocused: false.
+- DefaultMouseCursor: nil.
 "
 Class {
 	#name : #BlElementVisuals,

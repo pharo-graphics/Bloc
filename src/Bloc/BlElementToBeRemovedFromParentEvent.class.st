@@ -1,3 +1,7 @@
+"
+I am sent by an element just before its parent removes it, when it still has this parent.
+Unlike the other events of an element, I am always sent: an event dispatcher has no flag to enable or disable me.
+"
 Class {
 	#name : #BlElementToBeRemovedFromParentEvent,
 	#superclass : #BlElementEvent,

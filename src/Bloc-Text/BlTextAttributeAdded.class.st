@@ -1,3 +1,12 @@
+"
+I am announced by a `BlText` when an attribute was applied on a part of it.
+
+## Variables
+### Instance variables
+- **attribute** (`BlTextAttribute`): the attribute that was applied.
+- **fromIndex** (`Integer`): the index of the first character that received the attribute.
+- **toIndex** (`Integer`): the index of the last character that received the attribute.
+"
 Class {
 	#name : #BlTextAttributeAdded,
 	#superclass : #Announcement,

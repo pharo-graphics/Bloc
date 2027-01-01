@@ -1,3 +1,15 @@
+"
+I scale down the children so that together they fit in the element.
+I first apply my other layouts with my default scale. If the result is too large, I search a smaller scale by successive halves.
+A `BlZoomableLayoutElementAction` applies the scale to each child.
+
+## Variables
+
+### Instance variables
+
+- **animationDuration** (`Duration`): duration of the animation that applies the scale, zero by default for no animation.
+- **defaultScale** (`Number`): scale tried first, which is also the largest one. 0.35 by default.
+"
 Class {
 	#name : #BlZoomableLayout,
 	#superclass : #BlCompositeLayout,

@@ -1,7 +1,6 @@
 "
-# Dashed style
-{{gtExample:BlTextDecorationStyleExamples>>#dashed|codeExpanded=false|previewExpanded=true|previewShow=#gtPreviewFor:|previewHeight=50}}
-
+I am the style of a `BlTextDecoration` whose line is dashed, made of short strokes.
+Get an instance with `BlTextDecorationStyle class>>#dashed`.
 "
 Class {
 	#name : #BlTextDecorationDashedStyle,

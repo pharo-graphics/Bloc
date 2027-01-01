@@ -1,3 +1,16 @@
+"
+I move like in a viscous fluid: fast at the start, then slower and slower until the end.
+I am the default interpolator of `BlOvershootingScroller`.
+
+## Variables
+
+### Shared variables
+
+- **FluidScale** (`Float`): the strength of the fluid effect.
+- **FluidNormalize** (`Float`): the factor that makes the curve reach 1 at the end of the progress.
+- **FluidOffset** (`Float`): the correction of the small floating point error that remains after the normalization.
+- **InvertedExponent** (`Float`): 1 divided by e, the value where the two parts of the curve meet.
+"
 Class {
 	#name : #BlViscousFluidInterpolator,
 	#superclass : #BlInterpolator,

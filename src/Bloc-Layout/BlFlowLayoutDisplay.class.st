@@ -1,3 +1,13 @@
+"
+I say how a child takes part in a flow layout: inline or floating. `BlFlowLayoutConstraints` holds one of my two shared instances.
+
+## Variables
+
+### Class instance variables
+
+- **float** (`BlFlowLayoutFloat`): the instance for the floating children.
+- **inline** (`BlFlowLayoutInline`): the instance for the inline children.
+"
 Class {
 	#name : #BlFlowLayoutDisplay,
 	#superclass : #Object,

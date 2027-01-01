@@ -1,3 +1,6 @@
+"
+I compute the curve of a bounce, which my subclasses place at the start, at the end or at both ends of the animation.
+"
 Class {
 	#name : #BlEasingBaseBounce,
 	#superclass : #BlEasing,

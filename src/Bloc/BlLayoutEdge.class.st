@@ -1,3 +1,13 @@
+"
+I am a directed edge between two nodes of a layout graph.
+
+## Variables
+
+### Instance variables
+
+- **fromNode** (`BlLayoutNode`): the node where I start.
+- **toNode** (`BlLayoutNode`): the node where I end.
+"
 Class {
 	#name : #BlLayoutEdge,
 	#superclass : #Object,

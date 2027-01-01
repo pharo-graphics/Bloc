@@ -1,3 +1,6 @@
+"
+I am the state of a step on which the user sent `haltHere`. The executor halts just before it plays this step.
+"
 Class {
 	#name : #BlDevScripterStepHaltState,
 	#superclass : #BlDevScripterStepState,

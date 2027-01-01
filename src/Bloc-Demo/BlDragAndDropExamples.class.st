@@ -1,3 +1,6 @@
+"
+I hold on my class side small scripts about drag and drop: drag handlers, previews, drop areas, selection with a rectangle and animations of the dragged element.
+"
 Class {
 	#name : #BlDragAndDropExamples,
 	#superclass : #Object,

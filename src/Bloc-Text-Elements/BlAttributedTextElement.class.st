@@ -1,3 +1,12 @@
+"
+I am a `BlTextElement` with the styling API of `TBlTextStyleable`, so attributes can be set on the element itself.
+They apply on the whole text, and also on a text set later.
+Use me when the style belongs to the element and not to the text.
+
+## Variables
+### Instance variables
+- **attributesBuilder** (`BlTextDelegatedAttributesBuilder`): keeps the attributes of the element, applies them on its text and tells the element when one is added.
+"
 Class {
 	#name : #BlAttributedTextElement,
 	#superclass : #BlTextElement,

@@ -1,3 +1,12 @@
+"
+I am an empty data source. A `BlInfiniteElement` uses me until it receives a real one.
+
+## Variables
+
+### Instance variables
+
+- **layoutPositionsRange** (`Interval`): the positions of the items that are laid out.
+"
 Class {
 	#name : #BlInfiniteBasicDataSource,
 	#superclass : #BlInfiniteDataSource,

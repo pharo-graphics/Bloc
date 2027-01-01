@@ -1,3 +1,13 @@
+"
+I iterate over the items connected to a layout node, edges or nodes, without creating a collection.
+I must be created with `#on:`, and `#size` is linear because it goes through all the items.
+
+## Variables
+
+### Instance variables
+
+- **layoutNode** (`BlLayoutChildNode`): the node whose neighbours I iterate over.
+"
 Class {
 	#name : #BlLayoutGraphIterator,
 	#superclass : #Object,

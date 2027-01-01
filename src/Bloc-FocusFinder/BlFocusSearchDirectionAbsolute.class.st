@@ -1,3 +1,7 @@
+"
+I represent a direction on the screen: up, down, left or right. I choose the next element by comparing the bounds of the candidates with the bounds of the current focus.
+My major axis is the axis of the direction, and my minor axis is the other one. My subclasses measure the distances on both axes, and I combine them, with more weight on the major axis, to find the best candidate.
+"
 Class {
 	#name : #BlFocusSearchDirectionAbsolute,
 	#superclass : #BlFocusSearchDirection,

@@ -1,3 +1,12 @@
+"
+I am sent when a key is pressed, and again while the key is held.
+
+## Variables
+
+### Instance variables
+
+- **isRepeated** (`Boolean`): true when I am sent because the key is held, false by default.
+"
 Class {
 	#name : #BlKeyDownEvent,
 	#superclass : #BlKeyboardEvent,

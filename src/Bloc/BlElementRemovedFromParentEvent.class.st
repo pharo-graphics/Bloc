@@ -9,13 +9,12 @@ Example:
 | child parent |
 
 child := BlElement new.
-child when: BlElementRemovedEvent do: [ self inform: 'Removed from parent' ].
+child addEventHandlerOn: BlElementRemovedFromParentEvent do: [ self inform: 'Removed from parent' ].
 
 parent := BlElement new.
 parent addChild: child.
 parent removeChild: child
 ```
-
 "
 Class {
 	#name : #BlElementRemovedFromParentEvent,

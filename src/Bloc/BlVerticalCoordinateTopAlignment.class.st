@@ -1,3 +1,6 @@
+"
+I align an element on a vertical coordinate counted from the top of its container, as a fraction of its height.
+"
 Class {
 	#name : #BlVerticalCoordinateTopAlignment,
 	#superclass : #BlVerticalCoordinateAlignment,

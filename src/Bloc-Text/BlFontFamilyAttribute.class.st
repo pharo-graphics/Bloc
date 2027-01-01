@@ -1,3 +1,11 @@
+"
+I set the family name of the font, for example `Source Sans Pro`.
+I am explicit: I win over a `BlFontFamilyDefaultAttribute`.
+
+## Variables
+### Instance variables
+- **name** (`String`): the family name of the font.
+"
 Class {
 	#name : #BlFontFamilyAttribute,
 	#superclass : #BlTextAttribute,

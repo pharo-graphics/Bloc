@@ -1,3 +1,16 @@
+"
+I describe what a `BlSpace` does during one pulse: an ordered list of phases that I run one after the other.
+By default the phases are the validation of the host, the tasks, the events, the validation of the drawing, the layout and the drawing.
+The same instance is used for all the frames of the space.
+
+## Variables
+
+### Instance variables
+
+- **id** (`Integer`): the number of the current frame, increased at each run.
+- **phases** (`LinkedList of BlSpaceFramePhase`): the phases, in the order of execution.
+- **currentPhaseLink** (`Link`): the link of the phase that runs, or of the first phase between two frames.
+"
 Class {
 	#name : #BlSpaceFrame,
 	#superclass : #Object,

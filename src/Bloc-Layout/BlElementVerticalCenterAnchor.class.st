@@ -1,3 +1,6 @@
+"
+I am the anchor on the vertical coordinate of the center of an element. I move a child vertically and keep its size.
+"
 Class {
 	#name : #BlElementVerticalCenterAnchor,
 	#superclass : #BlElementAxisAnchor,

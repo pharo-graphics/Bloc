@@ -1,3 +1,12 @@
+"
+I give the element the size of its content, limited to the size of its parent minus an offset.
+
+## Variables
+
+### Instance variables
+
+- **offset** (`Number`): the space to keep free in the parent.
+"
 Class {
 	#name : #BlLayoutFitContentLimitedOffsetResizer,
 	#superclass : #BlLayoutFitContentLimitedResizer,

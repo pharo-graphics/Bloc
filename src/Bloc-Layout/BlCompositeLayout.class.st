@@ -1,3 +1,13 @@
+"
+I apply several layouts one after the other on the same element.
+My subclasses add a step of their own around them.
+
+## Variables
+
+### Instance variables
+
+- **layouts** (`OrderedCollection of BlLayout`): layouts to apply, in order.
+"
 Class {
 	#name : #BlCompositeLayout,
 	#superclass : #BlNodeBasedLayout,

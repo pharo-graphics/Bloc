@@ -1,3 +1,6 @@
+"
+I define the interface of a node that a layout measures and places inside a parent node.
+"
 Class {
 	#name : #BlAbstractLayoutChildNode,
 	#superclass : #BlLayoutNode,

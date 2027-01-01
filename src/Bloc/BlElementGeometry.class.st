@@ -24,8 +24,8 @@ anElement geometry: (BlRoundedRectangleGeometry cornerRadius: 8).
 anElement geometry: (BlPolygonGeometry vertices: { 0 @ 0. 50 @ 0. 25 @ 40 }).
 aGeometry asElement. ""an element with me as geometry and a default look, handy to try me""
 ```
-Run `BlElementGeometry class >> #scriptGeometryKinds` to see all the geometries of Bloc side by side.
-Each concrete geometry has an `example...` class method (`<sampleInstance>`), and most have a `script...` one.
+Run `BlElementGeometryDemo exampleShowAll` to see all the geometries of Bloc side by side.
+Each concrete geometry has an `example...` class method (`<sampleInstance>`), and most are explained by a demo of `BlElementGeometryDemo`.
 Inspecting a geometry shows a ""Geometry"" pane: a preview of a copy of it on an element (`inspectionGeometry:`).
 The extent of that element is `inspectionExtent`: 150 x 100, or the extent of a vector geometry.
 
@@ -34,7 +34,6 @@ The extent of that element is `inspectionExtent`: 150 x 100, or the extent of a 
   `containsPoint:alreadyInGeometryBoundsOf:`, `hasCaps`, `hasJoins` and `releaseStrokedBoundsCache`.
 - They usually compare by value (`=`). A geometry that adapts to the extent of its element often compares only its class.
 - `pointOnPerimeterOfElement:atRadians:` answers 0 @ 0 by default; only some geometries (rectangle, ellipse, circle, rounded rectangle) redefine it.
-- The class side holds the demo helpers (`demoCellFor:caption:`, `demoOpen:`) shared by the scripts of my subclasses.
 "
 Class {
 	#name : #BlElementGeometry,

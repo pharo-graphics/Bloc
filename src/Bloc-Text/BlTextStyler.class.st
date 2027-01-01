@@ -1,21 +1,16 @@
 "
 I am an Abstract class responsible for applying text attributes on `BlText` based on some logic, for example it can be code syntax highlighting. Subclasses of me can create formatted, coloured, and styled copies of Text that is given to them.
 
-The styling is runned by the launcher I provide. My launcher performs the styling in a background process or through a enqueued task. Such a BlTask is enqueued if the element that holds the text is **not** attached to an opened scene.
+The styling is runned by the launcher I provide. My launcher performs the styling directly when the text is short, in a background process when it is long, or through a enqueued task. Such a BlTask is enqueued if the element that holds the text is **not** attached to an opened scene.
 
 A user launch styling with #launchStyle:in: with the text and an element as argument. Typically, the element is the text holder but it can be any element that is able to enqueue a BlTask with #enqueueTask:
 
 ###Announcements:
 
-Clients may subscribe to `BlStylerTextStyled` and `BlStylerStateChanged` with #when:do or #when:send:to:.
+Clients may subscribe to `BlStylerTextStyled` and `BlStylerStateChanged` with #whenAnnouncement:do: or #whenAnnouncement:send:to:.
 
-- `BlStylerTextStyled` is announced when a styling is finished. The styled text can be retrieved as a result of sending #textStyled to the instance of `BlStylerTextStyled`.
+- `BlStylerTextStyled` is announced when a styling is finished. The styled text can be retrieved as a result of sending #styledText to the instance of `BlStylerTextStyled`.
 - `BlStylerStateChanged` is announced whenever the styler state is changed (if this change has an impact on the styling logic).
-
-
-
-
-
 "
 Class {
 	#name : #BlTextStyler,

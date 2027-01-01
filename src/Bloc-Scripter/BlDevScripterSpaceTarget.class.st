@@ -1,3 +1,6 @@
+"
+I find the space of the scripter. Another target given after me replaces me.
+"
 Class {
 	#name : #BlDevScripterSpaceTarget,
 	#superclass : #BlDevScripterTarget,

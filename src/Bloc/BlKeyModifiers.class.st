@@ -1,3 +1,13 @@
+"
+I represent the state of the modifier keys (shift, control, alt, command, caps lock and number lock) when an event happens.
+Super is the same modifier as command.
+
+## Variables
+
+### Instance variables
+
+- **hashKey** (`Integer`): the bit mask of the pressed modifiers, with one bit for each mask of my class side, such as `#shiftMask`. It is also my hash.
+"
 Class {
 	#name : #BlKeyModifiers,
 	#superclass : #Object,

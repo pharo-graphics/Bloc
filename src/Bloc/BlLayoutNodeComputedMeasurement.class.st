@@ -1,3 +1,13 @@
+"
+I am a measurement with a known result: measuring again does not change me.
+
+## Variables
+
+### Instance variables
+
+- **position** (`Point`): the position of the node in its parent.
+- **extent** (`Point`): the measured size of the node.
+"
 Class {
 	#name : #BlLayoutNodeComputedMeasurement,
 	#superclass : #BlLayoutNodeMeasurement,

@@ -1,3 +1,18 @@
+"
+I am a line of a flow layout: a row when it is horizontal, a column when it is vertical. I hold the children placed in me and I grow with them.
+
+## Variables
+
+### Instance variables
+
+- **children** (`OrderedCollection of BlFlowLayoutChild`): the children placed in the line.
+- **startLength** (`Number`): the position of the line along its length.
+- **startBreadth** (`Number`): the position of the line across the lines.
+- **length** (`Number`): the length used by the children, with their margins.
+- **breadth** (`Number`): the largest breadth of the inline children, with their margins.
+- **measurer** (`BlFlowLayoutMeasurer`): gives the orientation, the direction and the maximum length.
+- **index** (`Integer`): the number of lines when I was added.
+"
 Class {
 	#name : #BlFlowLayoutLine,
 	#superclass : #Object,

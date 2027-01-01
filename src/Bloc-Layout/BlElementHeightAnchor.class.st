@@ -1,3 +1,6 @@
+"
+I am the anchor on the height of an element. I change the height of a child and keep its origin and its width.
+"
 Class {
 	#name : #BlElementHeightAnchor,
 	#superclass : #BlElementAxisAnchor,

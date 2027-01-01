@@ -1,3 +1,6 @@
+"
+I am the receiver for the parent of the child that has the rule. I am replaced by a `BlAnchorExplicitReceiver` on the parent during the layout.
+"
 Class {
 	#name : #BlAnchorParentReceiver,
 	#superclass : #BlAnchorReceiver,

@@ -1,3 +1,6 @@
+"
+I am the anchor on the center of an element. I move a child on both axes and keep its size.
+"
 Class {
 	#name : #BlElementCenterAnchor,
 	#superclass : #BlElementLocationAnchor,

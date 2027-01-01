@@ -15,7 +15,7 @@ I am a histogram-like shape filling the extent of my element: a closed outline o
 anElement geometry: (BlHistogramGeometry values: #( 0.3 0.7 0.5 1.0 )).
 (BlHistogramGeometry values: #( 0.3 0.7 0.5 1.0 )) beVertical; yourself.
 ```
-See `BlHistogramGeometry class >> #exampleHistogram`, and run `BlHistogramGeometry class >> #scriptOrientations`.
+See `BlHistogramGeometry class >> #exampleHistogram`, and the demo `BlElementGeometryDemo >> #histogramOrientations`.
 
 ### Implementation Points
 - The orientation names refer to the axis along which the bars are placed: horizontal bars are side by side along the x axis.

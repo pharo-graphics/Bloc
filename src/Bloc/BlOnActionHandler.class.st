@@ -1,3 +1,13 @@
+"
+I evaluate a block when the action is performed.
+`BlBaseAnimation>>#onFinishedDo:` uses me.
+
+## Variables
+
+### Instance variables
+
+- **action** (`BlockClosure`): the block to evaluate, without argument.
+"
 Class {
 	#name : #BlOnActionHandler,
 	#superclass : #BlActionHandler,

@@ -1,3 +1,18 @@
+"
+I am the strategy that decides whether an element, its descendants or both can receive the focus.
+`BlElement` keeps one of my subclasses among its visuals, and a focus search asks me for the candidates with `#focusables:along:of:`.
+My instances have no state and are shared: get them from my class side.
+
+## Variables
+
+### Class instance variables
+
+- **after** (`BlFocusabilityAfter`): the shared instance answered by `#after`, created on demand.
+- **before** (`BlFocusabilityBefore`): the shared instance answered by `#before`, created on demand.
+- **block** (`BlFocusabilityBlock`): the shared instance answered by `#block`, created on demand.
+- **none** (`BlFocusabilityNone`): the shared instance answered by `#none`, created on demand.
+- **ignore** (`BlFocusabilityIgnore`): the shared instance answered by `#ignore`, created on demand.
+"
 Class {
 	#name : #BlFocusability,
 	#superclass : #Object,

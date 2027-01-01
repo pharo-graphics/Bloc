@@ -1,3 +1,12 @@
+"
+I evaluate a block that contains its own assertions. Unlike `BlDevScripterCheckElementStep`, I ignore the value of the block.
+
+## Variables
+
+### Instance variables
+
+- **block** (`BlockClosure`): check to run. It can receive the target and the user data.
+"
 Class {
 	#name : #BlDevScripterCheckDoStep,
 	#superclass : #BlDevScripterCheckStep,

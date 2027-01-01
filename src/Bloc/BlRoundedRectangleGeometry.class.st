@@ -18,7 +18,7 @@ BlRoundedRectangleGeometry cornerRadii: (BlCornerRadii new topLeft: 10; topRight
 BlRoundedRectangleGeometry new. ""no rounding""
 anElement geometry: (BlRoundedRectangleGeometry cornerRadius: 8).
 ```
-See `BlRoundedRectangleGeometry class >> #exampleRoundedRectangle`, and run `BlRoundedRectangleGeometry class >> #scriptCornerRadii`.
+See `BlRoundedRectangleGeometry class >> #exampleRoundedRectangle`, and the demo `BlElementGeometryDemo >> #roundedRectangleCornerRadii`.
 
 **Instance Variables**
 - cornerRadii: the `BlCornerRadii` of my four corners.

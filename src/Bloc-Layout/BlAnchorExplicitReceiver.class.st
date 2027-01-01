@@ -1,3 +1,12 @@
+"
+I am the receiver for a given element, which can be a sibling or any other element.
+
+## Variables
+
+### Instance variables
+
+- **element** (`BlElement`): the element on which the anchors are taken.
+"
 Class {
 	#name : #BlAnchorExplicitReceiver,
 	#superclass : #BlAnchorReceiver,

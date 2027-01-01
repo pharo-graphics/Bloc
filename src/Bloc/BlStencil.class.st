@@ -14,25 +14,6 @@ The only essential Stencil API is `=#create`= method, developers should implemen
  Stateless Stencil - A stencil that does not have any parameters and the result of #create method is always identical. Two stateless stencils are equal then and only then when their type is the same.
 
  Stateful Stencil - A parametrizable stencil whose result of a #create method depends on configuration. Two stencils of the same type configured differently are not considered to be equal.
-
-While subclassing is being the preferable way of creating Stencils we still want to provide the support of block closures that play a role of a stencil. Any Valuable object can be converted to so the ValuableStencil by sending `=#asStencil`= convertion method to the object that implements it.
-
-For example the following code creates a Stateless stencil that creates a simple visual element out of BlockClosure:
-```
-| aStencil anElement |
-aStencil := [ BlElement new background: Color gray ] asStencil.
-anElement := aStencil create.
-```
-
-Users can additionally provide Stencil arguments to achive a Stateful Stencil:
-
-```
-| aStencil anElement |
-aStencil := [ :aColor | BlElement new background: aColor ] asStencil.
-aStencil arguments: { Color gray }.
-anElement := aStencil create.
-```
-
 "
 Class {
 	#name : #BlStencil,

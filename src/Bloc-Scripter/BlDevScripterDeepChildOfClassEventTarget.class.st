@@ -1,3 +1,12 @@
+"
+I find the first child of a given class at any level, in breadth first order. `BlDevScripterElementClassEventTarget` searches only the direct children.
+
+## Variables
+
+### Instance variables
+
+- **elementClass** (`Class`): exact class of the child, `BlElement` or one of its subclasses.
+"
 Class {
 	#name : #BlDevScripterDeepChildOfClassEventTarget,
 	#superclass : #BlDevScripterEventTarget,

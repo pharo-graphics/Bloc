@@ -42,7 +42,7 @@ BlBackground builder paint: Color yellow; image: aForm; build.
 `BlImmutableObjectChangeError`. Set the opacity right after creation, e.g. `(BlBackground paint: Color blue) opacity: 0.5`.
 To change the background of an element, create a new background and send `background:` again.
 
-Run `BlBackground class >> #scriptBackgroundKinds`.
+Run `BlBackgroundDemo exampleShowAll`.
 
 ### Implementation Points
 

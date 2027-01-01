@@ -1,3 +1,14 @@
+"
+I am the absence of a horizontal alignment: I do not move the element.
+In a linear layout, each child then uses its own horizontal alignment.
+
+## Variables
+
+### Class instance variables
+
+- **rightToLeft** (`BlNullRightAlignment`): the shared instance of the right to left direction.
+- **leftToRight** (`BlNullLeftAlignment`): the shared instance of the left to right direction.
+"
 Class {
 	#name : #BlNullHorizontalAlignment,
 	#superclass : #BlNullAlignment,

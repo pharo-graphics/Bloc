@@ -1,3 +1,13 @@
+"
+I am a step made of other steps, played in order.
+Messages that set a label or a target go to my last sub-step, so that it can be configured right after it was added. I have no target of my own.
+
+## Variables
+
+### Instance variables
+
+- **steps** (`OrderedCollection of BlDevScripterStep`): my sub-steps, in the order of execution.
+"
 Class {
 	#name : #BlDevScripterCompositeStep,
 	#superclass : #BlDevScripterStep,

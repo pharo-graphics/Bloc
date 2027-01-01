@@ -1,3 +1,7 @@
+"
+I am sent when a button of the mouse is pressed.
+Listen to me to react to any button, or to one of my subclasses to react to a given button.
+"
 Class {
 	#name : #BlMouseDownEvent,
 	#superclass : #BlMousePickEvent,

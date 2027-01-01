@@ -1,3 +1,15 @@
+"
+I am the constraints of a child of a `BlInfiniteElement`. I link the child to its holder, and through it to its item in the data source, and I keep the space required by the decorations.
+
+## Variables
+
+### Instance variables
+
+- **holder** (`BlInfiniteHolder`): the holder of the child.
+- **decorationInsets** (`BlInsets`): the space required by the decorations around the child.
+- **insertsDirty** (`Boolean`): whether `decorationInsets` must be computed again.
+- **pendingInvalidate** (`Boolean`): whether the child was taken from the scrap and bound again, and is not added to the layout yet.
+"
 Class {
 	#name : #BlInfiniteLayoutConstraints,
 	#superclass : #BlLayoutConstraints,

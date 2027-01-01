@@ -7,9 +7,8 @@ I describe a mode of measurement specification. There are three modes which are 
 Generally I represent an internal class which in most cases should not used directly by user or developers of custom layout strategies.
 
 My main methods are
- - measurement: aResizing with: aNumber to determine which measurement spec should be used to measure children based on their resizing property and possible size provided by parent. It uses double dispatch (BlMeasurementMode <-> BlLayoutResizing)
- - sizeFor: aNumber. find out the final value for the size of element based on provided possible size with single dispatching to my subclasses
-
+ - measurement: aResizing with: aNumber to determine which measurement spec should be used to measure children based on their resizing property and possible size provided by parent. It uses double dispatch (BlMeasurementMode <-> BlLayoutResizer)
+ - size: aNumber with: aSpecSize. find out the final value for the size of element based on provided possible size with single dispatching to my subclasses
 "
 Class {
 	#name : #BlMeasurementMode,

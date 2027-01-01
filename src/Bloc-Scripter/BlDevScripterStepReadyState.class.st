@@ -1,3 +1,6 @@
+"
+I am the first state of a step, before its execution.
+"
 Class {
 	#name : #BlDevScripterStepReadyState,
 	#superclass : #BlDevScripterStepState,

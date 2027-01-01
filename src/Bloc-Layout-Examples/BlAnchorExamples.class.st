@@ -1,3 +1,7 @@
+"
+I show how to use anchors: bind the sides, the corners, the center or the size of an element to those of its parent, and place anchors around different geometries.
+My examples open a space.
+"
 Class {
 	#name : #BlAnchorExamples,
 	#superclass : #Object,

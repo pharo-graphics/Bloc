@@ -1,3 +1,13 @@
+"
+I apply several effects to an element, in the order of my collection.
+I want a composition layer when one of them does.
+
+## Variables
+
+### Instance variables
+
+- **effects** (`OrderedCollection` of `BlElementEffect`): the effects to apply.
+"
 Class {
 	#name : #BlCompositeEffect,
 	#superclass : #BlElementEffect,

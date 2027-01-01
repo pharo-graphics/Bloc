@@ -1,3 +1,18 @@
+"
+I compute the extent, the range and the offset of the scrollbar of a `BlInfiniteLinearLayout`. Since only the visible items are laid out, I estimate the values from the average size of these items.
+
+## Variables
+
+### Instance variables
+
+- **state** (`BlInfiniteState`): gives the number of items.
+- **layout** (`BlInfiniteLayout`): gives the positions of the children.
+- **orientation** (`BlInfiniteLayoutOrientation`): measures the children along the scroll axis.
+- **startElement** (`BlElement`): the first visible child.
+- **endElement** (`BlElement`): the last visible child.
+- **smoothScrollbarEnabled** (`Boolean`): whether the values are in pixels. If not, they are in number of items.
+- **isReversedLayout** (`Boolean`): whether the layout starts from the last item.
+"
 Class {
 	#name : #BlInfiniteScrollbarHelper,
 	#superclass : #Object,

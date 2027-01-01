@@ -2,9 +2,7 @@
 # Text element
 
 I support multiple measurement strategies. See examples for more detailed explanation on:
-`BlTextElementMeasurementStrategyExamples`.
-
-
+`BlTextElementMeasurementStrategyExamplesTest`.
 "
 Class {
 	#name : #BlTextElement,

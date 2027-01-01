@@ -1,3 +1,13 @@
+"
+I move the mouse by a distance from its last position.
+When the scripter has no position yet, I use the distance as the first position.
+
+## Variables
+
+### Instance variables
+
+- **delta** (`Point`): distance of the move, `0@0` by default.
+"
 Class {
 	#name : #BlDevScripterMouseMoveStep,
 	#superclass : #BlDevScripterMouseStep,

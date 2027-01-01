@@ -17,7 +17,7 @@ I am a Bezier curve defined by 2, 3 or 4 control points, in the coordinates of m
 BlBezierCurveGeometry controlPoints: { 10 @ 60. 30 @ -10. 70 @ 80. 90 @ 10 }.
 aCurve order. ""the number of control points""
 ```
-See `BlBezierCurveGeometry class >> #exampleCubicCurve`, and run `BlBezierCurveGeometry class >> #scriptControlPointCounts`.
+See `BlBezierCurveGeometry class >> #exampleCubicCurve`, and the demo `BlElementGeometryDemo >> #bezierControlPointCounts`.
 
 ### Implementation Points
 - My bounds enclose the control points, not only the curve, so they can be larger than what is drawn.

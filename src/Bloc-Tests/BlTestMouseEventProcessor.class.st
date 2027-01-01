@@ -1,3 +1,11 @@
+"
+I am a `BlMouseProcessor` that remembers the events it has to dispatch.
+Unlike `BlTestFocusProcessor`, I only record the events given to `#dispatchEvent:target:` and do not send them to their target.
+
+## Variables
+### Instance variables
+- **firedEvents** (`LinkedList` of `BlEvent`): the events seen so far, in order.
+"
 Class {
 	#name : #BlTestMouseEventProcessor,
 	#superclass : #BlMouseProcessor,

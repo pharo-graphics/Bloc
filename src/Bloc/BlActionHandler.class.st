@@ -1,3 +1,7 @@
+"
+I am the abstract superclass of the objects that react to an action with `actionPerformed`.
+I do nothing by default.
+"
 Class {
 	#name : #BlActionHandler,
 	#superclass : #Object,

@@ -1,3 +1,16 @@
+"
+I draw the commands of a SVG path on a cairo context.
+I convert the relative coordinates to absolute ones, and remember the last control point, which the smooth curves need.
+
+## Variables
+
+### Instance variables
+
+- **cairoContext** (`AeCairoContext`): the context that receives the path.
+- **lastControlPoint** (`Point`): the last control point of the previous curve, or nil when the previous command is not a curve.
+- **currentPosition** (`Point`): the absolute position where the next command starts.
+- **isAbsolute** (`Boolean`): true if the coordinates of the next command are absolute, false if they are relative to the current position.
+"
 Class {
 	#name : #BASvgPathDrawHandler,
 	#superclass : #Object,

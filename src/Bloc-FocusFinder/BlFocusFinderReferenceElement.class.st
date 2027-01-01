@@ -1,3 +1,12 @@
+"
+I am a reference given by an element, usually the one that has the focus. I convert its focused bounds to the coordinates of the root element.
+
+## Variables
+
+### Instance variables
+
+- **element** (`BlElement`): the element from which the search starts.
+"
 Class {
 	#name : #BlFocusFinderReferenceElement,
 	#superclass : #BlFocusFinderReference,

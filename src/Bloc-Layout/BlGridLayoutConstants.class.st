@@ -1,3 +1,12 @@
+"
+I share the constants of the grid layout between its classes.
+
+## Variables
+
+### Shared variables
+
+- **UNDEFINED** (`Integer`): marks an index, a count or a size that is not set. It is a large negative number, so that it loses in every `max:`.
+"
 Class {
 	#name : #BlGridLayoutConstants,
 	#superclass : #SharedPool,

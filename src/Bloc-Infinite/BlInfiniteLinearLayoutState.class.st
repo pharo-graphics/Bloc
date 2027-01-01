@@ -1,3 +1,22 @@
+"
+I hold the temporary state of `BlInfiniteLinearLayout` while it fills the available space: where to place the next item, which item it is and how much space remains.
+
+## Variables
+
+### Instance variables
+
+- **allowRecycling** (`Boolean`): whether the children that leave the viewport can be recycled.
+- **availableSpace** (`Number`): the space that remains to fill in the layout direction.
+- **extraSpace** (`Number`): the space to fill after the available space. It is not considered when children are recycled, so that no visible child is.
+- **currentPosition** (`Integer`): the position in the data source of the next item to lay out.
+- **lastScrolledDelta** (`Number`): the distance of the last scroll.
+- **itemDirection** (`BlInfiniteLinearLayoutItemDirection`): the order in which the items of the data source are taken.
+- **scrollingOffset** (`Number`): how far the layout can scroll without a new element, negative infinity when it is not used.
+- **isInfinite** (`Boolean`): whether there is no limit to the number of elements laid out.
+- **layoutDirection** (`BlInfiniteLinearLayoutDirection`): the side toward which the space is filled.
+- **offset** (`Number`): where the next item is placed.
+- **boundsUpdaterHasChanges** (`Boolean`): whether the layout pass changed the bounds of a child.
+"
 Class {
 	#name : #BlInfiniteLinearLayoutState,
 	#superclass : #Object,

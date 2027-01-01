@@ -1,3 +1,6 @@
+"
+I am the orientation of a layout that places its items from top to bottom. Start and end are the top and bottom sides. I am the default orientation of `BlInfiniteLinearLayout`.
+"
 Class {
 	#name : #BlInfiniteVerticalOrientation,
 	#superclass : #BlInfiniteLayoutOrientation,

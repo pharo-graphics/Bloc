@@ -1,3 +1,6 @@
+"
+I check the conversions between a position and an index in a paragraph measured with the real measurer of Alexandrie, while my superclass uses a mocked one.
+"
 Class {
 	#name : #BATextMeasurerTest,
 	#superclass : #BlTextParagraphExamplesTest,

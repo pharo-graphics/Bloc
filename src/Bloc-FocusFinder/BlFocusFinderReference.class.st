@@ -1,3 +1,6 @@
+"
+I represent the place from which `BlFocusFinder` starts its search. I answer the bounds of this place in the root element, and the element to use as the current focus.
+"
 Class {
 	#name : #BlFocusFinderReference,
 	#superclass : #Object,

@@ -1,9 +1,9 @@
 "
 I am an element that will contain and display Halos.
 
-To make me appear, you need to do ""shift+alt+click"" on an element that is in a space with halos (i.e space that listens halos with a `BlSpaceHalosEventListener`).
-You can then ""shift+alt+click"" on me to make me decorate the parent of my decorated element, I cannot show myself on the space root.
-You can ""shift+alt+doubleClick"" to close me.
+To make me appear, you need to do ""shift+alt+click"" on an element that is in a space with halos (i.e space that listens halos with a `BlSpaceHalosEventListenerNewPrototype`).
+You can then ""shift+click"" on me to make me decorate the parent of my decorated element, I cannot show myself on the space root.
+You can double click on me to close me.
 
 I am attached to the space root and my size and position depend on the element I 'decorate'.
 

@@ -1,3 +1,12 @@
+"
+I measure text with the fonts of an Alexandrie canvas. My spans are `BATextParagraphSpan`.
+
+## Variables
+
+### Instance variables
+
+- **canvas** (`AeCanvas`): the canvas that gives the scaled fonts and their metrics.
+"
 Class {
 	#name : #BATextMeasurer,
 	#superclass : #BlHostTextMeasurer,

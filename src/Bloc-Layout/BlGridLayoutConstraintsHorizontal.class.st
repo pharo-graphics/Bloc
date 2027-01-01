@@ -1,3 +1,6 @@
+"
+I choose the columns of a child in a `BlGridLayout`, and its alignment in them: left, center or right.
+"
 Class {
 	#name : #BlGridLayoutConstraintsHorizontal,
 	#superclass : #BlGridLayoutConstraintsAxis,

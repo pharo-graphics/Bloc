@@ -1,3 +1,15 @@
+"
+I describe the anchor of a `BlInfiniteLinearLayout`: the item from which it fills the space in both directions.
+
+## Variables
+
+### Instance variables
+
+- **position** (`Integer`): the position of the anchor item in the data source, `NoPosition` when it is not known.
+- **coordinate** (`Number`): where the anchor item is placed along the orientation of the layout.
+- **layoutFromEnd** (`Boolean`): whether the coordinate is the end of the item and not its start.
+- **valid** (`Boolean`): whether the other variables are computed and can be used.
+"
 Class {
 	#name : #BlInfiniteLinearLayoutAnchorInfo,
 	#superclass : #Object,

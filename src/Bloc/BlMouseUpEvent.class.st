@@ -1,3 +1,8 @@
+"
+I am sent when a button of the mouse is released.
+The element under the mouse receives me: it can be another one than the element that received the mouse down.
+Listen to me to react to any button, or to one of my subclasses to react to a given button.
+"
 Class {
 	#name : #BlMouseUpEvent,
 	#superclass : #BlMousePickEvent,

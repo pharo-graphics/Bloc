@@ -1,3 +1,11 @@
+"
+I combine several types of decoration, for a text that has for example an underline and a line through.
+Sending me `#|` changes me and does not create a new type.
+
+## Variables
+### Instance variables
+- **types** (`Set` of `BlTextDecorationType`): the types I combine.
+"
 Class {
 	#name : #BlTextDecorationCompositeType,
 	#superclass : #BlTextDecorationType,

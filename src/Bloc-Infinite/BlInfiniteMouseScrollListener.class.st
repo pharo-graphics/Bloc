@@ -1,3 +1,16 @@
+"
+I scroll a `BlInfiniteElement` when the mouse wheel turns. I consume the event only when I scroll vertically, so that a parent receives it when the element can not scroll further.
+
+## Variables
+
+### Instance variables
+
+- **restrictedByOrientation** (`Boolean`): whether the layout handles the event, and then scrolls only along its orientation, `false` by default. If not, I scroll along the axis on which the wheel moved the most.
+
+### Shared variables
+
+- **ScrollingVelocity** (`Integer`): the factor applied to the distance of the mouse wheel, `40` by default. It is a setting of Bloc.
+"
 Class {
 	#name : #BlInfiniteMouseScrollListener,
 	#superclass : #BlBasicEventHandler,

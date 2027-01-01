@@ -1,3 +1,14 @@
+"
+I describe the lines drawn with a piece of text: where they are, and how they look.
+I do not draw: `BlTextDecorationAttribute` uses me to draw the lines.
+
+## Variables
+### Instance variables
+- **thickness** (`Number`): the thickness of the lines. One by default.
+- **color** (`Color`): the color of the lines, or nil to use the color of the text.
+- **style** (`BlTextDecorationStyle`): the look of the lines, such as dashed or wavy. Solid by default.
+- **type** (`BlTextDecorationType`): where the lines are, such as under or through the text. A `BlTextDecorationCompositeType` by default, to receive several positions.
+"
 Class {
 	#name : #BlTextDecoration,
 	#superclass : #Object,

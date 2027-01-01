@@ -1,3 +1,13 @@
+"
+I check that my target satisfies a condition.
+
+## Variables
+
+### Instance variables
+
+- **block** (`BlockClosure`): condition. It can receive the target and the user data, and answers a boolean.
+- **description** (`BlockClosure`): answers the message of the failure from the target and the user data.
+"
 Class {
 	#name : #BlDevScripterCheckElementStep,
 	#superclass : #BlDevScripterCheckStep,

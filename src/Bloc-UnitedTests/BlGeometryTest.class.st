@@ -1,5 +1,6 @@
 "
-An AkGroupTest is a test class for testing the behavior of AkGroup
+I test the geometries of Bloc: their equality, the points they contain and their bounds.
+My subclasses test one geometry each and also inherit my tests.
 "
 Class {
 	#name : #BlGeometryTest,

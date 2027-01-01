@@ -1,3 +1,16 @@
+"
+I am the abstract superclass of the vertical alignments: I translate on the y axis only.
+The layout direction does not change me: the start is the top and the end is the bottom.
+My class side answers the shared instances.
+
+## Variables
+
+### Class instance variables
+
+- **bottom** (`BlBottomAlignment`): the shared instance that aligns on the bottom.
+- **center** (`BlVerticalCenterAlignment`): the shared instance that centers.
+- **top** (`BlTopAlignment`): the shared instance that aligns on the top.
+"
 Class {
 	#name : #BlVerticalAlignment,
 	#superclass : #BlElementAlignment,

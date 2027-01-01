@@ -1,3 +1,6 @@
+"
+I am the last fetcher: I ask the data source to create a new holder.
+"
 Class {
 	#name : #BlRecyclerDataSourceFetcher,
 	#superclass : #BlInfiniteRecyclerFetcher,

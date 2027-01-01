@@ -1,3 +1,12 @@
+"
+I iterate over a `BlSubText` with an iterator of its underlying text.
+I convert the positions, so that my users only see indices relative to the sub-text.
+
+## Variables
+### Instance variables
+- **text** (`BlSubText`): the sub-text I iterate over.
+- **iterator** (`BlTextIterator`): the iterator of the underlying text, limited to the part that I cover.
+"
 Class {
 	#name : #BlSubTextIterator,
 	#superclass : #BlTextIterator,

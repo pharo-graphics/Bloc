@@ -1,3 +1,14 @@
+"
+I am a queue that answers first the object with the lowest priority value, and the oldest one when two are equal. I am stored as a binary heap.
+
+## Variables
+
+### Instance variables
+
+- **totalSize** (`Integer`): the number of objects added since my creation, which gives the insertion index of a new node.
+- **nodes** (`OrderedCollection of BlFlowLayoutPriorityQueueNode`): the nodes of the heap, the next one to remove first.
+- **priorityBlock** (`BlockClosure`): computes the priority of an object.
+"
 Class {
 	#name : #BlFlowLayoutPriorityQueue,
 	#superclass : #Object,

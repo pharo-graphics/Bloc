@@ -1,3 +1,7 @@
+"
+I represent a place or a measure of an element, such as its left edge, its center or its width, that `BlAnchorLayout` uses to place and size a child.
+I read my value from the bounds of my element, and I answer the bounds of a child changed so that its anchor has a given value. `BlAnchor>>#on:` ties me to another anchor in a `BlAnchorLayoutRule`. The operators `+`, `-`, `*` and `/` answer a new anchor computed from me.
+"
 Class {
 	#name : #BlAnchor,
 	#superclass : #Object,

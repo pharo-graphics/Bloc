@@ -1,3 +1,6 @@
+"
+I am an anchor on a corner of an element. My value is a point, so I place a child on both axes at once, without changing its size.
+"
 Class {
 	#name : #BlElementCornerAnchor,
 	#superclass : #BlElementGeometryAnchor,

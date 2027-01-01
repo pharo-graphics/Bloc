@@ -1,3 +1,13 @@
+"
+I let `BlInfiniteLinearLayout` work in one dimension. I translate start, end and space into the horizontal or the vertical dimension of the layout, with the decorations and margins of the children.
+
+## Variables
+
+### Instance variables
+
+- **lastTotalSpace** (`Number`): the space of the previous layout pass, used to know how much it changed. It is `nil` before the first pass.
+- **layout** (`BlInfiniteLayout`): the layout I measure.
+"
 Class {
 	#name : #BlInfiniteLayoutOrientation,
 	#superclass : #Object,

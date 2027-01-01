@@ -1,3 +1,16 @@
+"
+I collect what the attributes of a piece of text say about its font, color and decoration, then build the `BlFont` with `#font`.
+A default value only applies when no attribute gives an explicit one.
+`BlTextParagraphSegmentLeaf` uses me when it receives its span.
+
+## Variables
+### Instance variables
+- **color** (`Color`): the explicit color of the text, or nil.
+- **decoration** (`BlTextDecoration`): the decoration of the text, or nil.
+- **defaultFontSize** (`Number`): the size in points to use without an explicit size.
+- **defaultFontFamilyName** (`String`): the family name to use without an explicit one.
+- **defaultColor** (`Color`): the color to use without an explicit one.
+"
 Class {
 	#name : #BlTextFontAndStyleBuilder,
 	#superclass : #Object,

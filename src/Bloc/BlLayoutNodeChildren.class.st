@@ -1,3 +1,7 @@
+"
+I am the array of the child nodes of a layout parent node.
+I add operations on all the nodes at once, such as `#boundingBox`, `#normalizePositions` or `#withoutTransformation`.
+"
 Class {
 	#name : #BlLayoutNodeChildren,
 	#superclass : #Array,

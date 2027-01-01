@@ -1,3 +1,12 @@
+"
+I am an anchor on the bounds of an element. My receiver says which element: the child, its parent or a given one.
+
+## Variables
+
+### Instance variables
+
+- **receiver** (`BlAnchorReceiver`): gives my element, the child by default.
+"
 Class {
 	#name : #BlElementGeometryAnchor,
 	#superclass : #BlAnchor,

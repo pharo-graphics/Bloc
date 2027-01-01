@@ -1,3 +1,7 @@
+"
+I iterate over a `BlEmptyText`.
+I stay at the position zero, without any next or previous character.
+"
 Class {
 	#name : #BlEmptyTextIterator,
 	#superclass : #BlTextIterator,

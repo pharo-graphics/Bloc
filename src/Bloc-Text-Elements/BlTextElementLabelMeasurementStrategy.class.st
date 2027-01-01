@@ -1,3 +1,7 @@
+"
+I take the exact rendered width of the paragraph, without the spaces at the ends of the text.
+My height is the ascent plus the descent of the font, so it does not depend on the characters.
+"
 Class {
 	#name : #BlTextElementLabelMeasurementStrategy,
 	#superclass : #BlTextElementMeasurementStrategy,

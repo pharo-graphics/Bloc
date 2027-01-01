@@ -1,3 +1,6 @@
+"
+I represent the direction in which the children of a flow layout follow each other in a line.
+"
 Class {
 	#name : #BlFlowLayoutDirection,
 	#superclass : #Object,

@@ -1,3 +1,6 @@
+"
+I am the superclass of the iterators over the edges of a layout node. `#nodes` iterates over the nodes at the other end of these edges.
+"
 Class {
 	#name : #BlLayoutGraphEdgesIterator,
 	#superclass : #BlLayoutGraphIterator,

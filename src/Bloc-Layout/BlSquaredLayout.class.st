@@ -1,3 +1,14 @@
+"
+I give a squared extent to an element laid out by another layout.
+I measure the element with the other layout, take the larger side (loose, the default) or the smaller one (tight), then measure it again with this exact extent.
+
+## Variables
+
+### Instance variables
+
+- **layout** (`BlLayout`): decorated layout, a `BlBasicLayout` by default.
+- **isTight** (`Boolean`): true to use the smaller side, false to use the larger one.
+"
 Class {
 	#name : #BlSquaredLayout,
 	#superclass : #BlLayout,

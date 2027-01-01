@@ -1,3 +1,17 @@
+"
+I select several children of an element with a rectangle that the user draws by dragging the mouse.
+When the drag ends, I show a `BlElementSelection` on each child that is entirely inside the rectangle. A new drag first removes the previous selections.
+
+## Variables
+
+### Instance variables
+
+- **selectionRect** (`BlElement`): the black rectangle shown during the drag.
+- **client** (`BlElement`): the element I am installed in, whose children I select.
+- **startPosition** (`Point`): the position of the mouse when the drag started.
+- **endPosition** (`Point`): the position of the mouse when the drag ended.
+- **currentSelections** (`OrderedCollection of BlElementSelection`): the halos shown on the selected children.
+"
 Class {
 	#name : #BlSelectionTool,
 	#superclass : #BlEventListener,

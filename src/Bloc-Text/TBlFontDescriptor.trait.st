@@ -1,3 +1,8 @@
+"
+I give the public API to read and set the properties of a font, for example `#weightBold` or `#slantItalic`.
+I store nothing: I write in the `TBlFont` answered by `#fontPropertiesTarget`.
+I also accept plain numbers for the size in points, the weight and the slant.
+"
 Trait {
 	#name : #TBlFontDescriptor,
 	#category : #'Bloc-Text-Font'

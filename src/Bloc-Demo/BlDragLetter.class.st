@@ -1,3 +1,14 @@
+"
+I am a letter that the user can drag in `BlDragSortLettersExample`.
+While I am dragged, I am a child of the space root and do not receive the mouse events, so that the container below me receives them.
+
+## Variables
+
+### Instance variables
+
+- **character** (`Character`): the letter that I show.
+- **defaultContainer** (`BlDragLetterContainer`): the container where I go back when another one rejects me.
+"
 Class {
 	#name : #BlDragLetter,
 	#superclass : #BlElement,

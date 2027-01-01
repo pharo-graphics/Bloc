@@ -1,6 +1,5 @@
 "
-I provide a binding from an app-specific data set to elements that are displayed within an InfiniteElement
-
+I provide a binding from an app-specific data set to elements that are displayed within a `BlInfiniteElement`
 "
 Class {
 	#name : #BlInfiniteDataSource,

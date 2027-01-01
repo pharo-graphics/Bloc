@@ -2,13 +2,6 @@
 I am a `BlMouseEvent`.
 I am a mouse wheel scroll event.
 I use `BlVector2D`, indicating the user scroll direction and length.
-## Examples
-### 45 Degrees
-{{gtExample:BlMouseWheelEventExamples>>#mouseWheelEvent_45degrees|codeExpanded=false|previewExpanded=true}}
-### 346 Degrees
-{{gtExample:BlMouseWheelEventExamples>>#mouseWheelEvent_346degrees|codeExpanded=false|previewExpanded=true}}
-
-
 "
 Class {
 	#name : #BlMouseWheelEvent,

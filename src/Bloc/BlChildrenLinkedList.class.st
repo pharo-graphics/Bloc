@@ -1,11 +1,7 @@
 "
 I am a holder that uses a `LinkedList` to store children of bloc elements.
 
-Internally I maintain one single `LinkedList` instance. When children are added or removed I add or remove them from the wrapped list. 
-
-## Examples
-Examples are provided by the class `BlChildrenLinkedListExamples`
-
+Internally I maintain one single `LinkedList` instance. When children are added or removed I add or remove them from the wrapped list.
 "
 Class {
 	#name : #BlChildrenLinkedList,

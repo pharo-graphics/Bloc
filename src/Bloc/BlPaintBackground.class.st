@@ -1,10 +1,5 @@
 "
 I am a background that uses a `=BlPaint`=. A paint can be either a simple color or a type of gradient.
-
-## Examples
-Examples are provided by the class `BlPaintBackgroundExamples`.
-
-
 "
 Class {
 	#name : #BlPaintBackground,

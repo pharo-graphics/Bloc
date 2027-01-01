@@ -1,3 +1,7 @@
+"
+I hold the tests that every collection of children must pass, such as the access by index, the additions and the removals.
+My users say which collection is under test by implementing `#newChildrenCollection`.
+"
 Trait {
 	#name : #TBlChildrenTest,
 	#category : #'Bloc-UnitedTests-Children'

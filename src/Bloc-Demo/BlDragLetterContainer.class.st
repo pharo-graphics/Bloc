@@ -1,3 +1,18 @@
+"
+I am a container of `BlDragLetter` for `BlDragSortLettersExample`, which only accepts the letters that satisfy a condition.
+A rejected letter goes back to its default container.
+
+## Variables
+
+### Instance variables
+
+- **dropAcceptBehavior** (`BlockClosure`): the action for an accepted letter. It is not evaluated now: the drop handler adds the letter itself.
+- **dropRejectBehavior** (`BlockClosure`): the action for a rejected letter. It is not evaluated now: the drop handler sends the letter back itself.
+- **dragEnterAcceptBehavior** (`BlockClosure`): evaluated with the letter when one that I accept enters me.
+- **dragEnterRejectBehavior** (`BlockClosure`): evaluated with the letter when one that I reject enters me.
+- **dragLeaveBehavior** (`BlockClosure`): evaluated with the letter when it leaves me.
+- **dropAcceptCondition** (`BlockClosure`): takes a letter and answers true if I accept it. I accept all of them by default.
+"
 Class {
 	#name : #BlDragLetterContainer,
 	#superclass : #BlElement,

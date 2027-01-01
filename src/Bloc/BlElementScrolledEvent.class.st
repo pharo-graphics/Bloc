@@ -1,3 +1,13 @@
+"
+I am sent by an element when its content is scrolled.
+`BlScrollbarElement` listens to me to follow the scroll.
+
+## Variables
+
+### Instance variables
+
+- **delta** (`Point`): the distance of the scroll on each axis.
+"
 Class {
 	#name : #BlElementScrolledEvent,
 	#superclass : #BlElementEvent,

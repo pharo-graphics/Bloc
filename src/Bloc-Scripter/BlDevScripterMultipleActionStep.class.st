@@ -1,3 +1,6 @@
+"
+I am a group of steps created by `substeps`. I accept actions and checks.
+"
 Class {
 	#name : #BlDevScripterMultipleActionStep,
 	#superclass : #BlDevScripterCompositeStep,

@@ -1,3 +1,7 @@
+"
+I find the object on which a `BlDevScripterStep` acts, when the step is played. I start from the element of the scripter by default.
+When the user gives another target to a step that has me, I decide with `updateUsing:on:` if it replaces me or completes me. By default it replaces me.
+"
 Class {
 	#name : #BlDevScripterTarget,
 	#superclass : #Object,

@@ -1,3 +1,13 @@
+"
+I tell if a group of cells of a grid can become larger than the size its elements ask for.
+`BlGridLayoutBounds` combines the flexibilities of its elements with `and:`, which is a double dispatch between my subclasses.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlGridFlexibility`): shared instance of each of my subclasses, created at the first request and released by `cleanUp`.
+"
 Class {
 	#name : #BlGridFlexibility,
 	#superclass : #Object,

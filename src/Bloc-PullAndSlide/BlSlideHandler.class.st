@@ -1,3 +1,14 @@
+"
+I move all the children of an element when the user drags it. The element itself does not move, unlike with `BlPullHandler`.
+I keep the start position of each child in its user data.
+
+## Variables
+
+### Instance variables
+
+- **dragStartPosition** (`Point`): position of the mouse in the space when the drag started.
+- **targetElement** (`BlElement`): element whose children move, or `nil` to use the element that received the event.
+"
 Class {
 	#name : #BlSlideHandler,
 	#superclass : #BlEventListener,

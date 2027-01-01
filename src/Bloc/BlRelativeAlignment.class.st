@@ -1,3 +1,7 @@
+"
+I am the abstract superclass of the alignments that do not say their axis: start, middle and end.
+`oriented:` converts me to a horizontal or vertical alignment for a layout orientation.
+"
 Class {
 	#name : #BlRelativeAlignment,
 	#superclass : #BlElementAlignment,

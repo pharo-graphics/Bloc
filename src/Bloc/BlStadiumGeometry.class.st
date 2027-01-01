@@ -13,7 +13,7 @@ I am a stadium filling the extent of my element: a rectangle whose two shortest 
 ```
 anElement geometry: BlStadiumGeometry new.
 ```
-See `BlStadiumGeometry class >> #exampleStadium`, and run `BlStadiumGeometry class >> #scriptStadiumExtents`.
+See `BlStadiumGeometry class >> #exampleStadium`, and the demo `BlElementGeometryDemo >> #stadiumExtents`.
 
 ### Implementation Points
 - I have no state besides my extent. I do not redefine `=`.

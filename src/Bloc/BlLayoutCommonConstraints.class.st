@@ -13,24 +13,25 @@ Public API and Key Messages
 - margin return element's margin
 - padding return element's padding
 
-   BlCommonConstraints new
+   BlLayoutCommonConstraints new
 	maxHeight: 200;
 	minWidth: 50
  
 Internal Representation and Key Implementation Points.
 
     Instance Variables
-	constraints:		<Dictionary>
-	margin:			<BlInset>
+	accountTransformation:	<Boolean> true if the layout must take the transformation of the element into account
+	constraints:		<Dictionary> layout class -> layout specific constraints, nil until `#at:` needs it
+	ignoredByLayout:	<Boolean> true if the layout of the parent must ignore the element
+	margin:			<BlInsets>
 	maxHeight:		<Number>
 	maxWidth:		<Number>
 	minHeight:		<Number>
 	minWidth:		<Number>
-	padding:		<BlInset>
-
-
-    Implementation Points
-
+	padding:		<BlInsets>
+	position:		<Point>
+	previouslyAccessedConstraints:		<BlLayoutConstraints> the last constraints answered by `#at:`, to avoid a dictionary lookup
+	previouslyAccessedConstraintsType:	<Class> the layout class of previouslyAccessedConstraints
 "
 Class {
 	#name : #BlLayoutCommonConstraints,

@@ -5,13 +5,10 @@ I am the root class of all visual elements in Bloc and can be composed out of ot
 Being a root class and a core element, I let users configure a few essential visual properties such as background, border, opacity, size and a few more. Let's go through each of them.
 ### Background
 `BlBackground`describes how an element should be filled, e.g. its background.
-`BlBackgroundExamples` gives a detailed insight in the world of bloc backgrounds.
 ### Border
 `BlBorder` is a visual property that defines how the outline of the element should be rendered. It also influences `stroked bounds` of the element.
-`BlBorderExamples` provides more detailed information about a border.
 ### Opacity
 Opacity defines how transparent an element is. It does not influence event propagation.
-`BlOpacityExamples` shows in details how opacity affects the element.
 ## Composition
 To be in-line with Bloc design, we prefer composition over inheritance. Thus it is better to have tiny bloc elements - each with a small and simple API and clear responsibilities - that can later be composed into a more sophisticated graphical scene. In this paragraph we will learn the basic composition aspects and corresponding API.
 
@@ -57,7 +54,6 @@ There are many built-in `BlLayout` strategies available, or you can create your 
 
 ## Tutorial
 You can learn Bloc following a memory game tutorial available at https://books.pharo.org and the graphics book at https://github.com/squareBracketAssociates/
-
 "
 Class {
 	#name : #BlElement,

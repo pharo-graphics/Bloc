@@ -1,5 +1,5 @@
 "
-Is responsible for processing `BlMouseEvent` which are sent by the `TBlHostSpace` to the `BlSpace`. In addition, the mouse event processor manage events for drag&drop.
+Is responsible for processing `BlMouseEvent` which are sent by the `BlHostSpace` to the `BlSpace`. In addition, the mouse event processor manage events for drag&drop.
 "
 Class {
 	#name : #BlMouseProcessor,

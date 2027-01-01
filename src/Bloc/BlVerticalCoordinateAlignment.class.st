@@ -1,31 +1,12 @@
 "
-I am a copy of class BlHorizontalCoordinateAlignment. This comment is copied from there, and might not be entirely accurate
+I am the abstract superclass of the vertical alignments on a coordinate of the container, instead of one of its sides.
 
-Please comment me using the following template inspired by Class Responsibility Collaborator (CRC) design:
+## Variables
 
-For the Class part:  State a one line summary. For example, ""I represent a paragraph of text"".
+### Instance variables
 
-For the Responsibility part: Three sentences about my main responsibilities - what I do, what I know.
-
-For the Collaborators Part: State my main collaborators and one line about how I interact with them. 
-
-Public API and Key Messages
-
-- message one   
-- message two 
-- (for bonus points) how to create instances.
-
-   One simple example is simply gorgeous.
- 
-Internal Representation and Key Implementation Points.
-
-    Instance Variables
-	coordinate:		<Object>
-	relativeAlignment:		<Object>
-
-
-    Implementation Points
-
+- **coordinate** (`Number`): the position in the container, as a fraction of its height, 0.0 by default.
+- **relativeAlignment** (`BlElementAlignment`): the part of the element placed on the coordinate: its start, its center or its end.
 "
 Class {
 	#name : #BlVerticalCoordinateAlignment,

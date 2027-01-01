@@ -1,9 +1,5 @@
 "
 I reverse an underlying collection of children.
-
-{{gtExample:BlChildrenSubsetExamples>>#reversedChildrenFromElement}}
-
-
 "
 Class {
 	#name : #BlChildrenReversed,

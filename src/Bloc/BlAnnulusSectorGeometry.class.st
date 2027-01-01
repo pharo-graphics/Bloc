@@ -22,7 +22,7 @@ aSector absoluteInnerRadius. ""in pixels, once the element gave me its extent""
 ```
 By default I go from 0 to 270 degrees, with an inner radius of 0.45 and an outer radius of 1.
 
-See `BlAnnulusSectorGeometry class >> #exampleAnnulusSector`, and run `BlAnnulusSectorGeometry class >> #scriptAnglesAndRadii`.
+See `BlAnnulusSectorGeometry class >> #exampleAnnulusSector`, and the demo `BlElementGeometryDemo >> #annulusSectorAnglesAndRadii`.
 
 ### Implementation Points
 - `innerRadius:` and `outerRadius:` clamp their argument between 0 and 1.

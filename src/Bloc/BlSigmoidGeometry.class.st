@@ -21,7 +21,7 @@ BlSigmoidGeometry from: 10 @ 10 to: 90 @ 60.
 	beVertical;
 	yourself.
 ```
-See `BlSigmoidGeometry class >> #exampleSigmoid`, and run `BlSigmoidGeometry class >> #scriptSharpnessAndBendingPoint`.
+See `BlSigmoidGeometry class >> #exampleSigmoid`, and the demo `BlElementGeometryDemo >> #sigmoidSharpnessAndBendingPoint`.
 
 ### Implementation Points
 - `sharpness:` and `bendingPoint:` clamp their argument between 0 and 1.

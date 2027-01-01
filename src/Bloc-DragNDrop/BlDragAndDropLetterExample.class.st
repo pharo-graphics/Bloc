@@ -1,5 +1,6 @@
 "
 An example of drag&drop of letters, inspired by GToolkit example, but using only bare drag&drop event.
+The letters are sorted into a container of vowels and a container of consonants.
 
 Event are managed in this order: 
 **BlDragStartEvent** -> an element is picked with mouse
@@ -10,6 +11,15 @@ When you go over a drop container, you'll **BlDragEnterEvent** and **BlDragLeave
 When you drop your element, you'll get a **BlDropEvent**
 
 Note that **BlDropEvent** is fired before **BlDragEndEvent**
+
+## Variables
+
+### Instance variables
+
+- **letters** (`BlElement`): the container of the letters to sort.
+- **dragArea** (`BlElement`): the root element, which shows the three containers.
+- **vowels** (`BlElement`): the container that receives the vowels.
+- **consonants** (`BlElement`): the container that receives the consonants.
 "
 Class {
 	#name : #BlDragAndDropLetterExample,

@@ -1,3 +1,15 @@
+"
+I show an element that can be collapsed: a click on my bar slides the container below it in or out.
+I show how to use `BlTransformAnimation` to do it. `BlCollapseWidget class>>#exampleSimpleCollapse` opens me.
+
+## Variables
+
+### Instance variables
+
+- **bar** (`BlElement`): the bar that receives the click, with an arrow that turns.
+- **container** (`BlElement`): the part that slides. The content is added to it.
+- **collapsed** (`Boolean`): changes at each click on the bar.
+"
 Class {
 	#name : #BlCollapseWidget,
 	#superclass : #BlElement,

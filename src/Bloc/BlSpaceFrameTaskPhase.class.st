@@ -1,3 +1,6 @@
+"
+I run the tasks of the space, such as the animations.
+"
 Class {
 	#name : #BlSpaceFrameTaskPhase,
 	#superclass : #BlSpaceFramePhase,

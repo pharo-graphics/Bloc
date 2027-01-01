@@ -1,3 +1,6 @@
+"
+I am a decoration placed on one side of an infinite element, such as a column of row numbers. My subclasses give the width I need.
+"
 Class {
 	#name : #BlInfinteSideDecoration,
 	#superclass : #BlInfiniteDecoration,

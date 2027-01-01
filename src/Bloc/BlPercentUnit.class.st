@@ -1,3 +1,6 @@
+"
+I am the `%` unit: a percentage of the value of the parent.
+"
 Class {
 	#name : #BlPercentUnit,
 	#superclass : #BlUnit,

@@ -1,3 +1,13 @@
+"
+I represent the size of an object on a display, in logical points or in physical pixels. My subclasses say which of the two and convert from one to the other with a scale factor, so that the two units are never mixed.
+
+## Variables
+
+### Instance variables
+
+- **width** (`Number`): the width, in the unit of my class.
+- **height** (`Number`): the height, in the unit of my class.
+"
 Class {
 	#name : #BlDisplaySize,
 	#superclass : #Object,

@@ -1,3 +1,12 @@
+"
+I hold the sizing constraint that all layouts share for one axis: whether the element has an exact size, fits its content or matches its parent.
+
+## Variables
+
+### Instance variables
+
+- **resizer** (`BlLayoutResizer`): the strategy that gives the size of the element on this axis. It is an exact size of 50 by default.
+"
 Class {
 	#name : #BlLayoutCommonConstraintsAxis,
 	#superclass : #BlLayoutConstraintsAxis,

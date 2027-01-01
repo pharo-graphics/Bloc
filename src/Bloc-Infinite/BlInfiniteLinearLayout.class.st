@@ -1,3 +1,22 @@
+"
+I place the items of a `BlInfiniteElement` one after the other, in a column or in a row. I am vertical by default.
+I choose an anchor item, then I fill the visible space from it toward the end and toward the start, and I recycle the children that leave this space.
+
+## Variables
+
+### Instance variables
+
+- **layoutState** (`BlInfiniteLinearLayoutState`): the state of the filling in progress.
+- **orientation** (`BlInfiniteLayoutOrientation`): vertical or horizontal, it measures the children along the scroll axis.
+- **lastStackFromEnd** (`Boolean`): the value of `stackFromEnd` in the previous layout pass.
+- **reverseLayout** (`Boolean`): whether the user asked to lay out the items from the end, `false` by default.
+- **shouldReverseLayout** (`Boolean`): the order really used, computed from `reverseLayout`: a horizontal layout that goes from right to left inverts it.
+- **stackFromEnd** (`Boolean`): whether the content starts from the end of the infinite element, `false` by default.
+- **smoothScrollbarEnabled** (`Boolean`): whether the scrollbar is computed in pixels and not in number of items, `true` by default.
+- **pendingScrollPosition** (`Integer`): the position to scroll to in the next layout, `NoPosition` when there is none.
+- **pendingScrollPositionOffset** (`Number`): the offset of the item at the pending position, negative infinity when there is none.
+- **anchorInfo** (`BlInfiniteLinearLayoutAnchorInfo`): the anchor item of the layout.
+"
 Class {
 	#name : #BlInfiniteLinearLayout,
 	#superclass : #BlInfiniteLayout,

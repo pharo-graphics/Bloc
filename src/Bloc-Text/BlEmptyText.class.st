@@ -1,3 +1,11 @@
+"
+I am an immutable text without any character.
+Every edition or styling does nothing on me, so all the users share my unique instance, answered by `BlText class>>#empty`.
+
+## Variables
+### Class instance variables
+- **uniqueInstance** (`BlEmptyText`): my only instance, created on demand and released at clean up.
+"
 Class {
 	#name : #BlEmptyText,
 	#superclass : #BlText,

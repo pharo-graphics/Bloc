@@ -1,3 +1,6 @@
+"
+I am the orientation where the lines are rows: the length is the width and the breadth is the height.
+"
 Class {
 	#name : #BlFlowLayoutHorizontal,
 	#superclass : #BlFlowLayoutOrientation,

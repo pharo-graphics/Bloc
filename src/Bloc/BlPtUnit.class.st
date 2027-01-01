@@ -1,3 +1,6 @@
+"
+I am the `pt` unit: the value is already the length, without any conversion.
+"
 Class {
 	#name : #BlPtUnit,
 	#superclass : #BlUnit,

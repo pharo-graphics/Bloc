@@ -1,3 +1,6 @@
+"
+I give the keyboard focus to my target.
+"
 Class {
 	#name : #BlDevScripterRequestFocusStep,
 	#superclass : #BlDevScripterInteractionStep,

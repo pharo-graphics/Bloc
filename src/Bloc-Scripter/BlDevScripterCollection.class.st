@@ -1,3 +1,13 @@
+"
+I wrap the events recorded by a `BlDevScripter`, to find one by its class and a condition.
+My subclasses define the order in which I go through them.
+
+## Variables
+
+### Instance variables
+
+- **collection** (`OrderedCollection of BlEvent`): recorded events, from the oldest to the newest.
+"
 Class {
 	#name : #BlDevScripterCollection,
 	#superclass : #Object,

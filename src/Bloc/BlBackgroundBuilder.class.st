@@ -1,3 +1,13 @@
+"
+I am the abstract superclass of the builders of `BlBackground`.
+A background is immutable: I keep what can still change until `build` creates it.
+
+## Variables
+
+### Instance variables
+
+- **opacity** (`Number`): the opacity of the background to build, between 0 and 1, 1.0 by default.
+"
 Class {
 	#name : #BlBackgroundBuilder,
 	#superclass : #Object,

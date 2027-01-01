@@ -1,25 +1,24 @@
 "
 Definition of Ropeable from wordnik.com (from Australia, New Zealand) Angry to the point of needing to be restrained from violent action.
 
-BlRopableCollectionFile looks enough like the Strings used by BlCollectionRope after the string has been normalised to be used in BlCollectionRope. 
+BlRopeableCollectionFile looks enough like the Strings used by BlCollectionRope after the string has been normalised to be used in BlCollectionRope. 
 
 Since the entire file is not read until needed the size is an estimation which is guaranteed to be larger than or equal to the text size (since there are currently no cases in which a single byte from the file is converted to multiple characters / symbols in the resulting text).
 
 The default behaviour is to interpret the file as UTF-8 encoded.  If an encoding error is encountered, the remainder of the file is interpreted as ascii (null-encoding).
 
-The read stream on the receiver's file is automatically closed when the receiver is garbage collected.
+A read stream is opened on the receiver's file each time the buffer is filled, and closed right after.
 
 
 Public API and Key Messages
 
-- ropeFor: 		Answer a BlRopedText on the supplied file.
+- `BlRopedText class>>#file:` 		Answer a BlRopedText on the supplied file.
 
 
 ## Internal Representation and Key Implementation Points.
 
 ### Instance Variables
 
-	binaryStream: 		<ZnBufferedReadStream> The underlying stream for the receiver's file.
 	bufferSize: 			<Integer> See implementation notes
 	buffer: 				<String> See implementation notes
 	bufferStart: 		<Integer> The character offset of the first character in the buffer
@@ -38,12 +37,7 @@ Currently characters are read from the stream using #next:, creating a new buffe
 
 #### size 
 
-The #size method currently returns an estimate of the actual size is not known.  This can cause problems if a user attempts to copy the entire contents using `text size` as the end position.
-
-Probably size should be reified and a StringSize object used to indicate the end of the string.  However it isn't clear how comparisons with numbers should be performed, and no exceptions have actually occurred, so this has been deferred until an actual case can be analysed.
-
-Once that has been done, #size should be modified to raise an exception if the actual size isn't known.  #approximateSize can be used to get an idea of the receiver's size.
-
+While the actual size is not known, the #size method returns a BlTextIndexEOS, which represents the end of the text and can be used in place of an Integer.  #approximateSize can be used to get an idea of the receiver's size: it returns the size of the file as long as the actual size isn't known.
 "
 Class {
 	#name : #BlRopeableCollectionFile,

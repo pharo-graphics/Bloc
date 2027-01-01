@@ -1,3 +1,6 @@
+"
+I check something on my target and fail if it is not as expected. I do not change the target.
+"
 Class {
 	#name : #BlDevScripterCheckStep,
 	#superclass : #BlDevScripterTargetedStep,

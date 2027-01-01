@@ -1,3 +1,6 @@
+"
+I hold on my class side small scripts that try ways to show halos around an element or to inspect it, such as a click with modifiers or a hover.
+"
 Class {
 	#name : #BlHalosScriptExperiments,
 	#superclass : #Object,

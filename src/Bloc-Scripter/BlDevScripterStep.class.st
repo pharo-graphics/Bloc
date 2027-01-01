@@ -1,3 +1,17 @@
+"
+I am one step of a `BlDevScripter` scenario, such as a click or a check.
+My subclasses define what happens when I am played. A `BlDevScripterStepExecutor` plays me and updates my state.
+
+Steps remember the position of the mouse in the user data of the scripter, under `#mousePosition`, so that the next ones can start from it.
+
+## Variables
+
+### Instance variables
+
+- **state** (`BlDevScripterStepState`): progress of my execution, ready at first.
+- **label** (`String`): name chosen by the user, or `nil` to use my default label.
+- **properties** (`BlDevScripterStepProperties`): my reference to the code that created me and my screenshots.
+"
 Class {
 	#name : #BlDevScripterStep,
 	#superclass : #Object,

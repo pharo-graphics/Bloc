@@ -1,3 +1,13 @@
+"
+I am an animation made of other animations. My subclasses decide whether they run together or one after the other.
+I give my time to my children, and stop those that run when I am stopped.
+
+## Variables
+
+### Instance variables
+
+- **animations** (`OrderedCollection of BlBaseAnimation`): my children.
+"
 Class {
 	#name : #BlCompositeAnimation,
 	#superclass : #BlBaseAnimation,

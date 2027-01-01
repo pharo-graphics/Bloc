@@ -1,3 +1,10 @@
+"
+I am announced by a `BlTextStyler` when a styling is finished.
+
+## Variables
+### Instance variables
+- **styledText** (`BlText`): the result of the styling, a styled copy of the text given to the styler.
+"
 Class {
 	#name : #BlStylerTextStyled,
 	#superclass : #Announcement,

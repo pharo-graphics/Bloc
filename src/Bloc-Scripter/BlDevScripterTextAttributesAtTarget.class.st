@@ -1,3 +1,12 @@
+"
+I find the attributes of a text at an index. Use me after a target that answers a text.
+
+## Variables
+
+### Instance variables
+
+- **index** (`Integer`): position in the text.
+"
 Class {
 	#name : #BlDevScripterTextAttributesAtTarget,
 	#superclass : #BlDevScripterEventTarget,

@@ -1,3 +1,12 @@
+"
+I turn the mouse wheel over my target.
+
+## Variables
+
+### Instance variables
+
+- **vector** (`BlVector`): movement of the wheel, zero by default. A positive y goes up and a positive x goes right.
+"
 Class {
 	#name : #BlDevScripterMouseWheelStep,
 	#superclass : #BlDevScripterInteractionStep,

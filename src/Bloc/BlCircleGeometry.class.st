@@ -14,7 +14,7 @@ I am a circle centered in my element, with the largest radius that fits in it.
 ```
 anElement geometry: BlCircleGeometry new.
 ```
-See `BlCircleGeometry class >> #exampleCircle`, and run `BlCircleGeometry class >> #scriptCircleVersusEllipse`.
+See `BlCircleGeometry class >> #exampleCircle`, and the demo `BlElementGeometryDemo >> #circleVersusEllipse`.
 
 ### Implementation Points
 - My radius and origin are computed from the extent; they cannot be set directly.

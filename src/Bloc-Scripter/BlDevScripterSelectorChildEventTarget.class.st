@@ -1,3 +1,12 @@
+"
+I find an object by sending a message without argument to the current one. I fail if it does not understand the message.
+
+## Variables
+
+### Instance variables
+
+- **selector** (`Symbol`): message to send.
+"
 Class {
 	#name : #BlDevScripterSelectorChildEventTarget,
 	#superclass : #BlDevScripterEventTarget,

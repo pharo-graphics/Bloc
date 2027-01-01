@@ -1,3 +1,12 @@
+"
+I decorate a child node: I forward its interface to it, and my subclasses add one property, such as edges, an element or a transformation.
+
+## Variables
+
+### Instance variables
+
+- **childNode** (`BlAbstractLayoutChildNode`): the decorated node.
+"
 Class {
 	#name : #BlLayoutNonLeafChildNode,
 	#superclass : #BlAbstractLayoutChildNode,
