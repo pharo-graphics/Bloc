@@ -35,3 +35,16 @@ BlParallelUniverseTest >> testEvaluateDeferredActions [
 	self deny: aUniverse hasDeferredActions.
 	self assert: aUniverse isSettled
 ]
+
+{ #category : #tests }
+BlParallelUniverseTest >> testSpaceOpenedWhileTheHostStopsRequestsAPulse [
+
+	| host universe |
+	host := BlHostOpeningSpaceOnStop new.
+	universe := BlParallelUniverse host: host.
+	host universe: universe.
+	universe pulse.
+
+	self deny: universe isSettled.
+	self assert: host isPulseRequested
+]

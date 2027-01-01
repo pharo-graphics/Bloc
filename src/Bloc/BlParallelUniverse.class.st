@@ -282,16 +282,17 @@ BlParallelUniverse >> pulse [
 			toClose do: [ :eachSpace | self closeSpaceNow: eachSpace ].
 			"Deferred actions must be run before spaces"
 			self evaluateDeferredActions.
-			spaces do: [ :eachSpace | eachSpace basicPulse ]
-		] ifCurtailed: [
-			mutex critical: [
-				spacesToClose addAll: (toClose reject: [ :s | (spaces includes: s) not ]).
-				spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ]
-	] ensure: [
-		pulsing := false.
-		(spaces isEmpty and: [ self isSettled ]) ifTrue: [ host requestStop ].
-		mutex critical: [ semaphoresToSignal := pulseSemaphores copy ].
-		semaphoresToSignal do: [ :each | each signal ] ]
+			spaces do: [ :eachSpace | eachSpace basicPulse ] ] ifCurtailed: [
+				mutex critical: [
+					spacesToClose addAll: (toClose reject: [ :s | (spaces includes: s) not ]).
+					spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ] ] ensure: [
+			pulsing := false.
+			(spaces isEmpty and: [ self isSettled ]) ifTrue: [
+				host requestStop.
+				"Another process can open a space after the test and before the stop: its request woke up the loop that stops"
+				self isSettled ifFalse: [ host requestPulse ] ].
+			mutex critical: [ semaphoresToSignal := pulseSemaphores copy ].
+			semaphoresToSignal do: [ :each | each signal ] ]
 ]
 
 { #category : #'private - spaces' }
