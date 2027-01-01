@@ -25,10 +25,9 @@ Class {
 BlShortcutHandlerWithShortcuts >> addShortcut: aBlShortcut [
 	"Return a shortcut handler with an added given shortcut.
 	Note: We do not return a new instance in case of a handler with shortcuts"
-	<return: #BlShortcutHandler>
 
-	self shortcuts add: aBlShortcut.
-	^ self
+	<return: #BlShortcutHandler>
+	self shortcuts add: aBlShortcut
 ]
 
 { #category : #'private - accessing' }

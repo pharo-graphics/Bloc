@@ -74,6 +74,7 @@ BlDropDelegate >> drop: aCollectionOfDragItems at: aPosition in: anElement [
 { #category : #'drag and drop' }
 BlDropDelegate >> enter: aCollectionOfDragItems at: aPosition in: anElement [
 
+	<ignoreChanelCleaners: #( #ChanelUnreadTemporaryCleaner )>
 	| doesAccept |
 	doesAccept := aCollectionOfDragItems anySatisfy: [ :eachDragItem | self shouldAccept: eachDragItem in: anElement ]
 ]

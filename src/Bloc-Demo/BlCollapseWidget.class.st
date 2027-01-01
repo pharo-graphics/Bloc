@@ -112,7 +112,7 @@ BlCollapseWidget >> initialize [
 { #category : #initialization }
 BlCollapseWidget >> initializeBar [
 
-	| arrow geometry opened rotateCWAnimation rotateACWAnimation |
+	| arrow geometry rotateCWAnimation rotateACWAnimation |
 	bar := BlElement new
 		       background: Color veryVeryLightGray;
 		       extent: 250 @ 50;
@@ -131,27 +131,27 @@ BlCollapseWidget >> initializeBar [
 		         extent: geometry extent;
 		         geometry: geometry;
 		         constraintsDo: [ :c |
-			         c frame vertical alignCenter.
-			         c frame horizontal alignLeft ];
+				         c frame vertical alignCenter.
+				         c frame horizontal alignLeft ];
 		         background: Color lightGray.
 
 	bar addChild: arrow.
 	bar clipChildren: false.
 
-	rotateCWAnimation := (BlTransformAnimation rotate: 90) duration:
-		                     0.2 second.
-	rotateACWAnimation := (BlTransformAnimation rotate: -90) duration:
-		                      0.2 second.
+	rotateCWAnimation := (BlTransformAnimation rotate: 90) duration: 0.2 second.
+	rotateACWAnimation := (BlTransformAnimation rotate: -90) duration: 0.2 second.
 
 
 	bar addEventHandlerOn: BlClickEvent do: [ :e |
-			       e consume.
-			       collapsed := collapsed not.
-			       collapsed
-				       ifTrue: [ self show.
-					 arrow addAnimation: rotateCWAnimation copy]
-				       ifFalse: [ self collapse.
-					 arrow addAnimation: rotateACWAnimation copy] ].
+			e consume.
+			collapsed := collapsed not.
+			collapsed
+				ifTrue: [
+						self show.
+						arrow addAnimation: rotateCWAnimation copy ]
+				ifFalse: [
+						self collapse.
+						arrow addAnimation: rotateACWAnimation copy ] ].
 
 	self addChild: bar
 ]

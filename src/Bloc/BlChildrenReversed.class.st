@@ -7,11 +7,6 @@ Class {
 	#category : #'Bloc-Basic-Children'
 }
 
-{ #category : #'instance creation' }
-BlChildrenReversed class >> on: aBlChildren [
-	^ self new initializeFrom: aBlChildren
-]
-
 { #category : #accessing }
 BlChildrenReversed >> at: anIndex [
 	<return: #BlElement>

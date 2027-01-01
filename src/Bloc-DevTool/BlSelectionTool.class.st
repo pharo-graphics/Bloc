@@ -34,12 +34,6 @@ BlSelectionTool >> buildSelection [
 	selectedNodes do: [ :each | currentSelections add: (BlElementSelection on: each)].
 ]
 
-{ #category : #'mouse handlers' }
-BlSelectionTool >> clickEvent: anEvent [
-	"self resetCurrentSelections."
-	
-]
-
 { #category : #'dnd handlers' }
 BlSelectionTool >> dragEndEvent: anEvent [
 	endPosition := anEvent position.

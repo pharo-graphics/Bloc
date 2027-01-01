@@ -7,10 +7,8 @@ Class {
 	#name : #BlSvgPathParser,
 	#superclass : #Object,
 	#instVars : [
-		'absolute',
 		'stream',
 		'handler',
-		'isFirstSegment',
 		'selectorByLowercasedCommand'
 	],
 	#category : #'Bloc-SVG-Geometry'

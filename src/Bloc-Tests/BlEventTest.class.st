@@ -161,19 +161,13 @@ BlEventTest >> testParentWithEventFilter [
 { #category : #tests }
 BlEventTest >> testRemoveEventHandlerAnsweredByAddEventHandlerOnDo [
 
-	| target handlerA handlerB countA countB |
+	| target handlerA countA countB |
 	target := self newCustomEventTarget.
 	countA := countB := 0.
 
 	"Add two handlers that increase a counter on each handled event."
-	handlerA :=
-		target
-			addEventHandlerOn: BlMockedEvent
-			do: [ :_ | countA := countA + 1 ].
-	handlerB :=
-		target
-			addEventHandlerOn: BlMockedEvent
-			do: [ :_ | countB := countB + 1 ].
+	handlerA := target addEventHandlerOn: BlMockedEvent do: [ :_ | countA := countA + 1 ].
+	target addEventHandlerOn: BlMockedEvent do: [ :_ | countB := countB + 1 ].
 	target dispatchEvent: BlMockedEvent new.
 	self assert: countA equals: 1.
 	self assert: countB equals: 1.

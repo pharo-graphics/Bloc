@@ -55,9 +55,3 @@ BlDevScripterNullTarget >> identifier [
 BlDevScripterNullTarget >> printOn: aStream [
 	aStream nextPutAll: 'null'
 ]
-
-{ #category : #updating }
-BlDevScripterNullTarget >> updateUsing: aScripterEventTarget on: aStep [
-	aStep target: aScripterEventTarget
-	
-]

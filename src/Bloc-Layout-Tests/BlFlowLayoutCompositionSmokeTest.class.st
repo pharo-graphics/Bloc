@@ -9,101 +9,110 @@ Class {
 
 { #category : #examples }
 BlFlowLayoutCompositionSmokeTest class >> exampleHorizontalList [
-	<sampleInstance>
-	| e1 e2 e3 e4 el space e5 |
 
+	<sampleInstance>
+	| e1 e2 e3 e4 el e5 |
 	e1 := BlElement new
-		constraintsDo: [ :c |
-			c horizontal exact: 50.
-			c vertical exact: 150 ];
-		background: Color red.
+		      constraintsDo: [ :c |
+				      c horizontal exact: 50.
+				      c vertical exact: 150 ];
+		      background: Color red.
 
 	e2 := BlElement new
-		constraintsDo: [ :c |
-			c horizontal exact: 100.
-			c vertical exact: 50 ];
-		background: Color green.
+		      constraintsDo: [ :c |
+				      c horizontal exact: 100.
+				      c vertical exact: 50 ];
+		      background: Color green.
 
 	e3 := BlElement new
-		extent: 50 @ 50;
-		background: Color yellow.
+		      extent: 50 @ 50;
+		      background: Color yellow.
 
 	e4 := BlElement new
-		extent: 50 @ 50;
-		background: Color magenta.
+		      extent: 50 @ 50;
+		      background: Color magenta.
 
 	e5 := BlElement new
-		extent: 50 @ 50;
-		geometry: BlEllipseGeometry new;
-		background: Color orange.
+		      extent: 50 @ 50;
+		      geometry: BlEllipseGeometry new;
+		      background: Color orange.
 
 	el := BlElement new
-		layout: BlFlowLayout new horizontal;
-		extent: 166 @ 300;
-		position: 200 @ 100;
-		background: Color veryLightGray;
-		border: (BlBorder paint: Color lightGray width: 8);
-		padding: (BlInsets all: 8);
-		addChildren: { e1. e2. e3. e4 . e5 }.
+		      layout: BlFlowLayout new horizontal;
+		      extent: 166 @ 300;
+		      position: 200 @ 100;
+		      background: Color veryLightGray;
+		      border: (BlBorder paint: Color lightGray width: 8);
+		      padding: (BlInsets all: 8);
+		      addChildren: {
+				      e1.
+				      e2.
+				      e3.
+				      e4.
+				      e5 }.
 	^ el
 ]
 
 { #category : #examples }
 BlFlowLayoutCompositionSmokeTest class >> exampleText [
-	<sampleInstance>
-	| aText aLineIterator  theWords aParent aSpace floatA aFloatIndex |
 
+	<sampleInstance>
+	| aText aLineIterator theWords aParent floatA aFloatIndex |
 	theWords := OrderedCollection new.
 
 	aText := (String loremIpsum: 2000) asRopedText fontSize: 15.
 	aLineIterator := aText iterator.
 
-	[ aLineIterator hasNext ] whileTrue: [ 
-		| aLine aWordIterator aBreak |
-		aLine := aLineIterator nextLine.
-		aWordIterator := aLine iterator.
-		aBreak := true.
-		[ aWordIterator hasNext ] whileTrue: [ 
-			| aWord |
-			aWord := aWordIterator nextWord.
-			theWords add: (BlTextElement new
-				constraintsDo: [ :c |
-					c horizontal fitContent.
-					c vertical fitContent.
-					c flow newLine: aBreak ];
-				text: aWord;
-				yourself).
-			aBreak := false ] ].
+	[ aLineIterator hasNext ] whileTrue: [
+			| aLine aWordIterator aBreak |
+			aLine := aLineIterator nextLine.
+			aWordIterator := aLine iterator.
+			aBreak := true.
+			[ aWordIterator hasNext ] whileTrue: [
+					| aWord |
+					aWord := aWordIterator nextWord.
+					theWords add: (BlTextElement new
+							 constraintsDo: [ :c |
+									 c horizontal fitContent.
+									 c vertical fitContent.
+									 c flow newLine: aBreak ];
+							 text: aWord;
+							 yourself).
+					aBreak := false ] ].
 
 	floatA := BlElement new
-		geometry: (BlRoundedRectangleGeometry cornerRadius: 5);
-		constraintsDo: [ :c | 
-			c flow float.
-			c horizontal exact: 63.
-			c vertical exact: 155.
-			c margin: (BlInsets top: 3 right: 3 bottom: 0 left: 3) ];
-		background: Color red.
+		          geometry: (BlRoundedRectangleGeometry cornerRadius: 5);
+		          constraintsDo: [ :c |
+				          c flow float.
+				          c horizontal exact: 63.
+				          c vertical exact: 155.
+				          c margin: (BlInsets
+							           top: 3
+							           right: 3
+							           bottom: 0
+							           left: 3) ];
+		          background: Color red.
 
 	aFloatIndex := (theWords size / 3) asInteger.
-	
+
 	theWords add: floatA afterIndex: aFloatIndex.
 	aFloatIndex + 2 to: theWords size do: [ :anIndex |
-		| anElement |
-		anElement := (theWords at: anIndex).
-		anElement text attributes: { BlTextForegroundAttribute paint: (Color red) }.
-		anElement text: anElement text ].
-	
+			| anElement |
+			anElement := theWords at: anIndex.
+			anElement text attributes: { (BlTextForegroundAttribute paint: Color red) }.
+			anElement text: anElement text ].
+
 	aParent := BlElement new
-		layout: BlFlowLayout new horizontal;
-		constraintsDo: [ :c |
-			c horizontal exact: 600.
-			c vertical fitContent.
-			c padding: (BlInsets all: 10) ];
-		position: 100 @ 50;
-		background: Color veryVeryLightGray;
-		border: (BlBorder paint: Color lightGray width: 8);
-		addChildren: theWords;
-		yourself.
+		           layout: BlFlowLayout new horizontal;
+		           constraintsDo: [ :c |
+				           c horizontal exact: 600.
+				           c vertical fitContent.
+				           c padding: (BlInsets all: 10) ];
+		           position: 100 @ 50;
+		           background: Color veryVeryLightGray;
+		           border: (BlBorder paint: Color lightGray width: 8);
+		           addChildren: theWords;
+		           yourself.
 	^ aParent
 ]
 

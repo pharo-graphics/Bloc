@@ -62,13 +62,6 @@ BlCollectionRope >> attributes: anAttributesCollection from: aStart to: anEnd [
 	^  (self from: 0 to: aStart) append: (anAttributeRope append: (self from: anEnd to: self size))
 ]
 
-{ #category : #'rope - accessing' }
-BlCollectionRope >> children [
-	<return: #Collection of: #BlRope>
-
-	^ { }
-]
-
 { #category : #'rope - attributes' }
 BlCollectionRope >> clearAttributes: aStart to: anEnd if: aBlock [
 	^ self

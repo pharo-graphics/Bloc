@@ -182,32 +182,30 @@ BlSpaceFixture >> buildClippingAbsolutelyTransparentElement [
 	"Add 3 elements, where only the last one should be clipped by it's transparent parent.
 	The output should be a blue rectangle surrounded by orange."
 
-	| parent child grandChild |
+	| parent child |
 	"Far enough extent"
 	builder spaceExtent: 25 @ 25.
 
 	parent := builder addToRoot
-		background: BlBackground transparent;
-		position: 5 @ 5;
-		extent: 10 @ 10;
-		clipChildren: false;
-		yourself.
+		          background: BlBackground transparent;
+		          position: 5 @ 5;
+		          extent: 10 @ 10;
+		          clipChildren: false;
+		          yourself.
 
 	child := (builder addTo: parent)
-		background: BlBackground transparent;
-		position: 5 @ 5;
-		extent: 10 @ 10;
-		clipChildren: true;
-		yourself.
-
-	grandChild := (builder addTo: child)
+		         background: BlBackground transparent;
+		         position: 5 @ 5;
+		         extent: 10 @ 10;
+		         clipChildren: true;
+		         yourself.
+	(builder addTo: child)
 		background: Color blue;
 		position: 5 @ 5;
 		extent: 50 @ 50;
 		yourself.
 
 	builder space root background: Color orange
-
 ]
 
 { #category : #fixtures }
@@ -294,28 +292,25 @@ BlSpaceFixture >> buildClippingOutskirts [
 { #category : #fixtures }
 BlSpaceFixture >> buildClippingWithoutBorders [
 
-	| elementA elementB elementC |
-
+	| elementA elementB |
 	elementA := builder addToRoot
-		geometry: BlRectangleGeometry new;
-		position: 10 @ 10;
-		extent: 10 @ 10;
-		clipChildren: false;
-		yourself.
+		            geometry: BlRectangleGeometry new;
+		            position: 10 @ 10;
+		            extent: 10 @ 10;
+		            clipChildren: false;
+		            yourself.
 
 	elementB := (builder addTo: elementA)
-		geometry: BlRectangleGeometry new;
-		position: 5 @ 5;
-		extent: 10 @ 10;
-		clipChildren: true;
-		yourself.
-
-	elementC := (builder addTo: elementB)
+		            geometry: BlRectangleGeometry new;
+		            position: 5 @ 5;
+		            extent: 10 @ 10;
+		            clipChildren: true;
+		            yourself.
+	(builder addTo: elementB)
 		geometry: BlRectangleGeometry new;
 		position: 5 @ 5;
 		extent: 10 @ 10;
 		yourself
-
 ]
 
 { #category : #fixtures }
@@ -398,87 +393,86 @@ BlSpaceFixture >> buildDashesInsideAndOutsideOkayForCircle [
 { #category : #fixtures }
 BlSpaceFixture >> buildElevation [
 
+	<ignoreChanelCleaners: #( #ChanelUnreadTemporaryCleaner )>
 	| elementA elementB elementC childD childE childF |
-
 	"A and children are on top"
 	elementA := builder addCircle
-		elevation: (BlRelativeElevation elevation: 101);
-		position: 10 @ 10;
-		clipChildren: false;
-		yourself.
+		            elevation: (BlRelativeElevation elevation: 101);
+		            position: 10 @ 10;
+		            clipChildren: false;
+		            yourself.
 
 	"B is below A"
 	elementB := builder addCircle
-		elevation: (BlGlobalElevation elevation: 90);
-		position: 25 @ 10;
-		yourself.
+		            elevation: (BlGlobalElevation elevation: 90);
+		            position: 25 @ 10;
+		            yourself.
 
 	"C is below A"
 	elementC := builder addCircle
-		elevation: (BlGlobalElevation elevation: 100);
-		position: 50 @ 10;
-		yourself.
+		            elevation: (BlGlobalElevation elevation: 100);
+		            position: 50 @ 10;
+		            yourself.
 
 
 	"D is below E, since 'relative' means relative to 0.
 	--> Bug? If it would be relative to its parent, it would
 	be 101+5 => D would overlap E"
 	childD := (builder addTo: elementA)
-		elevation: (BlRelativeElevation elevation: 5);
-		position: 10 @ 10;
-		extent: 30 @ 30;
-		yourself.
+		          elevation: (BlRelativeElevation elevation: 5);
+		          position: 10 @ 10;
+		          extent: 30 @ 30;
+		          yourself.
 
 	"Large elevation of a child doesn't mean it will overlap other
 	elements than siblings"
 	childE := (builder addTo: elementA)
-		elevation: (BlGlobalElevation elevation: 102);
-		position: 20 @ 20;
-		extent: 30 @ 30;
-		yourself.
+		          elevation: (BlGlobalElevation elevation: 102);
+		          position: 20 @ 20;
+		          extent: 30 @ 30;
+		          yourself.
 
 	"F goes below all siblings"
 	childF := (builder addTo: elementA)
-		elevation: (BlRelativeElevation elevation: -10);
-		position: 30 @ 30;
-		extent: 30 @ 30;
-		yourself.
-
+		          elevation: (BlRelativeElevation elevation: -10);
+		          position: 30 @ 30;
+		          extent: 30 @ 30;
+		          yourself
 ]
 
 { #category : #fixtures }
 BlSpaceFixture >> buildEmptyGeometry [
 	"Note: green rectangle never shows, and blue only when clipping is OFF."
 
+	<ignoreChanelCleaners: #( #ChanelUnreadTemporaryCleaner )>
 	| a b c d e f |
 	"1st: Clipping ON"
 	a := builder addToRoot
-		position: 0 @ 0;
-		extent: 50 @ 50;
-		background: Color red.
+		     position: 0 @ 0;
+		     extent: 50 @ 50;
+		     background: Color red.
 	b := (builder addTo: a)
-		geometry: BlEmptyGeometry new;
-		clipChildren: true;
-		extent: 40 @ 40;
-		background: Color green.
+		     geometry: BlEmptyGeometry new;
+		     clipChildren: true;
+		     extent: 40 @ 40;
+		     background: Color green.
 	c := (builder addTo: b)
-		extent: 30 @ 30;
-		background: Color blue.
+		     extent: 30 @ 30;
+		     background: Color blue.
 
 	"2nd: Same pattern, but clipping OFF."
 	d := builder addToRoot
-		position: 50 @ 50;
-		extent: 50 @ 50;
-		background: Color red.
+		     position: 50 @ 50;
+		     extent: 50 @ 50;
+		     background: Color red.
 	e := (builder addTo: d)
-		clipChildren: false;
-		geometry: BlEmptyGeometry new;
-		extent: 40 @ 40;
-		background: Color green.
+		     clipChildren: false;
+		     geometry: BlEmptyGeometry new;
+		     extent: 40 @ 40;
+		     background: Color green.
 	f := (builder addTo: e)
-		extent: 30 @ 30;
-		background: Color blue.
-
+		     extent: 30 @ 30;
+		     background: Color blue
 ]
 
 { #category : #fixtures }
@@ -745,76 +739,66 @@ BlSpaceFixture >> buildHistogram [
 { #category : #fixtures }
 BlSpaceFixture >> buildImagesAndTransformations [
 
-	| outskirts positionGenerator addElementBlock |
-
+	| positionGenerator addElementBlock |
 	builder spaceExtent: 120 @ 250.
-
-	outskirts := { BlOutskirts inside. BlOutskirts centered. BlOutskirts outside }.
-	positionGenerator := self
-		gridPositionGeneratorStartingAt: 5 @ 5
-		by: 26
-		columns: 4.
-	addElementBlock := [ | aForm |
-		aForm := Smalltalk ui icons iconNamed: #warning.
-		builder addCircle
-			background: aForm;
-			position: positionGenerator next;
-			extent: aForm extent;
-			yourself ].
+	positionGenerator := self gridPositionGeneratorStartingAt: 5 @ 5 by: 26 columns: 4.
+	addElementBlock := [
+		                   | aForm |
+		                   aForm := Smalltalk ui icons iconNamed: #warning.
+		                   builder addCircle
+			                   background: aForm;
+			                   position: positionGenerator next;
+			                   extent: aForm extent;
+			                   yourself ].
 
 
 	"Translate"
-	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t translateBy: (each * 2 - 4) asPoint ] ].
+	1 to: 4 do: [ :each | addElementBlock value transformDo: [ :t | t translateBy: (each * 2 - 4) asPoint ] ].
 
 	"Rotate"
 	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t centerOrigin. "default"
-			t rotateBy: each * 45 ] ].
+			addElementBlock value transformDo: [ :t |
+					t centerOrigin. "default"
+					t rotateBy: each * 45 ] ].
 
 	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t topLeftOrigin.
-			t rotateBy: each * 45 ] ].
+			addElementBlock value transformDo: [ :t |
+					t topLeftOrigin.
+					t rotateBy: each * 45 ] ].
 
 	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t rightCenterOrigin.
-			t rotateBy: each * 45 ] ].
+			addElementBlock value transformDo: [ :t |
+					t rightCenterOrigin.
+					t rotateBy: each * 45 ] ].
 
 
 	"Scale"
 	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t centerOrigin. "default"
-			t scaleBy: each * 0.25 ] ].
+			addElementBlock value transformDo: [ :t |
+					t centerOrigin. "default"
+					t scaleBy: each * 0.25 ] ].
 
 	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t topLeftOrigin.
-			t scaleBy: each * 0.25 ] ].
+			addElementBlock value transformDo: [ :t |
+					t topLeftOrigin.
+					t scaleBy: each * 0.25 ] ].
 
 	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t rightCenterOrigin.
-			t scaleBy: each * 0.25 ] ].
+			addElementBlock value transformDo: [ :t |
+					t rightCenterOrigin.
+					t scaleBy: each * 0.25 ] ].
 
 	"Some combinations"
 	1 to: 4 do: [ :each |
-		addElementBlock value transformDo: [ :t |
-			t scaleBy: each * 0.2.
-			t translateBy: (each * 2 - 4) asPoint.
-			t rotateBy: each * 45.
-			t translateBy: (each * 2 - 4) negated asPoint ] ].
+			addElementBlock value transformDo: [ :t |
+					t scaleBy: each * 0.2.
+					t translateBy: (each * 2 - 4) asPoint.
+					t rotateBy: each * 45.
+					t translateBy: (each * 2 - 4) negated asPoint ] ].
 
 	"Others"
-	addElementBlock value transformDo: [ :t |
-		t flipX ].
-	addElementBlock value transformDo: [ :t |
-		t flipY ].
-
+	addElementBlock value transformDo: [ :t | t flipX ].
+	addElementBlock value transformDo: [ :t | t flipY ]
 ]
 
 { #category : #fixtures }
@@ -1073,18 +1057,14 @@ BlSpaceFixture >> buildOutskirtsOfPolygons [
 { #category : #fixtures }
 BlSpaceFixture >> buildOverlappingCircles [
 
-	| elementA elementB |
-
-	elementA := builder addCircle
+	builder addCircle
 		position: 10 @ 10;
 		extent: 10 @ 10;
 		yourself.
-
-	elementB := builder addCircle
+	builder addCircle
 		position: 15 @ 15;
 		extent: 10 @ 10;
-		yourself.
-
+		yourself
 ]
 
 { #category : #fixtures }
@@ -1104,20 +1084,16 @@ BlSpaceFixture >> buildOverlappingRectangles [
 { #category : #fixtures }
 BlSpaceFixture >> buildOverlappingTriangles [
 
-	| elementA elementB |
-
-	elementA := builder addToRoot
+	builder addToRoot
 		geometry: BlTriangleGeometry new;
 		position: 10 @ 10;
 		extent: 10 @ 10;
 		yourself.
-
-	elementB := builder addToRoot
+	builder addToRoot
 		geometry: BlTriangleGeometry new;
 		position: 15 @ 15;
 		extent: 10 @ 10;
 		yourself
-
 ]
 
 { #category : #fixtures }
@@ -1584,9 +1560,8 @@ BlSpaceFixture >> buildTextWithOverlappingBorder [
 { #category : #fixtures }
 BlSpaceFixture >> buildTransformRotate [
 
-	| elementA elementB elementC |
-
-	elementA := builder addToRoot
+	| elementB |
+	builder addToRoot
 		geometry: BlTriangleGeometry new;
 		position: 0 @ 0;
 		extent: 25 @ 25;
@@ -1594,13 +1569,12 @@ BlSpaceFixture >> buildTransformRotate [
 		yourself.
 
 	elementB := builder addToRoot
-		geometry: BlRectangleGeometry new;
-		position: 20 @ 20;
-		extent: 20 @ 20;
-		transformDo: [ :t | t rotateBy: 45 ];
-		yourself.
-
-	elementC := (builder addTo: elementB)
+		            geometry: BlRectangleGeometry new;
+		            position: 20 @ 20;
+		            extent: 20 @ 20;
+		            transformDo: [ :t | t rotateBy: 45 ];
+		            yourself.
+	(builder addTo: elementB)
 		geometry: BlRectangleGeometry new;
 		transformDo: [ :t | t rotateBy: 180 ];
 		position: 5 @ 5;
@@ -1611,57 +1585,53 @@ BlSpaceFixture >> buildTransformRotate [
 { #category : #fixtures }
 BlSpaceFixture >> buildTransformScale [
 
+	<ignoreChanelCleaners: #( #ChanelUnreadTemporaryCleaner )>
 	| elementA elementB elementC |
-
 	"Center is at 10@10"
 	elementA := builder addToRoot
-		geometry: BlCircleGeometry new;
-		position: 0 @ 0;
-		extent: 20 @ 20;
-		transformDo: [ :t | t scaleBy: 1/2 ];
-		yourself.
+		            geometry: BlCircleGeometry new;
+		            position: 0 @ 0;
+		            extent: 20 @ 20;
+		            transformDo: [ :t | t scaleBy: 1 / 2 ];
+		            yourself.
 
 	"Center is 25@25 (10/2 + 20)"
 	elementB := builder addToRoot
-		geometry: BlCircleGeometry new;
-		position: 20 @ 20;
-		extent: 10 @ 10;
-		transformDo: [ :t | t scaleBy: 2 ];
-		yourself.
+		            geometry: BlCircleGeometry new;
+		            position: 20 @ 20;
+		            extent: 10 @ 10;
+		            transformDo: [ :t | t scaleBy: 2 ];
+		            yourself.
 
 	"C is in the center of it's parent, as they have the same extent."
 	elementC := (builder addTo: elementB)
-		geometry: BlCircleGeometry new;
-		position: 0 @ 0;
-		extent: 10 @ 10;
-		transformDo: [ :t | t scaleBy: 0.5 ];
-		yourself
-
+		            geometry: BlCircleGeometry new;
+		            position: 0 @ 0;
+		            extent: 10 @ 10;
+		            transformDo: [ :t | t scaleBy: 0.5 ];
+		            yourself
 ]
 
 { #category : #fixtures }
 BlSpaceFixture >> buildTransformTranslate [
 
-	| elementA elementB elementC |
-
-	elementA := builder addToRoot
+	| elementB |
+	builder addToRoot
 		geometry: BlRectangleGeometry new;
 		transformDo: [ :t | t translateBy: 10 ];
 		extent: 10 @ 10;
 		yourself.
 
 	elementB := builder addToRoot
-		geometry: BlRectangleGeometry new;
-		transformDo: [ :t | t translateBy: 15 ];
-		extent: 10 @ 10;
-		yourself.
-
-	elementC := (builder addTo: elementB)
+		            geometry: BlRectangleGeometry new;
+		            transformDo: [ :t | t translateBy: 15 ];
+		            extent: 10 @ 10;
+		            yourself.
+	(builder addTo: elementB)
 		geometry: BlRectangleGeometry new;
 		transformDo: [ :t | t translateBy: 5 ];
 		extent: 5 @ 5;
 		yourself
-
 ]
 
 { #category : #fixtures }

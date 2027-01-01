@@ -21,11 +21,6 @@ BlVisualSelectionHandler >> dragEndEvent: anEvent [
 ]
 
 { #category : #'dnd handlers' }
-BlVisualSelectionHandler >> dragEvent: anEvent [
-	super dragEvent: anEvent.
-]
-
-{ #category : #'dnd handlers' }
 BlVisualSelectionHandler >> dragStartEvent: anEvent [
 	super dragStartEvent: anEvent.
 

@@ -149,17 +149,6 @@ BlPulseLoopHost >> pulseProcess [
 	^ pulseLoop pulseProcess
 ]
 
-{ #category : #enumerating }
-BlPulseLoopHost >> pulseProcessDo: aBlock [
-	"Evaluate aBlock with the running pulse Process of this host if any"
-
-	self
-		deprecated: 'Use #pulseProcess ifNotNil: instead'
-		transformWith: '`@receiver pulseProcessDo: `@arg' -> '`@receiver pulseProcess ifNotNil: `@arg'.
-
-	^ self pulseProcess ifNotNil: aBlock
-]
-
 { #category : #'api - pulse' }
 BlPulseLoopHost >> requestPulse [
 	"Request an immediate pulse cycle from the pulse loop."
@@ -207,16 +196,6 @@ BlPulseLoopHost >> startUp: isResuming [
 BlPulseLoopHost >> stop [
 
 	pulseLoop stop
-]
-
-{ #category : #enumerating }
-BlPulseLoopHost >> uiProcessDo: aBlock [
-
-	self
-		deprecated: 'Use #pulseProcess ifNotNil: instead'
-		transformWith: '`@receiver uiProcessDo: `@arg' -> '`@receiver pulseProcess ifNotNil: `@arg'.
-
-	^ self pulseProcess ifNotNil: aBlock
 ]
 
 { #category : #accessing }

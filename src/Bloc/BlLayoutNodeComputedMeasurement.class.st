@@ -53,12 +53,6 @@ BlLayoutNodeComputedMeasurement >> initializePosition: aPosition extent: anExten
 	extent := anExtent
 ]
 
-{ #category : #measure }
-BlLayoutNodeComputedMeasurement >> measure: aLayoutChildNode with: anExtentSpecOrBlock [
-	
-	^ self
-]
-
 { #category : #accessing }
 BlLayoutNodeComputedMeasurement >> position [
 

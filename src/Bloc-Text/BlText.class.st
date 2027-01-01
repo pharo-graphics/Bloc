@@ -535,40 +535,33 @@ BlText >> notifyDeletedAll: theDeletedIntervals requested: theRequestedIntervals
 
 { #category : #'text - notifying' }
 BlText >> notifyStringsInserted: aCollectionOfStrings atAll: aCollectionOfFinalIndices requested: aCollectionOfRequestedIndices [
-	aCollectionOfStrings
-		ifEmpty: [ ^ self ].
-		
-	aCollectionOfFinalIndices
-		ifEmpty: [ ^ self ].
-		
-	aCollectionOfRequestedIndices
-		ifEmpty: [ ^ self ].
+
+	<ignoreChanelCleaners: #( #ChanelUnreadTemporaryCleaner )>
+	aCollectionOfStrings ifEmpty: [ ^ self ].
+
+	aCollectionOfFinalIndices ifEmpty: [ ^ self ].
+
+	aCollectionOfRequestedIndices ifEmpty: [ ^ self ].
 
 	self announcerDo: [ :anAnnouncer |
-		| aNonEmptyCollectionOfStrings aNonEmptyCollectionOfFinalIndices aNonEmptyCollectionOfRequestedIndices |
-		
-		aNonEmptyCollectionOfStrings := Array streamContents: [ :aStreamCollectionOfStrings |
-			aNonEmptyCollectionOfFinalIndices := Array streamContents: [ :aStreamCollectionOfFinalIndices |
-				aNonEmptyCollectionOfRequestedIndices := Array streamContents: [ :aStreamCollectionOfRequestedIndices |
-					aCollectionOfStrings withIndexDo: [ :eachString :eachIndex |
-						eachString ifNotEmpty: [
-							aStreamCollectionOfStrings nextPut: eachString.
-							aStreamCollectionOfFinalIndices nextPut: (aCollectionOfFinalIndices at: eachIndex).
-							aStreamCollectionOfRequestedIndices nextPut: (aCollectionOfRequestedIndices at: eachIndex)
-						]
-					].
-				]
-			]
-		].
-	
-		aNonEmptyCollectionOfStrings
-			ifEmpty: [ ^ self ].
-	
-		anAnnouncer
-			announce: (BlTextStringsInserted new
-				strings: aNonEmptyCollectionOfStrings;
-				requestedIndices: aCollectionOfRequestedIndices ;
-				finalIndices: aNonEmptyCollectionOfFinalIndices) ]
+			| aNonEmptyCollectionOfStrings aNonEmptyCollectionOfFinalIndices aNonEmptyCollectionOfRequestedIndices |
+			aNonEmptyCollectionOfStrings := Array streamContents: [ :aStreamCollectionOfStrings |
+					                                aNonEmptyCollectionOfFinalIndices := Array streamContents: [ :aStreamCollectionOfFinalIndices |
+							                                                                     aNonEmptyCollectionOfRequestedIndices := Array streamContents: [ :aStreamCollectionOfRequestedIndices |
+									                                                                                                              aCollectionOfStrings withIndexDo: [ :eachString :eachIndex |
+											                                                                                                              eachString ifNotEmpty: [
+													                                                                                                              aStreamCollectionOfStrings nextPut: eachString.
+													                                                                                                              aStreamCollectionOfFinalIndices nextPut:
+														                                                                                                              (aCollectionOfFinalIndices at: eachIndex).
+													                                                                                                              aStreamCollectionOfRequestedIndices nextPut:
+														                                                                                                              (aCollectionOfRequestedIndices at: eachIndex) ] ] ] ] ].
+
+			aNonEmptyCollectionOfStrings ifEmpty: [ ^ self ].
+
+			anAnnouncer announce: (BlTextStringsInserted new
+					 strings: aNonEmptyCollectionOfStrings;
+					 requestedIndices: aCollectionOfRequestedIndices;
+					 finalIndices: aNonEmptyCollectionOfFinalIndices) ]
 ]
 
 { #category : #copying }

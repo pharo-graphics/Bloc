@@ -35,16 +35,6 @@ BlChildren >> accountedByLayout [
 	^ BlChildrenAccountedByLayout on: self
 ]
 
-{ #category : #enumerating }
-BlChildren >> anySatisfy: aBlock [
-	"Evaluate aBlock with the elements of the receiver.
-	If aBlock returns true for any element return true.
-	Otherwise return false."
-
-	self do: [:each | (aBlock value: each) ifTrue: [ ^ true ] ].
-	^ false
-]
-
 { #category : #'children - converting' }
 BlChildren >> asArray [
 	<return: #Array of: #BlElement>
@@ -128,20 +118,8 @@ BlChildren >> detect: aBlock ifNone: exceptionBlock [
 		ifNone: exceptionBlock
 ]
 
-{ #category : #enumerating }
-BlChildren >> do: aBlock [
-	self subclassResponsibility
-]
-
 { #category : #caching }
 BlChildren >> elevationChanged [
-]
-
-{ #category : #private }
-BlChildren >> errorNotFound: anObject [
-	"Raise a NotFound exception."
-
-	NotFound signalFor: anObject
 ]
 
 { #category : #'children - accessing' }
@@ -234,11 +212,6 @@ BlChildren >> inject: thisValue into: binaryBlock [
 	nextValue := thisValue.
 	self do: [ :anElement | nextValue := binaryBlock value: nextValue value: anElement ].
 	^ nextValue
-]
-
-{ #category : #testing }
-BlChildren >> isCollection [
-	^ true
 ]
 
 { #category : #testing }

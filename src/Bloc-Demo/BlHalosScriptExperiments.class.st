@@ -88,8 +88,7 @@ BlHalosScriptExperiments class >> experimentInspectOnCtrlShift [
 BlHalosScriptExperiments class >> experimentNewHalosOnShiftAltClick [
 
 	<script>
-
-	| aContainer aSpace aPosition anEvent child |
+	| aContainer aSpace child |
 	"shift+alt+click on the element shows the halo"
 	aContainer := BlElement new
 		              background: Color lightRed;

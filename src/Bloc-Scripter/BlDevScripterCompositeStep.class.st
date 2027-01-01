@@ -45,11 +45,6 @@ BlDevScripterCompositeStep >> label: aString [
 ]
 
 { #category : #actions }
-BlDevScripterCompositeStep >> playOn: aScripter [
-	"self steps do: [ :eachTask | eachTask playIndicatingStateOn: aScripter ]"
-]
-
-{ #category : #actions }
 BlDevScripterCompositeStep >> playOnExecutor: anExecutor [
 	self steps do: [ :eachStep | anExecutor executeStep: eachStep ]
 ]

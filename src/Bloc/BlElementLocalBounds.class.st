@@ -55,13 +55,6 @@ BlElementLocalBounds >> extent: aPoint [
 	extent := aPoint
 ]
 
-{ #category : #'geometry - accessing' }
-BlElementLocalBounds >> height [
-	<return: #Number>
-
-	^ self extent y
-]
-
 { #category : #'geometry bounds' }
 BlElementLocalBounds >> inChild: anElement [
 
@@ -145,11 +138,4 @@ BlElementLocalBounds >> transformed [
 	<return: #BlElementBounds>
 
 	^ self inLocal transformed
-]
-
-{ #category : #'geometry - accessing' }
-BlElementLocalBounds >> width [
-	<return: #Number>
-
-	^ self extent x
 ]

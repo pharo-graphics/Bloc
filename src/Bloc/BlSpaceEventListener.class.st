@@ -52,11 +52,6 @@ BlSpaceEventListener >> mouseDownEvent: anEvent [
 ]
 
 { #category : #'mouse handlers' }
-BlSpaceEventListener >> mouseEvent: anEvent [
-	
-]
-
-{ #category : #'mouse handlers' }
 BlSpaceEventListener >> mouseMoveEvent: anEvent [
 
 	self mouseProcessor handleMouseMove: anEvent

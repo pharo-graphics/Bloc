@@ -38,13 +38,6 @@ BlDragItem >> draggedElement [
 	^ draggedElement ifNil: [ draggedElement := self createDraggedElement ]
 ]
 
-{ #category : #initialization }
-BlDragItem >> initialize [
-	super initialize.
-
-	"draggedElementStencil := BlDragItemStencil new"
-]
-
 { #category : #accessing }
 BlDragItem >> previewElement [
 	^ self draggedElement

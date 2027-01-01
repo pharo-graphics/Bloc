@@ -96,12 +96,6 @@ BlHostSpace >> host: aBlHost [
 ]
 
 { #category : #initialization }
-BlHostSpace >> initialize [
-
-	super initialize
-]
-
-{ #category : #initialization }
 BlHostSpace >> initializeRenderer [
 
 	renderer initializeForHostSpace: self

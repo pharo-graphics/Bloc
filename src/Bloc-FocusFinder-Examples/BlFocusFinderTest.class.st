@@ -718,12 +718,10 @@ BlFocusFinderTest >> segmentWithCells_4 [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderDownOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		down;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -815,12 +813,10 @@ BlFocusFinderTest >> testFocusFinderDownOnSegment_3_child_57 [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderLeftOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		left;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -828,12 +824,10 @@ BlFocusFinderTest >> testFocusFinderLeftOnContainer [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderRightOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		right;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -841,12 +835,10 @@ BlFocusFinderTest >> testFocusFinderRightOnContainer [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderUpOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		up;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -854,15 +846,13 @@ BlFocusFinderTest >> testFocusFinderUpOnContainer [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderUpOnContainerFromBounds [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		up;
 		root: aContainer;
-		referenceArea: (170@100 corner: 200@120)
+		referenceArea: (170 @ 100 corner: 200 @ 120)
 ]
 
 { #category : #tests }

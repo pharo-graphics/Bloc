@@ -7,13 +7,6 @@ Class {
 	#category : #'Bloc-Layouts-Model'
 }
 
-{ #category : #'api - enumeration' }
-BlLayoutGraphEdgesIterator >> do: aBlock [
-	"Evaluate a given block with all iterator items"
-	
-	^ self subclassResponsibility
-]
-
 { #category : #'api - iterator' }
 BlLayoutGraphEdgesIterator >> nodes [
 

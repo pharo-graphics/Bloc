@@ -203,9 +203,10 @@ BlRopeableCollectionFile >> fileReference: aFileReference [
 ]
 
 { #category : #comparing }
-BlRopeableCollectionFile >> hash [ 
+BlRopeableCollectionFile >> hash [
 	"Use identity hash to quickly differentiate most objects"
 
+	<ignoreChanelCleaners: #( #ChanelRemoveMethodsWithEquivalentInSuperClassCleaner )>
 	^ self identityHash
 ]
 

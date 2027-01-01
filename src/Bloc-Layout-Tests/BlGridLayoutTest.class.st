@@ -8,16 +8,6 @@ Class {
 	#category : #'Bloc-Layout-Tests-Grid'
 }
 
-{ #category : #helpers }
-BlGridLayoutTest >> childExact: aPoint [
-
-	^ self testChildElementWithVisualProperties
-		  constraintsDo: [ :c |
-			  c horizontal exact: aPoint x.
-			  c vertical exact: aPoint y ];
-		  yourself
-]
-
 { #category : #fixture }
 BlGridLayoutTest >> matchWidthFitHeight [
 

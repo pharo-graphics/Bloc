@@ -66,100 +66,120 @@ BlDragAndDropExamples class >> experimentDragEventAndSpaceDragLiftEventDifferenc
 BlDragAndDropExamples class >> experimentDragFromGridLayout [
 
 	<script>
-	| grid elements offset space |
-	grid := BlElement new extent: 400 @ 400; layout: (BlGridLayout horizontal columnCount: 2).
+	| grid offset space |
+	grid := BlElement new
+		        extent: 400 @ 400;
+		        layout: (BlGridLayout horizontal columnCount: 2).
 
-elements := OrderedCollection new.
-offset := 0.
+	offset := 0.
 
-space := BlSpace new.
+	space := BlSpace new.
 
-1 to: 4 do: [ :i |
-	|elt textElt|
+	1 to: 4 do: [ :i |
+			| elt textElt |
+			"Element initialization"
+			elt := BlElement new
+				       extent: 200 @ 200;
+				       background: Color lightGreen;
+				       border: (BlBorder paint: Color black width: 2);
+				       layout: BlFrameLayout new.
 
-	"Element initialization"
-	elt := BlElement new extent: 200 @ 200; background: Color lightGreen; border: (BlBorder paint: Color black width: 2); layout: BlFrameLayout new.
+			textElt := BlTextElement new
+				           text: i asString asRopedText;
+				           constraintsDo: [ :c |
+						           c frame vertical alignCenter.
+						           c frame horizontal alignCenter ].
+			textElt text fontSize: 100.
+			elt addChild: textElt.
 
-	textElt := BlTextElement new text: i asString asRopedText; constraintsDo: [:c | c frame vertical alignCenter. c frame horizontal alignCenter ].
-	textElt text fontSize: 100.
-	elt addChild: textElt.
+			"Event handling"
+			elt addEventHandlerOn: BlDragStartEvent do: [ :e |
+					e consume.
+					offset := elt positionInSpace - e position.
+					elt removeFromParent.
+					space root addChild: elt.
+					elt preventMeAndChildrenMouseEvents ].
 
-	"Event handling"
-	elt addEventHandlerOn: BlDragStartEvent do: [ :e |
-		e consume.
-		offset := elt positionInSpace - e position.
-		elt removeFromParent.
-		space root addChild: elt.
-		elt preventMeAndChildrenMouseEvents ].
+			elt addEventHandlerOn: BlDragEvent do: [ :e | elt position: e position + offset ].
 
-	elt addEventHandlerOn: BlDragEvent do: [ :e |
-		elt position: e position + offset. ].
+			elt addEventHandlerOn: BlDragEndEvent do: [ :e | elt allowMeAndChildrenMouseEvents ].
 
-	elt addEventHandlerOn: BlDragEndEvent do: [ :e |
-		elt allowMeAndChildrenMouseEvents ].
+			"Add element to grid"
+			grid addChild: elt ].
 
-	"Add element to grid"
-	grid addChild: elt. ].
-
-space root addChild: grid.
-space show.
+	space root addChild: grid.
+	space show
 ]
 
 { #category : #'experimentations - preview' }
 BlDragAndDropExamples class >> experimentDragFromGridLayoutWithFirstPreview [
 
 	<script>
-	| grid elements offset space preview textPreview |
-	grid := BlElement new extent: 400 @ 400; layout: (BlGridLayout horizontal columnCount: 2).
+	| grid offset space preview textPreview |
+	grid := BlElement new
+		        extent: 400 @ 400;
+		        layout: (BlGridLayout horizontal columnCount: 2).
 
-elements := OrderedCollection new.
-offset := 0.
+	offset := 0.
 
-space := BlSpace new.
-preview := BlElement new extent: 200 @ 200; background: (Color lightGreen alpha: 0.3); border: (BlBorder paint: Color black width: 2); layout: BlFrameLayout new.
+	space := BlSpace new.
+	preview := BlElement new
+		           extent: 200 @ 200;
+		           background: (Color lightGreen alpha: 0.3);
+		           border: (BlBorder paint: Color black width: 2);
+		           layout: BlFrameLayout new.
 
-textPreview := BlAttributedTextElement new text: '0' asRopedText; constraintsDo: [:c | c frame vertical alignCenter. c frame horizontal alignCenter ].
-textPreview text fontSize: 100.
+	textPreview := BlAttributedTextElement new
+		               text: '0' asRopedText;
+		               constraintsDo: [ :c |
+				               c frame vertical alignCenter.
+				               c frame horizontal alignCenter ].
+	textPreview text fontSize: 100.
 
-preview addChild: textPreview.
+	preview addChild: textPreview.
 
-1 to: 4 do: [ :i |
-	|elt textElt|
+	1 to: 4 do: [ :i |
+			| elt textElt |
+			"Element initialization"
+			elt := BlElement new
+				       extent: 200 @ 200;
+				       background: Color lightGreen;
+				       border: (BlBorder paint: Color black width: 2);
+				       layout: BlFrameLayout new.
 
-	"Element initialization"
-	elt := BlElement new extent: 200 @ 200; background: Color lightGreen; border: (BlBorder paint: Color black width: 2); layout: BlFrameLayout new.
+			textElt := BlTextElement new
+				           text: i asString asRopedText;
+				           constraintsDo: [ :c |
+						           c frame vertical alignCenter.
+						           c frame horizontal alignCenter ].
+			textElt text fontSize: 100.
+			elt addChild: textElt.
 
-	textElt := BlTextElement new text: i asString asRopedText; constraintsDo: [:c | c frame vertical alignCenter. c frame horizontal alignCenter ].
-	textElt text fontSize: 100.
-	elt addChild: textElt.
+			"Event handling"
+			elt addEventHandlerOn: BlDragStartEvent do: [ :e |
+					e consume.
+					offset := elt positionInSpace - e position.
+					elt removeFromParent.
+					space root addChild: elt.
+					elt preventMeAndChildrenMouseEvents.
+					textPreview text: elt firstChild text ].
 
-	"Event handling"
-	elt addEventHandlerOn: BlDragStartEvent do: [ :e |
-		e consume.
-		offset := elt positionInSpace - e position.
-		elt removeFromParent.
-		space root addChild: elt.
-		elt preventMeAndChildrenMouseEvents.
-		textPreview text: elt firstChild text ].
+			elt addEventHandlerOn: BlDragEvent do: [ :e | elt position: e position + offset ].
 
-	elt addEventHandlerOn: BlDragEvent do: [ :e |
-		elt position: e position + offset. ].
+			elt addEventHandlerOn: BlDragEndEvent do: [ :e | elt allowMeAndChildrenMouseEvents ].
 
-	elt addEventHandlerOn: BlDragEndEvent do: [ :e |
-		elt allowMeAndChildrenMouseEvents ].
+			elt addEventFilterOn: BlDragEnterEvent do: [ :e |
+					textPreview text: elt firstChild text.
+					e consume ].
 
-	elt addEventFilterOn: BlDragEnterEvent do: [ :e |
-		textPreview text: elt firstChild text.
-		e consume ].
+			"Add element to grid"
+			grid addChild: elt ].
 
-	"Add element to grid"
-	grid addChild: elt. ].
+	space root addChild: grid.
 
-space root addChild: grid.
-
-preview position: 400 @ 400.
-space root addChild: preview.
-space show.
+	preview position: 400 @ 400.
+	space root addChild: preview.
+	space show
 ]
 
 { #category : #'experimentations - preview' }
