@@ -1,3 +1,22 @@
+"
+I place the items of a `BlInfiniteElement` one after the other, in a column or in a row. I am vertical by default.
+I choose an anchor item, then I fill the visible space from it toward the end and toward the start, and I recycle the children that leave this space.
+
+## Variables
+
+### Instance variables
+
+- **layoutState** (`BlInfiniteLinearLayoutState`): the state of the filling in progress.
+- **orientation** (`BlInfiniteLayoutOrientation`): vertical or horizontal, it measures the children along the scroll axis.
+- **lastStackFromEnd** (`Boolean`): the value of `stackFromEnd` in the previous layout pass.
+- **reverseLayout** (`Boolean`): whether the user asked to lay out the items from the end, `false` by default.
+- **shouldReverseLayout** (`Boolean`): the order really used, computed from `reverseLayout`: a horizontal layout that goes from right to left inverts it.
+- **stackFromEnd** (`Boolean`): whether the content starts from the end of the infinite element, `false` by default.
+- **smoothScrollbarEnabled** (`Boolean`): whether the scrollbar is computed in pixels and not in number of items, `true` by default.
+- **pendingScrollPosition** (`Integer`): the position to scroll to in the next layout, `NoPosition` when there is none.
+- **pendingScrollPositionOffset** (`Number`): the offset of the item at the pending position, negative infinity when there is none.
+- **anchorInfo** (`BlInfiniteLinearLayoutAnchorInfo`): the anchor item of the layout.
+"
 Class {
 	#name : #BlInfiniteLinearLayout,
 	#superclass : #BlInfiniteLayout,
@@ -121,15 +140,14 @@ BlInfiniteLinearLayout >> computeExtraLayoutSpace [
 
 	" If the previous scroll delta was less than zero, the extra space should be laid out
 		at the start. Otherwise, it should be at the end"
+	anExtraForEnd := layoutState lastScrolledDelta >= 0
+		                 ifTrue: [
+				                 anExtraForStart := 0.
+				                 anExtraSpace ]
+		                 ifFalse: [
+				                 anExtraForStart := anExtraSpace.
+				                 0 ].
 
-	layoutState lastScrolledDelta >= 0
-		ifTrue: [
-			anExtraForStart := 0.
-			anExtraForEnd := anExtraSpace ]
-		ifFalse: [
-			anExtraForStart := anExtraSpace.
-			anExtraForEnd := 0 ].
-	
 	anExtraForStart := anExtraForStart + self orientation startWithPadding.
 	anExtraForEnd := anExtraForEnd + self orientation paddingEnd.
 
@@ -264,43 +282,38 @@ BlInfiniteLinearLayout >> extraLayoutSpace [
 
 { #category : #layout }
 BlInfiniteLinearLayout >> fillLayout: shouldStopOnFocusable [
-	<return: #Number>
 
+	<return: #Number>
 	| aStart aRemainingSpace aBreak aBoundsUpdater |
 	aBoundsUpdater := BlElementBoundsUpdater new.
 
 	aStart := layoutState availableSpace.
 	"We can only recycle if scrolling offset is set"
-	layoutState hasScrollingOffset
-		ifTrue: [
-			layoutState availableSpace < 0
-				ifTrue: [ 
-					layoutState scrollingOffset: layoutState scrollingOffset + layoutState availableSpace ]. 
+	layoutState hasScrollingOffset ifTrue: [
+			layoutState availableSpace < 0 ifTrue: [ layoutState scrollingOffset: layoutState scrollingOffset + layoutState availableSpace ].
 			self recycleChildren ].
 
 	aRemainingSpace := layoutState availableSpace + layoutState extraSpace.
 	aBreak := false.
-	[ aBreak not and: [
-		| isInfinite |
-		isInfinite := layoutState isInfinite and: [ self orientation maximumSpace isInfinite ].
-		(isInfinite or: [ aRemainingSpace > 0 ]) and: [
-			layoutState hasMoreItems: self state ] ] ]
-		whileTrue: [ 
+	[
+		aBreak not and: [
+				| isInfinite |
+				isInfinite := layoutState isInfinite and: [ self orientation maximumSpace isInfinite ].
+				(isInfinite or: [ aRemainingSpace > 0 ]) and: [ layoutState hasMoreItems: self state ] ] ] whileTrue: [
 			| aResult |
 			aResult := self layoutChunkContext: aBoundsUpdater.
-			aResult finished
-				ifTrue: [ aBreak := true ]
-				ifFalse: [ 
-					aRemainingSpace := aRemainingSpace + (self fillLayoutChunkResult: aResult).
-					"Break if we found focusable element and if we should stop on it"
-					aBreak := shouldStopOnFocusable and: [ aResult focusable ] ] ].
-	
+			aBreak := aResult finished
+				          ifTrue: [ true ]
+				          ifFalse: [
+						          aRemainingSpace := aRemainingSpace + (self fillLayoutChunkResult: aResult).
+						          "Break if we found focusable element and if we should stop on it"
+						          shouldStopOnFocusable and: [ aResult focusable ] ] ].
+
 	"Make sure that class invariant is fulfilled"
 	self validateChildrenOrder.
-	
+
 	aBoundsUpdater commitChanges.
-	aBoundsUpdater hasChanges 
-		ifTrue: [ layoutState boundsUpdaterHasChanges: true ].
+	aBoundsUpdater hasChanges ifTrue: [ layoutState boundsUpdaterHasChanges: true ].
 	^ aStart - layoutState availableSpace
 ]
 
@@ -620,36 +633,35 @@ BlInfiniteLinearLayout >> layoutChildrenFillFromStart: anExtraSpace [
 { #category : #layout }
 BlInfiniteLinearLayout >> layoutChildrenFixGaps: anOffsetSpace [
 	"changes may cause gaps on the UI, try to fix them."
-	<return: #Point>
 
+	<return: #Point>
 	| aStartOffset anEndOffset |
 	self hasChildren ifFalse: [ ^ anOffsetSpace ].
 
 	aStartOffset := anOffsetSpace x.
 	anEndOffset := anOffsetSpace y.
-	
+
 	"because layout from end may be changed by scroll to position
 	we re-calculate it.
 	ind which side we should check for gaps."
-	
-	shouldReverseLayout ~= stackFromEnd
-		ifTrue: [ 
-			| aFixOffset |
-			aFixOffset := self fixLayoutEndGap: anEndOffset offsetChildren: true.
-			aStartOffset := aStartOffset + aFixOffset.
-			anEndOffset := anEndOffset + aFixOffset.
-			aFixOffset := self fixLayoutStartGap: aStartOffset offsetChildren: false.
-			aStartOffset := aStartOffset + aFixOffset.
-			anEndOffset := anEndOffset + aFixOffset ]
-		ifFalse: [ 
-			| aFixOffset |
-			aFixOffset := self fixLayoutStartGap: aStartOffset offsetChildren: true.
-			aStartOffset := aStartOffset + aFixOffset.
-			anEndOffset := anEndOffset + aFixOffset.
-			aFixOffset := self fixLayoutEndGap: anEndOffset offsetChildren: false.
-			aStartOffset := aStartOffset + aFixOffset.
-			anEndOffset := anEndOffset + aFixOffset ].
-	
+	anEndOffset := shouldReverseLayout ~= stackFromEnd
+		               ifTrue: [
+				               | aFixOffset |
+				               aFixOffset := self fixLayoutEndGap: anEndOffset offsetChildren: true.
+				               aStartOffset := aStartOffset + aFixOffset.
+				               anEndOffset := anEndOffset + aFixOffset.
+				               aFixOffset := self fixLayoutStartGap: aStartOffset offsetChildren: false.
+				               aStartOffset := aStartOffset + aFixOffset.
+				               anEndOffset + aFixOffset ]
+		               ifFalse: [
+				               | aFixOffset |
+				               aFixOffset := self fixLayoutStartGap: aStartOffset offsetChildren: true.
+				               aStartOffset := aStartOffset + aFixOffset.
+				               anEndOffset := anEndOffset + aFixOffset.
+				               aFixOffset := self fixLayoutEndGap: anEndOffset offsetChildren: false.
+				               aStartOffset := aStartOffset + aFixOffset.
+				               anEndOffset + aFixOffset ].
+
 	^ aStartOffset @ anEndOffset
 ]
 

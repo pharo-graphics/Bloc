@@ -16,6 +16,12 @@ Class {
 	#category : #'Bloc-Basic-Bounds'
 }
 
+{ #category : #testing }
+BlElementBounds class >> isAbstract [
+
+	^ self == BlElementBounds
+]
+
 { #category : #converting }
 BlElementBounds >> asRectangle [
 	<return: #Rectangle>

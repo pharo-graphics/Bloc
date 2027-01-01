@@ -1,3 +1,6 @@
+"
+I iterate over the edges that end at my layout node.
+"
 Class {
 	#name : #BlLayoutGraphIncomingEdges,
 	#superclass : #BlLayoutGraphEdgesIterator,

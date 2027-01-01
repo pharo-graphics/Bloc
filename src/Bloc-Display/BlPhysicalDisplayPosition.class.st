@@ -1,3 +1,6 @@
+"
+I am a position in the physical pixels of a display. I convert myself to a `BlLogicalDisplayPosition` by dividing my coordinates by a scale factor.
+"
 Class {
 	#name : #BlPhysicalDisplayPosition,
 	#superclass : #BlDisplayPosition,

@@ -30,7 +30,7 @@ BlLinearLayoutVerticalMeasurer >> prepareForWeightedMeasure [
 	maxBreadth := 0.0
 ]
 
-{ #category : #measurement }
+{ #category : #'private - measurement' }
 BlLinearLayoutVerticalMeasurer >> processBaseline: aNode breadth: aChildBreadth [
 ]
 

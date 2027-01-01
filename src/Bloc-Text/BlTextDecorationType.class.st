@@ -1,3 +1,7 @@
+"
+I am the abstract superclass of the positions of a decoration line: over, under or through the text.
+Use `#|` to combine types, and `#typesDo:` to enumerate the single ones.
+"
 Class {
 	#name : #BlTextDecorationType,
 	#superclass : #Object,

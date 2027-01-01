@@ -6,7 +6,7 @@ I also test the print string of `BlLinearLayout`, which names its orientation.
 Class {
 	#name : #BlLinearLayoutOrientationTest,
 	#superclass : #BlLinearLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Linear'
 }
 
 { #category : #helpers }

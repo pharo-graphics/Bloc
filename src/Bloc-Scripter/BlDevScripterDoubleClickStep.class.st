@@ -1,3 +1,6 @@
+"
+I simulate a double click on my target and remember the position of the mouse.
+"
 Class {
 	#name : #BlDevScripterDoubleClickStep,
 	#superclass : #BlDevScripterInteractionStep,

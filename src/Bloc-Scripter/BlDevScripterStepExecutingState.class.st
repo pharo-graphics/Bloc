@@ -1,3 +1,6 @@
+"
+I am the state of a step that is being played.
+"
 Class {
 	#name : #BlDevScripterStepExecutingState,
 	#superclass : #BlDevScripterStepState,

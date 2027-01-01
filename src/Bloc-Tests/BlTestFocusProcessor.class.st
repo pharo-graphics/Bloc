@@ -1,3 +1,11 @@
+"
+I am a `BlFocusProcessor` that remembers every event it fires or dispatches, then does the normal work.
+The event processing tests install me in their space to check which focus events were sent.
+
+## Variables
+### Instance variables
+- **firedEvents** (`LinkedList` of `BlEvent`): the events seen so far, in order.
+"
 Class {
 	#name : #BlTestFocusProcessor,
 	#superclass : #BlFocusProcessor,

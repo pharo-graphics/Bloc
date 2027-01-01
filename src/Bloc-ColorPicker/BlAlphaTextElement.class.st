@@ -11,7 +11,7 @@ Class {
 		'owner',
 		'alphaElt'
 	],
-	#category : #'Bloc-ColorPicker'
+	#category : #'Bloc-ColorPicker-Fields'
 }
 
 { #category : #initialization }

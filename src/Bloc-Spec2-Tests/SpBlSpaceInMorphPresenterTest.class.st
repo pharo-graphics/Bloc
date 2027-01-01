@@ -4,7 +4,7 @@ A SpBlSpaceInMorphPresenterTest is a test class for testing the behavior of SpBl
 Class {
 	#name : #SpBlSpaceInMorphPresenterTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Spec2-Tests'
+	#category : #'Bloc-Spec2-Tests-Presenters'
 }
 
 { #category : #tests }

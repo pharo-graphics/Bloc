@@ -1,3 +1,15 @@
+"
+I am the answer of `check` and `assert`, before the user says what to check.
+When the user does, I add the real check to my parent and give it my label and my target. After that, I forward the changes of label and target to it. I am never added to the steps myself.
+
+## Variables
+
+### Instance variables
+
+- **parent** (`TBlDevScripterCheckStepCreation`): scripter or group of steps that receives the real check.
+- **hasCustomTarget** (`Boolean`): true when the user chose a target before the kind of check.
+- **realStep** (`BlDevScripterStep`): check that replaces me, `nil` until the user chooses it.
+"
 Class {
 	#name : #BlDevScripterFutureCheckStep,
 	#superclass : #BlDevScripterCheckStep,
@@ -20,13 +32,13 @@ BlDevScripterFutureCheckStep >> addStep: aScripterTask [
 	^ self parent addStep: aScripterTask.
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlDevScripterFutureCheckStep >> hasCustomTarget [
 	
 	^ hasCustomTarget
 ]
 
-{ #category : #'targets - accessing and updating' }
+{ #category : #testing }
 BlDevScripterFutureCheckStep >> hasRealStep [
 	
 	^ realStep isNotNil

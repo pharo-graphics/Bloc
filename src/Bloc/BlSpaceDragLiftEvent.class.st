@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Events-Type-Space'
 }
 
-{ #category : #accessing }
+{ #category : #sending }
 BlSpaceDragLiftEvent >> sendTo: anObject [
 
 	anObject spaceDragLiftEvent: self

@@ -1,3 +1,7 @@
+"
+I am a view of recorded events from the newest to the oldest.
+I share the collection of the `BlDevScripterEvents` that created me, without copying it.
+"
 Class {
 	#name : #BlDevScripterReversedEvents,
 	#superclass : #BlDevScripterCollection,

@@ -1,3 +1,6 @@
+"
+I search the next focus in the reading order. The search starts from the top left corner of the root element, or from the bottom right corner when its layout goes from right to left.
+"
 Class {
 	#name : #BlFocusSearchDirectionForward,
 	#superclass : #BlFocusSearchDirectionRelative,

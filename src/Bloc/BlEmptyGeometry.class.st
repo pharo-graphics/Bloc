@@ -13,7 +13,7 @@ I am a geometry with no path: an element with me draws neither background nor bo
 ```
 anElement geometry: BlEmptyGeometry new.
 ```
-See `BlEmptyGeometry class >> #exampleEmpty`, and the last cell of `BlElementGeometry class >> #scriptGeometryKinds`.
+See `BlEmptyGeometry class >> #exampleEmpty`, and the last cell of `BlElementGeometryDemo >> #geometryKinds`.
 
 ### Implementation Points
 - I keep no state and ignore `matchElement:`. Two empty geometries are equal.

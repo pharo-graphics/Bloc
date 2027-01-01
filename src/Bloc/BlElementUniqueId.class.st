@@ -21,7 +21,7 @@ BlElementUniqueId class >> asSymbol [
 	^ self uniqueInstance asSymbol
 ]
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlElementUniqueId class >> cleanUp [
 	uniqueInstance := nil
 ]

@@ -1,7 +1,11 @@
+"
+I let the Calypso browser run a method tagged with `<gtExample>` or `<sampleInstance>`, test methods excluded.
+I perform it on a new instance, then open the result in a space when it is a `BlElement`, or inspect it otherwise.
+"
 Class {
 	#name : #ClyGtExampleScript,
 	#superclass : #ClyClassScript,
-	#category : #'Bloc-PharoExtensions'
+	#category : #'Bloc-PharoExtensions-Calypso'
 }
 
 { #category : #'script detection' }
@@ -21,7 +25,7 @@ ClyGtExampleScript >> description [
 	^ 'Run the gtExample'
 ]
 
-{ #category : #accessing }
+{ #category : #execution }
 ClyGtExampleScript >> executeOn: aClass [
 
 	| exampleResult |

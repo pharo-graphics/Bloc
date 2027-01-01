@@ -1,3 +1,7 @@
+"
+I center an element horizontally in its container.
+I am the same in both layout directions.
+"
 Class {
 	#name : #BlHorizontalCenterAlignment,
 	#superclass : #BlHorizontalAlignment,

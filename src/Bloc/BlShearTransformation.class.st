@@ -1,3 +1,14 @@
+"
+I am a shear: I slant an element along the x axis, the y axis or both.
+I am always a 2D transformation.
+`angleX:` and `angleY:` take an angle in degrees and compute the coefficient.
+
+## Variables
+
+### Instance variables
+
+- **coefficient** (`Point`): the shear along each axis, 0 @ 0 by default.
+"
 Class {
 	#name : #BlShearTransformation,
 	#superclass : #BlAffineTransformation,

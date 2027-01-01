@@ -1,7 +1,6 @@
 "
-# Wavy style
-{{gtExample:BlTextDecorationStyleExamples>>#wavy|codeExpanded=false|previewExpanded=true|previewShow=#gtPreviewFor:|previewHeight=50}}
-
+I am the style of a `BlTextDecoration` whose line is wavy.
+Get an instance with `BlTextDecorationStyle class>>#wavy`.
 "
 Class {
 	#name : #BlTextDecorationWavyStyle,

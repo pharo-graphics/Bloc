@@ -44,14 +44,14 @@ BlMorphicHostSpace >> fullsize: aBoolean [
 	See ${method:TBlSpaceProperties>>#fullsize}"
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlMorphicHostSpace >> isBorderless [
 	"Return true if underlying window is now borderless, false otherwise"
 	
 	^ false
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlMorphicHostSpace >> isFullsize [
 	"Return true if an underlying window is in fullsize mode, false otherwise.
 	Fullsize means that the content of a window is rendered underneath the title bar, which is transparent and has no window title"
@@ -59,7 +59,7 @@ BlMorphicHostSpace >> isFullsize [
 	^ true
 ]
 
-{ #category : #testing }
+{ #category : #'host space - testing' }
 BlMorphicHostSpace >> isValid [
 
 	^ spaceHostMorph isNotNil

@@ -1,3 +1,12 @@
+"
+I am sent by a space when its window moves.
+
+## Variables
+
+### Instance variables
+
+- **position** (`Point`): the new position of the window.
+"
 Class {
 	#name : #BlSpaceMovedEvent,
 	#superclass : #BlSpaceEvent,

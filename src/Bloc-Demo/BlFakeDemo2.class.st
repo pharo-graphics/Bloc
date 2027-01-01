@@ -1,3 +1,6 @@
+"
+I am a second class with demo methods, for the tests of the demo nodes that need several classes. One of my methods answers nil instead of an element.
+"
 Class {
 	#name : #BlFakeDemo2,
 	#superclass : #Object,

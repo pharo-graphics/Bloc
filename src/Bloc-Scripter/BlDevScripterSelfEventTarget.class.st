@@ -1,3 +1,6 @@
+"
+I answer the element from which the search starts. I am the default target of a step, and I am replaced by any other target given to the step.
+"
 Class {
 	#name : #BlDevScripterSelfEventTarget,
 	#superclass : #BlDevScripterEventTarget,

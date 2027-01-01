@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Tests-Basic-Changes'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementVisibilityChangeTest >> elementVisibilityChangedEvent: anEvent [
 
 	visibility := anEvent currentTarget visibility copy

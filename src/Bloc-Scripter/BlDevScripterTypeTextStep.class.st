@@ -1,3 +1,12 @@
+"
+I simulate the input of a text in my target.
+
+## Variables
+
+### Instance variables
+
+- **text** (`String`): text to type.
+"
 Class {
 	#name : #BlDevScripterTypeTextStep,
 	#superclass : #BlDevScripterInteractionStep,

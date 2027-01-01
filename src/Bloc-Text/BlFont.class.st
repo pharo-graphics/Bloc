@@ -1,3 +1,7 @@
+"
+I describe a font by its family name, size, slant, stretch and weight.
+I do not hold a font file: `BAFontConverter` finds the font face of Alexandrie that matches me.
+"
 Class {
 	#name : #BlFont,
 	#superclass : #Object,

@@ -1,3 +1,13 @@
+"
+I am a clip out effect defined by insets.
+The Alexandrie backend does not draw me.
+
+## Variables
+
+### Instance variables
+
+- **insets** (`BlInsets`): the insets of the clip, empty by default.
+"
 Class {
 	#name : #BlClipOutInsetsEffect,
 	#superclass : #BlClipOutEffect,

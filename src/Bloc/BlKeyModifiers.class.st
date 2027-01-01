@@ -1,3 +1,13 @@
+"
+I represent the state of the modifier keys (shift, control, alt, command, caps lock and number lock) when an event happens.
+Super is the same modifier as command.
+
+## Variables
+
+### Instance variables
+
+- **hashKey** (`Integer`): the bit mask of the pressed modifiers, with one bit for each mask of my class side, such as `#shiftMask`. It is also my hash.
+"
 Class {
 	#name : #BlKeyModifiers,
 	#superclass : #Object,
@@ -7,32 +17,32 @@ Class {
 	#category : #'Bloc-Events'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlKeyModifiers class >> altMask [
 	^ 2r000100
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlKeyModifiers class >> capsLockMask [
 	^ 2r010000
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlKeyModifiers class >> cmdMask [
 	^ 2r001000
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlKeyModifiers class >> ctrlMask [
 	^ 2r000010
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlKeyModifiers class >> numLockMask [
 	^ 2r100000
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 BlKeyModifiers class >> shift: shiftBool ctrl: ctrlBool alt: altBool  cmd: cmdBool [
 	^ self new
 		shift: shiftBool
@@ -41,7 +51,7 @@ BlKeyModifiers class >> shift: shiftBool ctrl: ctrlBool alt: altBool  cmd: cmdBo
 		cmd: cmdBool
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 BlKeyModifiers class >> shift: shiftBool ctrl: ctrlBool alt: altBool  cmd: cmdBool capsLock: capsLockBool	numLock: numLockBool [
 	^ self new
 		shift: shiftBool
@@ -52,12 +62,12 @@ BlKeyModifiers class >> shift: shiftBool ctrl: ctrlBool alt: altBool  cmd: cmdBo
 		numLock: numLockBool
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlKeyModifiers class >> shiftMask [
 	^ 2r000001
 ]
 
-{ #category : #testing }
+{ #category : #comparing }
 BlKeyModifiers >> = aKeyModifiers [
 	^ self hash = aKeyModifiers hash
 ]
@@ -82,7 +92,7 @@ BlKeyModifiers >> ctrl: ctrlBool [
 	hashKey := hashKey bitAt: 2 put: ctrlBool asBit
 ]
 
-{ #category : #accessing }
+{ #category : #comparing }
 BlKeyModifiers >> hash [
 	^ hashKey
 ]
@@ -165,7 +175,7 @@ BlKeyModifiers >> numLock: numLockBool [
 	hashKey := hashKey bitAt: 6 put: numLockBool asBit
 ]
 
-{ #category : #accessing }
+{ #category : #printing }
 BlKeyModifiers >> printOn: aStream [
 	|mods|
 	mods := OrderedCollection new.
@@ -203,7 +213,7 @@ BlKeyModifiers >> shift: shiftBool ctrl: ctrlBool alt: altBool cmd: cmdBool caps
 	hashKey := hashKey bitAt: 6 put: numLockBool asBit
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlKeyModifiers >> storeOn: aStream [
 	aStream nextPutAll: '('.
 	aStream nextPutAll: self class name.

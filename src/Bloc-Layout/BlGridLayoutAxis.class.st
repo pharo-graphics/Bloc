@@ -6,12 +6,12 @@ I use Bellman-Ford algorithm to solve a set of inequalities in order to distribu
 I'm also responsible for calculation of grid's size based on children and grid resizing mode.
 
 This internal class houses the algorithm for computing the locations of grid lines; along either the horizontal or vertical axis.
-A GridLayout uses two instances of this class - distinguished by the ""horizontal"" flag which is true for the horizontal axis and false for the vertical one.
+A `BlGridLayoutImpl` uses two instances of this class - distinguished by the ""horizontal"" flag which is true for the horizontal axis and false for the vertical one.
 
 Public API and Key Messages
 
-- applyLayoutIn: entrance point used to launch layout computation process within provided size along axis
-- locations returns (creates,  computes and caches) cell locations and sizes along axis and used by GridLayout during measure: and layout:  
+- applyLayoutWithin: entrance point used to launch layout computation process within provided size along axis
+- locations returns (creates,  computes and caches) cell locations and sizes along axis and used by BlGridLayoutImpl during measure:with: and layout:in:context:  
 - measure: determines grid's size based on cells and grid's resizing mode along axis
 
    BlGridLayoutAxis new horizontal: true
@@ -25,6 +25,7 @@ Internal Representation and Key Implementation Points.
 	arcsValid:		<Object>
 	backwardLinks:		<Object>
 	backwardLinksValid:		<Object>
+	childConstraints:		<Collection of BlGridLayoutConstraintsAxis>
 	definedCount:		<Object>
 	deltas:		<Object>
 	element:		<Object>
@@ -35,6 +36,7 @@ Internal Representation and Key Implementation Points.
 	hasWeights:		<Object>
 	hasWeightsValid:		<Object>
 	isHorizontal:		<Object>
+	layout:		<BlGridLayoutImpl>
 	leadingMargins:		<Object>
 	leadingMarginsValid:		<Object>
 	locations:		<Object>
@@ -46,6 +48,10 @@ Internal Representation and Key Implementation Points.
 	trailingMargins:		<Object>
 	trailingMarginsValid:		<Object>
 
+    Shared Variables (state of a vertex during topologicalSort:)
+	COMPLETE:		<Integer> the vertex is finished
+	NEW:		<Integer> the vertex is not visited yet
+	PENDING:		<Integer> the vertex is being visited
 "
 Class {
 	#name : #BlGridLayoutAxis,
@@ -348,7 +354,7 @@ BlGridLayoutAxis >> groupBounds [
 	^ groupBounds
 ]
 
-{ #category : #'computing weights' }
+{ #category : #testing }
 BlGridLayoutAxis >> hasWeights [
 
 	hasWeightsValid ifFalse: [ 
@@ -404,37 +410,22 @@ BlGridLayoutAxis >> initLocations: theLocations [
 BlGridLayoutAxis >> initialize [
 
 	super initialize.
-	
+
 	isHorizontal := false.
 
 	maxIndex := UNDEFINED.
 	definedCount := UNDEFINED.
-	
-	groupBounds := nil.
 	groupBoundsValid := false.
-	
-	forwardLinks := nil.
 	forwardLinksValid := false.
-	
-	backwardLinks := nil.
 	backwardLinksValid := false.
-	
-	leadingMargins := nil.
 	leadingMarginsValid := false.
-	
-	trailingMargins := nil.
 	trailingMarginsValid := false.
-	
-	arcs := nil.
 	arcsValid := false.
-	
-	locations := nil.
 	locationsValid := false.
 
 	hasWeights := false.
 	hasWeightsValid := false.
-	deltas := nil.
-	
+
 	orderPreserved := self defaultOrderPreserved.
 
 	parentMin := BlGridMutableInteger value: 0.

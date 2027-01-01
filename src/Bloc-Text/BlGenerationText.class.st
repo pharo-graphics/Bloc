@@ -1,3 +1,12 @@
+"
+I am a readonly copy of a text that remembers the generation of the text it was made from.
+With `#isNextGenerationOf:` I tell whether I directly follow a given text.
+I am created by `BlText>>#nextGeneration`.
+
+## Variables
+### Instance variables
+- **previousGeneration** (`Object`): the generation of the text I was made from, compared by identity.
+"
 Class {
 	#name : #BlGenerationText,
 	#superclass : #BlReadonlyText,

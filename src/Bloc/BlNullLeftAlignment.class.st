@@ -1,3 +1,6 @@
+"
+I am the null horizontal alignment of the left to right direction.
+"
 Class {
 	#name : #BlNullLeftAlignment,
 	#superclass : #BlNullHorizontalAlignment,

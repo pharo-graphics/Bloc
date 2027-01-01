@@ -1,3 +1,11 @@
+"
+I hold the spacing asked for a piece of text with `TBlTextStyleable>>#spacing:`.
+I only store the value: I do not change the font and I draw nothing.
+
+## Variables
+### Instance variables
+- **spacing** (`Number`): the wanted spacing.
+"
 Class {
 	#name : #BlTextSpacingAttribute,
 	#superclass : #BlTextAttribute,

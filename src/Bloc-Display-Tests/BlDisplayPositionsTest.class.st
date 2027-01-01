@@ -1,11 +1,10 @@
 "
-I have been automatically converted and probably manually tweaked from FensterLogicalPositionExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
-	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
+I have been automatically converted and probably manually tweaked from FensterLogicalPositionExamples.
 "
 Class {
 	#name : #BlDisplayPositionsTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Display-Tests'
+	#category : #'Bloc-Display-Tests-Geometry'
 }
 
 { #category : #tests }
@@ -43,13 +42,12 @@ BlDisplayPositionsTest >> testDefault [
 BlDisplayPositionsTest >> testFromPoint [
 
 	| aPosition aPoint |
-	aPoint := 100@200. 
+	aPoint := 100 @ 200.
 	aPosition := BlLogicalDisplayPosition fromPoint: aPoint.
-	self assert: aPosition isZero not.
+	self deny: aPosition isZero.
 	self assert: aPosition x equals: aPoint x.
 	self assert: aPosition y equals: aPoint y.
-	self assert: aPosition asPoint equals: aPoint.
-
+	self assert: aPosition asPoint equals: aPoint
 ]
 
 { #category : #tests }

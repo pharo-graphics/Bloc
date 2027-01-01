@@ -9,6 +9,12 @@ Class {
 	#category : #'Bloc-Basic-Transformations'
 }
 
+{ #category : #testing }
+BlAffineTransformationOrigin class >> isAbstract [
+
+	^ self == BlAffineTransformationOrigin
+]
+
 { #category : #comparing }
 BlAffineTransformationOrigin >> = anObject [
 

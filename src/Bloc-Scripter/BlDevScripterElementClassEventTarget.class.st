@@ -1,3 +1,12 @@
+"
+I find the direct child of a given class. I fail if there is not exactly one.
+
+## Variables
+
+### Instance variables
+
+- **elementClass** (`Class`): exact class of the child, `BlElement` or one of its subclasses.
+"
 Class {
 	#name : #BlDevScripterElementClassEventTarget,
 	#superclass : #BlDevScripterEventTarget,

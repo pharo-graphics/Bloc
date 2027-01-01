@@ -1,3 +1,13 @@
+"
+I am the bounds of an element in the coordinates of another element below it.
+My reference element is this other element.
+
+## Variables
+
+### Instance variables
+
+- **originalElement** (`BlElement`): the element whose bounds were converted.
+"
 Class {
 	#name : #BlElementBoundsInChild,
 	#superclass : #BlElementComputedBounds,

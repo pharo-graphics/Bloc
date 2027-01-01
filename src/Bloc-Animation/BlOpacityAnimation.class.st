@@ -18,7 +18,7 @@ BlOpacityAnimation >> applyValue: anOpacity [
 	self target opacity: anOpacity
 ]
 
-{ #category : #pulse }
+{ #category : #'private - running' }
 BlOpacityAnimation >> initStart [
 
 	super initStart.

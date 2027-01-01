@@ -1,3 +1,7 @@
+"
+I am the strategy that gives the size of an element along one axis: an exact size, the size of its content or the size of its parent.
+A `BlMeasurementMode` asks me for the measurement of the element, with one message for each mode of the parent, such as `#measurementExactlyWith:`.
+"
 Class {
 	#name : #BlLayoutResizer,
 	#superclass : #Object,
@@ -24,6 +28,12 @@ BlLayoutResizer class >> fitContentLimited [
 { #category : #'instance creation' }
 BlLayoutResizer class >> fitContentLimitedOffset: aNumber [
 	^ BlLayoutFitContentLimitedOffsetResizer offset: aNumber
+]
+
+{ #category : #testing }
+BlLayoutResizer class >> isAbstract [
+
+	^ self == BlLayoutResizer
 ]
 
 { #category : #'instance creation' }

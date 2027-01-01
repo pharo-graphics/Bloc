@@ -34,6 +34,12 @@ BlInterpolator class >> default [
 	^ default ifNil: [ default := self new ]
 ]
 
+{ #category : #testing }
+BlInterpolator class >> isAbstract [
+
+	^ self == BlInterpolator
+]
+
 { #category : #interpolation }
 BlInterpolator >> interpolate: aNumber [
 	^ self subclassResponsibility

@@ -1,3 +1,6 @@
+"
+I search the next focus above the current one. Without a current focus, the search starts from the bottom right corner of the root element.
+"
 Class {
 	#name : #BlFocusSearchDirectionUp,
 	#superclass : #BlFocusSearchDirectionAbsolute,

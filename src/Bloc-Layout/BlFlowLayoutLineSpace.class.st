@@ -1,3 +1,12 @@
+"
+I compute the parts of a line that the floating children leave free.
+
+## Variables
+
+### Instance variables
+
+- **intervals** (`Collection of Interval`): the free parts of the line, along its length.
+"
 Class {
 	#name : #BlFlowLayoutLineSpace,
 	#superclass : #Object,

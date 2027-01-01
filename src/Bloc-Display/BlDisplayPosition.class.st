@@ -22,6 +22,12 @@ BlDisplayPosition class >> fromPoint: aPoint [
 	^ self x: aPoint x y: aPoint y
 ]
 
+{ #category : #testing }
+BlDisplayPosition class >> isAbstract [
+
+	^ self == BlDisplayPosition
+]
+
 { #category : #'instance creation' }
 BlDisplayPosition class >> x: aX y: aY [
 

@@ -1,3 +1,7 @@
+"
+I am the alignment of a `BlGridLayoutSpec` for which the user did not choose one.
+I answer no usable value: `BlGridLayoutSpec>>#absoluteAlignment:` replaces me with a real alignment that depends on the axis and the weight.
+"
 Class {
 	#name : #BlGridUndefinedAlignment,
 	#superclass : #BlGridAlignment,

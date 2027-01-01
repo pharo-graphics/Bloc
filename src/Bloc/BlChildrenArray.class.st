@@ -3,10 +3,6 @@ I am a holder that uses an immutable array to store children of bloc elements.
 
 Every time a child is added or removed I create a new internal array to store children. 
 I optimize the method `BlChildrenArray>>#asArray` to directly return the internal array instead of creating a new one. In combination with other iterators that use this method (like `BlChildrenReversed`) it can reduce the number of arrays created during layout operations, expecially for graph layouts.
-
-## Examples
-Examples are provided by the class `BlChildrenArrayExamples`
-
 "
 Class {
 	#name : #BlChildrenArray,
@@ -30,7 +26,7 @@ BlChildrenArray >> add: aChild at: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - adding' }
+{ #category : #adding }
 BlChildrenArray >> addAll: aSequenceableCollection [
 	"Add all the elements from the given collection to the children array.
 	If the user passed an array and our current array is empty, we just replace 
@@ -42,7 +38,7 @@ BlChildrenArray >> addAll: aSequenceableCollection [
 	self resetCache
 ]
 
-{ #category : #converting }
+{ #category : #'children - converting' }
 BlChildrenArray >> asArray [
 	"Directly return the internal array used to store children.
 	This avoids creating an extra array, as this operation can be called many times.
@@ -51,7 +47,7 @@ BlChildrenArray >> asArray [
 	^ array
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenArray >> at: anIndex [
 	"Return an element at a given index"
 	<return: #BlElement>
@@ -59,7 +55,7 @@ BlChildrenArray >> at: anIndex [
 	^ array at: anIndex
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenArray >> do: aBlock [
 	array do: aBlock
 ]
@@ -83,7 +79,7 @@ BlChildrenArray >> name [
 	^ 'Children array'
 ]
 
-{ #category : #'children - removing' }
+{ #category : #removing }
 BlChildrenArray >> removeAll: aCollectionOfBlElement [
 	array := array copyWithoutAll: aCollectionOfBlElement.
 	self resetCache
@@ -101,7 +97,7 @@ BlChildrenArray >> reverseDo: aBlock [
 	array reverseDo: aBlock
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenArray >> size [
 	<return: #Number>
 

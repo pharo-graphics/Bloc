@@ -1,3 +1,12 @@
+"
+I say how an element is placed in its cell, along one axis of a grid layout. Get me from my class side, with messages such as `center` or `leading`. `left`, `top` and `start` are the same as `leading`, and `right`, `bottom` and `end` the same as `trailing`.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlGridAlignment`): the only instance of each subclass, created on first use.
+"
 Class {
 	#name : #BlGridAlignment,
 	#superclass : #Object,
@@ -40,6 +49,12 @@ BlGridAlignment class >> end [
 { #category : #factory }
 BlGridAlignment class >> fill [
 	^ BlGridFillAlignment uniqueInstance
+]
+
+{ #category : #testing }
+BlGridAlignment class >> isAbstract [
+
+	^ self == BlGridAlignment
 ]
 
 { #category : #factory }

@@ -1,7 +1,7 @@
 Class {
 	#name : #BlTextElementMeasurementExamplesTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Text-Alexandrie-Examples'
+	#category : #'Bloc-Text-Alexandrie-Examples-Examples'
 }
 
 { #category : #'font - metrics' }
@@ -42,7 +42,7 @@ BlTextElementMeasurementExamplesTest >> helloWorldText [
 	^ 'Hello world' asRopedText fontSize: 80
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtent [
 
 	<sampleInstance>
@@ -58,21 +58,18 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtent [
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentShouldRemeasure [
 
 	<sampleInstance>
 	| aTextElement |
 	aTextElement := self testUnspecifiedExtent.
-
-	self assert:
-		(aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified)
-			not.
+	self deny: (aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified).
 
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeight [
 
 	<sampleInstance>
@@ -92,21 +89,18 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeight [
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeightShouldRemeasure [
 
 	<sampleInstance>
 	| aTextElement |
 	aTextElement := self testUnspecifiedExtentWithMaxHeight.
-
-	self assert:
-		(aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified)
-			not.
+	self deny: (aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified).
 
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxWidth [
 
 	<sampleInstance>
@@ -124,16 +118,13 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxWidth [
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxWidthShouldRemeasure [
 
 	<sampleInstance>
 	| aTextElement |
 	aTextElement := self testUnspecifiedExtentWithMaxWidth.
-
-	self assert:
-		(aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified)
-			not.
+	self deny: (aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified).
 
 	^ aTextElement
 ]

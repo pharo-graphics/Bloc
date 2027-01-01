@@ -1,3 +1,10 @@
+"
+I give the family name of the font for a text that has no `BlFontFamilyAttribute`.
+
+## Variables
+### Instance variables
+- **name** (`String`): the family name to use by default.
+"
 Class {
 	#name : #BlFontFamilyDefaultAttribute,
 	#superclass : #BlTextAttribute,
@@ -52,7 +59,7 @@ BlFontFamilyDefaultAttribute >> printOn: aStream [
 		nextPutAll: self name printString
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlFontFamilyDefaultAttribute >> storeOn: aStream [
 	super storeOn: aStream.
 	

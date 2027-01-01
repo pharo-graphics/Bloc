@@ -91,9 +91,8 @@ BlImageBackground >> image [
 { #category : #accessing }
 BlImageBackground >> image: aForm [
 
-	image isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
-		
+	image ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
+
 	image := aForm
 ]
 

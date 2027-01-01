@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-FocusFinder-Directions'
 }
 
+{ #category : #testing }
+BlFocusSearchDirection class >> isAbstract [
+
+	^ self == BlFocusSearchDirection
+]
+
 { #category : #focus }
 BlFocusSearchDirection >> initFocusedBounds: aFocusedBounds root: aFocusRootElement [
 

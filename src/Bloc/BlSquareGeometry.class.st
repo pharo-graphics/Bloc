@@ -12,7 +12,7 @@ I am a square centered in my element, with the largest side that fits in it.
 ```
 anElement geometry: BlSquareGeometry new.
 ```
-See `BlSquareGeometry class >> #exampleSquare`, and run `BlSquareGeometry class >> #scriptSquareVersusRectangle`.
+See `BlSquareGeometry class >> #exampleSquare`, and the demo `BlElementGeometryDemo >> #squareVersusRectangle`.
 
 ### Implementation Points
 - Despite its name, `length` answers half the side of the square (half the smallest side of the element).
@@ -54,7 +54,7 @@ BlSquareGeometry >> containsPoint: aPoint alreadyInGeometryBoundsOf: aBlElement 
 	^ true
 ]
 
-{ #category : #'geometry bounds' }
+{ #category : #'api - bounds' }
 BlSquareGeometry >> geometryBounds: aBlBounds [
 	"Load my bounds in mutable rectangle.
 	@see #geometryBounds for more info"

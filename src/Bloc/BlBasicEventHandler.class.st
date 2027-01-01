@@ -1,3 +1,12 @@
+"
+I am the abstract superclass of the event handlers that an event dispatcher can hold.
+I define their protocol:
+
+- `wantsEvent:` tells if an event interests me. By default I want none.
+- `handleEvent:` reacts to an event.
+- `eventsToHandle` answers the classes of events to enable in the dispatcher.
+- `onInstalledIn:` and `onUninstalledIn:` are hooks for my subclasses.
+"
 Class {
 	#name : #BlBasicEventHandler,
 	#superclass : #Object,

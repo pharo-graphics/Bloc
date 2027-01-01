@@ -51,7 +51,7 @@ BlBaseEventProcessor >> initializeWithSpace: aSpace [
 	self initialize
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlBaseEventProcessor >> onSpaceClosed [
 	"React to space closed in order to clean up the state"
 ]

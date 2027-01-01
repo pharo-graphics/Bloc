@@ -181,13 +181,14 @@ BlEventSimulatorTest >> testMouseWheelAtPosition [
 
 { #category : #tests }
 BlEventSimulatorTest >> testPositionInsideAndOutside [
+
 	| simulator inside outside |
 	simulator := element eventSimulator.
 	inside := simulator positionInside.
 	self assert: inside equals: 50 @ 50.
 
 	outside := simulator positionOutside.
-	self assert: (element bounds inSpace bounds containsPoint: outside) not
+	self deny: (element bounds inSpace bounds containsPoint: outside)
 ]
 
 { #category : #tests }
@@ -295,23 +296,22 @@ BlEventSimulatorTest >> testVirtualDeviceMouseMoveBy [
 
 { #category : #tests }
 BlEventSimulatorTest >> testVirtualDeviceState [
+
 	| clicked modifierState eventSimulator |
 	clicked := false.
-	element
-		addEventHandlerOn: BlClickEvent
-		do: [ :event | 
+	element addEventHandlerOn: BlClickEvent do: [ :event |
 			clicked := true.
 			modifierState := event modifiers copy ].
-	
+
 	eventSimulator := element eventSimulator.
 	eventSimulator shiftDown.
 	self assert: eventSimulator modifiers isShift.
-	
+
 	eventSimulator click.
 	self assert: clicked.
 	self assert: modifierState isShift.
-	self assert: modifierState isCtrl not.
-	
+	self deny: modifierState isCtrl.
+
 	eventSimulator shiftUp.
-	self assert: eventSimulator modifiers isShift not.
+	self deny: eventSimulator modifiers isShift
 ]

@@ -1,3 +1,8 @@
+"
+I am sent when a button of the mouse is released.
+The element under the mouse receives me: it can be another one than the element that received the mouse down.
+Listen to me to react to any button, or to one of my subclasses to react to a given button.
+"
 Class {
 	#name : #BlMouseUpEvent,
 	#superclass : #BlMousePickEvent,
@@ -12,27 +17,6 @@ BlMouseUpEvent class >> button: aMouseButton [
 		  button: aMouseButton;
 		  position: 0 @ 0;
 		  yourself
-]
-
-{ #category : #'instance creation' }
-BlMouseUpEvent class >> middle [
-	"Create a sample middle button up event for testing purposes"
-
-	^ self button: BlMouseButton middle
-]
-
-{ #category : #'instance creation' }
-BlMouseUpEvent class >> primary [
-	"Create a sample primary button up event for testing purposes"
-	
-	^ self button: BlMouseButton primary
-]
-
-{ #category : #'instance creation' }
-BlMouseUpEvent class >> secondary [
-	"Create a sample secondary button up event for testing purposes"
-	
-	^ self button: BlMouseButton secondary
 ]
 
 { #category : #converting }

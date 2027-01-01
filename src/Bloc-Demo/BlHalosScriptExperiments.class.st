@@ -1,10 +1,13 @@
+"
+I hold on my class side small scripts that try ways to show halos around an element or to inspect it, such as a click with modifiers or a hover.
+"
 Class {
 	#name : #BlHalosScriptExperiments,
 	#superclass : #Object,
 	#category : #'Bloc-Demo-Halos'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'experimentations - halos' }
 BlHalosScriptExperiments class >> experimentHoverToSeeHalosDecription [
 
 	<script>
@@ -67,7 +70,7 @@ BlHalosScriptExperiments class >> experimentHoverToSeeHalosDecription [
 	elt openInSpace
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'experimentations - halos' }
 BlHalosScriptExperiments class >> experimentInspectOnCtrlShift [
 
 	<script>
@@ -81,12 +84,11 @@ BlHalosScriptExperiments class >> experimentInspectOnCtrlShift [
 	elt openInSpace
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'experimentations - halos' }
 BlHalosScriptExperiments class >> experimentNewHalosOnShiftAltClick [
 
 	<script>
-
-	| aContainer aSpace aPosition anEvent child |
+	| aContainer aSpace child |
 	"shift+alt+click on the element shows the halo"
 	aContainer := BlElement new
 		              background: Color lightRed;

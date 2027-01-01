@@ -1,3 +1,12 @@
+"
+I hold the vertical alignment of a child in a `BlFlowLayout`.
+
+## Variables
+
+### Instance variables
+
+- **alignment** (`BlElementAlignment`): top, center or bottom. Top by default.
+"
 Class {
 	#name : #BlFlowLayoutConstraintsVertical,
 	#superclass : #BlLayoutConstraintsAxis,

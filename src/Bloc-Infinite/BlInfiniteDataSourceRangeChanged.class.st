@@ -1,3 +1,13 @@
+"
+I am an event about consecutive items of a data source. My subclasses say what happened to them.
+
+## Variables
+
+### Instance variables
+
+- **position** (`Integer`): the position of the first item concerned.
+- **itemCount** (`Integer`): the number of items concerned.
+"
 Class {
 	#name : #BlInfiniteDataSourceRangeChanged,
 	#superclass : #BlInfiniteDataSourceEvent,

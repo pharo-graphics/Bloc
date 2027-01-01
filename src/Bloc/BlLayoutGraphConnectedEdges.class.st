@@ -1,3 +1,6 @@
+"
+I iterate over all the edges of a layout node, and give access to the iterators over its incoming or outgoing edges only.
+"
 Class {
 	#name : #BlLayoutGraphConnectedEdges,
 	#superclass : #BlLayoutGraphEdgesIterator,

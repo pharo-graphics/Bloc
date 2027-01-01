@@ -2,9 +2,7 @@
 # Text element
 
 I support multiple measurement strategies. See examples for more detailed explanation on:
-`BlTextElementMeasurementStrategyExamples`.
-
-
+`BlTextElementMeasurementStrategyExamplesTest`.
 "
 Class {
 	#name : #BlTextElement,
@@ -25,7 +23,7 @@ Class {
 		'DefaultText',
 		'SelectionMatchParent'
 	],
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Elements'
 }
 
 { #category : #'class initialization' }
@@ -203,7 +201,7 @@ BlTextElement >> editorMeasurement [
 	self baselineMeasurer: BlAscentLooseBaselineMeasurer uniqueInstance
 ]
 
-{ #category : #'selection - management' }
+{ #category : #testing }
 BlTextElement >> hasSelection [
 	^ self selection isNotEmpty
 ]
@@ -286,7 +284,7 @@ BlTextElement >> initializeMeasurement [
 	self tightMeasurement
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlTextElement >> isTabulation [ 
 	^ text isNotEmpty and: [ text first = Character tab ]
 ]
@@ -386,7 +384,7 @@ BlTextElement >> offsetFromSegmentStart [
 	^ self textFlow offsetFromSegmentStart
 ]
 
-{ #category : #'hooks - session' }
+{ #category : #'hooks - children' }
 BlTextElement >> onAddedToSceneGraph [
 	super onAddedToSceneGraph.
 	
@@ -436,38 +434,37 @@ BlTextElement >> onParagraphMeasure: anExtentMeasurementSpec [
 
 { #category : #layout }
 BlTextElement >> onPostMeasure: anExtentMeasurementSpec [
-
 	"If I am executed it means that measurement specification changed.
 	We have to recreate a text layout with new parameters"
 
 	| measuredWidth measuredHeight maxWidth maxHeight widthSpec heightSpec padding paragraphBounds localParagraph |
 	localParagraph := paragraph.
 	localParagraph ifNil: [
-		self measuredExtent: 0@0.
-		^ self ].
+			self measuredExtent: 0 @ 0.
+			^ self ].
 
 	widthSpec := anExtentMeasurementSpec widthSpec.
 	heightSpec := anExtentMeasurementSpec heightSpec.
 	paragraphBounds := measurement boundsOf: localParagraph.
 
 	"If measurement spec is exact I must ignore size measured by textLayout"
-	widthSpec isExact
-		ifTrue: [ measuredWidth := widthSpec size ]
-		ifFalse: [
-			maxWidth := self computeMaxWidth: anExtentMeasurementSpec.
-			measuredWidth := paragraphBounds width min: maxWidth ].
-	heightSpec isExact
-		ifTrue: [ measuredHeight := heightSpec size ]
-		ifFalse: [
-			maxHeight := self computeMaxHeight: anExtentMeasurementSpec.
-			measuredHeight := paragraphBounds height min: maxHeight ].
+	measuredWidth := widthSpec isExact
+		                 ifTrue: [ widthSpec size ]
+		                 ifFalse: [
+				                 maxWidth := self computeMaxWidth: anExtentMeasurementSpec.
+				                 paragraphBounds width min: maxWidth ].
+	measuredHeight := heightSpec isExact
+		                  ifTrue: [ heightSpec size ]
+		                  ifFalse: [
+				                  maxHeight := self computeMaxHeight: anExtentMeasurementSpec.
+				                  paragraphBounds height min: maxHeight ].
 
 	"Take minimal width and height into account"
 	padding := self constraints padding.
 	measuredWidth := measuredWidth max: self constraints minWidth - padding width.
 	measuredHeight := measuredHeight max: self constraints minHeight - padding height.
 	"Take padding into account to finally set measured extent"
-	self measuredExtent: (measuredWidth + padding width) @ (measuredHeight + padding height)
+	self measuredExtent: measuredWidth + padding width @ (measuredHeight + padding height)
 ]
 
 { #category : #'hooks - session' }
@@ -547,8 +544,9 @@ BlTextElement >> select: aFromIndex to: aToIndex [
 
 { #category : #'selection - management' }
 BlTextElement >> selectNone [
-	self selection isEmpty
-		ifTrue: [ ^ self ].
+
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
+	self selection isEmpty ifTrue: [ ^ self ].
 	self selection removeAll.
 	self invalidate
 ]
@@ -616,18 +614,16 @@ BlTextElement >> selectionRectanglesFrom: aSelection [
 BlTextElement >> shouldMeasure: anExtentMeasurementSpec [
 
 	<return: #Boolean>
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	paragraph ifNil: [ ^ true ].
 
 	paragraph isEmpty ifTrue: [ ^ true ].
 
-	self privatePreviousMeasurementSpec = anExtentMeasurementSpec 
-		ifFalse: [ ^ true ].
+	self privatePreviousMeasurementSpec = anExtentMeasurementSpec ifFalse: [ ^ true ].
 
-	paragraph maxWidth = (self computeMaxWidth: anExtentMeasurementSpec) 
-		ifFalse: [ ^ true ].
+	paragraph maxWidth = (self computeMaxWidth: anExtentMeasurementSpec) ifFalse: [ ^ true ].
 
-	paragraph maxHeight = (self computeMaxHeight: anExtentMeasurementSpec) 
-		ifFalse: [ ^ true ].
+	paragraph maxHeight = (self computeMaxHeight: anExtentMeasurementSpec) ifFalse: [ ^ true ].
 
 	^ false
 ]

@@ -1,3 +1,6 @@
+"
+I put the decoration line through the middle of the text.
+"
 Class {
 	#name : #BlTextDecorationLineThroughType,
 	#superclass : #BlTextDecorationSingleType,

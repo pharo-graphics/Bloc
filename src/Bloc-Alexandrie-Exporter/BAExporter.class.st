@@ -9,12 +9,18 @@ Class {
 		'scale',
 		'background'
 	],
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
 { #category : #'instance creation' }
 BAExporter class >> form [
 	^ BAFormExporter new
+]
+
+{ #category : #testing }
+BAExporter class >> isAbstract [
+
+	^ self == BAExporter
 ]
 
 { #category : #'instance creation' }

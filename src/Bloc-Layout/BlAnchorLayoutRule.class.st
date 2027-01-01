@@ -1,3 +1,13 @@
+"
+I tie an anchor of a child to another anchor, as in `child leftAnchor on: parent rightAnchor`. I give the value of the second anchor to the first one, which answers the new bounds of the child.
+
+## Variables
+
+### Instance variables
+
+- **leftHandSideAnchor** (`BlAnchor`): the anchor of the child, changed by the rule.
+- **rightHandSideAnchor** (`BlAnchor`): the anchor that gives the value.
+"
 Class {
 	#name : #BlAnchorLayoutRule,
 	#superclass : #Object,

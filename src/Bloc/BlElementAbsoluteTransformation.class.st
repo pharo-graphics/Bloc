@@ -11,7 +11,7 @@ Class {
 	#category : #'Bloc-Basic-Transformations'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlElementAbsoluteTransformation class >> matrix: aBlMatrix [
 
 	^ self basicNew

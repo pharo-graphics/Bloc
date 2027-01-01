@@ -80,70 +80,70 @@ TBlAlignable >> horizontalAlignment: aBlElementAlignment [
 	self explicitRequirement
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignBottomCenter [
 
 	^ self verticalAlignment = BlElementAlignment vertical end and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal center ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignBottomLeft [
 
 	^ self verticalAlignment = BlElementAlignment vertical end and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal start ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignBottomRight [
 
 	^ self verticalAlignment = BlElementAlignment vertical end and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal end ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignCenter [
 
 	^ self verticalAlignment = BlElementAlignment vertical center and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal center ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignCenterLeft [
 
 	^ self verticalAlignment = BlElementAlignment vertical center and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal start ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignCenterRight [
 
 	^ self verticalAlignment = BlElementAlignment vertical center and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal end ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignNone [
 
 	^ self verticalAlignment = BlElementAlignment vertical null and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal null ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignTopCenter [
 
 	^ self verticalAlignment = BlElementAlignment vertical start and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal center ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignTopLeft [
 
 	^ self verticalAlignment = BlElementAlignment vertical start and: [ 
 		  self horizontalAlignment = BlElementAlignment horizontal start ]
 ]
 
-{ #category : #'api - alignment' }
+{ #category : #testing }
 TBlAlignable >> isAlignTopRight [
 
 	^ self verticalAlignment = BlElementAlignment vertical start and: [ 

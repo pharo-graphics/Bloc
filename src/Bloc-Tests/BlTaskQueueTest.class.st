@@ -40,12 +40,12 @@ BlTaskQueueTest >> testIsEmptyAfterEnqueueAndDequeue [
 	queue := BlTaskQueue new.
 	task := BlTaskAction new.
 	queue enqueue: task.
-	self deny: queue isEmpty.
+	self denyEmpty: queue.
 	self assert: queue size equals: 1.
 
 	queue dequeue: task.
 	self assert: task isNew.
-	self assert: queue isEmpty.
+	self assertEmpty: queue.
 	self assert: queue size equals: 0
 ]
 
@@ -56,12 +56,12 @@ BlTaskQueueTest >> testIsEmptyAfterFlush [
 	queue := BlTaskQueue new.
 	task := BlTaskAction new.
 	queue enqueue: task.
-	self deny: queue isEmpty.
+	self denyEmpty: queue.
 
 	flushed := queue flush.
 	self assert: flushed size equals: 1.
 	self assert: flushed first equals: task.
-	self assert: queue isEmpty.
+	self assertEmpty: queue.
 	self assert: queue size equals: 0
 ]
 
@@ -73,12 +73,12 @@ BlTaskQueueTest >> testIsEmptyAfterRunOn [
 	executed := false.
 	task := BlTaskAction with: [ executed := true ].
 	queue enqueue: task.
-	self deny: queue isEmpty.
+	self denyEmpty: queue.
 
 	queue runOn: nil.
 	self assert: executed.
 	self assert: task isComplete.
-	self assert: queue isEmpty.
+	self assertEmpty: queue.
 	self assert: queue size equals: 0
 ]
 
@@ -87,7 +87,7 @@ BlTaskQueueTest >> testIsEmptyOnFreshQueue [
 
 	| queue |
 	queue := BlTaskQueue new.
-	self assert: queue isEmpty.
+	self assertEmpty: queue.
 	self assert: queue size equals: 0.
-	self assert: queue tasks isEmpty
+	self assertEmpty: queue tasks
 ]

@@ -1,3 +1,7 @@
+"
+I lay out the elements that requested it.
+I am settled when no layout is requested and no block waits for the end of the layouts.
+"
 Class {
 	#name : #BlSpaceFrameLayoutPhase,
 	#superclass : #BlSpaceFramePhase,

@@ -1,3 +1,16 @@
+"
+I animate the opacity of a gaussian shadow around an element: I set a new `BlGaussianShadowEffect` at each step.
+The animation starts from the opacity of the element, not from the one of its current effect.
+
+## Variables
+
+### Instance variables
+
+- **to** (`Number`): the opacity of the shadow at the end.
+- **from** (`Number`): the opacity of the shadow at the start, which is the opacity of the element.
+- **color** (`Color`): the color of the shadow, gray by default.
+- **width** (`Number`): the width of the shadow. It has no default value.
+"
 Class {
 	#name : #BlGaussianEffectOpacityAnimation,
 	#superclass : #BlAnimation,

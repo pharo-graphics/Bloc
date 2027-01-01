@@ -7,10 +7,8 @@ Class {
 	#name : #BlSvgPathParser,
 	#superclass : #Object,
 	#instVars : [
-		'absolute',
 		'stream',
 		'handler',
-		'isFirstSegment',
 		'selectorByLowercasedCommand'
 	],
 	#category : #'Bloc-SVG-Geometry'
@@ -55,8 +53,8 @@ BlSvgPathParser >> initializeOnStream: aStream handler: aHandler [
 BlSvgPathParser >> nextNumber [
 	"read the number from stream.
 	or answer nil if not successfull"
-	
-"
+
+	"
 <number> (real number value): The specification of real number values is different for property values than for XML attribute values.
 ❍ CSS2 [CSS2] states that a property value which is a <number> is specified in decimal notation (i.e., a <decimal-number>), which consists of either an <integer>, or an optional sign character followed by
 zero or more digits followed by a dot (.) followed by one or more digits. Thus, for conformance with
@@ -68,38 +66,42 @@ It is recommended that higher precision floating point storage and computation b
 Conforming High-Quality SVG Viewers are required to use at least double-precision floating point (see [ICC32]) for intermediate calculations on certain numerical operations.
 Within the SVG DOM, a <number> is represented as a float or an SVGAnimatedNumber.
 "
-	
+
 	| result sign esign pos int frac exponent |
-	
 	esign := sign := 1.
 	pos := stream position.
-	
-	stream peek = $- ifTrue: [ sign := -1.  stream next ].
+
+	stream peek = $- ifTrue: [
+			sign := -1.
+			stream next ].
 
 	int := self readInteger.
-	
-	stream peek = $. ifTrue: [
-		stream next.
-		frac := self readFraction.
-	].
-	
-	(stream peek = $e or: [ stream peek = $E ]) ifTrue: [
-		stream next.
-		stream peek = $- ifTrue: [ esign := -1.  stream next ].
 
-		exponent := self readInteger * esign ].
-	
+	stream peek = $. ifTrue: [
+			stream next.
+			frac := self readFraction ].
+
+	(stream peek = $e or: [ stream peek = $E ]) ifTrue: [
+			stream next.
+			stream peek = $- ifTrue: [
+					esign := -1.
+					stream next ].
+
+			exponent := self readInteger * esign ].
+
 	"failed"
-	(int isNil and: [ frac isNil ]) ifTrue: [ stream position: pos.  ^ nil ].
-	
+	(int isNil and: [ frac isNil ]) ifTrue: [
+			stream position: pos.
+			^ nil ].
+
 	int ifNil: [ int := 0 ].
 	frac ifNil: [ frac := 0 ].
 	exponent ifNil: [ exponent := 0 ].
-	
-	result :=  (int + frac * (10 raisedTo: exponent) * sign).
-	
-	result isFraction ifTrue: [  ^ result asFloat ] ifFalse: [ ^ result ]
 
+	result := int + frac * (10 raisedTo: exponent) * sign.
+	^ result isFraction
+		  ifTrue: [ result asFloat ]
+		  ifFalse: [ result ]
 ]
 
 { #category : #'private - commands' }

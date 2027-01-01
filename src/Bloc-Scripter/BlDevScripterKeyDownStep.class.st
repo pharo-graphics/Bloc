@@ -1,3 +1,6 @@
+"
+I press a key on my target and do not release it. Use `BlDevScripterKeyUpStep` to release it.
+"
 Class {
 	#name : #BlDevScripterKeyDownStep,
 	#superclass : #BlDevScripterKeyboardStep,

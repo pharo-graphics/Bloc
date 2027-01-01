@@ -1,3 +1,6 @@
+"
+I am the direction from the anchor to the start: up in a vertical layout, left in a horizontal one. My multiplier is `-1`.
+"
 Class {
 	#name : #BlInfiniteLinearLayoutDirectionStart,
 	#superclass : #BlInfiniteLinearLayoutDirection,

@@ -1,7 +1,7 @@
 Class {
 	#name : #BlProportionalLayoutTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Proportional'
 }
 
 { #category : #tests }

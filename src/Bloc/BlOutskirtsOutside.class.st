@@ -1,3 +1,6 @@
+"
+I draw the border outside the geometry, so it does not cover the background.
+"
 Class {
 	#name : #BlOutskirtsOutside,
 	#superclass : #BlOutskirts,

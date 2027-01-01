@@ -1,3 +1,13 @@
+"
+I am a step made of other steps, played in order.
+Messages that set a label or a target go to my last sub-step, so that it can be configured right after it was added. I have no target of my own.
+
+## Variables
+
+### Instance variables
+
+- **steps** (`OrderedCollection of BlDevScripterStep`): my sub-steps, in the order of execution.
+"
 Class {
 	#name : #BlDevScripterCompositeStep,
 	#superclass : #BlDevScripterStep,
@@ -35,11 +45,6 @@ BlDevScripterCompositeStep >> label: aString [
 ]
 
 { #category : #actions }
-BlDevScripterCompositeStep >> playOn: aScripter [
-	"self steps do: [ :eachTask | eachTask playIndicatingStateOn: aScripter ]"
-]
-
-{ #category : #actions }
 BlDevScripterCompositeStep >> playOnExecutor: anExecutor [
 	self steps do: [ :eachStep | anExecutor executeStep: eachStep ]
 ]
@@ -72,7 +77,7 @@ BlDevScripterCompositeStep >> subLabel: aString [
 	self steps last label: aString
 ]
 
-{ #category : #'targets - accessing and updating' }
+{ #category : #accessing }
 BlDevScripterCompositeStep >> target [
 	"We access the target of the last sub-step.
 	It simplifies API as we can send a target definition message to me. 

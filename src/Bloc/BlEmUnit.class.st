@@ -1,3 +1,6 @@
+"
+I am the `em` unit: a multiple of the value of the parent.
+"
 Class {
 	#name : #BlEmUnit,
 	#superclass : #BlUnit,

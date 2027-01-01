@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Examples-Rope'
 }
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlFileCollectionRopeExamples >> testBufferedIndexes [
 	"Test that buffering + index calculations work"
 
@@ -28,7 +28,7 @@ BlFileCollectionRopeExamples >> testBufferedIndexes [
 	self assert: result equals: 'foobarbaz'
 ]
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlFileCollectionRopeExamples >> testSmall [
 	"Test a rope of size smaller than combineLength"
 

@@ -1,8 +1,6 @@
 "
-I am a dummy object used by `BlSpaceExamples`.
-I evaluate create an icon on `BlSpaceIconDummyStencil>>#asElement|label=#selector` call.
-
-
+I am a dummy object used by `BlSpaceExamplesMigratedTest`.
+I evaluate create an icon on `BlSpaceIconDummyStencil>>#asElement` call.
 "
 Class {
 	#name : #BlSpaceIconDummyStencil,

@@ -1,3 +1,6 @@
+"
+I am the last phase of a frame: I render the space.
+"
 Class {
 	#name : #BlSpaceFrameDrawingPhase,
 	#superclass : #BlSpaceFramePhase,

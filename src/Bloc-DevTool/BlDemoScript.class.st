@@ -1,3 +1,6 @@
+"
+I am the Calypso script of the class methods that have the `demo` pragma. I run the method and open its result in a space.
+"
 Class {
 	#name : #BlDemoScript,
 	#superclass : #ClyClassScript,

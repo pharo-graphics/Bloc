@@ -1,3 +1,6 @@
+"
+I ask the space to validate the drawing of its host space, before the layout and the drawing phases.
+"
 Class {
 	#name : #BlSpaceFrameDrawingValidationPhase,
 	#superclass : #BlSpaceFramePhase,

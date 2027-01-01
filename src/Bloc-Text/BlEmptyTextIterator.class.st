@@ -1,3 +1,7 @@
+"
+I iterate over a `BlEmptyText`.
+I stay at the position zero, without any next or previous character.
+"
 Class {
 	#name : #BlEmptyTextIterator,
 	#superclass : #BlTextIterator,
@@ -30,7 +34,7 @@ BlEmptyTextIterator >> detectAttribute: aBlock ifFound: aFoundBlock ifNone: anEx
 	^ anExceptionBlock value
 ]
 
-{ #category : #testing }
+{ #category : #'iterator - testing' }
 BlEmptyTextIterator >> hasNext [
 	"Return true if there is a next text item (character) after a current position"
 	

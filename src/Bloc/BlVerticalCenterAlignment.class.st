@@ -1,3 +1,6 @@
+"
+I center an element vertically in its container.
+"
 Class {
 	#name : #BlVerticalCenterAlignment,
 	#superclass : #BlVerticalAlignment,

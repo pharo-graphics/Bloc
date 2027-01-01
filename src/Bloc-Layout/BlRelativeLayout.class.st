@@ -1,3 +1,7 @@
+"
+I position a child relatively to another child of the same parent, called its anchor.
+The position is a `BlRelativeLayoutPosition`, found in the `BlRelativeLayoutConstraints` of the child. A child without such a position is not moved.
+"
 Class {
 	#name : #BlRelativeLayout,
 	#superclass : #BlLayout,

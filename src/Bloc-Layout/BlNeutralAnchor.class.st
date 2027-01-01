@@ -1,3 +1,12 @@
+"
+I am an anchor with a fixed value, which does not depend on the bounds of an element. Applied to a child, I change nothing.
+
+## Variables
+
+### Instance variables
+
+- **neutralValue** (`Object`): the value I answer. It can be `nil`.
+"
 Class {
 	#name : #BlNeutralAnchor,
 	#superclass : #BlElementGeometryAnchor,

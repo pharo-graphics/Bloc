@@ -1,29 +1,33 @@
 "
-I am a subclass of Color that implements the color standard of SVG as specified by W3C ( see https://www.w3.org/TR/SVG/types.html#ColorKeywords ).
+I implement the color standard of SVG as specified by W3C ( see https://www.w3.org/TR/SVG/types.html#ColorKeywords ). My class side answers instances of `Color`.
 
-I can be instanciated through 3 different ways:
+I can create a color through 3 different ways:
 
-	-> with a color keyword of the standard ( example: SVGColor navy )
+	-> with a color keyword of the standard ( example: BlSvgColor fromString: 'navy' )
 	
-	-> with a rgb triplet ( example: SVGColor fromRgbString:'rgb(0,0,255))' 
-								SVGColor fromRgbString:'rgb(0%,0%,100%))'  )
+	-> with a rgb triplet ( example: BlSvgColor fromRgbString: 'rgb(0,0,255)'
+								BlSvgColor fromRgbString: 'rgb(0%,0%,100%)' )
 						
-	-> with a HexString with 6 or 3 characters ( example: SVGColor fromHexString:'0000FF' 
-													SVGColor fromHexString:'00F'   )
+	-> with a hexadecimal string with 6 or 3 digits ( example: BlSvgColor fromString: '#0000FF'
+													BlSvgColor from3DigitHexString: '#00F' )
 													
 My method ""fromString:"" allows me to choose myself the right instanciation method to use among the ones above.
 
-	-> SVGColor fromString:'navy' <=> SVGColor navy
+	-> BlSvgColor fromString: 'rgb(0,0,255)' <=> BlSvgColor fromRgbString: 'rgb(0,0,255)'
+	     BlSvgColor fromString: 'rgb(0%,0%,100%)' <=> BlSvgColor fromRgbString: 'rgb(0%,0%,100%)'
 	
-	-> SVGColor fromString:'rgb(0,0,255))'  <=> SVGColor fromRgbString:'rgb(0,0,255))' 
-	     SVGColor fromString:'rgb(0%,0%,100%))' <=> SVGColor fromRgbString:'rgb(0%,0%,100%))'
-	
-	-> SVGColor fromString:'#0000FF' <=>  SVGColor fromHexString:'0000FF' 
-	     SVGColor fromString:'#00F' <=> SVGColor fromHexString:'00F'
+	-> BlSvgColor fromString: '#0000FF' <=> Color fromHexString: '#0000FF'
+	     BlSvgColor fromString: '#00F' <=> BlSvgColor from3DigitHexString: '#00F'
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
 
 Not much to see on the instance side.
+
+## Variables
+
+### Shared variables
+
+- **SVGColorRegistry** (`Dictionary`): the `Color` of each keyword of the standard, and of `none`, `transparent` and `currentColor`.
 "
 Class {
 	#name : #BlSvgColor,
@@ -114,7 +118,7 @@ BlSvgColor class >> initialize [
 
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlSvgColor class >> nameAndColorArray [
 	"Parsed from: https://www.w3.org/TR/SVG11/types.html#ColorKeywords"
 

@@ -15,7 +15,7 @@ Class {
 	#category : #'Bloc-Text-Text-Paragraph'
 }
 
-{ #category : #measurement }
+{ #category : #'instance creation' }
 BlTextParagraphMeasurer class >> hostTextMeasurer: aHostSpanMeasurer maxWidth: aWidth maxHeight: aHeight [
 
 	^ self new
@@ -75,6 +75,8 @@ BlTextParagraphMeasurer >> hostTextMeasurer: aBlHostTextMeasurer maxWidth: aWidt
 
 { #category : #initialization }
 BlTextParagraphMeasurer >> initialize [
+
+	super initialize.
 
 	maxWidth := Float infinity.
 	maxHeight := Float infinity.

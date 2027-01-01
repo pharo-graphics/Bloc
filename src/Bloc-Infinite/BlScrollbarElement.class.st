@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Infinite-Scrollable-Core'
 }
 
+{ #category : #testing }
+BlScrollbarElement class >> isAbstract [
+
+	^ self == BlScrollbarElement
+]
+
 { #category : #'api - scrollbar' }
 BlScrollbarElement >> attachTo: aTOBlScrollable [
 	"Attach me to a given scrollable element (any element that implements TOBlScrollable trait)"

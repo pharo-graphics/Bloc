@@ -9,11 +9,11 @@ Internal Representation and Key Implementation Points.
 
     Instance Variables
 	buffer:		<BlKeyboardBuffer>
+	isRepeated:		<Boolean> true when the key is held
 
     Implementation Points
 
 I must be set to `=consumed`= if there was a matching shortcut.
-
 "
 Class {
 	#name : #BlShortcutEvent,
@@ -54,7 +54,7 @@ BlShortcutEvent >> initialize [
 	isRepeated := false
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlShortcutEvent >> isRepeated [
 	"Return true if this shortcut is a repeated event giving handlers a chance to ignore such shortcuts"
 

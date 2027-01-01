@@ -1,3 +1,7 @@
+"
+I am sent by an element when its `BlVisibility` changes.
+An event dispatcher sends me only when a handler wants me.
+"
 Class {
 	#name : #BlElementVisibilityChangedEvent,
 	#superclass : #BlElementEvent,

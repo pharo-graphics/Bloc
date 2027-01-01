@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Examples-Rope'
 }
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testAttributes_empty_0_to_0 [
 
 	<sampleInstance>
@@ -16,14 +16,14 @@ BlCollectionRopeExamplesTest >> testAttributes_empty_0_to_0 [
 	aRope := self testSmall_empty.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 0.
 
-	self assert: anAttributedRope isNotEmpty.
+	self denyEmpty: anAttributedRope.
 	self assert: anAttributedRope attributes equals: { 1 }.
-	self assert: anAttributedRope rope == aRope.
+	self assert: anAttributedRope rope identicalTo: aRope.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testAttributes_small_0_to_0 [
 
 	<sampleInstance>
@@ -34,12 +34,12 @@ BlCollectionRopeExamplesTest >> testAttributes_small_0_to_0 [
 	self assert: anAttributedRope left attributes equals: { 1 }.
 	self assert: anAttributedRope left rope asString equals: ''.
 
-	self assert: anAttributedRope right == aRope.
+	self assert: anAttributedRope right identicalTo: aRope.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testAttributes_small_0_to_1 [
 
 	<sampleInstance>
@@ -55,7 +55,7 @@ BlCollectionRopeExamplesTest >> testAttributes_small_0_to_1 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testAttributes_small_0_to_5 [
 
 	<sampleInstance>
@@ -63,13 +63,13 @@ BlCollectionRopeExamplesTest >> testAttributes_small_0_to_5 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 5.
 
-	self assert: anAttributedRope rope == aRope.
+	self assert: anAttributedRope rope identicalTo: aRope.
 	self assert: anAttributedRope attributes equals: { 1 }.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testAttributes_small_2_to_2 [
 
 	<sampleInstance>
@@ -87,7 +87,7 @@ BlCollectionRopeExamplesTest >> testAttributes_small_2_to_2 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testAttributes_small_4_to_5 [
 
 	<sampleInstance>
@@ -103,7 +103,7 @@ BlCollectionRopeExamplesTest >> testAttributes_small_4_to_5 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testAttributes_small_5_to_5 [
 
 	<sampleInstance>
@@ -119,7 +119,7 @@ BlCollectionRopeExamplesTest >> testAttributes_small_5_to_5 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testClear_attributes_empty_0_to_0 [
 
 	<sampleInstance>
@@ -127,13 +127,13 @@ BlCollectionRopeExamplesTest >> testClear_attributes_empty_0_to_0 [
 	anEmptyRope := self testSmall_empty.
 	aRopeWithoutAttributes := anEmptyRope clearAttributes: 0 to: 0.
 
-	self assert: aRopeWithoutAttributes isEmpty.
-	self assert: aRopeWithoutAttributes == anEmptyRope.
+	self assertEmpty: aRopeWithoutAttributes.
+	self assert: aRopeWithoutAttributes identicalTo: anEmptyRope.
 
 	^ aRopeWithoutAttributes
 ]
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall [
 	"Creates an instance of the rope of size smaller than combineLength"
 
@@ -150,7 +150,7 @@ BlCollectionRopeExamplesTest >> testSmall [
 	^ aRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_at_each [
 
 	<sampleInstance>
@@ -166,7 +166,7 @@ BlCollectionRopeExamplesTest >> testSmall_at_each [
 	^ aRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_children [
 
 	<sampleInstance>
@@ -178,7 +178,7 @@ BlCollectionRopeExamplesTest >> testSmall_children [
 	^ aRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_0_to_0 [
 
 	<sampleInstance>
@@ -186,12 +186,12 @@ BlCollectionRopeExamplesTest >> testSmall_delete_0_to_0 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 0.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_0_to_1 [
 
 	<sampleInstance>
@@ -205,7 +205,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_0_to_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_0_to_5 [
 
 	<sampleInstance>
@@ -219,7 +219,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_0_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_1_to_1 [
 
 	<sampleInstance>
@@ -227,12 +227,12 @@ BlCollectionRopeExamplesTest >> testSmall_delete_1_to_1 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 1 to: 1.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_1_to_3 [
 
 	<sampleInstance>
@@ -246,7 +246,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_1_to_3 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_1_to_5 [
 
 	<sampleInstance>
@@ -260,7 +260,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_1_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_4_to_5 [
 
 	<sampleInstance>
@@ -274,7 +274,7 @@ BlCollectionRopeExamplesTest >> testSmall_delete_4_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_delete_5_to_5 [
 
 	<sampleInstance>
@@ -282,12 +282,12 @@ BlCollectionRopeExamplesTest >> testSmall_delete_5_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 5 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_depth [
 
 	<sampleInstance>
@@ -299,7 +299,7 @@ BlCollectionRopeExamplesTest >> testSmall_depth [
 	^ aRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_do [
 
 	<sampleInstance>
@@ -314,7 +314,7 @@ BlCollectionRopeExamplesTest >> testSmall_do [
 	^ theIterated
 ]
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_empty [
 
 	<sampleInstance>
@@ -328,7 +328,7 @@ BlCollectionRopeExamplesTest >> testSmall_empty [
 	^ anEmpty
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_0_to_0 [
 
 	<sampleInstance>
@@ -342,7 +342,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_0_to_0 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_0_to_0_do [
 
 	<sampleInstance>
@@ -360,7 +360,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_0_to_0_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_0_to_1 [
 
 	<sampleInstance>
@@ -374,7 +374,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_0_to_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_0_to_1_do [
 
 	<sampleInstance>
@@ -392,7 +392,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_0_to_1_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_0_to_5 [
 
 	<sampleInstance>
@@ -400,12 +400,12 @@ BlCollectionRopeExamplesTest >> testSmall_from_0_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_0_to_5_do [
 
 	<sampleInstance>
@@ -423,7 +423,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_0_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_1_to_1 [
 
 	<sampleInstance>
@@ -437,7 +437,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_1_to_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_1_to_1_do [
 
 	<sampleInstance>
@@ -455,7 +455,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_1_to_1_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_1_to_2 [
 
 	<sampleInstance>
@@ -469,7 +469,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_1_to_2 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_1_to_2_do [
 
 	<sampleInstance>
@@ -487,7 +487,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_1_to_2_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_1_to_5 [
 
 	<sampleInstance>
@@ -501,7 +501,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_1_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_1_to_5_do [
 
 	<sampleInstance>
@@ -519,7 +519,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_1_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_3_to_5 [
 
 	<sampleInstance>
@@ -533,7 +533,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_3_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_from_3_to_5_do [
 
 	<sampleInstance>
@@ -551,7 +551,7 @@ BlCollectionRopeExamplesTest >> testSmall_from_3_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_0 [
 
 	<sampleInstance>
@@ -565,7 +565,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_0 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_1 [
 
 	<sampleInstance>
@@ -579,7 +579,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_2 [
 
 	<sampleInstance>
@@ -593,7 +593,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_2 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_3 [
 
 	<sampleInstance>
@@ -607,7 +607,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_3 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_4 [
 
 	<sampleInstance>
@@ -621,7 +621,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_4 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_5 [
 
 	<sampleInstance>
@@ -635,7 +635,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_rope_123_at_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_0 [
 
 	<sampleInstance>
@@ -649,7 +649,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_0 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_1 [
 
 	<sampleInstance>
@@ -663,7 +663,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_2 [
 
 	<sampleInstance>
@@ -677,7 +677,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_2 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_3 [
 
 	<sampleInstance>
@@ -691,7 +691,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_3 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_4 [
 
 	<sampleInstance>
@@ -705,7 +705,7 @@ BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_4 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - insertion' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_5 [
 
 	<sampleInstance>
@@ -719,19 +719,18 @@ BlCollectionRopeExamplesTest >> testSmall_insert_string_123_at_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - testing' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_isEmpty [
 
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isEmpty not.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]
 
-{ #category : #'examples - testing' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_isLeaf [
 
 	<sampleInstance>
@@ -743,19 +742,19 @@ BlCollectionRopeExamplesTest >> testSmall_isLeaf [
 	^ aRope
 ]
 
-{ #category : #'examples - testing' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_isNotEmpty [
 
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
 
-	self assert: aRope isNotEmpty.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlCollectionRopeExamplesTest >> testSmall_size [
 
 	<sampleInstance>

@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Tests-Space'
 }
 
-{ #category : #tests }
+{ #category : #running }
 BlSpaceLayoutSettledTest >> setUp [
 
 	super setUp.
@@ -22,7 +22,7 @@ BlSpaceLayoutSettledTest >> setUp [
 	space settleForMilliseconds: 2000
 ]
 
-{ #category : #tests }
+{ #category : #running }
 BlSpaceLayoutSettledTest >> tearDown [
 
 	space close.

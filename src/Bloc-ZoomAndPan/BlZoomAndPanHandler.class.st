@@ -92,14 +92,14 @@ BlZoomAndPanHandler >> mouseWheelEvent: anEvent [
 	zoomAndPanElement panBy: vector x @ vector y * scrollStep
 ]
 
-{ #category : #'api - installation' }
+{ #category : #'api - hooks' }
 BlZoomAndPanHandler >> onInstalledIn: anElement [
 
 	super onInstalledIn: anElement.
 	zoomAndPanElement := anElement
 ]
 
-{ #category : #'api - installation' }
+{ #category : #'api - hooks' }
 BlZoomAndPanHandler >> onUninstalledIn: anElement [
 
 	super onUninstalledIn: anElement.

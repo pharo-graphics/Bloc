@@ -1,3 +1,13 @@
+"
+I am sent by a space when the extent of its window changes.
+I am also sent when the resolution of the window changes.
+
+## Variables
+
+### Instance variables
+
+- **extent** (`Point`): the new extent of the window, in screen coordinates.
+"
 Class {
 	#name : #BlSpaceResizedEvent,
 	#superclass : #BlSpaceEvent,

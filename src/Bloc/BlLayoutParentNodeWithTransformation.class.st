@@ -1,3 +1,12 @@
+"
+I decorate a parent node with the transformation of its element, and update its bounds when the position or the extent changes.
+
+## Variables
+
+### Instance variables
+
+- **transformation** (`BlElementCachedTransformation`): the transformation, cached for the bounds of the node.
+"
 Class {
 	#name : #BlLayoutParentNodeWithTransformation,
 	#superclass : #BlLayoutNonLeafParentNode,

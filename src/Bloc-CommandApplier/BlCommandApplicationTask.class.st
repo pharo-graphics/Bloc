@@ -30,7 +30,7 @@ Class {
 		'element',
 		'postponedRequestTask'
 	],
-	#category : #'Bloc-CommandApplier'
+	#category : #'Bloc-CommandApplier-Tasks'
 }
 
 { #category : #instances }

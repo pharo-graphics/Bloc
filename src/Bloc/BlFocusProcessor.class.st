@@ -56,7 +56,7 @@ BlFocusProcessor >> loseFor: anElement [
 	space focusOwner: nil
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlFocusProcessor >> onSpaceClosed [
 
 	space focusOwner: nil.

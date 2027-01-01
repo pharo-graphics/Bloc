@@ -9,7 +9,7 @@ Trait {
 		'overlayListener',
 		'overlayReferenceElement'
 	],
-	#category : #'Bloc-Overlay'
+	#category : #'Bloc-Overlay-Core'
 }
 
 { #category : #'t - overlay element - attaching / detaching' }

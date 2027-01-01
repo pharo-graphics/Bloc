@@ -1,3 +1,14 @@
+"
+I hold the horizontal constraints of an element that is ignored by the layout of its parent.
+I can align the element in its parent, or align its left, center or right with a relative coordinate of the parent.
+
+## Variables
+
+### Instance variables
+
+- **alignment** (`BlElementAlignment`): how to place the element horizontally in its parent. It does nothing by default.
+- **weight** (`Number`): the weight of the element on this axis, never negative. It is 1.0 by default.
+"
 Class {
 	#name : #BlIgnoredLayoutConstraintsHorizontal,
 	#superclass : #BlLayoutConstraintsAxis,

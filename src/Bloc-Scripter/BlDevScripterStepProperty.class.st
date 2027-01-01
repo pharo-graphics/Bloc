@@ -1,3 +1,6 @@
+"
+I am an information attached to a `BlDevScripterStep` that plays no part in its execution.
+"
 Class {
 	#name : #BlDevScripterStepProperty,
 	#superclass : #Object,

@@ -1,3 +1,6 @@
+"
+I bounce at the start of the animation.
+"
 Class {
 	#name : #BlEasingBounceIn,
 	#superclass : #BlEasingBaseBounce,

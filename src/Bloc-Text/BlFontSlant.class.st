@@ -1,3 +1,18 @@
+"
+I am the slant of a font: normal, italic or oblique.
+The named slants are shared instances. `#fromNumber:` answers the named one for a known value, or else a custom one.
+
+## Variables
+### Instance variables
+- **name** (`Symbol`): the name of the slant.
+- **value** (`Number`): the number that identifies the slant.
+
+### Shared variables
+- **Slants** (`Dictionary` of `Number` to `BlFontSlant`): the named slants by value, computed on demand.
+- **Normal** (`BlFontSlant`): the upright slant, of value 0.
+- **Italic** (`BlFontSlant`): the italic slant, of value 1.
+- **Oblique** (`BlFontSlant`): the oblique slant, of value 2.
+"
 Class {
 	#name : #BlFontSlant,
 	#superclass : #SharedPool,

@@ -1,3 +1,17 @@
+"
+I am the boolean states of a `BlElement`, kept in one integer.
+
+## Variables
+
+### Shared variables
+
+- **ShouldHandleMouseEvents** (`Integer`): the element receives the mouse events, set by default.
+- **ShouldChildrenHandleMouseEvents** (`Integer`): the children of the element receive the mouse events, set by default.
+- **NeedsPaint** (`Integer`): the element must be drawn again.
+- **NeedsLayout** (`Integer`): the layout of the element must be computed, set by default.
+- **WaitingLayout** (`Integer`): a layout was requested and the measure and layout passes did not begin, set by default.
+- **ShouldIgnoreLayoutRequests** (`Integer`): the layout requests are ignored, during `BlElement>>#ignoreRequestLayoutDuring:`.
+"
 Class {
 	#name : #BlElementFlags,
 	#superclass : #BlBitflags,

@@ -1,3 +1,6 @@
+"
+I draw the border centered on the edge of the geometry: half inside, half outside.
+"
 Class {
 	#name : #BlOutskirtsCentered,
 	#superclass : #BlOutskirts,
