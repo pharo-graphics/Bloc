@@ -136,23 +136,23 @@ BlChildrenLinkedListTest >> testAtIfAbsent [
 
 { #category : #tests }
 BlChildrenLinkedListTest >> testEmptyChildren [
-	
+
 	| theChildren |
 	theChildren := self newChildrenCollection.
 	self assert: theChildren size equals: 0.
 	self assert: theChildren isEmpty.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	^ theChildren
 ]
 
 { #category : #tests }
 BlChildrenLinkedListTest >> testEmptyChildrenExplicitCreation [
-	
+
 	| theChildren |
 	theChildren := BlChildrenLinkedList new.
 	self assert: theChildren size equals: 0.
 	self assert: theChildren isEmpty.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	^ theChildren
 ]
 
@@ -215,10 +215,10 @@ BlChildrenLinkedListTest >> testIsEmpty [
 
 { #category : #tests }
 BlChildrenLinkedListTest >> testIsNotEmpty [
-	
+
 	| theChildren |
 	theChildren := self fill: 0.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	theChildren := self fill: 5.
 	self assert: theChildren isNotEmpty.
 	^ theChildren

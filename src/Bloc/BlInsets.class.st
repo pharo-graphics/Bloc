@@ -221,12 +221,12 @@ BlInsets >> bottomRight [
 { #category : #converting }
 BlInsets >> expand: aRectangle [
 	"Answer a rectangle whose extent has been expanded by the receiver which represents each rectangle corner."
+
 	"Optimisation: fast return if I don't modify bounds. gives 10x speed boost"
 
-	self isEmpty
-		ifTrue: [ ^ aRectangle ].
-	^ (aRectangle left - self left) @ (aRectangle top - self top)
-		corner: (aRectangle right + self right) @ (aRectangle bottom + self bottom)
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
+	self isEmpty ifTrue: [ ^ aRectangle ].
+	^ aRectangle left - self left @ (aRectangle top - self top) corner: aRectangle right + self right @ (aRectangle bottom + self bottom)
 ]
 
 { #category : #accessing }
@@ -255,13 +255,13 @@ BlInsets >> initializeTop: aTop right: aRight bottom: aBottom left: aLeft [
 { #category : #converting }
 BlInsets >> inset: aRectangle [
 	"Answer a rectangle whose size has been reduced by the receiver."
+
 	"Optimisation: fast return if I don't modify bounds. gives 10x speed boost"
 
-	self isEmpty
-		ifTrue: [ ^ aRectangle ].
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
+	self isEmpty ifTrue: [ ^ aRectangle ].
 
-	^ (aRectangle left + self left) @ (aRectangle top + self top)
-		corner: (aRectangle right - self right) @ (aRectangle bottom - self bottom)
+	^ aRectangle left + self left @ (aRectangle top + self top) corner: aRectangle right - self right @ (aRectangle bottom - self bottom)
 ]
 
 { #category : #testing }
@@ -310,17 +310,16 @@ BlInsets >> negated [
 { #category : #printing }
 BlInsets >> printOn: aStream [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	aStream
 		nextPutAll: self class name;
 		space.
-	
-	self isEmpty
-		ifTrue: [
+
+	self isEmpty ifTrue: [
 			aStream nextPutAll: 'empty'.
 			^ self ].
-		
-	self isUniform
-		ifTrue: [
+
+	self isUniform ifTrue: [
 			aStream nextPutAll: 'all: '.
 			aStream print: self top.
 			^ self ].

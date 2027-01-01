@@ -221,6 +221,7 @@ BlEventSimulator >> events: aCollectionOfEvents [
 	Events are enqueued into the host space and synchronized with the space's pulse loop.
 	The screen position of a mouse event is the position of the window of the space on the desktop plus the position of the event in the space: the constructors of the events set it to 0@0 whatever the position."
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| aSpace |
 	self assert: [ target isAttachedToSceneGraph ] description: [ 'Elements must be attached to a space before simulating events.' ].
 	aSpace := target space.

@@ -98,12 +98,11 @@ BlInfiniteMouseScrollListener >> mouseWheelEvent: anEvent [
 	| dX dY anInfiniteElement isHorizontal |
 	anEvent vector isZero ifTrue: [ ^ self ].
 
-	anEvent currentTarget eventDispatcher wantsScrolledEvent ifFalse: [
-		^ self ].
+	anEvent currentTarget eventDispatcher wantsScrolledEvent ifFalse: [ ^ self ].
 
 	self restrictedByOrientation ifTrue: [
-		anEvent currentTarget layout mouseWheelEvent: anEvent.
-		^ self ].
+			anEvent currentTarget layout mouseWheelEvent: anEvent.
+			^ self ].
 
 	anInfiniteElement := anEvent currentTarget.
 
@@ -113,17 +112,15 @@ BlInfiniteMouseScrollListener >> mouseWheelEvent: anEvent [
 		      ifTrue: [ anEvent vector length * anEvent vector x sign ]
 		      ifFalse: [ 0 ].
 
-	dY := isHorizontal not
-		      ifTrue: [ "we are horizontal => no vertical scroll"
-			      (anEvent isScrollDown and: [
-				       self canScrollDown: anInfiniteElement ])
-				      ifTrue: [ anEvent vector length ]
-				      ifFalse: [
-					      (anEvent isScrollUp and: [
-						       self canScrollUp: anInfiniteElement ])
-						      ifTrue: [ anEvent vector length negated ]
-						      ifFalse: [ 0 ] ] ]
-		      ifFalse: [ 0 ].
+	dY := isHorizontal
+		      ifTrue: [ 0 ]
+		      ifFalse: [ "we are horizontal => no vertical scroll"
+				      (anEvent isScrollDown and: [ self canScrollDown: anInfiniteElement ])
+					      ifTrue: [ anEvent vector length ]
+					      ifFalse: [
+							      (anEvent isScrollUp and: [ self canScrollUp: anInfiniteElement ])
+								      ifTrue: [ anEvent vector length negated ]
+								      ifFalse: [ 0 ] ] ].
 
 	anInfiniteElement smoothScrollBy: dX @ dY * self scrollingVelocity.
 	anEvent consumed: dY isZero not

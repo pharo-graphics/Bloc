@@ -18,13 +18,11 @@ BlTextDecorationStyleTest >> testDashed [
 	self assert: aStyle class equals: BlTextDecorationDashedStyle.
 	self assert: aStyle class label equals: 'Dashed'.
 	self assert: aStyle class constructor equals: #dashed.
-	self assert: aStyle class isAbstract not.
+	self deny: aStyle class isAbstract.
 	self assert: aStyle equals: aStyle class new.
 	self assert: aStyle hash equals: aStyle class hash.
 	self assert: aStyle printString equals: aStyle class label.
-	self
-		assert: (Object compiler evaluate: aStyle storeString)
-		equals: aStyle.
+	self assert: (Object compiler evaluate: aStyle storeString) equals: aStyle.
 
 	^ aStyle
 ]
@@ -39,13 +37,11 @@ BlTextDecorationStyleTest >> testDotted [
 	self assert: aStyle class equals: BlTextDecorationDottedStyle.
 	self assert: aStyle class label equals: 'Dotted'.
 	self assert: aStyle class constructor equals: #dotted.
-	self assert: aStyle class isAbstract not.
+	self deny: aStyle class isAbstract.
 	self assert: aStyle equals: aStyle class new.
 	self assert: aStyle hash equals: aStyle class hash.
 	self assert: aStyle printString equals: aStyle class label.
-	self
-		assert: (Object compiler evaluate: aStyle storeString)
-		equals: aStyle.
+	self assert: (Object compiler evaluate: aStyle storeString) equals: aStyle.
 
 	^ aStyle
 ]
@@ -60,13 +56,11 @@ BlTextDecorationStyleTest >> testDouble [
 	self assert: aStyle class equals: BlTextDecorationDoubleStyle.
 	self assert: aStyle class label equals: 'Double'.
 	self assert: aStyle class constructor equals: #double.
-	self assert: aStyle class isAbstract not.
+	self deny: aStyle class isAbstract.
 	self assert: aStyle equals: aStyle class new.
 	self assert: aStyle hash equals: aStyle class hash.
 	self assert: aStyle printString equals: aStyle class label.
-	self
-		assert: (Object compiler evaluate: aStyle storeString)
-		equals: aStyle.
+	self assert: (Object compiler evaluate: aStyle storeString) equals: aStyle.
 
 	^ aStyle
 ]
@@ -81,13 +75,11 @@ BlTextDecorationStyleTest >> testSolid [
 	self assert: aStyle class equals: BlTextDecorationSolidStyle.
 	self assert: aStyle class label equals: 'Solid'.
 	self assert: aStyle class constructor equals: #solid.
-	self assert: aStyle class isAbstract not.
+	self deny: aStyle class isAbstract.
 	self assert: aStyle equals: aStyle class new.
 	self assert: aStyle hash equals: aStyle class hash.
 	self assert: aStyle printString equals: aStyle class label.
-	self
-		assert: (Object compiler evaluate: aStyle storeString)
-		equals: aStyle.
+	self assert: (Object compiler evaluate: aStyle storeString) equals: aStyle.
 
 	^ aStyle
 ]
@@ -102,13 +94,11 @@ BlTextDecorationStyleTest >> testWavy [
 	self assert: aStyle class equals: BlTextDecorationWavyStyle.
 	self assert: aStyle class label equals: 'Wavy'.
 	self assert: aStyle class constructor equals: #wavy.
-	self assert: aStyle class isAbstract not.
+	self deny: aStyle class isAbstract.
 	self assert: aStyle equals: aStyle class new.
 	self assert: aStyle hash equals: aStyle class hash.
 	self assert: aStyle printString equals: aStyle class label.
-	self
-		assert: (Object compiler evaluate: aStyle storeString)
-		equals: aStyle.
+	self assert: (Object compiler evaluate: aStyle storeString) equals: aStyle.
 
 	^ aStyle
 ]

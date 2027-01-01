@@ -82,15 +82,12 @@ BlTextParagraph >> basicMeasureOn: aHostSpanMeasurer [
 
 	| anIterator paragraphMeasurer |
 	paragraphMeasurer := self newParagraphMeasurerOn: aHostSpanMeasurer.
-	
+
 	"line must have at leat one span even with empty text"
-	text isEmpty ifTrue: [ paragraphMeasurer measureSpan: self emptySpan ].
+	text ifEmpty: [ paragraphMeasurer measureSpan: self emptySpan ].
 
 	anIterator := text iterator.
-	[	anIterator hasNext and: [
-		line isEmpty or: [
-		paragraphMeasurer hasAvailableSpace ] ] ] whileTrue: [
-			"If we pass #hasNext check we will definitely move to the next span,
+	[ anIterator hasNext and: [ line isEmpty or: [ paragraphMeasurer hasAvailableSpace ] ] ] whileTrue: [ "If we pass #hasNext check we will definitely move to the next span,
 			so can do the same with position"
 			paragraphMeasurer
 				movePosition: anIterator position + 1;

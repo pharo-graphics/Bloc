@@ -48,19 +48,22 @@ BlKeyCombinationTest >> testNoMatchKeyCodeCombination [
 
 	| shortcut flag |
 	flag := false.
-	
+
 	buffer pressed: false key: KeyboardKey controlLeft.
 	buffer pressed: false key: KeyboardKey controlRight.
 	buffer pressed: true key: KeyboardKey altLeft.
 	buffer pressed: false key: KeyboardKey altRight.
 	buffer pressed: true key: KeyboardKey C.
-				
+
 	shortcut := BlShortcutWithAction new
-		combination: (BlKeyCombination builder alt; control; key: KeyboardKey C; build);
-		action: [ flag := true ].
+		            combination: (BlKeyCombination builder
+				             alt;
+				             control;
+				             key: KeyboardKey C;
+				             build);
+		            action: [ flag := true ].
 
 	handler shortcutRegistry add: shortcut.
 	handler handleEvent: event.
-	
-	self assert: flag not.
+	self deny: flag
 ]

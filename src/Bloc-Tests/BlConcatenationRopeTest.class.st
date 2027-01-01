@@ -293,20 +293,17 @@ BlConcatenationRopeTest >> testReadStreamSmall [
 { #category : #tests }
 BlConcatenationRopeTest >> testSmall [
 	"Creates an instance of the rope of size smaller than combineLength"
-	
-	<sampleInstance>	
+
+	<sampleInstance>
 	| aRope |
-	aRope := BlConcatenationRope
-		         left: (BlCollectionRope collection: 'Hello')
-		         right: (BlCollectionRope collection: 'World').
+	aRope := BlConcatenationRope left: (BlCollectionRope collection: 'Hello') right: (BlCollectionRope collection: 'World').
 
 	self assert: aRope depth equals: 2.
 	self assert: aRope size equals: 10.
 
 	self assert: aRope left collection equals: 'Hello'.
 	self assert: aRope right collection equals: 'World'.
-
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 
 	self assert: aRope size <= BlRope combineLength.
 

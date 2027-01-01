@@ -135,21 +135,19 @@ BlChildrenSubsetTest >> testAccountedByLayoutTwice [
 
 { #category : #tests }
 BlChildrenSubsetTest >> testChildrenArrayWith5Elements [
-	
+
 	| childrenArray zIndex |
 	childrenArray := BlChildrenArray new.
-	1 to: 5 do:
-		[ :index | childrenArray add: (self newChildAt: index) at: index ].
+	1 to: 5 do: [ :index | childrenArray add: (self newChildAt: index) at: index ].
 	(childrenArray at: 2) constraints ignoreByLayout.
 	(childrenArray at: 4) constraints ignoreByLayout.
-	zIndex := #(1 5 3 2 4).
-	zIndex
-		withIndexDo: [ :aZIndex :index | (childrenArray at: index) zIndex: aZIndex ].
+	zIndex := #( 1 5 3 2 4 ).
+	zIndex withIndexDo: [ :aZIndex :index | (childrenArray at: index) zIndex: aZIndex ].
 	self assert: childrenArray size equals: 5.
 	self assert: childrenArray isNotEmpty.
-	self assert: (childrenArray at: 1) constraints ignoredByLayout not.
-	self assert: (childrenArray at: 3) constraints ignoredByLayout not.
-	self assert: (childrenArray at: 5) constraints ignoredByLayout not.
+	self deny: (childrenArray at: 1) constraints ignoredByLayout.
+	self deny: (childrenArray at: 3) constraints ignoredByLayout.
+	self deny: (childrenArray at: 5) constraints ignoredByLayout.
 	^ childrenArray
 ]
 

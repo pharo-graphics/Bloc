@@ -160,10 +160,8 @@ BlBackground >> opacity [
 BlBackground >> opacity: aNumber [
 	"Opacity value must be within interval [0..1]. 1.0 meaning that the receiver is opaque."
 
-	opacity isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
-	self opacity = aNumber
-		ifTrue: [ ^ self ].
+	opacity ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
+	self opacity = aNumber ifTrue: [ ^ self ].
 	opacity := aNumber
 ]
 

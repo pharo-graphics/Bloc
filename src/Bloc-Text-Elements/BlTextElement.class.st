@@ -545,8 +545,9 @@ BlTextElement >> select: aFromIndex to: aToIndex [
 
 { #category : #'selection - management' }
 BlTextElement >> selectNone [
-	self selection isEmpty
-		ifTrue: [ ^ self ].
+
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
+	self selection isEmpty ifTrue: [ ^ self ].
 	self selection removeAll.
 	self invalidate
 ]
@@ -614,18 +615,16 @@ BlTextElement >> selectionRectanglesFrom: aSelection [
 BlTextElement >> shouldMeasure: anExtentMeasurementSpec [
 
 	<return: #Boolean>
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	paragraph ifNil: [ ^ true ].
 
 	paragraph isEmpty ifTrue: [ ^ true ].
 
-	self privatePreviousMeasurementSpec = anExtentMeasurementSpec 
-		ifFalse: [ ^ true ].
+	self privatePreviousMeasurementSpec = anExtentMeasurementSpec ifFalse: [ ^ true ].
 
-	paragraph maxWidth = (self computeMaxWidth: anExtentMeasurementSpec) 
-		ifFalse: [ ^ true ].
+	paragraph maxWidth = (self computeMaxWidth: anExtentMeasurementSpec) ifFalse: [ ^ true ].
 
-	paragraph maxHeight = (self computeMaxHeight: anExtentMeasurementSpec) 
-		ifFalse: [ ^ true ].
+	paragraph maxHeight = (self computeMaxHeight: anExtentMeasurementSpec) ifFalse: [ ^ true ].
 
 	^ false
 ]

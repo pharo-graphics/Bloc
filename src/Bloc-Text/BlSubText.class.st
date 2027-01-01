@@ -20,15 +20,11 @@ Class {
 { #category : #'instance creation' }
 BlSubText class >> empty: aBlText [
 	"Returns a sub-text that is backed up by an empty text"
+
 	<return: #BlSubText>
-	
-	aBlText isEmpty ifFalse: [
-		self error: 'Underlying text must be empty to create empty sub-text' ].
-		
-	^ self
-		text: aBlText
-		from: 1
-		to: 0
+	aBlText ifNotEmpty: [ self error: 'Underlying text must be empty to create empty sub-text' ].
+
+	^ self text: aBlText from: 1 to: 0
 ]
 
 { #category : #'instance creation' }

@@ -725,8 +725,7 @@ BlCollectionRopeExamplesTest >> testSmall_isEmpty [
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isEmpty not.
+	self deny: aRope isEmpty.
 
 	^ aRope
 ]

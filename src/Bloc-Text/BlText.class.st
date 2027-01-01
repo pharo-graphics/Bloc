@@ -402,9 +402,9 @@ BlText >> ifEmpty: aBlock [
 
 	"Note that the fact that this method returns its receiver in case the receiver is not empty allows one to write expressions like the following ones: self classifyMethodAs: (myProtocol ifEmpty: ['As yet unclassified'])"
 
-	^ self isEmpty
-		ifTrue: aBlock
-		ifFalse: [ self ]
+	^ self
+		  ifEmpty: aBlock
+		  ifNotEmpty: [ self ]
 ]
 
 { #category : #'text - testing' }
@@ -422,9 +422,9 @@ BlText >> ifNotEmpty: aBlock [
 	"Evaluate the given block with the receiver as argument, answering its value
     unless the receiver is empty, in which case answer the receiver."
 
-	^ self isEmpty
-		ifTrue: [ self ]
-		ifFalse: [ aBlock cull: self ]
+	^ self
+		  ifEmpty: [ self ]
+		  ifNotEmpty: [ aBlock cull: self ]
 ]
 
 { #category : #'text - testing' }
@@ -432,9 +432,9 @@ BlText >> ifNotEmpty: notEmptyBlock ifEmpty: emptyBlock [
 	"Evaluate emptyBlock if I'm empty, notEmptyBlock otherwise
 	 If the notEmptyBlock has an argument, eval with the receiver as its argument"
 
-	^ self isEmpty
-		ifTrue: emptyBlock
-		ifFalse: [ notEmptyBlock cull: self ]
+	^ self
+		  ifEmpty: emptyBlock
+		  ifNotEmpty: [ notEmptyBlock cull: self ]
 ]
 
 { #category : #'text - modifications' }

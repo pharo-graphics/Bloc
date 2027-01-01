@@ -125,25 +125,22 @@ BlRopedTextTest2 >> testNextSpanFontColorOnHelloWorldWithColor [
 
 	anIterator := aText iterator.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 	self assert: aSpan start equals: 1.
 	self assert: aSpan end equals: 5.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: 'Hello'.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 	self assert: aSpan start equals: 6.
 	self assert: aSpan end equals: 6.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: ' '.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 	self assert: aSpan start equals: 7.
 	self assert: aSpan end equals: 11.
-	self assert: anIterator hasNext not.
+	self deny: anIterator hasNext.
 	self assert: aSpan asString equals: 'World'.
 
 	^ aText

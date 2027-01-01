@@ -437,7 +437,7 @@ BlMouseProcessor >> isMouseEventValid: anEvent [
 { #category : #'event testing' }
 BlMouseProcessor >> isValidDragTarget: aEvent [
 
-	^ (aEvent target = self space root) not
+	^ aEvent target ~= self space root
 ]
 
 { #category : #accessing }

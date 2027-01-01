@@ -279,42 +279,24 @@ BlElementTest >> testChildWithIdIfFoundIfNone [
 	blElement := self newElement.
 
 	"Test with nil key (simulate an malfunction)"
-	result := blElement
-		          childWithId: nil
-		          ifFound: [ :e | true ]
-		          ifNone: [ false ].
-	self assert: result not.
-	result := blElement
-		          childWithId: nil
-		          ifFound: [ true ]
-		          ifNone: [ false ]. "cull version"
-	self assert: result not.
+	result := blElement childWithId: nil ifFound: [ :e | true ] ifNone: [ false ].
+	self deny: result.
+	result := blElement childWithId: nil ifFound: [ true ] ifNone: [ false ]. "cull version"
+	self deny: result.
 
 	"Test with no-existing child key"
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ :e | true ]
-		          ifNone: [ false ].
-	self assert: result not.
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ true ]
-		          ifNone: [ false ]. "cull version"
-	self assert: result not.
+	result := blElement childWithId: #aChild ifFound: [ :e | true ] ifNone: [ false ].
+	self deny: result.
+	result := blElement childWithId: #aChild ifFound: [ true ] ifNone: [ false ]. "cull version"
+	self deny: result.
 
 	"Test with existing child key"
 	blChild := BlElement id: #aChild.
 	blElement addChild: blChild.
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ :e | e ]
-		          ifNone: [ false ].
+	result := blElement childWithId: #aChild ifFound: [ :e | e ] ifNone: [ false ].
 	self assert: result equals: blChild.
 
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ true ]
-		          ifNone: [ false ]. "cull version"
+	result := blElement childWithId: #aChild ifFound: [ true ] ifNone: [ false ]. "cull version"
 	self assert: result
 ]
 
@@ -432,12 +414,12 @@ BlElementTest >> testHasFocus [
 	child := self newElement.
 
 	element addChild: child.
-	self assert: element hasFocus not.
-	self assert: child hasFocus not.
+	self deny: element hasFocus.
+	self deny: child hasFocus.
 
 	element focused: true.
 	self assert: element hasFocus.
-	self assert: child hasFocus not.
+	self deny: child hasFocus.
 
 	element focused: false.
 	child focused: true.
@@ -462,12 +444,12 @@ BlElementTest >> testHasFocusable [
 	self assert: child hasFocusable.
 
 	child visibility: BlVisibility hidden.
-	self assert: element hasFocusable not.
-	self assert: child hasFocusable not.
+	self deny: element hasFocusable.
+	self deny: child hasFocusable.
 
 	element visibility: BlVisibility visible.
 	self assert: element hasFocusable.
-	self assert: child hasFocusable not.
+	self deny: child hasFocusable.
 
 	child visibility: BlVisibility visible.
 	self assert: element hasFocusable.
@@ -540,10 +522,10 @@ BlElementTest >> testIsFocusable [
 	self assert: element isFocusable.
 
 	element visibility: BlVisibility gone.
-	self assert: element isFocusable not.
+	self deny: element isFocusable.
 
 	element visibility: BlVisibility hidden.
-	self assert: element isFocusable not.
+	self deny: element isFocusable.
 
 	element visibility: BlVisibility visible.
 	self assert: element isFocusable.
@@ -552,7 +534,7 @@ BlElementTest >> testIsFocusable [
 	self assert: element isFocusable.
 
 	element preventMouseEvents.
-	self assert: element isFocusable not.
+	self deny: element isFocusable.
 
 	element allowMouseEvents.
 	self assert: element isFocusable
@@ -565,7 +547,7 @@ BlElementTest >> testIsFocused [
 	element := self newElement.
 
 	space root addChild: element.
-	self assert: element isFocused not.
+	self deny: element isFocused.
 
 	element focused: true.
 	self assert: element isFocused
@@ -607,43 +589,30 @@ BlElementTest >> testRequestFocus [
 	anotherEvents := OrderedCollection new.
 
 	element := self newElement.
-	element
-		addEventHandlerOn: BlFocusEvent
-		do: [ :anEvent | elementEvents add: anEvent ].
-	element
-		addEventHandlerOn: BlBlurEvent
-		do: [ :anEvent | elementEvents add: anEvent ].
+	element addEventHandlerOn: BlFocusEvent do: [ :anEvent | elementEvents add: anEvent ].
+	element addEventHandlerOn: BlBlurEvent do: [ :anEvent | elementEvents add: anEvent ].
 	child := self newElement.
-	child
-		addEventHandlerOn: BlFocusEvent
-		do: [ :anEvent | childEvents add: anEvent ].
-	child
-		addEventHandlerOn: BlBlurEvent
-		do: [ :anEvent | childEvents add: anEvent ].
+	child addEventHandlerOn: BlFocusEvent do: [ :anEvent | childEvents add: anEvent ].
+	child addEventHandlerOn: BlBlurEvent do: [ :anEvent | childEvents add: anEvent ].
 	another := self newElement.
-	another
-		addEventHandlerOn: BlFocusEvent
-		do: [ :anEvent | anotherEvents add: anEvent ].
-	another
-		addEventHandlerOn: BlBlurEvent
-		do: [ :anEvent | anotherEvents add: anEvent ].
+	another addEventHandlerOn: BlFocusEvent do: [ :anEvent | anotherEvents add: anEvent ].
+	another addEventHandlerOn: BlBlurEvent do: [ :anEvent | anotherEvents add: anEvent ].
 
 	another addChild: child.
 	space root addChildren: {
 			element.
 			another }.
-
-	self assert: element isFocused not.
-	self assert: child isFocused not.
-	self assert: another isFocused not.
+	self deny: element isFocused.
+	self deny: child isFocused.
+	self deny: another isFocused.
 	self assert: elementEvents size equals: 0.
 	self assert: anotherEvents size equals: 0.
 	self assert: childEvents size equals: 0.
 
 	element requestFocus.
 	self assert: element isFocused.
-	self assert: child isFocused not.
-	self assert: another isFocused not.
+	self deny: child isFocused.
+	self deny: another isFocused.
 	self assert: elementEvents size equals: 1.
 	self assert: elementEvents first isFocus.
 	self assert: elementEvents first target == element.
@@ -652,8 +621,8 @@ BlElementTest >> testRequestFocus [
 	elementEvents removeAll.
 
 	another requestFocus.
-	self assert: element isFocused not.
-	self assert: child isFocused not.
+	self deny: element isFocused.
+	self deny: child isFocused.
 	self assert: another isFocused.
 	self assert: elementEvents size equals: 1.
 	self assert: elementEvents first isBlur.
@@ -666,9 +635,9 @@ BlElementTest >> testRequestFocus [
 	anotherEvents removeAll.
 
 	child requestFocus.
-	self assert: element isFocused not.
+	self deny: element isFocused.
 	self assert: child isFocused.
-	self assert: another isFocused not.
+	self deny: another isFocused.
 	self assert: elementEvents size equals: 0.
 	self assert: anotherEvents size equals: 1.
 	self assert: anotherEvents first isBlur.

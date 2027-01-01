@@ -171,7 +171,7 @@ BlSubRopeExamplesTest >> testSmall [
 	self assert: aRope size equals: 5.
 	self assert: aRope offset equals: 5.
 	self assert: aRope rope == aCollectionRope.
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 	self assert: aRope size <= BlRope combineLength.
 
 	^ aRope
@@ -588,8 +588,7 @@ BlSubRopeExamplesTest >> testSmall_isEmpty [
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isEmpty not.
+	self deny: aRope isEmpty.
 
 	^ aRope
 ]
@@ -600,8 +599,7 @@ BlSubRopeExamplesTest >> testSmall_isLeaf [
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 
 	^ aRope
 ]

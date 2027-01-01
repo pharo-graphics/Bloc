@@ -74,15 +74,14 @@ BlCompulsoryCombinationTest >> testMatches [
 	buffer pressed: true key: KeyboardKey A.
 	buffer pressed: false key: KeyboardKey B.
 	buffer pressed: true key: KeyboardKey C.
-
-	self assert: (combination matches: buffer) not.
+	self deny: (combination matches: buffer).
 
 	combination key: KeyboardKey A.
-	self assert: (combination matches: buffer) not.
+	self deny: (combination matches: buffer).
 
 	combination key: KeyboardKey C.
 	self assert: (combination matches: buffer).
 
 	combination key: KeyboardKey B.
-	self assert: (combination matches: buffer) not
+	self deny: (combination matches: buffer)
 ]

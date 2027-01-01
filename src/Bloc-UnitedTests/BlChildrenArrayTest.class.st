@@ -150,7 +150,7 @@ BlChildrenArrayTest >> testEmptyChildren [
 	theChildren := self newChildrenCollection.
 	self assert: theChildren size equals: 0.
 	self assert: theChildren isEmpty.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	^ theChildren
 ]
 
@@ -162,7 +162,7 @@ BlChildrenArrayTest >> testEmptyChildrenExplicitCreation [
 	theChildren := BlChildrenArray new.
 	self assert: theChildren size equals: 0.
 	self assert: theChildren isEmpty.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	^ theChildren
 ]
 
@@ -239,7 +239,7 @@ BlChildrenArrayTest >> testIsEmpty [
 	theChildren := self fill: 0.
 	self assert: theChildren isEmpty.
 	theChildren := self fill: 5.
-	self assert: theChildren isEmpty not.
+	self deny: theChildren isEmpty.
 	^ theChildren
 ]
 
@@ -249,7 +249,7 @@ BlChildrenArrayTest >> testIsNotEmpty [
 	<sampleInstance>
 	| theChildren |
 	theChildren := self fill: 0.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	theChildren := self fill: 5.
 	self assert: theChildren isNotEmpty.
 	^ theChildren

@@ -51,10 +51,11 @@ BlUIEvent >> modifiers: aBlKeyModifiers [
 { #category : #printing }
 BlUIEvent >> printExtraDetailsOn: aStream [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	super printExtraDetailsOn: aStream.
-	
+
 	modifiers isEmpty ifFalse: [
-		aStream
-			nextPutAll: ' modifiers: ';
-			print: modifiers ]
+			aStream
+				nextPutAll: ' modifiers: ';
+				print: modifiers ]
 ]

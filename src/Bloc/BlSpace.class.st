@@ -479,8 +479,9 @@ BlSpace >> enqueueTask: aBlTask [
 { #category : #'api - tasks' }
 BlSpace >> enqueueTasksFrom: aTaskQueue [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	aTaskQueue isEmpty ifTrue: [ ^ self ].
-	aTaskQueue tasks do: [ :eachTask | eachTask onEnqueued: self ].	
+	aTaskQueue tasks do: [ :eachTask | eachTask onEnqueued: self ].
 	self taskQueue enqueueFrom: aTaskQueue.
 	self requestPulse
 ]
@@ -612,6 +613,8 @@ BlSpace >> hasDirtyElements [
 
 { #category : #testing }
 BlSpace >> hasEvents [
+
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	^ eventQueue isEmpty not
 ]
 
@@ -1281,7 +1284,7 @@ BlSpace >> runLayoutSettledActions [
 	"Evaluate the blocks given to #whenLayoutSettledDo:, each once. An error in one of them does not prevent the following ones, and opens a debugger like an error in a layout"
 
 	| actions |
-	layoutSettledActions isEmpty ifTrue: [ ^ self ].
+	layoutSettledActions ifEmpty: [ ^ self ].
 	actions := layoutSettledActions copy.
 	layoutSettledActions removeAll.
 	actions do: [ :action |

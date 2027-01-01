@@ -606,25 +606,24 @@ BlElement >> attachChild: anElement at: anIndex [
 	- anElement must not be my direct child.
 	- anIndex must be within my childrens' array"
 
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	self assert: anElement hasParent not.
 	self assert: anIndex > 0.
 	self assert: anIndex <= (self children size + 1).
 
 	anElement parent: self.
 	self children add: anElement at: anIndex.
-	
+
 	"if it is not attached to the scene graph we do not need to attach children"
-	self isAttachedToSceneGraph
-		ifFalse: [ ^ self ].
+	self isAttachedToSceneGraph ifFalse: [ ^ self ].
 
 	anElement withAllChildrenBreadthFirstDo: [ :eachElement |
-		eachElement isDetachedFromSceneGraph
-			ifTrue: [ eachElement attachSpace ]
-			ifFalse: [
-				eachElement isRemovedFromSceneGraph
-					ifTrue: [
-						eachElement attachSpace.
-						eachElement onAddedToSceneGraph ] ] ]
+			eachElement isDetachedFromSceneGraph
+				ifTrue: [ eachElement attachSpace ]
+				ifFalse: [
+						eachElement isRemovedFromSceneGraph ifTrue: [
+								eachElement attachSpace.
+								eachElement onAddedToSceneGraph ] ] ]
 ]
 
 { #category : #'api - space' }

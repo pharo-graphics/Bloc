@@ -31,6 +31,6 @@ BlChildrenRopeTest >> testEmptyChildrenExplicitCreation [
 	theChildren := BlChildrenRope new.
 	self assert: theChildren size equals: 0.
 	self assert: theChildren isEmpty.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	^ theChildren
 ]

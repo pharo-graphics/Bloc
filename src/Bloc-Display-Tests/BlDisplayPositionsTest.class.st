@@ -42,13 +42,12 @@ BlDisplayPositionsTest >> testDefault [
 BlDisplayPositionsTest >> testFromPoint [
 
 	| aPosition aPoint |
-	aPoint := 100@200. 
+	aPoint := 100 @ 200.
 	aPosition := BlLogicalDisplayPosition fromPoint: aPoint.
-	self assert: aPosition isZero not.
+	self deny: aPosition isZero.
 	self assert: aPosition x equals: aPoint x.
 	self assert: aPosition y equals: aPoint y.
-	self assert: aPosition asPoint equals: aPoint.
-
+	self assert: aPosition asPoint equals: aPoint
 ]
 
 { #category : #tests }

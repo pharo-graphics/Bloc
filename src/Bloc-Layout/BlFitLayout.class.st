@@ -13,15 +13,18 @@ Class {
 BlFitLayout >> childrenBoundingBox: aParentNode [
 
 	| aBoundingBox |
-	aParentNode children isEmpty ifTrue: [
-		^ Rectangle left: 0 right: 0 top: 0 bottom: 0 ].
+	aParentNode children ifEmpty: [
+			^ Rectangle
+				  left: 0
+				  right: 0
+				  top: 0
+				  bottom: 0 ].
 
 	aBoundingBox := aParentNode children first bounds.
-	aParentNode children allButFirstDo: [ :aChild |
-		aBoundingBox merge: aChild bounds ].
+	aParentNode children allButFirstDo: [ :aChild | aBoundingBox merge: aChild bounds ].
 
 	aBoundingBox expand.
-	
+
 	^ aBoundingBox asRectangle
 ]
 

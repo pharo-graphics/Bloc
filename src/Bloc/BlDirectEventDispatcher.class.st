@@ -177,6 +177,7 @@ BlDirectEventDispatcher >> removeAllShortcutsWithCombination: aBlKeyCombination 
 { #category : #'api - adding/removing' }
 BlDirectEventDispatcher >> removeEventFilter: aFilter [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	(self hasFilter: aFilter) ifFalse: [ ^ self ].
 
 	filters ifNil: [ ^ self ].
@@ -191,6 +192,7 @@ BlDirectEventDispatcher >> removeEventFilter: aFilter [
 BlDirectEventDispatcher >> removeEventFiltersSuchThat: aBlock [
 	"Remove all event handlers for those aBlock returns true"
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| toBeRemoved |
 	filters ifNil: [ ^ self ].
 
@@ -203,6 +205,7 @@ BlDirectEventDispatcher >> removeEventFiltersSuchThat: aBlock [
 { #category : #'api - adding/removing' }
 BlDirectEventDispatcher >> removeEventHandler: anHandler [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	(self hasHandler: anHandler) ifFalse: [ ^ self ].
 
 	handlers ifNil: [ ^ self ].
@@ -231,6 +234,7 @@ BlDirectEventDispatcher >> removeEventHandlers [
 BlDirectEventDispatcher >> removeEventHandlersSuchThat: aBlock [
 	"Remove all event handlers for those aBlock returns true"
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| toBeRemoved |
 	handlers ifNil: [ ^ self ].
 

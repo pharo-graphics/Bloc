@@ -58,40 +58,36 @@ BlChildBoundsBasedFinder >> detect [
 { #category : #'api - finder' }
 BlChildBoundsBasedFinder >> detectIfFound: aFoundBlock ifNone: aNoneBlock [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| aMatcher anAcceptableMatch aStep |
 	aMatcher := BlBoundsMatcher new
-		parentStart: self parentStart;
-		parentEnd: self parentEnd.
-	
+		            parentStart: self parentStart;
+		            parentEnd: self parentEnd.
+
 	anAcceptableMatch := nil.
-	
+
 	aStep := toIndex >= fromIndex
-		ifTrue: [ 1 ]
-		ifFalse: [ -1 ].
+		         ifTrue: [ 1 ]
+		         ifFalse: [ -1 ].
 	fromIndex to: toIndex by: aStep do: [ :eachIndex |
-		| eachChild |
-		
-		eachChild := self childAt: eachIndex.
-		
-		aMatcher
-			childStart: (self childStartOf: eachChild);
-			childEnd: (self childEndOf: eachChild).
-			
-		preferredConstraints isEmpty
-			ifFalse: [
-				aMatcher constraints: preferredConstraints.
-				aMatcher matches
-					ifTrue: [ ^ aFoundBlock cull: eachChild ] ].
-				
-		acceptableConstraints isEmpty
-			ifFalse: [
-				aMatcher constraints: acceptableConstraints.
-				aMatcher matches
-					ifTrue: [ anAcceptableMatch := eachChild ] ] ].
-			
+			| eachChild |
+			eachChild := self childAt: eachIndex.
+
+			aMatcher
+				childStart: (self childStartOf: eachChild);
+				childEnd: (self childEndOf: eachChild).
+
+			preferredConstraints isEmpty ifFalse: [
+					aMatcher constraints: preferredConstraints.
+					aMatcher matches ifTrue: [ ^ aFoundBlock cull: eachChild ] ].
+
+			acceptableConstraints isEmpty ifFalse: [
+					aMatcher constraints: acceptableConstraints.
+					aMatcher matches ifTrue: [ anAcceptableMatch := eachChild ] ] ].
+
 	^ anAcceptableMatch
-		ifNil: aNoneBlock
-		ifNotNil: aFoundBlock
+		  ifNil: aNoneBlock
+		  ifNotNil: aFoundBlock
 ]
 
 { #category : #accessing }

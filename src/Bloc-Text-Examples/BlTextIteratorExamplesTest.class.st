@@ -55,17 +55,14 @@ BlTextIteratorExamplesTest >> testAttributed_end_next_span_any_at_1 [
 	| anIterator aStart anEnd hasAnyAttribute |
 	anIterator := self testAttributed_end.
 
-	anIterator
-		nextSpanAny: [ :eachAttribute |
-			eachAttribute = self newTextSizeTenAttribute ]
-		indicesDo: [ :indexStart :indexEnd :hasAny |
+	anIterator nextSpanAny: [ :eachAttribute | eachAttribute = self newTextSizeTenAttribute ] indicesDo: [ :indexStart :indexEnd :hasAny |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			hasAnyAttribute := hasAny ].
 
 	self assert: aStart equals: 1.
 	self assert: anEnd equals: 10.
-	self assert: hasAnyAttribute not.
+	self deny: hasAnyAttribute.
 	self assert: anIterator position equals: 10.
 
 	^ anIterator
@@ -162,17 +159,14 @@ BlTextIteratorExamplesTest >> testAttributed_middle_next_span_any_at_1 [
 	| anIterator aStart anEnd hasAnyAttribute |
 	anIterator := self testAttributed_middle.
 
-	anIterator
-		nextSpanAny: [ :eachAttribute |
-			eachAttribute = self newTextSizeTenAttribute ]
-		indicesDo: [ :indexStart :indexEnd :hasAny |
+	anIterator nextSpanAny: [ :eachAttribute | eachAttribute = self newTextSizeTenAttribute ] indicesDo: [ :indexStart :indexEnd :hasAny |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			hasAnyAttribute := hasAny ].
 
 	self assert: aStart equals: 1.
 	self assert: anEnd equals: 5.
-	self assert: hasAnyAttribute not.
+	self deny: hasAnyAttribute.
 	self assert: anIterator position equals: 5.
 
 	^ anIterator
@@ -185,17 +179,14 @@ BlTextIteratorExamplesTest >> testAttributed_middle_next_span_any_at_10 [
 	| anIterator aStart anEnd hasAnyAttribute |
 	anIterator := self testAttributed_middle_next_span_any_at_5.
 
-	anIterator
-		nextSpanAny: [ :eachAttribute |
-			eachAttribute = self newTextSizeTenAttribute ]
-		indicesDo: [ :indexStart :indexEnd :hasAny |
+	anIterator nextSpanAny: [ :eachAttribute | eachAttribute = self newTextSizeTenAttribute ] indicesDo: [ :indexStart :indexEnd :hasAny |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			hasAnyAttribute := hasAny ].
 
 	self assert: aStart equals: 11.
 	self assert: anEnd equals: 15.
-	self assert: hasAnyAttribute not.
+	self deny: hasAnyAttribute.
 	self assert: anIterator position equals: 15.
 
 	^ anIterator
@@ -315,17 +306,14 @@ BlTextIteratorExamplesTest >> testAttributed_start_next_span_any_at_5 [
 	| anIterator aStart anEnd hasAnyAttribute |
 	anIterator := self testAttributed_start_next_span_any_at_1.
 
-	anIterator
-		nextSpanAny: [ :eachAttribute |
-			eachAttribute = self newTextSizeTenAttribute ]
-		indicesDo: [ :indexStart :indexEnd :hasAny |
+	anIterator nextSpanAny: [ :eachAttribute | eachAttribute = self newTextSizeTenAttribute ] indicesDo: [ :indexStart :indexEnd :hasAny |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			hasAnyAttribute := hasAny ].
 
 	self assert: aStart equals: 6.
 	self assert: anEnd equals: 15.
-	self assert: hasAnyAttribute not.
+	self deny: hasAnyAttribute.
 	self assert: anIterator position equals: 15.
 
 	^ anIterator
@@ -544,16 +532,14 @@ BlTextIteratorExamplesTest >> testSimple_next_span_any_at_0 [
 	| anIterator aStart anEnd hasAnyAttribute |
 	anIterator := self testSimple.
 
-	anIterator
-		nextSpanAny: [ :eachAttribute | eachAttribute isAdornment ]
-		indicesDo: [ :indexStart :indexEnd :hasAny |
+	anIterator nextSpanAny: [ :eachAttribute | eachAttribute isAdornment ] indicesDo: [ :indexStart :indexEnd :hasAny |
 			aStart := indexStart.
 			anEnd := indexEnd.
 			hasAnyAttribute := hasAny ].
 
 	self assert: aStart equals: 1.
 	self assert: anEnd equals: 10.
-	self assert: hasAnyAttribute not.
+	self deny: hasAnyAttribute.
 	self assert: anIterator position equals: 10.
 
 	^ anIterator

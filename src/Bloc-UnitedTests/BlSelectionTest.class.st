@@ -101,11 +101,9 @@ BlSelectionTest >> testCompositeSelectFrom1To3 [
 	self assert: aCompositeSelection displayString equals: '[1,3]'.
 	self assert: aCompositeSelection printString equals: '[1,3]'.
 	self assert: aCompositeSelection isNotEmpty.
-	self assert: aCompositeSelection isEmpty not.
+	self deny: aCompositeSelection isEmpty.
 
-	self
-		assert: aCompositeSelection allSelections
-		equals: { (BlMonotoneSelection from: 1 to: 3) }.
+	self assert: aCompositeSelection allSelections equals: { (BlMonotoneSelection from: 1 to: 3) }.
 
 	^ aCompositeSelection
 ]
@@ -123,11 +121,9 @@ BlSelectionTest >> testCompositeSelectFrom1To3And2To6 [
 	self assert: aCompositeSelection displayString equals: '[1,6]'.
 	self assert: aCompositeSelection printString equals: '[1,6]'.
 	self assert: aCompositeSelection isNotEmpty.
-	self assert: aCompositeSelection isEmpty not.
+	self deny: aCompositeSelection isEmpty.
 
-	self
-		assert: aCompositeSelection allSelections
-		equals: { (BlMonotoneSelection from: 1 to: 6) }.
+	self assert: aCompositeSelection allSelections equals: { (BlMonotoneSelection from: 1 to: 6) }.
 
 	^ aCompositeSelection
 ]
@@ -175,9 +171,9 @@ BlSelectionTest >> testCompositeSelectFrom1To3And4To6 [
 	self assert: aCompositeSelection displayString equals: '[1,3][4,6]'.
 	self assert: aCompositeSelection printString equals: '[1,3][4,6]'.
 	self assert: aCompositeSelection isNotEmpty.
-	self assert: aCompositeSelection isEmpty not.
+	self deny: aCompositeSelection isEmpty.
 
-	self assert: aCompositeSelection allSelections equals: { 
+	self assert: aCompositeSelection allSelections equals: {
 			(BlMonotoneSelection from: 1 to: 3).
 			(BlMonotoneSelection from: 4 to: 6) }.
 
@@ -307,11 +303,9 @@ BlSelectionTest >> testCompositeSelectFrom1To4And4To6 [
 	self assert: aCompositeSelection displayString equals: '[1,6]'.
 	self assert: aCompositeSelection printString equals: '[1,6]'.
 	self assert: aCompositeSelection isNotEmpty.
-	self assert: aCompositeSelection isEmpty not.
+	self deny: aCompositeSelection isEmpty.
 
-	self
-		assert: aCompositeSelection allSelections
-		equals: { (BlMonotoneSelection from: 1 to: 6) }.
+	self assert: aCompositeSelection allSelections equals: { (BlMonotoneSelection from: 1 to: 6) }.
 
 	^ aCompositeSelection
 ]
@@ -364,9 +358,9 @@ BlSelectionTest >> testCompositeSelectFrom5To6And1To3 [
 	self assert: aCompositeSelection displayString equals: '[1,3][5,6]'.
 	self assert: aCompositeSelection printString equals: '[1,3][5,6]'.
 	self assert: aCompositeSelection isNotEmpty.
-	self assert: aCompositeSelection isEmpty not.
+	self deny: aCompositeSelection isEmpty.
 
-	self assert: aCompositeSelection allSelections equals: { 
+	self assert: aCompositeSelection allSelections equals: {
 			(BlMonotoneSelection from: 1 to: 3).
 			(BlMonotoneSelection from: 5 to: 6) }.
 
@@ -384,10 +378,9 @@ BlSelectionTest >> testMonotoneContainsIn1To1 [
 
 	| aMonotoneSelection |
 	aMonotoneSelection := self testMonotoneSelectFrom1To1.
-
-	self assert: (aMonotoneSelection contains: 0) not.
+	self deny: (aMonotoneSelection contains: 0).
 	self assert: (aMonotoneSelection contains: 1).
-	self assert: (aMonotoneSelection contains: 2) not.
+	self deny: (aMonotoneSelection contains: 2).
 
 	^ aMonotoneSelection
 ]
@@ -397,10 +390,9 @@ BlSelectionTest >> testMonotoneContainsIndexIn1To1 [
 
 	| aMonotoneSelection |
 	aMonotoneSelection := self testMonotoneSelectFrom1To1.
-
-	self assert: (aMonotoneSelection containsIndex: 0) not.
-	self assert: (aMonotoneSelection containsIndex: 1) not.
-	self assert: (aMonotoneSelection containsIndex: 2) not.
+	self deny: (aMonotoneSelection containsIndex: 0).
+	self deny: (aMonotoneSelection containsIndex: 1).
+	self deny: (aMonotoneSelection containsIndex: 2).
 
 	^ aMonotoneSelection
 ]
@@ -411,9 +403,8 @@ BlSelectionTest >> testMonotoneNeighbours1To1And3To4 [
 	| from1to1 from3to4 |
 	from1to1 := self testMonotoneSelectFrom1To1.
 	from3to4 := self testMonotoneSelectFrom3To4.
-
-	self assert: (from3to4 neighbours: from1to1) not.
-	self assert: (from1to1 neighbours: from3to4) not.
+	self deny: (from3to4 neighbours: from1to1).
+	self deny: (from1to1 neighbours: from3to4).
 
 	^ from3to4 neighbours: from1to1
 ]
@@ -450,9 +441,8 @@ BlSelectionTest >> testMonotoneNeighbours1To3And4To6 [
 	| from1to3 from4to6 |
 	from1to3 := self testMonotoneSelectFrom1To3.
 	from4to6 := self testMonotoneSelectFrom4To6.
-
-	self assert: (from1to3 neighbours: from4to6) not.
-	self assert: (from4to6 neighbours: from1to3) not.
+	self deny: (from1to3 neighbours: from4to6).
+	self deny: (from4to6 neighbours: from1to3).
 
 	^ from1to3 neighbours: from4to6
 ]
@@ -475,10 +465,9 @@ BlSelectionTest >> testMonotoneRangeIncludesIn1To1 [
 
 	| aMonotoneSelection |
 	aMonotoneSelection := self testMonotoneSelectFrom1To1.
-
-	self assert: (aMonotoneSelection rangeIncludes: 0) not.
+	self deny: (aMonotoneSelection rangeIncludes: 0).
 	self assert: (aMonotoneSelection rangeIncludes: 1).
-	self assert: (aMonotoneSelection rangeIncludes: 2) not.
+	self deny: (aMonotoneSelection rangeIncludes: 2).
 
 	^ aMonotoneSelection
 ]
@@ -488,12 +477,11 @@ BlSelectionTest >> testMonotoneRangeIncludesIn1To3 [
 
 	| aMonotoneSelection |
 	aMonotoneSelection := self testMonotoneSelectFrom1To3.
-
-	self assert: (aMonotoneSelection rangeIncludes: 0) not.
+	self deny: (aMonotoneSelection rangeIncludes: 0).
 	self assert: (aMonotoneSelection rangeIncludes: 1).
 	self assert: (aMonotoneSelection rangeIncludes: 2).
 	self assert: (aMonotoneSelection rangeIncludes: 3).
-	self assert: (aMonotoneSelection rangeIncludes: 4) not.
+	self deny: (aMonotoneSelection rangeIncludes: 4).
 
 	^ aMonotoneSelection
 ]
@@ -544,11 +532,9 @@ BlSelectionTest >> testMonotoneSelectFrom1To3 [
 	self assert: aMonotoneSelection displayString equals: '[1,3]'.
 	self assert: aMonotoneSelection printString equals: '[1,3]'.
 	self assert: aMonotoneSelection isNotEmpty.
-	self assert: aMonotoneSelection isEmpty not.
+	self deny: aMonotoneSelection isEmpty.
 
-	self
-		assert: aMonotoneSelection allSelections
-		equals: { (BlMonotoneSelection from: 1 to: 3) }.
+	self assert: aMonotoneSelection allSelections equals: { (BlMonotoneSelection from: 1 to: 3) }.
 
 	^ aMonotoneSelection
 ]
@@ -564,11 +550,9 @@ BlSelectionTest >> testMonotoneSelectFrom1To4 [
 	self assert: aMonotoneSelection displayString equals: '[1,4]'.
 	self assert: aMonotoneSelection printString equals: '[1,4]'.
 	self assert: aMonotoneSelection isNotEmpty.
-	self assert: aMonotoneSelection isEmpty not.
+	self deny: aMonotoneSelection isEmpty.
 
-	self
-		assert: aMonotoneSelection allSelections
-		equals: { (BlMonotoneSelection from: 1 to: 4) }.
+	self assert: aMonotoneSelection allSelections equals: { (BlMonotoneSelection from: 1 to: 4) }.
 
 	^ aMonotoneSelection
 ]
@@ -584,11 +568,9 @@ BlSelectionTest >> testMonotoneSelectFrom3To4 [
 	self assert: aMonotoneSelection displayString equals: '[3,4]'.
 	self assert: aMonotoneSelection printString equals: '[3,4]'.
 	self assert: aMonotoneSelection isNotEmpty.
-	self assert: aMonotoneSelection isEmpty not.
+	self deny: aMonotoneSelection isEmpty.
 
-	self
-		assert: aMonotoneSelection allSelections
-		equals: { (BlMonotoneSelection from: 3 to: 4) }.
+	self assert: aMonotoneSelection allSelections equals: { (BlMonotoneSelection from: 3 to: 4) }.
 
 	^ aMonotoneSelection
 ]

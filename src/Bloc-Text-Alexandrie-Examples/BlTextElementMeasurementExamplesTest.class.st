@@ -64,10 +64,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentShouldRemeasure [
 	<sampleInstance>
 	| aTextElement |
 	aTextElement := self testUnspecifiedExtent.
-
-	self assert:
-		(aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified)
-			not.
+	self deny: (aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified).
 
 	^ aTextElement
 ]
@@ -98,10 +95,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeightShould
 	<sampleInstance>
 	| aTextElement |
 	aTextElement := self testUnspecifiedExtentWithMaxHeight.
-
-	self assert:
-		(aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified)
-			not.
+	self deny: (aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified).
 
 	^ aTextElement
 ]
@@ -130,10 +124,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxWidthShouldR
 	<sampleInstance>
 	| aTextElement |
 	aTextElement := self testUnspecifiedExtentWithMaxWidth.
-
-	self assert:
-		(aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified)
-			not.
+	self deny: (aTextElement shouldMeasure: BlExtentMeasurementSpec unspecified).
 
 	^ aTextElement
 ]

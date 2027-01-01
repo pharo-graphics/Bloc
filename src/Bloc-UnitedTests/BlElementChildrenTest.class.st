@@ -853,19 +853,17 @@ BlElementChildrenTest >> testSiblingsDo [
 	found := OrderedCollection new.
 	aChild siblingsDo: [ :next | found add: next ].
 	self assert: found size equals: aContainer children size - 1.
-	self assert: (found includes: aChild) not.
+	self deny: (found includes: aChild).
 	aChild := aContainer childWithId: #'shape-5'.
 	found := OrderedCollection new.
 	aChild siblingsDo: [ :next | found add: next ].
 	self assert: found size equals: aContainer children size - 1.
-	self assert: (found includes: aChild) not.
+	self deny: (found includes: aChild).
 	aChild := aContainer children last.
 	found := OrderedCollection new.
 	aChild siblingsDo: [ :next | found add: next ].
 	self assert: found size equals: aContainer children size - 1.
-	self assert: (found includes: aChild) not.
-	
-
+	self deny: (found includes: aChild)
 ]
 
 { #category : #tests }

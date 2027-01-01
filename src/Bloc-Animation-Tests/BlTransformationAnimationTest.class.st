@@ -15,8 +15,9 @@ BlTransformationAnimationTest >> animationElement [
 
 { #category : #helpers }
 BlTransformationAnimationTest >> assertNotStartedAnimation: animation [
-	self assert: animation isStarted not.
-	self assert: animation isRunning not.
+
+	self deny: animation isStarted.
+	self deny: animation isRunning.
 	self assert: animation progress equals: 0.0.
 	self assert: animation loopCount equals: 0
 ]

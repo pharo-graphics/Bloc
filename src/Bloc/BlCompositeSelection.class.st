@@ -144,9 +144,9 @@ BlCompositeSelection >> ifEmpty: aBlock [
 	"Evaluate the given block with the receiver as argument, answering its value
     unless the receiver is empty, in which case answer the receiver."
 
-	^ self isEmpty
-		ifTrue: [ aBlock value ]
-		ifFalse: [ self ]
+	^ self
+		  ifEmpty: [ aBlock value ]
+		  ifNotEmpty: [ self ]
 ]
 
 { #category : #'api - testing' }
@@ -164,9 +164,9 @@ BlCompositeSelection >> ifNotEmpty: aBlock [
 	"Evaluate the given block with the receiver as argument, answering its value
     unless the receiver is empty, in which case answer the receiver."
 
-	^ self isEmpty
-		ifTrue: [ self ]
-		ifFalse: [ aBlock cull: self ]
+	^ self
+		  ifEmpty: [ self ]
+		  ifNotEmpty: [ aBlock cull: self ]
 ]
 
 { #category : #initialization }

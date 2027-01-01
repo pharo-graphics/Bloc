@@ -67,8 +67,7 @@ BlPaintBackground >> paint [
 { #category : #accessing }
 BlPaintBackground >> paint: aBlPaint [
 
-	paint isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
+	paint ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
 
 	paint := aBlPaint asBlPaint
 ]

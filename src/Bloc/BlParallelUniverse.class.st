@@ -91,7 +91,8 @@ BlParallelUniverse >> evaluateDeferredActions [
 
 { #category : #testing }
 BlParallelUniverse >> hasDeferredActions [
-	
+
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	^ deferredActions isEmpty not
 ]
 
@@ -272,26 +273,24 @@ BlParallelUniverse >> pulse [
 	pulsing := true.
 	[
 		mutex critical: [
-			toOpen := spacesToOpen asArray.
-			spacesToOpen removeAll.
-			toClose := spacesToClose asArray.
-			spacesToClose removeAll ].
+				toOpen := spacesToOpen asArray.
+				spacesToOpen removeAll.
+				toClose := spacesToClose asArray.
+				spacesToClose removeAll ].
 
 		[
 			toOpen do: [ :eachSpace | self openSpaceNow: eachSpace ].
 			toClose do: [ :eachSpace | self closeSpaceNow: eachSpace ].
 			"Deferred actions must be run before spaces"
 			self evaluateDeferredActions.
-			spaces do: [ :eachSpace | eachSpace basicPulse ]
-		] ifCurtailed: [
-			mutex critical: [
-				spacesToClose addAll: (toClose reject: [ :s | (spaces includes: s) not ]).
-				spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ]
-	] ensure: [
-		pulsing := false.
-		(spaces isEmpty and: [ self isSettled ]) ifTrue: [ host requestStop ].
-		mutex critical: [ semaphoresToSignal := pulseSemaphores copy ].
-		semaphoresToSignal do: [ :each | each signal ] ]
+			spaces do: [ :eachSpace | eachSpace basicPulse ] ] ifCurtailed: [
+				mutex critical: [
+						spacesToClose addAll: (toClose select: [ :s | spaces includes: s ]).
+						spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ] ] ensure: [
+			pulsing := false.
+			(spaces isEmpty and: [ self isSettled ]) ifTrue: [ host requestStop ].
+			mutex critical: [ semaphoresToSignal := pulseSemaphores copy ].
+			semaphoresToSignal do: [ :each | each signal ] ]
 ]
 
 { #category : #'private - spaces' }

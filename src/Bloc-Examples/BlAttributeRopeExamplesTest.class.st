@@ -183,7 +183,7 @@ BlAttributeRopeExamplesTest >> testMergeAttributes [
 	secondDuplicate := String fromString: 'Haba'.
 
 	self assert: firstDuplicate equals: secondDuplicate.
-	self assert: (firstDuplicate == secondDuplicate) not.
+	self deny: firstDuplicate == secondDuplicate.
 
 	theOriginalAttributes := {
 		                         firstDuplicate.
@@ -193,10 +193,7 @@ BlAttributeRopeExamplesTest >> testMergeAttributes [
 		                      3.
 		                      secondDuplicate }.
 
-	theAttributesWithoutDuplicates := BlAttributeRope
-		                                  mergeAttributes:
-		                                  theOriginalAttributes
-		                                  and: theAddedAttributes.
+	theAttributesWithoutDuplicates := BlAttributeRope mergeAttributes: theOriginalAttributes and: theAddedAttributes.
 
 	self assert: theAttributesWithoutDuplicates equals: {
 			secondDuplicate.
@@ -214,13 +211,13 @@ BlAttributeRopeExamplesTest >> testRemoveDuplicates [
 	| firstDuplicate secondDuplicate theOriginalAttributes theAttributesWithoutDuplicates |
 	"they are equal but not identical"
 	self skip.
-	self flag:'BlAttributeRope removeDuplicates: is missing'.
-	
+	self flag: 'BlAttributeRope removeDuplicates: is missing'.
+
 	firstDuplicate := String fromString: 'Haba'.
 	secondDuplicate := String fromString: 'Haba'.
 
 	self assert: firstDuplicate equals: secondDuplicate.
-	self assert: (firstDuplicate == secondDuplicate) not.
+	self deny: firstDuplicate == secondDuplicate.
 
 	theOriginalAttributes := {
 		                         firstDuplicate.
@@ -228,8 +225,7 @@ BlAttributeRopeExamplesTest >> testRemoveDuplicates [
 		                         2.
 		                         3.
 		                         secondDuplicate }.
-	theAttributesWithoutDuplicates := BlAttributeRope removeDuplicates:
-		                                  theOriginalAttributes.
+	theAttributesWithoutDuplicates := BlAttributeRope removeDuplicates: theOriginalAttributes.
 
 	self assert: theAttributesWithoutDuplicates equals: {
 			secondDuplicate.
@@ -246,16 +242,14 @@ BlAttributeRopeExamplesTest >> testSmall [
 
 	<sampleInstance>
 	| aRope |
-	aRope := BlAttributeRope
-		         attributes: { 0 }
-		         rope: (BlCollectionRope collection: 'Hello').
+	aRope := BlAttributeRope attributes: { 0 } rope: (BlCollectionRope collection: 'Hello').
 
 	"attribute rope does not increase depth because it is just a plain wrapper"
 	self assert: aRope depth equals: 1.
 	self assert: aRope size equals: 5.
 	self assert: aRope attributes equals: { 0 }.
 	self assert: aRope rope collection equals: 'Hello'.
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 	self assert: aRope size <= BlRope combineLength.
 
 	^ aRope
@@ -682,8 +676,7 @@ BlAttributeRopeExamplesTest >> testSmall_isEmpty [
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isEmpty not.
+	self deny: aRope isEmpty.
 
 	^ aRope
 ]
@@ -694,8 +687,7 @@ BlAttributeRopeExamplesTest >> testSmall_isLeaf [
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 
 	^ aRope
 ]

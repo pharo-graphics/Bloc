@@ -188,8 +188,7 @@ BlSpaceEventListener >> spaceDragLiftEvent: anEvent [
 	aDragDelegate := anEvent delegate.
 	aPosition := anEvent position.
 
-	dragContainerElement ifNotNil: [ :anElement |
-		anElement removeFromParent ].
+	dragContainerElement ifNotNil: [ :anElement | anElement removeFromParent ].
 	dragContainerElement := aDragDelegate lift.
 	dragContainerElement userData at: #dragDelegate put: aDragDelegate.
 	dragContainerElement preventMeAndChildrenMouseEvents.
@@ -200,25 +199,16 @@ BlSpaceEventListener >> spaceDragLiftEvent: anEvent [
 
 	aDragArea addChild: dragContainerElement.
 
-	aDragDelegate items isNotEmpty ifTrue: [
-		| sourcePositionInSpace |
-		sourcePositionInSpace := aDragDelegate items first sourceElement
-			                         bounds inSpace position.
-		dragContainerElement position:
-			(dragContainerElement globalPointToParent: sourcePositionInSpace) ].
+	aDragDelegate items ifNotEmpty: [
+			| sourcePositionInSpace |
+			sourcePositionInSpace := aDragDelegate items first sourceElement bounds inSpace position.
+			dragContainerElement position: (dragContainerElement globalPointToParent: sourcePositionInSpace) ].
 
-	aDragDelegate
-		drag: dragContainerElement
-		to: (dragContainerElement globalPointToParent: aPosition).
+	aDragDelegate drag: dragContainerElement to: (dragContainerElement globalPointToParent: aPosition).
 
 	mouseDragListener := BlEventHandler
 		                     on: BlMouseMoveEvent
-		                     do: [ :aMouseMoveEvent |
-			                     aDragDelegate
-				                     drag: dragContainerElement
-				                     to:
-				                     (dragContainerElement globalPointToParent:
-					                      aMouseMoveEvent position) ].
+		                     do: [ :aMouseMoveEvent | aDragDelegate drag: dragContainerElement to: (dragContainerElement globalPointToParent: aMouseMoveEvent position) ].
 
 	self space addEventHandler: mouseDragListener
 ]

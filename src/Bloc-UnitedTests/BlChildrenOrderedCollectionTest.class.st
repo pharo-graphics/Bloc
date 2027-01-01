@@ -42,7 +42,7 @@ BlChildrenOrderedCollectionTest >> testEmptyChildren [
 	theChildren := self newChildrenCollection.
 	self assert: theChildren size equals: 0.
 	self assert: theChildren isEmpty.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	^ theChildren
 ]
 
@@ -109,7 +109,7 @@ BlChildrenOrderedCollectionTest >> testIsNotEmpty [
 
 	| theChildren |
 	theChildren := self fill: 0.
-	self assert: theChildren isNotEmpty not.
+	self deny: theChildren isNotEmpty.
 	theChildren := self fill: 5.
 	self assert: theChildren isNotEmpty.
 	^ theChildren

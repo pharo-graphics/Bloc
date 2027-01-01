@@ -28,7 +28,7 @@ BlConcatenationRopeIteratorTest >> testSmall [
 	self assert: anIterator rope identicalTo: aRope.
 
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 	self assert: anIterator currentIterator rope identicalTo: aRope left.
 	self assert: anIterator currentIterator position equals: 0.
 
@@ -614,7 +614,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt9 [
 
 	self assert: anItem equals: $d.
 	self assert: anIterator position equals: 10.
-	self assert: anIterator hasNext not.
+	self deny: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
 	self assert: anIterator currentIterator rope == anIterator rope right.
@@ -801,7 +801,7 @@ BlConcatenationRopeIteratorTest >> testSmallPeekAt0 [
 	self assert: anItem equals: $H.
 	self assert: anIterator position equals: 0.
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 
 	^ anIterator
 ]
@@ -1007,7 +1007,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt1 [
 	self assert: anItem equals: $H.
 	self assert: anIterator position equals: 0.
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 
 	self assert: anIterator currentIterator rope == anIterator rope left.
 	self assert: anIterator currentIterator position equals: 0.
@@ -1450,13 +1450,8 @@ BlConcatenationRopeIteratorTest >> testSmallTree [
 
 	aRope := BlConcatenationRope
 		         left: (BlSubRope rope: aCollectionRope offset: 0 length: 5)
-		         right: (BlConcatenationRope
-				          left: (BlAttributeRope
-						           attributes: { 0 }
-						           rope:
-						           (BlSubRope rope: aCollectionRope offset: 5 length: 5))
-				          right:
-				          (BlSubRope rope: aCollectionRope offset: 10 length: 5)).
+		         right:
+		         (BlConcatenationRope left: (BlAttributeRope attributes: { 0 } rope: (BlSubRope rope: aCollectionRope offset: 5 length: 5)) right: (BlSubRope rope: aCollectionRope offset: 10 length: 5)).
 
 
 	anIterator := aRope iterator: 0 to: 15.
@@ -1467,7 +1462,7 @@ BlConcatenationRopeIteratorTest >> testSmallTree [
 	self assert: anIterator rope == aRope.
 
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 
 	self assert: anIterator currentIterator rope == aCollectionRope.
 	self assert: anIterator currentIterator position equals: 0.
