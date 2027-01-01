@@ -143,7 +143,7 @@ BlElementGeometry >> releaseStrokedBoundsCache [
 	self subclassResponsibility
 ]
 
-{ #category : #serialization }
+{ #category : #storing }
 BlElementGeometry >> storeOn: aStream [
 	aStream nextPutAll: self class name; space; nextPutAll: 'new'
 ]

@@ -15,7 +15,7 @@ Class {
 	#category : #'Bloc-Text-Text-Paragraph'
 }
 
-{ #category : #measurement }
+{ #category : #'instance creation' }
 BlTextParagraphMeasurer class >> hostTextMeasurer: aHostSpanMeasurer maxWidth: aWidth maxHeight: aHeight [
 
 	^ self new

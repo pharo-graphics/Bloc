@@ -63,7 +63,7 @@ BlCompositeAnimation >> initialize [
 	animations := OrderedCollection new
 ]
 
-{ #category : #'api - running' }
+{ #category : #running }
 BlCompositeAnimation >> stop [
 
 	super stop.

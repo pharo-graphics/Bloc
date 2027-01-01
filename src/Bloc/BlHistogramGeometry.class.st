@@ -59,7 +59,7 @@ BlHistogramGeometry class >> initialize [
 	HorizontalInverted := #HorizontalInverted
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlHistogramGeometry class >> values: aCollection [
 
 	^ self new

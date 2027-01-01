@@ -41,13 +41,13 @@ BlLayoutChildNodeWithEdges >> connectedNodes [
 	^ (BlLayoutGraphConnectedEdges on: self) nodes
 ]
 
-{ #category : #'api - edges' }
+{ #category : #testing }
 BlLayoutChildNodeWithEdges >> hasNodesAlongIncomingEdges [
 
 	^ self nodesAlongIncomingEdges isNotEmpty
 ]
 
-{ #category : #'api - edges' }
+{ #category : #testing }
 BlLayoutChildNodeWithEdges >> hasNodesAlongOutgoingEdges [
 
 	^ self nodesAlongOutgoingEdges isNotEmpty

@@ -12,7 +12,7 @@ Class {
 	#category : #'Bloc-Tests'
 }
 
-{ #category : #tests }
+{ #category : #accessing }
 BlExamplesTest class >> testSelectors [
 	| pragmas |
 	pragmas := #(#sampleInstance #gtExample).

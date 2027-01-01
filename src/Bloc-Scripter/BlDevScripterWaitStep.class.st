@@ -18,7 +18,7 @@ Class {
 	#category : #'Bloc-Scripter-Scripter-Steps'
 }
 
-{ #category : #initialization }
+{ #category : #accessing }
 BlDevScripterWaitStep >> defaultLabel [
 	^ 'Wait'
 ]

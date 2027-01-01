@@ -118,7 +118,7 @@ BlSvgColor class >> initialize [
 
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlSvgColor class >> nameAndColorArray [
 	"Parsed from: https://www.w3.org/TR/SVG11/types.html#ColorKeywords"
 

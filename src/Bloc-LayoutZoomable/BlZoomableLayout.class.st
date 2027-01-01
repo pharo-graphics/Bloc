@@ -45,7 +45,7 @@ BlZoomableLayout >> defaultScale: aNumber [
 	defaultScale := aNumber
 ]
 
-{ #category : #adding }
+{ #category : #initialization }
 BlZoomableLayout >> initialize [
 	super initialize.
 	

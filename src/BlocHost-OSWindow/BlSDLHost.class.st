@@ -19,7 +19,7 @@ BlSDLHost class >> driverClassName [
 	^ nil
 ]
 
-{ #category : #'driver selection' }
+{ #category : #testing }
 BlSDLHost class >> isSupported [
 
 	^ self driverClassName

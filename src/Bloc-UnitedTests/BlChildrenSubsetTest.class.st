@@ -7,25 +7,25 @@ Class {
 	#category : #'Bloc-UnitedTests-Children'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlChildrenSubsetTest >> accountedByLayout [
 	^ self testAccountedByLayout 
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlChildrenSubsetTest >> childrenArrayWith5Elements [
 
 	^ self testChildrenArrayWith5Elements
 	
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlChildrenSubsetTest >> elementWithChildren [
 	^ self testElementWithChildren
 	
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlChildrenSubsetTest >> ignoredByLayout [
 	^ self testIgnoredByLayout 
 ]
@@ -44,13 +44,13 @@ BlChildrenSubsetTest >> originClassName [
 	^ 'BlChildrenSubsetExamples'
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlChildrenSubsetTest >> reversed [
 	^ self testReversed
 	
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlChildrenSubsetTest >> sortedByElevation [
 	^ self testSortedByElevation
 	

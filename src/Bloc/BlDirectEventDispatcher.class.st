@@ -93,7 +93,7 @@ BlDirectEventDispatcher >> handlersDo: aBlock [
 	handlers ifNotNil: [ :aRegistry | aRegistry handlers do: aBlock ]
 ]
 
-{ #category : #'api - accessing' }
+{ #category : #testing }
 BlDirectEventDispatcher >> hasEventFilterSuchThat: aBlock [
 
 	self filtersDo: [ :eachfilter |

@@ -49,7 +49,7 @@ BlRopedText >> asRopedText [
 	^ self
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlRopedText >> at: anIndex [
 	"Return a character at a given index"
 	<return: #Character>
@@ -267,7 +267,7 @@ BlRopedText >> insertStrings: aCollectionOfStrings atAll: aCollectionOfIndices [
 		requested: aCollectionOfIndices
 ]
 
-{ #category : #accessing }
+{ #category : #'text - modifications' }
 BlRopedText >> insertText: aBlText at: anIndex [
 
 	rope := rope insert: aBlText rope at: anIndex.
@@ -322,12 +322,12 @@ BlRopedText >> rope: aBlRope [
 	self initializeWith: aBlRope
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlRopedText >> size [
 	^ self rope size
 ]
 
-{ #category : #'text - printing' }
+{ #category : #storing }
 BlRopedText >> storeOn: aStream [
 	| anIterator allPieces attributesMap bindingsMap |
 		

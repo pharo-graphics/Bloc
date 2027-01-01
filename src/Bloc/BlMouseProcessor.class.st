@@ -467,7 +467,7 @@ BlMouseProcessor >> lastOverTarget [
 	^ lastOverTarget
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlMouseProcessor >> onSpaceClosed [
 	
 	self reset
@@ -610,7 +610,7 @@ BlMouseProcessor >> processPicking: aMouseEvent [
 	^ aMouseEvent findTargetFrom: self space
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlMouseProcessor >> reset [
 
 	lastEnteredTargets := #().

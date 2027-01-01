@@ -25,7 +25,7 @@ ClyGtExampleScript >> description [
 	^ 'Run the gtExample'
 ]
 
-{ #category : #accessing }
+{ #category : #execution }
 ClyGtExampleScript >> executeOn: aClass [
 
 	| exampleResult |

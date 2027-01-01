@@ -23,7 +23,7 @@ Class {
 	#category : #'Bloc-Examples-Documentation'
 }
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> basicMouseEnterAndLeave [
 
 	<sampleInstance>
@@ -42,7 +42,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> basicMouseEnterAndLeave [
 	^ aContainer
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> basicMouseOverAndOut [
 
 	<sampleInstance>
@@ -109,7 +109,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> markElement: anElement [
 		border: (BlBorder paint: Color red width: 2)
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveConsumed [
 
 	<sampleInstance>
@@ -140,7 +140,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveNotConsumed [
 
 	<sampleInstance>
@@ -165,7 +165,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseEnterAndLeaveNotConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutConsumed [
 
 	<sampleInstance>
@@ -196,7 +196,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutNotConsumed [
 
 	<sampleInstance>
@@ -225,7 +225,7 @@ BlMouseOverOutAndEnterLeaveEventExample >> mouseOverAndOutNotConsumed [
 	^ anElement
 ]
 
-{ #category : #'test - events' }
+{ #category : #helpers }
 BlMouseOverOutAndEnterLeaveEventExample >> quickComparison [
 
 	<sampleInstance>

@@ -354,7 +354,7 @@ BlGridLayoutAxis >> groupBounds [
 	^ groupBounds
 ]
 
-{ #category : #'computing weights' }
+{ #category : #testing }
 BlGridLayoutAxis >> hasWeights [
 
 	hasWeightsValid ifFalse: [ 

@@ -96,7 +96,7 @@ BlLayoutGraphIterator >> select: selectBlock thenDo: doBlock [
 			ifTrue: [ doBlock value: anElement ] ]
 ]
 
-{ #category : #'api - accessing' }
+{ #category : #accessing }
 BlLayoutGraphIterator >> size [
 	"Return amount of items that can be returned by this iterator.
 	Please note, I have to iterate over all items, so complexity is linear"

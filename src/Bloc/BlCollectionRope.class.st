@@ -26,7 +26,7 @@ BlCollectionRope class >> from: leftCollectionRope and: rightCollectionRope [
 	^ self collection: leftCollectionRope collection , rightCollectionRope collection
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlCollectionRope >> at: anIndex [
 	"Return an item at a given index"
 	<return: #Object>
@@ -338,7 +338,7 @@ BlCollectionRope >> simplified [
 	^ self
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlCollectionRope >> size [
 	"Return the amount of items in this rope, which is equal to the size of an underlying collection"
 	<return: #Number>

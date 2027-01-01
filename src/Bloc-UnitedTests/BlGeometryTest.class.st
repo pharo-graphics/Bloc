@@ -14,7 +14,7 @@ BlGeometryTest class >> shouldInheritSelectors [
 	
 ]
 
-{ #category : #'contains tests' }
+{ #category : #tests }
 BlGeometryTest >> test3ElContainsPoint [
 
 	| g c1 c2 |
@@ -63,7 +63,7 @@ BlGeometryTest >> testBezierQuadraticContainsPointsOnTheDrawnCurve [
 		self assert: (geometry containsPoint: pointOnCurve alreadyInGeometryBoundsOf: element) ]
 ]
 
-{ #category : #'any bounds tests' }
+{ #category : #tests }
 BlGeometryTest >> testElAnyBounds [
 
 	| g c1 c2 |
@@ -127,7 +127,7 @@ BlGeometryTest >> testElAnyBounds [
 		equals: (200 @ 200 corner: 400 @ 300)
 ]
 
-{ #category : #'bounds tests' }
+{ #category : #tests }
 BlGeometryTest >> testElLocalAndGlobalBoundsConvertion [
 
 	| g |
@@ -157,7 +157,7 @@ BlGeometryTest >> testElLocalAndGlobalBoundsConvertion [
 		equals: (10 @ 10 corner: 110 @ 110)
 ]
 
-{ #category : #'position tests' }
+{ #category : #tests }
 BlGeometryTest >> testElLocalAndGlobalPostionConvertion [
 
 	| g n |
@@ -181,7 +181,7 @@ BlGeometryTest >> testElLocalAndGlobalPostionConvertion [
 	self assert: (n parentPointToLocal: n position) equals: 0 @ 0
 ]
 
-{ #category : #'tx bounds tests' }
+{ #category : #tests }
 BlGeometryTest >> testElTxBounds [
 
 	| g n |

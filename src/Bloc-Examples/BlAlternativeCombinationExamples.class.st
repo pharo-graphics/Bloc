@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Examples-KeyBinding'
 }
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testCombinationWithA [
 
 	<sampleInstance>
@@ -20,7 +20,7 @@ BlAlternativeCombinationExamples >> testCombinationWithA [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testCombinationWithAB [
 
 	<sampleInstance>
@@ -38,7 +38,7 @@ BlAlternativeCombinationExamples >> testCombinationWithAB [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testCombinationWithABC [
 
 	<sampleInstance>
@@ -57,7 +57,7 @@ BlAlternativeCombinationExamples >> testCombinationWithABC [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testEmptyCombination [
 
 	<sampleInstance>
@@ -71,7 +71,7 @@ BlAlternativeCombinationExamples >> testEmptyCombination [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testMatchCombinationWithA [
 
 	<sampleInstance>
@@ -88,7 +88,7 @@ BlAlternativeCombinationExamples >> testMatchCombinationWithA [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testMatchCombinationWithAB [
 
 	<sampleInstance>
@@ -114,7 +114,7 @@ BlAlternativeCombinationExamples >> testMatchCombinationWithAB [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testNoMatchCombinationWithA [
 
 	<sampleInstance>
@@ -131,7 +131,7 @@ BlAlternativeCombinationExamples >> testNoMatchCombinationWithA [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testNoMatchCombinationWithAB [
 
 	<sampleInstance>
@@ -149,7 +149,7 @@ BlAlternativeCombinationExamples >> testNoMatchCombinationWithAB [
 	^ aCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testStoreCombinationWithA [
 
 	<sampleInstance>
@@ -166,7 +166,7 @@ BlAlternativeCombinationExamples >> testStoreCombinationWithA [
 	^ aStoreString
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testStoreCombinationWithAB [
 
 	| aCombination aStoreString aRestoredCombination |
@@ -180,7 +180,7 @@ BlAlternativeCombinationExamples >> testStoreCombinationWithAB [
 	self assert: aRestoredCombination equals: aCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testStoreCombinationWithABC [
 
 	| aCombination aStoreString aRestoredCombination |
@@ -195,7 +195,7 @@ BlAlternativeCombinationExamples >> testStoreCombinationWithABC [
 	self assert: aRestoredCombination equals: aCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlAlternativeCombinationExamples >> testStoreEmptyCombination [
 
 	| aCombination aStoreString aRestoredCombination |

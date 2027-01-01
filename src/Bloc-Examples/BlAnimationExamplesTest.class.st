@@ -304,7 +304,7 @@ BlAnimationExamplesTest >> testAnimationStoppedBeforeRunningNeverRuns [
 	self assert: steps equals: 0
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimation [
 
 	| aBaseAnimation |
@@ -322,7 +322,7 @@ BlAnimationExamplesTest >> testBaseAnimation [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationTolaratesRedundantStartAndStop [
 
 	| anAnimation |
@@ -347,7 +347,7 @@ BlAnimationExamplesTest >> testBaseAnimationTolaratesRedundantStartAndStop [
 	self deny: anAnimation isRunning
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationWithDelay [
 
 	| aBaseAnimation |
@@ -366,7 +366,7 @@ BlAnimationExamplesTest >> testBaseAnimationWithDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationWithDelayAndDurationAndTwoLoops [
 
 	| aBaseAnimation |
@@ -387,7 +387,7 @@ BlAnimationExamplesTest >> testBaseAnimationWithDelayAndDurationAndTwoLoops [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationWithDelayAndTwoLoops [
 
 	| aBaseAnimation |
@@ -407,7 +407,7 @@ BlAnimationExamplesTest >> testBaseAnimationWithDelayAndTwoLoops [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testInfiniteAnimation [
 
 	| aBaseAnimation |
@@ -427,7 +427,7 @@ BlAnimationExamplesTest >> testInfiniteAnimation [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAddFirstChild [
 
 	| aSequentialAnimation |
@@ -445,7 +445,7 @@ BlAnimationExamplesTest >> testSequentialAddFirstChild [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAnimation [
 
 	| aSequentialAnimation |
@@ -463,7 +463,7 @@ BlAnimationExamplesTest >> testSequentialAnimation [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAnimationWithDelay [
 
 	| aSequentialAnimation |
@@ -482,7 +482,7 @@ BlAnimationExamplesTest >> testSequentialAnimationWithDelay [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAnimationWithDelayAndTwoLoops [
 
 	| aSequentialAnimation |
@@ -503,7 +503,7 @@ BlAnimationExamplesTest >> testSequentialAnimationWithDelayAndTwoLoops [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_1_sequential_addFirstChild [
 	
 	| aSequentialAnimation |
@@ -521,7 +521,7 @@ BlAnimationExamplesTest >> test_1_1_sequential_addFirstChild [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_2_sequential_addSecondChild [
 
 	| aSequentialAnimation aTotalDuration |
@@ -543,7 +543,7 @@ BlAnimationExamplesTest >> test_1_2_sequential_addSecondChild [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_baseAnimation_start [
 
 	| aBaseAnimation |
@@ -568,7 +568,7 @@ BlAnimationExamplesTest >> test_1_baseAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_massive_infiniteAnimation_start [
 
 	| aBaseAnimation |
@@ -594,7 +594,7 @@ BlAnimationExamplesTest >> test_1_massive_infiniteAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_massive_oneLoopAnimation_start [
 
 	| aBaseAnimation |
@@ -618,7 +618,7 @@ BlAnimationExamplesTest >> test_1_massive_oneLoopAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_massive_twoLoopAnimation_start [
 
 	| aBaseAnimation |
@@ -643,7 +643,7 @@ BlAnimationExamplesTest >> test_1_massive_twoLoopAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_baseAnimation_step [
 
 	| aBaseAnimation |
@@ -669,7 +669,7 @@ BlAnimationExamplesTest >> test_2_1_baseAnimation_step [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_massive_infiniteAnimation_step_oneDuration [
 
 	| aBaseAnimation |
@@ -698,7 +698,7 @@ BlAnimationExamplesTest >> test_2_1_massive_infiniteAnimation_step_oneDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_massive_oneLoopAnimation_step_oneDuration [
 
 	| aBaseAnimation |
@@ -726,7 +726,7 @@ BlAnimationExamplesTest >> test_2_1_massive_oneLoopAnimation_step_oneDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_massive_twoLoopAnimation_step_oneDuration [
 
 	| aBaseAnimation |
@@ -754,7 +754,7 @@ BlAnimationExamplesTest >> test_2_1_massive_twoLoopAnimation_step_oneDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_sequential_step [
 
 	| aSequentialAnimation |
@@ -780,7 +780,7 @@ BlAnimationExamplesTest >> test_2_1_sequential_step [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_baseAnimation_step_halfDelay [
 	"in this example we see what exactly happens when half of delay elapsed"
 
@@ -809,7 +809,7 @@ BlAnimationExamplesTest >> test_2_2_baseAnimation_step_halfDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_massive_infiniteAnimation_step_twiceDuration [
 
 	| aBaseAnimation |
@@ -838,7 +838,7 @@ BlAnimationExamplesTest >> test_2_2_massive_infiniteAnimation_step_twiceDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_massive_oneLoopAnimation_step_twiceDuration [
 
 	| aBaseAnimation |
@@ -866,7 +866,7 @@ BlAnimationExamplesTest >> test_2_2_massive_oneLoopAnimation_step_twiceDuration 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_massive_twoLoopAnimation_step_twiceDuration [
 
 	| aBaseAnimation |
@@ -894,7 +894,7 @@ BlAnimationExamplesTest >> test_2_2_massive_twoLoopAnimation_step_twiceDuration 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_baseAnimation_step_fullDelay [
 	"in this example we see what exactly happens when the whole delay elapsed"
 
@@ -923,7 +923,7 @@ BlAnimationExamplesTest >> test_2_3_baseAnimation_step_fullDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDuration [
 
 	| aBaseAnimation |
@@ -952,7 +952,7 @@ BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDuratio
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDurationAndHalf [
 
 	| aBaseAnimation |
@@ -983,7 +983,7 @@ BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDuratio
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_oneLoopAnimation_step_tripleDuration [
 
 	| aBaseAnimation |
@@ -1011,7 +1011,7 @@ BlAnimationExamplesTest >> test_2_3_massive_oneLoopAnimation_step_tripleDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_twoLoopAnimation_step_tripleDuration [
 
 	| aBaseAnimation |
@@ -1039,7 +1039,7 @@ BlAnimationExamplesTest >> test_2_3_massive_twoLoopAnimation_step_tripleDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_1_baseAnimation_step_quarterOfDuration [
 	"in this example we see what exactly happens when one quarter of duration is passed"
 
@@ -1070,7 +1070,7 @@ BlAnimationExamplesTest >> test_3_1_baseAnimation_step_quarterOfDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_1_sequential_step_halfDelay [
 	"in this example we see what exactly happens when a half of the delay elapsed"
 
@@ -1098,7 +1098,7 @@ BlAnimationExamplesTest >> test_3_1_sequential_step_halfDelay [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_2_baseAnimation_step_halfOfDuration [
 	"in this example we see what exactly happens when half of the duration is passed"
 
@@ -1129,7 +1129,7 @@ BlAnimationExamplesTest >> test_3_2_baseAnimation_step_halfOfDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_2_sequential_step_fullDelay [
 
 	| aSequentialAnimation |
@@ -1156,7 +1156,7 @@ BlAnimationExamplesTest >> test_3_2_sequential_step_fullDelay [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_3_baseAnimation_step_fullDuration [
 	"in this example we see what exactly happens when the whole duration is passed"
 
@@ -1195,7 +1195,7 @@ BlAnimationExamplesTest >> test_3_3_baseAnimation_step_fullDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_1_baseAnimation_secondLoop_step_halfDelay [
 
 	| aBaseAnimation |
@@ -1225,7 +1225,7 @@ BlAnimationExamplesTest >> test_4_1_baseAnimation_secondLoop_step_halfDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_1_sequential_first_step_halfOfDuration [
 
 	| aSequentialAnimation aFirstAnimation aSecondAnimation |
@@ -1287,7 +1287,7 @@ BlAnimationExamplesTest >> test_4_1_sequential_first_step_halfOfDuration [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_2_baseAnimation_secondLoop_step_fullDelay [
 
 	| aBaseAnimation |
@@ -1317,7 +1317,7 @@ BlAnimationExamplesTest >> test_4_2_baseAnimation_secondLoop_step_fullDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDuration [
 
 	| aSequentialAnimation aFirstAnimation aSecondAnimation |
@@ -1380,7 +1380,7 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDuration [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 	"The animation state must be equal to _5_1_sequential_first_secondStep_halfDuration,
 	because we move time by the same amount"
@@ -1444,7 +1444,7 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_3_baseAnimation_secondLoop_step_quarterOfDuration [
 
 	| aBaseAnimation |
@@ -1476,7 +1476,7 @@ BlAnimationExamplesTest >> test_4_3_baseAnimation_secondLoop_step_quarterOfDurat
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_4_baseAnimation_secondLoop_step_halfOfDuration [
 
 	| aBaseAnimation |
@@ -1508,7 +1508,7 @@ BlAnimationExamplesTest >> test_4_4_baseAnimation_secondLoop_step_halfOfDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_5_baseAnimation_secondLoop_step_fullDuration [
 
 	| aBaseAnimation loopDoneCount loopDoneListener |
@@ -1547,7 +1547,7 @@ BlAnimationExamplesTest >> test_4_5_baseAnimation_secondLoop_step_fullDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_5_1_sequential_first_secondStep_halfDuration [
 
 	| aSequentialAnimation aFirstAnimation aSecondAnimation |

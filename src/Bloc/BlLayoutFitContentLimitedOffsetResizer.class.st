@@ -16,7 +16,7 @@ Class {
 	#category : #'Bloc-Layouts-Support'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlLayoutFitContentLimitedOffsetResizer class >> offset: aNumber [
 	^ self new
 		offset: aNumber;

@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Tests-KeyBinding'
 }
 
-{ #category : #initialization }
+{ #category : #running }
 BlCompulsoryCombinationTest >> setUp [
 
 	super setUp.

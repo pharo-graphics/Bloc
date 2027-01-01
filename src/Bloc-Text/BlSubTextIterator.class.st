@@ -17,7 +17,7 @@ Class {
 	#category : #'Bloc-Text-Text'
 }
 
-{ #category : #initialization }
+{ #category : #'instance creation' }
 BlSubTextIterator class >> text: aBlSubText from: aStartIndex to: anEndIndex [
 
 	^ self new
@@ -205,7 +205,7 @@ BlSubTextIterator >> text [
 	^ text
 ]
 
-{ #category : #initialization }
+{ #category : #accessing }
 BlSubTextIterator >> text: aBlSubText from: aStartIntegerIndex to: anEndIntegerIndex [
 	"aStartIntegerIndex and anEndIntegerIndex are integers."
 

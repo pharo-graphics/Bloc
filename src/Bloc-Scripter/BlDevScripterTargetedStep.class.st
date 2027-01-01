@@ -23,7 +23,7 @@ BlDevScripterTargetedStep >> defaultTarget [
 	^ BlDevScripterSelfEventTarget new
 ]
 
-{ #category : #'targets - accessing and updating' }
+{ #category : #accessing }
 BlDevScripterTargetedStep >> target [
 	<return: #BlDevScripterEventTarget>
 

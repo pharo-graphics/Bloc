@@ -17,7 +17,7 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 BlOnActionHandler class >> do: aBlock [
 	^ self new
 		action: aBlock;
@@ -34,7 +34,7 @@ BlOnActionHandler >> action: anObject [
 	action := anObject
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #actions }
 BlOnActionHandler >> actionPerformed [
 	action value
 ]

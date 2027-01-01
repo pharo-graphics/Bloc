@@ -30,7 +30,7 @@ BlSubRope class >> rope: aRope offset: anOffset length: aLength [
 		yourself
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlSubRope >> at: anIndex [
 	anIndex > length
 		ifTrue: [ self error: 'Sub rope index out of bounds: ', anIndex asString ].
@@ -114,7 +114,7 @@ BlSubRope >> depth [
 	^ rope depth
 ]
 
-{ #category : #'rope - enumeration' }
+{ #category : #'rope - accessing' }
 BlSubRope >> empty [
 	"I delegate creation to the rope which I constrain"
 	<return: #BlRope>
@@ -225,7 +225,7 @@ BlSubRope >> simplified [
 	^ self
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlSubRope >> size [
 	<return: #Number>
 

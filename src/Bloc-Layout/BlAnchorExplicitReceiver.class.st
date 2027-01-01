@@ -16,7 +16,7 @@ Class {
 	#category : #'Bloc-Layout-Anchor'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlAnchorExplicitReceiver class >> element: anElement [
 
 	^ self new

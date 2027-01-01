@@ -80,7 +80,7 @@ Class {
 	#category : #'Bloc-Basic'
 }
 
-{ #category : #'instance creation' }
+{ #category : #accessing }
 BlElement class >> epsilon [
 	"The distance in pixels under which a layout does not move or resize an element: it is not worth invalidating and drawing again for it. See BlElement>>#position:extent:context:.
 	As a consequence, the position and the extent of an element can differ from the requested ones by less than this value"
@@ -1966,7 +1966,7 @@ BlElement >> hasChildren [
 	^ self children isNotEmpty
 ]
 
-{ #category : #'api - compositing' }
+{ #category : #testing }
 BlElement >> hasCompositionLayer [
 
 	^ self compositionLayer isNotNil and: [ self compositionLayer isValid ]
@@ -2005,7 +2005,7 @@ BlElement >> hasInParentChain: anElement [
 	^ self withAllParentsInclude: anElement
 ]
 
-{ #category : #'event management accessing' }
+{ #category : #testing }
 BlElement >> hasNextEventTarget [
 	"Return true if this event target has a logical successor within a dispatch chain.
 	For example, in case of visual components next event target is a parent, meaning
@@ -2046,7 +2046,7 @@ BlElement >> hasParent: anElement [
 	^ self allParentsInclude: anElement
 ]
 
-{ #category : #'api - tasks' }
+{ #category : #testing }
 BlElement >> hasTaskQueue [
 
 	^ taskQueue isNotNil
@@ -2294,7 +2294,7 @@ BlElement >> invalidationBoundsInSpace [
 	^ boundsCache invalidationBoundsInSpace
 ]
 
-{ #category : #'api - space' }
+{ #category : #testing }
 BlElement >> isAttachedToSceneGraph [
 	"Return true if I am inside of a scene graph, e.g. I have a space's root element
 	as my top-most parent, false otherwise"
@@ -2302,7 +2302,7 @@ BlElement >> isAttachedToSceneGraph [
 	^ spaceReference isAttachedToSceneGraph
 ]
 
-{ #category : #'api - space' }
+{ #category : #testing }
 BlElement >> isDetachedFromSceneGraph [
 	"Return true if I am detached from the scene graph"
 	<return: #Boolean>
@@ -2310,7 +2310,7 @@ BlElement >> isDetachedFromSceneGraph [
 	^ spaceReference isDetachedFromSceneGraph
 ]
 
-{ #category : #'children accessing' }
+{ #category : #testing }
 BlElement >> isFirstChild [
 	"return true if the receiver is the first child of its parent"
 	self hasParent ifFalse: [ ^ self error: 'Must have a parent' ].
@@ -2359,14 +2359,14 @@ BlElement >> isFullyVisibleInSpace [
 	^ intersection asRectangle = myBounds
 ]
 
-{ #category : #'children accessing' }
+{ #category : #testing }
 BlElement >> isLastChild [
 	"return true if the receiver is the first child of its parent"
 	self hasParent ifFalse: [ ^ self error: 'Must have a parent' ].
 	^ (self parent childIndexOf: self) = self parent children size
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlElement >> isLayoutBoundary [
 	"Return true if I am a layout boundary, e.g. the layout recomputation requests should not be propagated up in the hierarchy.
 	Imagine an element has a fixed size, or matches a parent that does not fit its content. In this case even if my children request layout update
@@ -2375,7 +2375,7 @@ BlElement >> isLayoutBoundary [
 	^ (self isSizedByContentAlong: [ :element | element constraints horizontal ]) not and: [ (self isSizedByContentAlong: [ :element | element constraints vertical ]) not ]
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlElement >> isLayoutRequested [
 	"Indicates whether or not this elements's layout will be requested during the next hierarchy layout pass.
 	Return true if the layout will be forced during next layout pass, false otherwise"
@@ -2390,7 +2390,7 @@ BlElement >> isOpaque [
 	^ self opacity = 1.0
 ]
 
-{ #category : #'api - space' }
+{ #category : #testing }
 BlElement >> isRemovedFromSceneGraph [
 	"Return true if I am not in the scene graph"
 	<return: #Boolean>
@@ -2405,7 +2405,7 @@ BlElement >> isRoot [
 	^ self isAttachedToSceneGraph and: [ self space root = self ]
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlElement >> isSizedByContentAlong: anAxisBlock [
 	"Return true if my content has an influence on my size along an axis: I fit my content, or I match a parent that is itself sized by its content.
 	anAxisBlock returns the constraints of an element along this axis"
@@ -3949,7 +3949,7 @@ BlElement >> siblingsDo: aBlock [
 		child ~= self ifTrue: [ aBlock value: child ] ]
 ]
 
-{ #category : #'api - bounds' }
+{ #category : #accessing }
 BlElement >> size [
 
 	self

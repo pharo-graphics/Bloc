@@ -47,7 +47,7 @@ BlRootLayoutTest >> childExactWidth: aNumber [
 		yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlRootLayoutTest >> parentWithFixedExtent [
 	<sampleInstance>
 	

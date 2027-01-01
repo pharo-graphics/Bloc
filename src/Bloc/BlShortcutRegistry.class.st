@@ -12,12 +12,12 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
-{ #category : #'adding / removing' }
+{ #category : #adding }
 BlShortcutRegistry >> add: aBlShortcut [
 	self shortcuts add: aBlShortcut
 ]
 
-{ #category : #'adding / removing' }
+{ #category : #adding }
 BlShortcutRegistry >> addAll: aCollectionOfaBlShortcut [
 	self shortcuts addAll: aCollectionOfaBlShortcut
 ]

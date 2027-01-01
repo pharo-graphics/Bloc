@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Animation-Tests'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> animationElement [
 	^ self testAnimationElement
 ]
@@ -21,31 +21,31 @@ BlTransformationAnimationTest >> assertNotStartedAnimation: animation [
 	self assert: animation loopCount equals: 0
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> containerElement [
 	^ self testContainerElement
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> containerWithOneElement [
 	<sampleInstance>	
 	^ self testContainerWithOneElement
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> linearTranslationAnimation [
 	<sampleInstance>	
 	^ self testLinearTranslationAnimation
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> linearTranslationAnimationWithDelayAndLoop [
 	<sampleInstance>
 	^ self testLinearTranslationAnimationWithDelayAndLoop
 	
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> linearTranslationAnimationWithDurationAndEasing [
 	<sampleInstance>
 	^ self testLinearTranslationAnimationWithDurationAndEasing
@@ -83,7 +83,7 @@ BlTransformationAnimationTest >> testContainerWithOneElement [
 	^ container
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlTransformationAnimationTest >> testElementWithLinearTranslationAnimation [
 	<sampleInstance>
 	<demo>

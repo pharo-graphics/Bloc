@@ -18,7 +18,7 @@ Class {
 	#category : #'Bloc-Infinite-Layout-Linear-Support'
 }
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlInfiniteLinearLayoutDirection class >> cleanUp [
 	super cleanUp.
 	

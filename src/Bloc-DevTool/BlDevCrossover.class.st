@@ -84,7 +84,7 @@ BlDevCrossover >> initialize [
 	crossover addChildren: { verticalLine . horizontalLine . topRightContainer }.
 ]
 
-{ #category : #'api - hooks' }
+{ #category : #'mouse handlers' }
 BlDevCrossover >> mouseMoveEvent: anEvent [
 	verticalLine position: anEvent localPosition x @ 0.
 	horizontalLine position: 0 @ anEvent localPosition y.

@@ -25,7 +25,7 @@ BlArrayObjectPool class >> arrayType [
 	^ Array
 ]
 
-{ #category : #'instance creation' }
+{ #category : #accessing }
 BlArrayObjectPool class >> defaultMaxPoolSize [
 	^ 10
 ]

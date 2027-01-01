@@ -61,7 +61,7 @@ BlTextDecorationSingleType >> printOn: aStream [
 	aStream nextPutAll: self class label
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextDecorationSingleType >> storeOn: aStream [
 	aStream
 		nextPutAll: BlTextDecorationType name;

@@ -11,7 +11,7 @@ Class {
 	#category : #'Bloc-Tests-Events'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlMouseProcessorTest >> createAndHandleMiddleMouseDown [
 
 	| anEvent |
@@ -19,7 +19,7 @@ BlMouseProcessorTest >> createAndHandleMiddleMouseDown [
 	mouseProcessor handleMouseDown: anEvent
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlMouseProcessorTest >> createAndHandlePrimaryMouseDown [
 
 	| anEvent |
@@ -27,7 +27,7 @@ BlMouseProcessorTest >> createAndHandlePrimaryMouseDown [
 	mouseProcessor handleMouseDown: anEvent
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlMouseProcessorTest >> createAndHandlePrimaryMouseUp [
 
 	| anEvent |
@@ -35,7 +35,7 @@ BlMouseProcessorTest >> createAndHandlePrimaryMouseUp [
 	mouseProcessor handleMouseUp: anEvent
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlMouseProcessorTest >> createAndHandleSecondaryMouseDown [
 
 	| anEvent |
@@ -44,7 +44,7 @@ BlMouseProcessorTest >> createAndHandleSecondaryMouseDown [
 	
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlMouseProcessorTest >> createAndHandleSecondaryMouseUp [
 
 	| anEvent |

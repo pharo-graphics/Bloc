@@ -73,7 +73,7 @@ BlPulseLoopHost >> isPulseProcessActive [
 	^ pulseLoop isNotNil and: [ pulseLoop ownsActiveProcess ]
 ]
 
-{ #category : #'api - lifecycle' }
+{ #category : #testing }
 BlPulseLoopHost >> isRunning [
 
 	^ pulseLoop isRunning

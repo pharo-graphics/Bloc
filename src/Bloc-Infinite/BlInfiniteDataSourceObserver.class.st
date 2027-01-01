@@ -12,7 +12,7 @@ BlInfiniteDataSourceObserver >> eventClass [
 	^ BlInfiniteDataSourceEvent
 ]
 
-{ #category : #events }
+{ #category : #'api - event managing' }
 BlInfiniteDataSourceObserver >> handleEvent: anEvent [
 	anEvent sendTo: self
 ]
@@ -52,7 +52,7 @@ BlInfiniteDataSourceObserver >> infiniteDataSourceItemRangeRemoved: anEvent [
 	self subclassResponsibility
 ]
 
-{ #category : #events }
+{ #category : #'api - event managing' }
 BlInfiniteDataSourceObserver >> wantsEvent: anEvent [
 	^ anEvent class == self eventClass or: [ anEvent class inheritsFrom: self eventClass ]
 ]

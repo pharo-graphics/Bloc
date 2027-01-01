@@ -118,7 +118,7 @@ BlTextDecoration >> solid [
 	self style: BlTextDecorationStyle solid
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextDecoration >> storeOn: aStream [
 	aStream
 		nextPut: $(;

@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-UnitedTests'
 }
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleDistributed2x2Grid [
 
 	<sampleInstance>
@@ -51,7 +51,7 @@ BlGridLayoutUsageTest >> testExampleDistributed2x2Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleDistributedWithSpan2x2Grid [
 
 	<sampleInstance>
@@ -90,7 +90,7 @@ BlGridLayoutUsageTest >> testExampleDistributedWithSpan2x2Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleDistributedWithWeight2x2Grid [
 
 	<sampleInstance>
@@ -135,7 +135,7 @@ BlGridLayoutUsageTest >> testExampleDistributedWithWeight2x2Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleHorizontal2x1Grid [
 
 	<sampleInstance>
@@ -160,7 +160,7 @@ BlGridLayoutUsageTest >> testExampleHorizontal2x1Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleHorizontalSpacing2x1Grid [
 
 	<sampleInstance>
@@ -189,7 +189,7 @@ BlGridLayoutUsageTest >> testExampleHorizontalSpacing2x1Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleInCellAlignment2x2Grid [
 
 	<sampleInstance>
@@ -229,7 +229,7 @@ BlGridLayoutUsageTest >> testExampleInCellAlignment2x2Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleNautilusGrid [
 
 	<sampleInstance>
@@ -281,7 +281,7 @@ BlGridLayoutUsageTest >> testExampleNautilusGrid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleSimple2x2Grid [
 
 	<sampleInstance>
@@ -316,7 +316,7 @@ BlGridLayoutUsageTest >> testExampleSimple2x2Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleSpacing9x9Grid [
 
 	<sampleInstance>
@@ -347,7 +347,7 @@ BlGridLayoutUsageTest >> testExampleSpacing9x9Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleVertical1x2Grid [
 
 	<sampleInstance>
@@ -372,7 +372,7 @@ BlGridLayoutUsageTest >> testExampleVertical1x2Grid [
 	^ el
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlGridLayoutUsageTest >> testExampleVerticalSpacing1x2Grid [
 
 	<sampleInstance>

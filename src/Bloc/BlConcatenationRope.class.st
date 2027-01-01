@@ -21,7 +21,7 @@ BlConcatenationRope class >> left: aLeftRope right: aRightRope [
 		yourself
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlConcatenationRope >> at: anIndex [
 	| leftSize |
 	
@@ -312,7 +312,7 @@ BlConcatenationRope >> simplified [
 		and: right simplified
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlConcatenationRope >> size [
 	^ length
 ]

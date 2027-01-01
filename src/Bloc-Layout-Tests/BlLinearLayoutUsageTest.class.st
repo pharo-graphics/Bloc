@@ -885,7 +885,7 @@ BlLinearLayoutUsageTest >> testTwoChildrenOnOppositeSidesWithSpan [
 	^ parent
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlLinearLayoutUsageTest >> twoChildrenMatchParentInFitContent [
 
 	<sampleInstance>

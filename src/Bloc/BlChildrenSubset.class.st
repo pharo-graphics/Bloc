@@ -40,14 +40,14 @@ BlChildrenSubset >> add: newObject [
 	self shouldNotImplement
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenSubset >> at: anIndex [
 	<return: #BlElement>
 
 	^ subsetArray at: anIndex
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenSubset >> do: aBlock [
 	"Evaluate a Block on all subset items. Uses Array>>to:do: as optimization."
 
@@ -86,7 +86,7 @@ BlChildrenSubset >> remove: oldObject ifAbsent: anExceptionBlock [
 	self shouldNotImplement
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenSubset >> size [
 	<return: #Number>
 

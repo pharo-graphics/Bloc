@@ -41,7 +41,7 @@ BlTextIndex >> asInteger [
 	^ self index
 ]
 
-{ #category : #'instance creation' }
+{ #category : #testing }
 BlTextIndex >> between: min and: max [ 
 
 	^ self index between: min and: max
@@ -81,7 +81,7 @@ BlTextIndex >> isZero [
 	^ self index isZero
 ]
 
-{ #category : #accessing }
+{ #category : #comparing }
 BlTextIndex >> max: aMagnitude [
 
 	^ self index > aMagnitude
@@ -89,7 +89,7 @@ BlTextIndex >> max: aMagnitude [
 		ifFalse: [^aMagnitude]
 ]
 
-{ #category : #accessing }
+{ #category : #comparing }
 BlTextIndex >> min: aMagnitude [ 
 
 	^ self index < aMagnitude

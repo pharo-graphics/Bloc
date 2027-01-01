@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Tests-KeyBinding'
 }
 
-{ #category : #initialization }
+{ #category : #running }
 BlShortcutTest >> setUp [
 	super setUp.
 	

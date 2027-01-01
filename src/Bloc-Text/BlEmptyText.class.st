@@ -27,7 +27,7 @@ BlEmptyText class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlEmptyText >> at: anIndex [
 	"Return an item at a given index"
 	<return: #Object>
@@ -134,7 +134,7 @@ BlEmptyText >> iterator: aStartIndex to: anEndIndex [
 	^ BlEmptyTextIterator new
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlEmptyText >> size [
 	<return: #Number>
 

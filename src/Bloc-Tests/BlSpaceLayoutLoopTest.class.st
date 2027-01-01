@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Tests-Space'
 }
 
-{ #category : #tests }
+{ #category : #running }
 BlSpaceLayoutLoopTest >> setUp [
 
 	super setUp.
@@ -23,7 +23,7 @@ BlSpaceLayoutLoopTest >> setUp [
 	space root addChild: loopElement
 ]
 
-{ #category : #tests }
+{ #category : #running }
 BlSpaceLayoutLoopTest >> tearDown [
 
 	space close.

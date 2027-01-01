@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Layout-Fit'
 }
 
-{ #category : #protected }
+{ #category : #testing }
 BlWrapAroundChildrenLayout >> isInfluencedByTransformation [
 	^ true
 ]

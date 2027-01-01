@@ -29,7 +29,7 @@ BlCompositeLayout >> initialize [
 	layouts := OrderedCollection new
 ]
 
-{ #category : #protected }
+{ #category : #testing }
 BlCompositeLayout >> isInfluencedByTransformation [
 	"Return true if the layout may be influence the transformation"
 

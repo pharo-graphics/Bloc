@@ -12,7 +12,7 @@ Class {
 	#category : #'Bloc-Events'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlMouseButton class >> code: aNumber [
 	^ BlMouseOtherButton code: aNumber
 ]

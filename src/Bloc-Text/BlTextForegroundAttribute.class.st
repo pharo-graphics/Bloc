@@ -80,7 +80,7 @@ BlTextForegroundAttribute >> printOn: aStream [
 		nextPutAll: self paint printString
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextForegroundAttribute >> storeOn: aStream [
 	super storeOn: aStream.
 	

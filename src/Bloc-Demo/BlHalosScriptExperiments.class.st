@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Demo-Halos'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'experimentations - halos' }
 BlHalosScriptExperiments class >> experimentHoverToSeeHalosDecription [
 
 	<script>
@@ -70,7 +70,7 @@ BlHalosScriptExperiments class >> experimentHoverToSeeHalosDecription [
 	elt openInSpace
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'experimentations - halos' }
 BlHalosScriptExperiments class >> experimentInspectOnCtrlShift [
 
 	<script>
@@ -84,7 +84,7 @@ BlHalosScriptExperiments class >> experimentInspectOnCtrlShift [
 	elt openInSpace
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'experimentations - halos' }
 BlHalosScriptExperiments class >> experimentNewHalosOnShiftAltClick [
 
 	<script>

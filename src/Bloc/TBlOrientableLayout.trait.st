@@ -22,19 +22,19 @@ TBlOrientableLayout >> beVertical: aBoolean [
 	self beHorizontal: aBoolean not
 ]
 
-{ #category : #'t - orientable layout' }
+{ #category : #testing }
 TBlOrientableLayout >> isHorizontal [
 
 	^ self orientation isHorizontal 
 ]
 
-{ #category : #'t - orientable layout' }
+{ #category : #testing }
 TBlOrientableLayout >> isOrientable [
 
 	^ true
 ]
 
-{ #category : #'t - orientable layout' }
+{ #category : #testing }
 TBlOrientableLayout >> isVertical [
 
 	^ self isHorizontal not

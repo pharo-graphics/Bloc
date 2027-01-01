@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Infinite-Layout'
 }
 
-{ #category : #layout }
+{ #category : #'api - layout' }
 BlInfiniteBasicLayout >> layoutChildrenIn: aBlInfiniteRecycler state: aBlInfiniteState [
 	"Do not layout"
 ]

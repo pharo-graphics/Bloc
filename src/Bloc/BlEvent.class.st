@@ -80,7 +80,7 @@ BlEvent class >> fireEvent: anEvent target: anEventTarget [
 	^ aDispatcherChain dispatchEvent: theEvent
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlEvent class >> from: anEventTarget [
 
 	^ self new
@@ -89,7 +89,7 @@ BlEvent class >> from: anEventTarget [
 		yourself
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlEvent class >> target: anObject [
 
 	^ self new
@@ -226,7 +226,7 @@ BlEvent >> hasSource [
 	^ source isNotNil
 ]
 
-{ #category : #'api - timestamp' }
+{ #category : #testing }
 BlEvent >> hasTimestamp [
 	"Returns the `DateAndTime` at which the event was created."
 

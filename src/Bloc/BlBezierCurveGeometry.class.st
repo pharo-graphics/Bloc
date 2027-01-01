@@ -225,7 +225,7 @@ BlBezierCurveGeometry >> flattenedCubicVerticesDo: aBlock [
 	vertices do: [ :each | aBlock value: each x value: each y ]
 ]
 
-{ #category : #'geometry bounds' }
+{ #category : #'api - bounds' }
 BlBezierCurveGeometry >> geometryBounds: aBlBounds [
 
 	^ aBlBounds rectangle:
@@ -254,7 +254,7 @@ BlBezierCurveGeometry >> initialize [
 	controlPoints := #()
 ]
 
-{ #category : #accessing }
+{ #category : #geometry }
 BlBezierCurveGeometry >> matchExtent: aPoint [
 	extent := aPoint
 ]

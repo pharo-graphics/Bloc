@@ -60,7 +60,7 @@ BlHostSpace >> generateEvents [
 	"Generate more complex state change events such as window scale event when resolution of the screen changes"
 ]
 
-{ #category : #'host space - events' }
+{ #category : #testing }
 BlHostSpace >> hasEvents [
 
 	self

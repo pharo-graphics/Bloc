@@ -10,6 +10,6 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #actions }
 BlActionHandler >> actionPerformed [
 ]

@@ -29,7 +29,7 @@ BATextMeasurer >> canvas: aeCanvas [
 	canvas := aeCanvas
 ]
 
-{ #category : #dispatch }
+{ #category : #measurement }
 BATextMeasurer >> measureTextParagraph: aBlTextParagraph [
 
 	aBlTextParagraph measureOn: self

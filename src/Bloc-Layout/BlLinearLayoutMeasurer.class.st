@@ -126,7 +126,7 @@ BlLinearLayoutMeasurer >> interspace [
 	^ interSpacing
 ]
 
-{ #category : #'accessing - properties' }
+{ #category : #testing }
 BlLinearLayoutMeasurer >> isBaselineAligned [
 	^ isBaselineAligned
 ]

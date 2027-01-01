@@ -24,7 +24,7 @@ BlKeyDownEvent >> initialize [
 	isRepeated := false
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlKeyDownEvent >> isRepeated [
 
 	^ isRepeated

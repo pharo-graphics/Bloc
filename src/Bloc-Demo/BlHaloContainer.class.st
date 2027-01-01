@@ -21,7 +21,7 @@ Class {
 	#category : #'Bloc-Demo-Halos'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #examples }
 BlHaloContainer class >> exampleDisplayEventHandlersAsHalos [
 
 	<script>
@@ -84,7 +84,7 @@ BlHaloContainer class >> exampleDisplayEventHandlersAsHalos [
 	elt openInSpace
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #examples }
 BlHaloContainer class >> exampleHalosAvailableAndCanDive [
 
 	<script>

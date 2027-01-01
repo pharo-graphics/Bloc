@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Layout-Tests'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> blue [
 
 	<sampleInstance>
@@ -38,7 +38,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> blueWidth [
 	^ 75
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> box [
 
 	<sampleInstance>
@@ -52,7 +52,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> boxMargin [
 	^ 15
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> container [
 
 	<sampleInstance>
@@ -71,7 +71,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> containerPadding [
 	^ 25
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> flow [
 
 	<sampleInstance>
@@ -81,7 +81,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> flow [
 		  addChild: (self layoutLabel: 'Flow')
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> green [
 
 	<sampleInstance>
@@ -112,7 +112,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> greenWidth [
 	^ 150
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> grid [
 
 	<sampleInstance>
@@ -134,7 +134,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> layoutLabel: aString [
 		  yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> list [
 
 	<sampleInstance>
@@ -181,7 +181,7 @@ BlFitContentVerticallyInHorizontalLayoutTest >> oneColumnWidthDepth: aNumber [
 	^ self oneColumnWidth + (self containerPadding * 2 * aNumber)
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlFitContentVerticallyInHorizontalLayoutTest >> red [
 
 	<sampleInstance>

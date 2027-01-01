@@ -14,7 +14,7 @@ Class {
 	#category : #'Bloc-Text-Text-Styler'
 }
 
-{ #category : #'text - styling' }
+{ #category : #'instance creation' }
 BlStylerTextStyled class >> styledText: aBlText [
 
 	^ self new styledText: aBlText

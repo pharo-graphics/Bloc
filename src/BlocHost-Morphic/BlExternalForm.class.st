@@ -28,7 +28,7 @@ BlExternalForm >> isNull [
 	^ pointer isNil or: [ pointer isNull ]
 ]
 
-{ #category : #initialize }
+{ #category : #initialization }
 BlExternalForm >> setExtent: extent depth: bitsPerPixel [
 
 	bits ifNotNil: [ self error: 'bits are already set' ].

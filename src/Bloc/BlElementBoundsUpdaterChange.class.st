@@ -90,7 +90,7 @@ BlElementBoundsUpdaterChange >> element: anObject [
 	element := anObject
 ]
 
-{ #category : #'api - changes' }
+{ #category : #testing }
 BlElementBoundsUpdaterChange >> isExtentChanged [
 	| aPreviousExtent |
 
@@ -101,7 +101,7 @@ BlElementBoundsUpdaterChange >> isExtentChanged [
 	^ (newExtent closeTo: aPreviousExtent epsilon: BlElement epsilon) not
 ]
 
-{ #category : #'api - changes' }
+{ #category : #testing }
 BlElementBoundsUpdaterChange >> isPositionChanged [
 	| aPreviousPosition |
 

@@ -11,7 +11,7 @@ Class {
 	#category : #'Bloc-DataStructure - Rope'
 }
 
-{ #category : #'iterator - accessing' }
+{ #category : #'iterator - attributes' }
 BlSubRopeIterator >> attributes [
 	^ subIterator attributes
 ]
@@ -21,7 +21,7 @@ BlSubRopeIterator >> hasNext [
 	^ subIterator hasNext
 ]
 
-{ #category : #accessing }
+{ #category : #'iterator - testing' }
 BlSubRopeIterator >> hasPrevious [
 	^ subIterator hasPrevious
 ]

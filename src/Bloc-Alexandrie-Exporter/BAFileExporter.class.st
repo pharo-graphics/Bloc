@@ -26,7 +26,7 @@ BAFileExporter >> extension [
 	^ self subclassResponsibility
 ]
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BAFileExporter >> finishExport: aeCanvas [
 
 	^ target

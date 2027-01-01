@@ -655,7 +655,7 @@ BlBounds >> shrinkByMargin: aMargin [
 		bottom: aMargin bottom
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlBounds >> storeOn: aStream [ 
 	"printed form is good for storing too"
 	

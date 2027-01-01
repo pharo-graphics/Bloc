@@ -16,7 +16,7 @@ BlChildrenRopeTest >> newChildrenCollection [
 	^ BlChildrenRope new
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #metadata }
 BlChildrenRopeTest >> originClassName [
 	"This test was generated from..."
 

@@ -42,7 +42,7 @@ BlTextElementMeasurementExamplesTest >> helloWorldText [
 	^ 'Hello world' asRopedText fontSize: 80
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtent [
 
 	<sampleInstance>
@@ -58,7 +58,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtent [
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentShouldRemeasure [
 
 	<sampleInstance>
@@ -72,7 +72,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentShouldRemeasure [
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeight [
 
 	<sampleInstance>
@@ -92,7 +92,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeight [
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeightShouldRemeasure [
 
 	<sampleInstance>
@@ -106,7 +106,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxHeightShould
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxWidth [
 
 	<sampleInstance>
@@ -124,7 +124,7 @@ BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxWidth [
 	^ aTextElement
 ]
 
-{ #category : #example }
+{ #category : #tests }
 BlTextElementMeasurementExamplesTest >> testUnspecifiedExtentWithMaxWidthShouldRemeasure [
 
 	<sampleInstance>

@@ -32,13 +32,13 @@ BlDevScripterFutureCheckStep >> addStep: aScripterTask [
 	^ self parent addStep: aScripterTask.
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlDevScripterFutureCheckStep >> hasCustomTarget [
 	
 	^ hasCustomTarget
 ]
 
-{ #category : #'targets - accessing and updating' }
+{ #category : #testing }
 BlDevScripterFutureCheckStep >> hasRealStep [
 	
 	^ realStep isNotNil

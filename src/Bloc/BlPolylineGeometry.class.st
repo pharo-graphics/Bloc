@@ -70,7 +70,7 @@ BlPolylineGeometry >> containsPoint: aPoint alreadyInGeometryBoundsOf: aBlElemen
 	^ false
 ]
 
-{ #category : #'geometry bounds' }
+{ #category : #'api - bounds' }
 BlPolylineGeometry >> geometryBounds: aBlBounds [
 	"Load my bounds in mutable rectangle.
 	@see #geometryBounds for more info"

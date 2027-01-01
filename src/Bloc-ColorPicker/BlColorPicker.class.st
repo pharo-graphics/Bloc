@@ -37,7 +37,7 @@ BlColorPicker class >> open [
 	self new openInSpace
 ]
 
-{ #category : #'instance creation' }
+{ #category : #opening }
 BlColorPicker class >> openPaint [
 	<script> 
 

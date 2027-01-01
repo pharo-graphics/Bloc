@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-UnitedTests-Children'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> hierarchyChildren [
 
 	<sampleInstance>
@@ -34,7 +34,7 @@ BlElementChildrenTest >> hierarchyChildren [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildren [
 
 	<sampleInstance>
@@ -51,7 +51,7 @@ BlElementChildrenTest >> multipleChildren [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenDepth2 [
 
 	<sampleInstance>
@@ -59,7 +59,7 @@ BlElementChildrenTest >> multipleChildrenDepth2 [
 	^ self multipleChildrenDepth: 2
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenDepth3 [
 
 	<sampleInstance>
@@ -67,7 +67,7 @@ BlElementChildrenTest >> multipleChildrenDepth3 [
 	^ self multipleChildrenDepth: 3
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenDepth: aDepth [
 
 	| aContainer |
@@ -76,7 +76,7 @@ BlElementChildrenTest >> multipleChildrenDepth: aDepth [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenIn: aContainer depth: aDepth [
 
 	aDepth = 0 ifTrue: [ ^ self ].
@@ -94,7 +94,7 @@ BlElementChildrenTest >> multipleChildrenIn: aContainer depth: aDepth [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> overlappingChildren [
 
 	<sampleInstance>
@@ -596,7 +596,7 @@ BlElementChildrenTest >> testChildrenCount2 [
 	self assert: aContainer childrenCount equals: 1
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementChildrenTest >> testDirectChildWithIdifFoundifNone [
 
 	| aContainer |

@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Text-Text-Attributes'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlTextVariableLink class >> variableName: aString [
 	^ self new
 ]

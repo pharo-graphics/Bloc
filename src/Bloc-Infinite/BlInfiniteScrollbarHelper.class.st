@@ -103,7 +103,7 @@ BlInfiniteScrollbarHelper >> endElement: aBlElement [
 	endElement := aBlElement
 ]
 
-{ #category : #scrollbar }
+{ #category : #testing }
 BlInfiniteScrollbarHelper >> isEmpty [
 
 	^ layout childrenCount isZero
@@ -112,7 +112,7 @@ BlInfiniteScrollbarHelper >> isEmpty [
 				or: [ endElement isNil ] ] ]
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlInfiniteScrollbarHelper >> isReversedLayout [
 
 	^ isReversedLayout

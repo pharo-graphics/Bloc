@@ -134,7 +134,7 @@ BlRope >> assertIndexForInsert: anIndex [
 		ifTrue: [ self error: 'Insert index ', anIndex asString, ' is out of bounds' ]
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlRope >> at: anIndex [
 	"Return an item at an given index"
 	<return: #Object>
@@ -201,7 +201,7 @@ BlRope >> do: aBlock [
 	self from: 0 to: self size do: aBlock
 ]
 
-{ #category : #'rope - enumeration' }
+{ #category : #'rope - accessing' }
 BlRope >> empty [
 	"Create and return an empty version of this rope"
 	<return: #BlRope>
@@ -340,7 +340,7 @@ BlRope >> last [
 	^ self at: self size
 ]
 
-{ #category : #'rope - printing' }
+{ #category : #printing }
 BlRope >> printOn: aStream [
 	
 	self do: [ :anItem | anItem isCharacter
@@ -348,7 +348,7 @@ BlRope >> printOn: aStream [
 		ifFalse: [ aStream nextPutAll: anItem asString ] ]
 ]
 
-{ #category : #'rope - streaming' }
+{ #category : #streaming }
 BlRope >> putOn: aStream [
 	self putOn: aStream from: 0 to: self size
 ]
@@ -420,7 +420,7 @@ BlRope >> simplified [
 	^ self subclassResponsibility
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlRope >> size [
 	<return: #Number>
 

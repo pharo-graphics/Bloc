@@ -33,7 +33,7 @@ BlInfiniteLayoutConstraints >> decorationInsets: aBlInsets [
 	decorationInsets := aBlInsets
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlInfiniteLayoutConstraints >> defaultHolder [
 
 	^ BlInfiniteHolder new

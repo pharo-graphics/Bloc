@@ -13,13 +13,13 @@ Class {
 	#category : #'Bloc-Alexandrie-Exporter'
 }
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BAFormExporter >> finishExport: aeCanvas [
 
 	^ aeCanvas asForm
 ]
 
-{ #category : #private }
+{ #category : #'instance creation' }
 BAFormExporter >> newCanvas: anExtent [
 
 	^ AeCanvas extent: anExtent

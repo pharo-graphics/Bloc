@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Layout-Tests'
 }
 
-{ #category : #fixture }
+{ #category : #helpers }
 BlGridLayoutTest >> childExact: aPoint [
 
 	^ self testChildElementWithVisualProperties

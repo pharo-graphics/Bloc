@@ -53,13 +53,13 @@ BlLayoutNode >> horizontalResizer [
 	^ self constraints horizontal resizer
 ]
 
-{ #category : #'api - resizer' }
+{ #category : #testing }
 BlLayoutNode >> isHorizontalMatchParent [
 
 	^ self horizontalResizer isMatchParent
 ]
 
-{ #category : #'api - resizer' }
+{ #category : #testing }
 BlLayoutNode >> isVerticalMatchParent [
 
 	^ self verticalResizer isMatchParent

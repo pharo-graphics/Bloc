@@ -604,18 +604,18 @@ BlSpace >> grabFocus [
 	self focused: true
 ]
 
-{ #category : #'change - rendering' }
+{ #category : #testing }
 BlSpace >> hasDirtyElements [
 
 	^ elementsNeedingPaint isNotEmpty
 ]
 
-{ #category : #'api - events' }
+{ #category : #testing }
 BlSpace >> hasEvents [
 	^ eventQueue isEmpty not
 ]
 
-{ #category : #'focus managing' }
+{ #category : #testing }
 BlSpace >> hasFocus: anElement [
 	"Return true if a given element is within the focus chain"
 
@@ -626,7 +626,7 @@ BlSpace >> hasFocus: anElement [
 	^ self focusOwner allParentsInclude: anElement
 ]
 
-{ #category : #'host space - accessing' }
+{ #category : #testing }
 BlSpace >> hasHostSpace [
 	"Return true if I have a host space, false otherwise"
 
@@ -648,14 +648,14 @@ BlSpace >> hasLayoutError [
 	^ layoutError isNotNil
 ]
 
-{ #category : #'change - layout' }
+{ #category : #testing }
 BlSpace >> hasLayoutLoop [
 	"Answer true when the last layout of the space stopped at the limit of passes of a frame with the layout still requested: some element asks for a layout each time it is laid out. The layout goes on in the next frame, see #layoutLoopDescription"
 
 	^ layoutLoop == true
 ]
 
-{ #category : #'change - layout' }
+{ #category : #testing }
 BlSpace >> hasLayoutSettledActions [
 	"Answer true when some blocks given to #whenLayoutSettledDo: still wait for the layouts of the space to be done"
 
@@ -871,7 +871,7 @@ BlSpace >> invalidateAll [
 			self markNeedsPaint: each from: each ] ]
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isBorderless [
 
 	^ self
@@ -886,13 +886,13 @@ BlSpace >> isClosing [
 	^ host isSpaceClosing: self
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isFocused [
 
 	^ focused
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isFullscreen [
 	"Return true if an underlying window is in fullscreen mode, false otherwise."
 
@@ -901,7 +901,7 @@ BlSpace >> isFullscreen [
 		ifAbsent: [ fullscreen ]
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isFullsize [
 	"Return true if an underlying window is in fullsize mode, false otherwise.
 	Fullsize means that the content of a window is rendered underneath the title bar, which is transparent and has no window title."
@@ -911,7 +911,7 @@ BlSpace >> isFullsize [
 		ifAbsent: [ fullsize ]
 ]
 
-{ #category : #'change - layout' }
+{ #category : #testing }
 BlSpace >> isLayoutRequested [
 	"Indicates whether or not root element's layout needs to be updated next frame"
 	
@@ -932,21 +932,21 @@ BlSpace >> isOpening [
 	^ host isSpaceOpening: self
 ]
 
-{ #category : #pulse }
+{ #category : #testing }
 BlSpace >> isPulseProcessActive [
 	"Return true if the active process is the pulse loop process for this space"
 
 	^ host isPulseProcessActive
 ]
 
-{ #category : #pulse }
+{ #category : #testing }
 BlSpace >> isPulseRequested [
 	"Return true if space pulse was requested, false otherwise"
 
 	^ pulseRequested
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isResizable [
 	"Return true if underlying window is resizable, false otherwise"
 
@@ -955,14 +955,14 @@ BlSpace >> isResizable [
 		ifAbsent: [ resizable ]
 ]
 
-{ #category : #pulse }
+{ #category : #testing }
 BlSpace >> isSettled [
 	"Return true if all frame phases (tasks, layout, skins, events) have reached equilibrium in this space, and there are no pending host lifecycle actions for this space."
 
 	^ host isSpaceSettled: self
 ]
 
-{ #category : #'host space - text input' }
+{ #category : #testing }
 BlSpace >> isTextInputActive [
 	"Check whether or not Unicode text input events are enabled"
 

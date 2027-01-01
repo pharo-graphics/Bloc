@@ -52,7 +52,7 @@ BlElementId >> indexed: anIndex [
 		yourself
 ]
 
-{ #category : #converting }
+{ #category : #testing }
 BlElementId >> isBlocElementId [
 
 	^ true

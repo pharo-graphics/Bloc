@@ -104,12 +104,12 @@ BlInfiniteHorizontalOrientation >> maximumSpace [
 	^ self layout maximumWidth
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> measurementSpec [
 	^ self layout widthSpec
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> measurementSpecInOther [
 	^ self layout heightSpec
 ]
@@ -149,12 +149,12 @@ BlInfiniteHorizontalOrientation >> moveChildrenBy: aNumber [
 	self layout offsetChildrenHorizontallyBy: aNumber
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> paddingEnd [
 	^ self layout paddingRight
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> paddingStart [
 	^ self layout paddingLeft
 ]

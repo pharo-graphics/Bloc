@@ -25,7 +25,7 @@ TBlSingletonHost classSide >> default [
 		default ]
 ]
 
-{ #category : #'api - lifecycle' }
+{ #category : #testing }
 TBlSingletonHost classSide >> isRunning [
 	self
 		deprecated: 'Use #default #isRunning instead'

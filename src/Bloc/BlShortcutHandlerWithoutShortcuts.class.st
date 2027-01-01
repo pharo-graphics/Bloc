@@ -18,7 +18,7 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlShortcutHandlerWithoutShortcuts class >> cleanUp [
 	uniqueInstance := nil
 ]

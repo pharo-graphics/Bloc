@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Examples-Layouts'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #examples }
 BlFrameLayoutAlignmentExampleTest class >> cheatSheet [
 
 	<script>
@@ -16,7 +16,7 @@ BlFrameLayoutAlignmentExampleTest class >> cheatSheet [
 	space show
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> cheatSheet [
 
 	<demo>
@@ -59,7 +59,7 @@ BlFrameLayoutAlignmentExampleTest >> child [
 		  layout: BlLinearLayout vertical
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childLeft: aLeftIndex Bottom: aBottomIndex [
 
 	| child |
@@ -75,7 +75,7 @@ BlFrameLayoutAlignmentExampleTest >> childLeft: aLeftIndex Bottom: aBottomIndex 
 	^ child
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childLeft: aLeftIndex Top: aTopIndex [
 
 	| child |
@@ -92,7 +92,7 @@ BlFrameLayoutAlignmentExampleTest >> childLeft: aLeftIndex Top: aTopIndex [
 	^ child
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childRight: aRightIndex Bottom: aBottomIndex [
 
 	| child |
@@ -109,7 +109,7 @@ BlFrameLayoutAlignmentExampleTest >> childRight: aRightIndex Bottom: aBottomInde
 	^ child
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childRight: aRightIndex Top: aTopIndex [
 
 	| child |
@@ -126,7 +126,7 @@ BlFrameLayoutAlignmentExampleTest >> childRight: aRightIndex Top: aTopIndex [
 	^ child
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childrenLeft: aLeftCollection Bottom: aBottomCollection [
 
 	| children |
@@ -136,7 +136,7 @@ BlFrameLayoutAlignmentExampleTest >> childrenLeft: aLeftCollection Bottom: aBott
 	^ children
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childrenLeft: aLeftCollection Top: aTopCollection [
 
 	| children |
@@ -148,7 +148,7 @@ BlFrameLayoutAlignmentExampleTest >> childrenLeft: aLeftCollection Top: aTopColl
 	^ children
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childrenRight: aRightCollection Bottom: aBottomCollection [
 
 	| children |
@@ -161,7 +161,7 @@ BlFrameLayoutAlignmentExampleTest >> childrenRight: aRightCollection Bottom: aBo
 	^ children
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> childrenRight: aRightCollection Top: aTopCollection [
 
 	| children |
@@ -213,7 +213,7 @@ BlFrameLayoutAlignmentExampleTest >> parent [
 	^ parent
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #helpers }
 BlFrameLayoutAlignmentExampleTest >> textElementWith: aString [
 
 	^ (BlTextElement new

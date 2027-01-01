@@ -27,7 +27,7 @@ BAPdfExporter >> extension [
 	^ 'pdf'
 ]
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BAPdfExporter >> finishExport: aCanvas [
 	"Answer a file reference to the exported PDF."
 
@@ -37,7 +37,7 @@ BAPdfExporter >> finishExport: aCanvas [
 	^ self target
 ]
 
-{ #category : #private }
+{ #category : #'instance creation' }
 BAPdfExporter >> newCanvas: anExtent [
 
 	| aSurface |

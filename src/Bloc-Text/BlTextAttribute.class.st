@@ -134,7 +134,7 @@ BlTextAttribute >> ropeAttributeType [
 	^ self type
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextAttribute >> storeOn: aStream [
 	aStream
 		nextPutAll: self class name;

@@ -139,7 +139,7 @@ BlInfiniteLinearLayoutAnchorInfo >> isElementValidAsAnchor: anElement state: anI
 			and: anInfiniteState itemCount ]
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlInfiniteLinearLayoutAnchorInfo >> isValid [
 	^ valid 
 ]

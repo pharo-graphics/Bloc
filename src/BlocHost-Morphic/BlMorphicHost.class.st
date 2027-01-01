@@ -20,7 +20,7 @@ Class {
 	#category : #'BlocHost-Morphic-Embedded'
 }
 
-{ #category : #'driver selection' }
+{ #category : #testing }
 BlMorphicHost class >> isSupported [
 	"I can not be used as one of the default Bloc host because I require users to provide containerMorph"
 

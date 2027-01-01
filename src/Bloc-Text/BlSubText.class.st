@@ -86,7 +86,7 @@ BlSubText >> assertStart: aStartIndex end: anEndIndex [
 		description: [ 'If end index is zero then start index must be 1' ]
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlSubText >> at: anIndex [
 	"Return a character at a given index"
 	<return: #Character>
@@ -253,7 +253,7 @@ BlSubText >> insertStrings: aCollectionOfStrings atAll: aCollectionOfIndices [
 	end := end + (aNewSize - aPreviousSize)
 ]
 
-{ #category : #accessing }
+{ #category : #'text - modifications' }
 BlSubText >> insertText: arg1 at: arg2 [ 
 	^ self shouldBeImplemented
 ]
@@ -285,14 +285,14 @@ BlSubText >> postCopy [
 	text := text copy
 ]
 
-{ #category : #'text - converting' }
+{ #category : #printing }
 BlSubText >> printOn: aStream [
 
 	end > text size ifTrue: [ ^ aStream << 'BlSubText(end>text size)' ].
 	^ super printOn: aStream
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlSubText >> size [
 	self assertInvariant.
 
@@ -347,7 +347,7 @@ BlSubText >> textOffset [
 	^ ((self start - 1) max: 0) + self text textOffset
 ]
 
-{ #category : #accessing }
+{ #category : #'text - attributes' }
 BlSubText >> unstyle: aFromIndex to: aToIndex [
 	self text unstyle: (start + aFromIndex - 1) to: (start + aToIndex - 1)
 ]

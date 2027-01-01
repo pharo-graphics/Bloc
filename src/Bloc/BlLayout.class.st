@@ -155,7 +155,7 @@ BlLayout >> findClosestChildOf: anElement to: aPoint [
 	^ anElement children first
 ]
 
-{ #category : #protected }
+{ #category : #testing }
 BlLayout >> isInfluencedByTransformation [
 	"Return true if the layout may be influenced by the element's transformation"
 

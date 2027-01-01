@@ -37,7 +37,7 @@ BlDevScripterMouseMoveStep >> delta: anObject [
 	delta := anObject
 ]
 
-{ #category : #actions }
+{ #category : #initialization }
 BlDevScripterMouseMoveStep >> initialize [
 	super initialize.
 	

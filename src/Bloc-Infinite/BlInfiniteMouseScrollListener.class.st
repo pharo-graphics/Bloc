@@ -87,7 +87,7 @@ BlInfiniteMouseScrollListener >> eventClass [
 	^ BlMouseWheelEvent
 ]
 
-{ #category : #'mouse handlers' }
+{ #category : #'api - event managing' }
 BlInfiniteMouseScrollListener >> handleEvent: anEvent [
 	anEvent sendTo: self
 ]
@@ -154,7 +154,7 @@ BlInfiniteMouseScrollListener >> scrollingVelocity [
 	^ self class scrollingVelocity
 ]
 
-{ #category : #events }
+{ #category : #'api - event managing' }
 BlInfiniteMouseScrollListener >> wantsEvent: anEvent [
 	^ anEvent class == self eventClass or: [ anEvent class inheritsFrom: self eventClass ]
 ]

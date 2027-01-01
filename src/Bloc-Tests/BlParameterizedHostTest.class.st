@@ -21,7 +21,7 @@ BlParameterizedHostTest class >> availableHosts [
 		  ifFalse: [ { BlHeadlessHost default } ]
 ]
 
-{ #category : #private }
+{ #category : #testing }
 BlParameterizedHostTest class >> isAbstract [
 
 	^ self == BlParameterizedHostTest
@@ -155,7 +155,7 @@ BlParameterizedHostTest >> tearDown [
 	super tearDown
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlParameterizedHostTest >> waitTestingSpaces [
 
 	self

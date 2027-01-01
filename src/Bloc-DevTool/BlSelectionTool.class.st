@@ -25,7 +25,7 @@ Class {
 	#category : #'Bloc-DevTool-Core'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #actions }
 BlSelectionTool >> buildSelection [
 	|area selectedNodes|
 	area := Rectangle origin: startPosition corner: endPosition.
@@ -34,13 +34,13 @@ BlSelectionTool >> buildSelection [
 	selectedNodes do: [ :each | currentSelections add: (BlElementSelection on: each)].
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'mouse handlers' }
 BlSelectionTool >> clickEvent: anEvent [
 	"self resetCurrentSelections."
 	
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'dnd handlers' }
 BlSelectionTool >> dragEndEvent: anEvent [
 	endPosition := anEvent position.
 	client removeChild: selectionRect.
@@ -77,12 +77,12 @@ BlSelectionTool >> initialize [
 		yourself
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'api - hooks' }
 BlSelectionTool >> onInstalledIn: anObject [
 	client := anObject
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #actions }
 BlSelectionTool >> resetCurrentSelections [
 	currentSelections do: [ :each | each removeFromParent ].
 	currentSelections removeAll.

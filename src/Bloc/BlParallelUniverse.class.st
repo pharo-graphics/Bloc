@@ -104,21 +104,21 @@ BlParallelUniverse >> hasPostponedActions [
 	^ self hasDeferredActions
 ]
 
-{ #category : #'api - spaces' }
+{ #category : #testing }
 BlParallelUniverse >> hasSpace: aSpace [
 	"Return true if a given space is registered, false otherwise"
 	
 	^ spaces includes: aSpace
 ]
 
-{ #category : #'api - spaces' }
+{ #category : #testing }
 BlParallelUniverse >> hasSpaces [
 	"Return true if there are registered spaces, false otherwise"
 
 	^ spaces isNotEmpty
 ]
 
-{ #category : #'api - pulse process' }
+{ #category : #testing }
 BlParallelUniverse >> hasUIProcess [
 
 	self

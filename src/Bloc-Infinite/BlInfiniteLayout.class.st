@@ -460,7 +460,7 @@ BlInfiniteLayout >> hasFlexibleChildInBothOrientations [
 	^ false
 ]
 
-{ #category : #focus }
+{ #category : #testing }
 BlInfiniteLayout >> hasFocus [
 	"Return true if the infinite element I am bound to has or contains focus"
 	
@@ -533,7 +533,7 @@ BlInfiniteLayout >> initialize [
 	smoothScroller := nil "when not running smoothScroller is nil"
 ]
 
-{ #category : #focus }
+{ #category : #testing }
 BlInfiniteLayout >> isFocused [
 	"Return true if the infinit element I am bound to has focus"
 	
@@ -650,7 +650,7 @@ BlInfiniteLayout >> maximumWidth [
 	^ infiniteElement constraints maxWidth
 ]
 
-{ #category : #measurement }
+{ #category : #measure }
 BlInfiniteLayout >> measure: anElement with: anExtentSpec [
 	"Override me to customise!"
 	

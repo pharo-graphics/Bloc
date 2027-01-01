@@ -8,12 +8,12 @@ Class {
 	#category : #'Bloc-Text-Text-Attributes'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlTextClassLink class >> class: aClass [
 	^ self new
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlTextClassLink class >> className: aString [
 	^ self new
 ]

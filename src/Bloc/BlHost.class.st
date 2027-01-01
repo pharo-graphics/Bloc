@@ -19,7 +19,7 @@ Class {
 	#category : #'Bloc-Universe - Host'
 }
 
-{ #category : #'driver selection' }
+{ #category : #testing }
 BlHost class >> isSupported [
 
 	^ false
@@ -151,7 +151,7 @@ BlHost >> isPulseProcessActive [
 	^ false
 ]
 
-{ #category : #'api - lifecycle' }
+{ #category : #testing }
 BlHost >> isRunning [
 	"Return true if host is initialized and running"
 

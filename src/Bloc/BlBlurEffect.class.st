@@ -17,7 +17,7 @@ Class {
 	#category : #'Bloc-Effect'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlBlurEffect class >> radius: aNumber [
 	^ self new
 		radius: aNumber;

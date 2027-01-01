@@ -54,7 +54,7 @@ BlSquareGeometry >> containsPoint: aPoint alreadyInGeometryBoundsOf: aBlElement 
 	^ true
 ]
 
-{ #category : #'geometry bounds' }
+{ #category : #'api - bounds' }
 BlSquareGeometry >> geometryBounds: aBlBounds [
 	"Load my bounds in mutable rectangle.
 	@see #geometryBounds for more info"

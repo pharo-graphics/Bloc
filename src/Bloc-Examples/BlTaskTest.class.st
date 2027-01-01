@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Examples-Tasks'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTaskTest >> newDetachedElementWithTaskAction [
 
 	| anElement aTask |

@@ -28,7 +28,7 @@ BlMorphicWindow >> borderless: aBoolean [
 			self beWithGrips ]
 ]
 
-{ #category : #accessing }
+{ #category : #geometry }
 BlMorphicWindow >> center [
 	"Center this window in #currentWorld. There is no effect before the window is open."
 

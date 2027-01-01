@@ -20,13 +20,13 @@ BlChildrenOrderedCollection >> add: aChild at: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - adding' }
+{ #category : #adding }
 BlChildrenOrderedCollection >> addAll: aSequenceableCollection [
 	collection addAll: aSequenceableCollection.
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenOrderedCollection >> at: anIndex [
 	"Return an element at a given index"
 	<return: #BlElement>
@@ -34,7 +34,7 @@ BlChildrenOrderedCollection >> at: anIndex [
 	^ collection at: anIndex
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenOrderedCollection >> do: aBlock [
 	collection do: aBlock
 ]
@@ -64,7 +64,7 @@ BlChildrenOrderedCollection >> removeAt: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenOrderedCollection >> size [
 	<return: #Number>
 

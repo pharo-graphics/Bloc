@@ -31,7 +31,7 @@ BAJpgExporter >> extension [
 	^ 'jpg'
 ]
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BAJpgExporter >> finishExport: aCanvas [
 	"Answer a file reference to the exported JPG."
 
@@ -56,7 +56,7 @@ BAJpgExporter >> initialize [
 	background := Color white
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BAJpgExporter >> isProgressive [
 
 	^ isProgressive
@@ -68,7 +68,7 @@ BAJpgExporter >> isProgressive: aBoolean [
 	isProgressive := aBoolean
 ]
 
-{ #category : #private }
+{ #category : #'instance creation' }
 BAJpgExporter >> newCanvas: anExtent [
 
 	^ AeCanvas extent: anExtent

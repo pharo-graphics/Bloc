@@ -60,7 +60,7 @@ BlFontFamilyAttribute >> printOn: aStream [
 		nextPutAll: self name printString
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlFontFamilyAttribute >> storeOn: aStream [
 	super storeOn: aStream.
 	

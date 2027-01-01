@@ -207,7 +207,7 @@ BlFrameLayout >> postMeasureChildrenNodes: aParentNode [
 				parentExtent: aParentNode extent ] ]
 ]
 
-{ #category : #measure }
+{ #category : #'private - measurement' }
 BlFrameLayout >> preMeasureChildrenNodes: aParentNode [
 	"Perform a first measurement pass and measure those children for which we can
 	determine an extent, otherwise skip them"

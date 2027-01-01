@@ -35,7 +35,7 @@ BlSpaceReference >> isNull [
 	^ false
 ]
 
-{ #category : #'text input' }
+{ #category : #testing }
 BlSpaceReference >> isTextInputActive [
 	"Check whether or not Unicode text input events are enabled"
 	self spaceDo: [:sp | ^sp isTextInputActive].

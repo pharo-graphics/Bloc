@@ -65,7 +65,7 @@ BlDevScripterStep >> initialize [
 	properties := BlDevScripterStepProperties new.
 ]
 
-{ #category : #'accessing - state' }
+{ #category : #testing }
 BlDevScripterStep >> isHaltState [
 	<return: #Boolean>
 	^ state isHalt

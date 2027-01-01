@@ -25,13 +25,13 @@ BlAnimation >> applyValue: anObject [
 
 ]
 
-{ #category : #pulse }
+{ #category : #'api - running' }
 BlAnimation >> doStep [
 
 	self applyValue: (self valueForStep: (easing interpolate: progress))
 ]
 
-{ #category : #accessing }
+{ #category : #'api - accessing' }
 BlAnimation >> duration [
 
 	^ duration

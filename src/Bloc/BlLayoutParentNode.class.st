@@ -55,7 +55,7 @@ BlLayoutParentNode class >> alreadyMeasuredWithoutTransformation: aBlElement [
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : #accessing }
 BlLayoutParentNode class >> getParentTransformation: anElement [
 	| aTransformation |
 
@@ -70,7 +70,7 @@ BlLayoutParentNode class >> getParentTransformation: anElement [
 	^ aTransformation
 ]
 
-{ #category : #'instance creation' }
+{ #category : #accessing }
 BlLayoutParentNode class >> getTransformation: anElement [
 	| aTransformation |
 
@@ -156,7 +156,7 @@ BlLayoutParentNode >> extentSpec [
 	^ extentSpec
 ]
 
-{ #category : #accessing }
+{ #category : #'api - extent spec' }
 BlLayoutParentNode >> extentSpec: anObject [
 
 	extentSpec := anObject

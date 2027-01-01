@@ -13,7 +13,7 @@ Class {
 	#category : #'Bloc-DragNDrop-core'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 BlDragItem >> createDraggedElement [
 	<return: #BlElement>
 
@@ -45,7 +45,7 @@ BlDragItem >> initialize [
 	"draggedElementStencil := BlDragItemStencil new"
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlDragItem >> previewElement [
 	^ self draggedElement
 ]
@@ -60,7 +60,7 @@ BlDragItem >> sourceElement: anObject [
 	sourceElement := anObject
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #accessing }
 BlDragItem >> stencil [
 	^ draggedElementStencil
 ]

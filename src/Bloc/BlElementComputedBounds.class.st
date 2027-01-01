@@ -37,7 +37,7 @@ BlElementComputedBounds >> bounds: aBlBounds [
 	bounds := aBlBounds
 ]
 
-{ #category : #accessing }
+{ #category : #'geometry - accessing' }
 BlElementComputedBounds >> center [
 	"Return a point representing a geometrical center of this bounds.
 	I am an optimised version that benefits by optimisations of underlying bounds object"

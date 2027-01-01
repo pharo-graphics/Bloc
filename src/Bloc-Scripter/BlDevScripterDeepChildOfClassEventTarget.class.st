@@ -16,13 +16,13 @@ Class {
 	#category : #'Bloc-Scripter-Scripter-Targets'
 }
 
-{ #category : #accessing }
+{ #category : #testing }
 BlDevScripterDeepChildOfClassEventTarget class >> matchesWithInput: anObject [
 	<return: #Boolean>
 	^ anObject isClass
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlDevScripterDeepChildOfClassEventTarget class >> newFromInput: anObject [
 	^ self new elementClass: anObject
 ]
@@ -54,7 +54,7 @@ BlDevScripterDeepChildOfClassEventTarget >> elementClass: aClass [
 	elementClass := aClass
 ]
 
-{ #category : #accessing }
+{ #category : #searching }
 BlDevScripterDeepChildOfClassEventTarget >> findTargetIn: anElement [
 	<return: #BlElement>
 

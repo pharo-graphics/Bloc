@@ -7,12 +7,12 @@ Class {
 	#category : #'Bloc-SVG-Converter'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #importing }
 BlSvgIconImporter class >> categoryNameFromFileName: aFileName [
 	^ ($- split: ($. split: aFileName) first) first asLowercase
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #importing }
 BlSvgIconImporter class >> createIconClass: aClass withIcons: aCollection [
 	aCollection
 		do: [ :assoc | 
@@ -28,12 +28,12 @@ BlSvgIconImporter class >> createIconClass: aClass withIcons: aCollection [
 						classified: assoc value key ] ]
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #importing }
 BlSvgIconImporter class >> iconNameFromFileName: aFileName [
 ^ (($.split: aFileName) first replaceAll:$-  with: Character space ) asCamelCase asValidSelector
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #importing }
 BlSvgIconImporter class >> importIn: aClass fromDir: aString [
 	self
 		createIconClass:aClass withIcons:

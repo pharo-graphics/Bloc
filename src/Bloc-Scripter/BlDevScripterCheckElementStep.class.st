@@ -46,7 +46,7 @@ BlDevScripterCheckElementStep >> description: anObject [
 	description := anObject
 ]
 
-{ #category : #accessing }
+{ #category : #initialization }
 BlDevScripterCheckElementStep >> initialize [
 	super initialize.
 	description := [ :aTarget | 

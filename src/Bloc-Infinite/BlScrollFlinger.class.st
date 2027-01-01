@@ -217,7 +217,7 @@ BlScrollFlinger >> requeueTaskAfterExecution [
 	^ shouldRequeueTask
 ]
 
-{ #category : #running }
+{ #category : #'api - running' }
 BlScrollFlinger >> run [
 
 	| aScroller aSmoothScroller |

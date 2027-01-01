@@ -62,7 +62,7 @@ BlRoundedRectangleGeometry class >> exampleRoundedRectangle [
 	^ self cornerRadius: 12
 ]
 
-{ #category : #factory }
+{ #category : #'instance creation' }
 BlRoundedRectangleGeometry class >> new [
 
 	^ self basicNew

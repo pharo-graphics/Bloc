@@ -108,7 +108,7 @@ BlTaskQueue >> initialize [
 	lock := Monitor new
 ]
 
-{ #category : #'api - accessing' }
+{ #category : #testing }
 BlTaskQueue >> isEmpty [
 
 	tasks ifNil: [ ^ true ].

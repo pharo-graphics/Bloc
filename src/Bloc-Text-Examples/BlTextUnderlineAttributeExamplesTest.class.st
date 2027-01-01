@@ -36,7 +36,7 @@ BlTextUnderlineAttributeExamplesTest >> lineOfUnderlineAttribute [
 	^ aLine"
 ]
 
-{ #category : #attribute }
+{ #category : #tests }
 BlTextUnderlineAttributeExamplesTest >> testUnderlineAttribute [
 
 	<sampleInstance>

@@ -34,7 +34,7 @@ Class {
 	#category : #'Bloc-Basic-Math'
 }
 
-{ #category : #'instance creation' }
+{ #category : #utilities }
 BlMatrix3D class >> flushToZero: aFloat [
 
 	^ (aFloat closeTo: 0.0)

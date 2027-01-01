@@ -67,7 +67,7 @@ BlTextDecorationCompositeType >> printOn: aStream [
 		nextPut: $}
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextDecorationCompositeType >> storeOn: aStream [
 	aStream
 		nextPut: $(.

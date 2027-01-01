@@ -26,7 +26,7 @@ BASvgExporter >> extension [
 	^ 'svg'
 ]
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BASvgExporter >> finishExport: aCanvas [
 	"Answer a file reference to the exported SVG."
 
@@ -36,7 +36,7 @@ BASvgExporter >> finishExport: aCanvas [
 	^ self target
 ]
 
-{ #category : #private }
+{ #category : #'instance creation' }
 BASvgExporter >> newCanvas: anExtent [
 
 	| aSurface |

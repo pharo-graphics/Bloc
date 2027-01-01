@@ -89,7 +89,7 @@ BlText >> asArray [
 		self do: [ :anItem | aStream nextPut: anItem ] ]
 ]
 
-{ #category : #'text - converting' }
+{ #category : #converting }
 BlText >> asString [
 	"I return an original String representaion of this text.
 	It is guaranteed that the size of the resulting string is the same as of this text"
@@ -98,7 +98,7 @@ BlText >> asString [
 		self do: [ :aCharacter | aStream nextPut: aCharacter ] ]
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlText >> at: anIndex [
 	"Return an item at a given index"
 	<return: #Object>
@@ -380,7 +380,7 @@ BlText >> generation [
 	^ self subclassResponsibility
 ]
 
-{ #category : #'text - attributes' }
+{ #category : #testing }
 BlText >> hasAttribute: aBlTextAttribute [
 	<return: #Boolean>
 
@@ -388,7 +388,7 @@ BlText >> hasAttribute: aBlTextAttribute [
 		hasAttribute: aBlTextAttribute
 ]
 
-{ #category : #'text - attributes' }
+{ #category : #testing }
 BlText >> hasAttributeSuchThat: aComparisonBlock [
 	<return: #Boolean>
 
@@ -577,7 +577,7 @@ BlText >> postCopy [
 	announcer := nil
 ]
 
-{ #category : #'text - printing' }
+{ #category : #printing }
 BlText >> printOn: aStream [
 
 	super printOn: aStream.
@@ -639,7 +639,7 @@ BlText >> second [
 	^ self at: 2
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlText >> size [
 	<return: #Number>
 

@@ -201,7 +201,7 @@ BlTextElement >> editorMeasurement [
 	self baselineMeasurer: BlAscentLooseBaselineMeasurer uniqueInstance
 ]
 
-{ #category : #'selection - management' }
+{ #category : #testing }
 BlTextElement >> hasSelection [
 	^ self selection isNotEmpty
 ]
@@ -284,7 +284,7 @@ BlTextElement >> initializeMeasurement [
 	self tightMeasurement
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlTextElement >> isTabulation [ 
 	^ text isNotEmpty and: [ text first = Character tab ]
 ]
@@ -384,7 +384,7 @@ BlTextElement >> offsetFromSegmentStart [
 	^ self textFlow offsetFromSegmentStart
 ]
 
-{ #category : #'hooks - session' }
+{ #category : #'hooks - children' }
 BlTextElement >> onAddedToSceneGraph [
 	super onAddedToSceneGraph.
 	

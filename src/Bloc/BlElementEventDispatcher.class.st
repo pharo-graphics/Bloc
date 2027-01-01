@@ -12,7 +12,7 @@ Class {
 	#category : #'Bloc-Events-Dispatcher'
 }
 
-{ #category : #adding }
+{ #category : #'api - adding/removing' }
 BlElementEventDispatcher >> addEventHandler: aHandler [
 	"It is not very common to have event handlers so we initialize registry lazily"
 

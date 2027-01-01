@@ -92,7 +92,7 @@ BlSvgPath >> initialize [
 	self useWindingFillRule
 ]
 
-{ #category : #accessing }
+{ #category : #geometry }
 BlSvgPath >> matchExtent: anExtent [
 	"Ignored"
 ]

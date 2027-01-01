@@ -39,7 +39,7 @@ BlSelectionHandlerTest >> originClassName [
 	^ 'BlSelectionHandlerExamples'
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testCell [
 
 	^ BlElement new
@@ -56,7 +56,7 @@ BlSelectionHandlerTest >> testCell [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainer [
 
 	^ BlElement new
@@ -67,7 +67,7 @@ BlSelectionHandlerTest >> testContainer [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithOneGrid [
 
 	^ self testContainer
@@ -75,7 +75,7 @@ BlSelectionHandlerTest >> testContainerWithOneGrid [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithOneGridAndVisualHandler [
 
 	^ self testContainerWithOneGrid
@@ -83,7 +83,7 @@ BlSelectionHandlerTest >> testContainerWithOneGridAndVisualHandler [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithThreeGrids [
 
 	^ self testContainer
@@ -91,7 +91,7 @@ BlSelectionHandlerTest >> testContainerWithThreeGrids [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testContainerWithThreeGridsAndVisualHandler [
 
 	^ self testContainerWithThreeGrids
@@ -99,7 +99,7 @@ BlSelectionHandlerTest >> testContainerWithThreeGridsAndVisualHandler [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testGrid [
 
 	^ BlElement new
@@ -115,7 +115,7 @@ BlSelectionHandlerTest >> testGrid [
 			yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testGridWith11Cells [
 
 	^ self testGrid
@@ -123,7 +123,7 @@ BlSelectionHandlerTest >> testGridWith11Cells [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testThreeGrids [
 
 	^ self testContainer
@@ -136,7 +136,7 @@ BlSelectionHandlerTest >> testThreeGrids [
 		  yourself
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlSelectionHandlerTest >> testVisualHandler [
 
 	^ BlVisualSelectionHandler new

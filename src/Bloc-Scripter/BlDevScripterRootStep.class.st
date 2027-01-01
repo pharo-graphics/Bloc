@@ -17,7 +17,7 @@ BlDevScripterRootStep >> isRootStep [
 	^ true
 ]
 
-{ #category : #execution }
+{ #category : #actions }
 BlDevScripterRootStep >> startWithExecutor: anExecutor [
 	anExecutor executeRootStep: self
 ]

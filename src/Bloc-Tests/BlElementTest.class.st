@@ -133,7 +133,7 @@ BlElementTest >> tearDown [
 	super tearDown
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDepthDo [
 
 	| parent idsAndDepths |
@@ -146,7 +146,7 @@ BlElementTest >> testAllChildrenBreadthFirstDepthDo [
 		equals: {#child1->1. #child2->1. #subChild1_1->2. #subChild1_2->2. #subChild2_1->2. #subChild2_2->2}
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDepthDo2 [
 
 	| parent idsAndDepths |
@@ -158,7 +158,7 @@ BlElementTest >> testAllChildrenBreadthFirstDepthDo2 [
 		equals: { #AA->1. #AB->1. #AAA->2. #AAB->2. #AAAA->3. #AAAB->3. #ABA->2. #ABB->2. #ABAA->3 }
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDo [
 
 	| parent allElements |
@@ -171,7 +171,7 @@ BlElementTest >> testAllChildrenBreadthFirstDo [
 			#(#child1 #child2 #subChild1_1 #subChild1_2 #subChild2_1 #subChild2_2)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDo2 [
 
 	self
@@ -180,7 +180,7 @@ BlElementTest >> testAllChildrenBreadthFirstDo2 [
 		equals: #(#AA #AB #AAA #AAB #ABA #ABB #AAAA #AAAB #ABAA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDoWhile [
 
 	| parent allElements |
@@ -194,7 +194,7 @@ BlElementTest >> testAllChildrenBreadthFirstDoWhile [
 		equals:  #(#AA #AB #AAA #ABA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenDepthFirstDo [
 
 	| parent allElements |
@@ -208,7 +208,7 @@ BlElementTest >> testAllChildrenDepthFirstDo [
 		   #child2 )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenDepthFirstDoWhile [
 
 	| parent allElements |
@@ -222,7 +222,7 @@ BlElementTest >> testAllChildrenDepthFirstDoWhile [
 		equals: #( #child1 #child2 )
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithId [
 
 	| blElement blChild error |
@@ -244,7 +244,7 @@ BlElementTest >> testChildWithId [
 	self assert: (blElement childWithId: #aChild) equals: blChild
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithIdIfFound [
 
 	| blElement blChild result |
@@ -272,7 +272,7 @@ BlElementTest >> testChildWithIdIfFound [
 	self assert: result
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithIdIfFoundIfNone [
 
 	| blElement blChild result |
@@ -318,7 +318,7 @@ BlElementTest >> testChildWithIdIfFoundIfNone [
 	self assert: result
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithIdIfNone [
 
 	| blElement blChild |
@@ -338,7 +338,7 @@ BlElementTest >> testChildWithIdIfNone [
 		equals: blChild
 ]
 
-{ #category : #default }
+{ #category : #tests }
 BlElementTest >> testDefault [
 
 	| element |
@@ -424,7 +424,7 @@ BlElementTest >> testForceLayoutOnAttachedElementErrors [
 		self should: [ element forceLayout ] raise: Error ]
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testHasFocus [
 
 	| element child |
@@ -446,7 +446,7 @@ BlElementTest >> testHasFocus [
 	self assert: child hasFocus
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testHasFocusable [
 
 	| element child |
@@ -532,7 +532,7 @@ BlElementTest >> testInSpace [
 	self deny: aSpace isOpened
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testIsFocusable [
 
 	| element |
@@ -558,7 +558,7 @@ BlElementTest >> testIsFocusable [
 	self assert: element isFocusable
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testIsFocused [
 
 	| element |
@@ -571,7 +571,7 @@ BlElementTest >> testIsFocused [
 	self assert: element isFocused
 ]
 
-{ #category : #printing }
+{ #category : #tests }
 BlElementTest >> testPrintOn [
 
 	| element hash |
@@ -581,7 +581,7 @@ BlElementTest >> testPrintOn [
 	self assert: element printString equals: ('BlElement @ ', hash printString)
 ]
 
-{ #category : #'children - add/remove' }
+{ #category : #tests }
 BlElementTest >> testRemoveChildWithId [
 
 	| element child |
@@ -598,7 +598,7 @@ BlElementTest >> testRemoveChildWithId [
 
 ]
 
-{ #category : #'focus requesting' }
+{ #category : #tests }
 BlElementTest >> testRequestFocus [
 
 	| element child another elementEvents childEvents anotherEvents |
@@ -678,7 +678,7 @@ BlElementTest >> testRequestFocus [
 	self assert: childEvents first target == child
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testSelectChildrenWithId [
 
 	| element child list child2 |
@@ -700,7 +700,7 @@ BlElementTest >> testSelectChildrenWithId [
 	self assert: list second identicalTo: child2.
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirst [
 
 	| parent ids |
@@ -712,7 +712,7 @@ BlElementTest >> testWithAllChildrenBreadthFirst [
 		equals: #(#parent #child1 #child2 #subChild1_1 #subChild1_2 #subChild2_1 #subChild2_2)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirst2 [
 
 	| parent ids |
@@ -724,7 +724,7 @@ BlElementTest >> testWithAllChildrenBreadthFirst2 [
 		equals: #(#A #AA #AB #AAA #AAB #ABA #ABB #AAAA #AAAB #ABAA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDo [
 
 	| parent allElements |
@@ -738,7 +738,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDo [
 			   #subChild2_2 )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDo2 [
 
 	| parent allElements |
@@ -750,7 +750,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDo2 [
 		equals: #(#A #AA #AB #AAA #AAB #ABA #ABB #AAAA #AAAB #ABAA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDoWhile [
 
 	| parent allElements |
@@ -764,7 +764,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDoWhile [
 		equals: #( #parent #child1 #child2 )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDoWhile2 [
 
 	| parent allElements |
@@ -778,7 +778,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDoWhile2 [
 		equals:  #(#A #AA #AB #AAA #ABA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenDepthFirstDo [
 
 	| parent allElements |
@@ -793,7 +793,7 @@ BlElementTest >> testWithAllChildrenDepthFirstDo [
 			   #child2 #parent )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenDepthFirstDoWhile [
 
 	| parent allElements |

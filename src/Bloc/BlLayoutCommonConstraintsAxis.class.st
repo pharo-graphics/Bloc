@@ -43,19 +43,19 @@ BlLayoutCommonConstraintsAxis >> initialize [
 	resizer := BlLayoutResizer exact: 50.0
 ]
 
-{ #category : #resizing }
+{ #category : #testing }
 BlLayoutCommonConstraintsAxis >> isExact [
 	
 	^ self resizer isExact 
 ]
 
-{ #category : #resizing }
+{ #category : #testing }
 BlLayoutCommonConstraintsAxis >> isFitContent [
 	
 	^ self resizer isFitContent 
 ]
 
-{ #category : #resizing }
+{ #category : #testing }
 BlLayoutCommonConstraintsAxis >> isMatchParent [
 	
 	^ self resizer isMatchParent 

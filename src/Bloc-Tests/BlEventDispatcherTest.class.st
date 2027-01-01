@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Tests-Events'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventDispatcherTest >> newDirectDispatcher [
 
 	^ BlDirectEventDispatcher on: BlElement new

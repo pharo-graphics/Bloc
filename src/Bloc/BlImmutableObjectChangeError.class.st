@@ -16,7 +16,7 @@ Class {
 	#category : #'Bloc-Basic-Errors'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlImmutableObjectChangeError class >> object: anObject [
 	^ self new object: anObject
 ]

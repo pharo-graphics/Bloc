@@ -82,7 +82,7 @@ BlDevScripterCompositeStep >> subLabel: aString [
 	self steps last label: aString
 ]
 
-{ #category : #'targets - accessing and updating' }
+{ #category : #accessing }
 BlDevScripterCompositeStep >> target [
 	"We access the target of the last sub-step.
 	It simplifies API as we can send a target definition message to me. 

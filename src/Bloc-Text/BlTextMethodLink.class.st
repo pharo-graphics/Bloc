@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Text-Text-Attributes'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlTextMethodLink class >> selector: aSymbol [
 	^ self new
 ]

@@ -110,33 +110,33 @@ BlOSWindowSDL2HostSpace >> invalidate [
 	window := nil
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlOSWindowSDL2HostSpace >> isBorderless [
 
 	^ window borderless
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlOSWindowSDL2HostSpace >> isFullscreen [
 	"Return true if an underlying window is in fullscreen mode, false otherwise."
 
 	^ window fullscreen
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlOSWindowSDL2HostSpace >> isResizable [	
 	"Return true if underlying window is resizable, false otherwise"
 
 	^ window resizable
 ]
 
-{ #category : #'window - text input' }
+{ #category : #testing }
 BlOSWindowSDL2HostSpace >> isTextInputActive [
 	"Check whether or not Unicode text input events are enabled"
 	^ window isTextInputActive
 ]
 
-{ #category : #testing }
+{ #category : #'host space - testing' }
 BlOSWindowSDL2HostSpace >> isValid [
 
 	^ window isNotNil and: [ window isValid ]

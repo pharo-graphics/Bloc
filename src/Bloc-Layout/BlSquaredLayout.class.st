@@ -68,7 +68,7 @@ BlSquaredLayout >> layout: aLayout [
 	layout := aLayout
 ]
 
-{ #category : #measure }
+{ #category : #layout }
 BlSquaredLayout >> layout: anElement in: aRectangle context: aBlElementBoundsUpdateContext [
 	self layout layout: anElement in: aRectangle context: aBlElementBoundsUpdateContext
 ]

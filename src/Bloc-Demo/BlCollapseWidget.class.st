@@ -21,7 +21,7 @@ Class {
 	#category : #'Bloc-Demo-Collapse'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #examples }
 BlCollapseWidget class >> exampleSimpleCollapse [
 
 	<script>

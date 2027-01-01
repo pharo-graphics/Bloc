@@ -140,7 +140,7 @@ BlWrappedText >> iterator: aStartIndex to: anEndIndex [
 	^ self text iterator: aStartIndex to: anEndIndex
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlWrappedText >> size [
 
 	^ self text size

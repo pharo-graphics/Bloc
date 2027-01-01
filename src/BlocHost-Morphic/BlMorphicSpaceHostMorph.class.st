@@ -139,7 +139,7 @@ BlMorphicSpaceHostMorph >> pointToSpace: aPoint [
 	^ aPoint - self position
 ]
 
-{ #category : #'events-processing' }
+{ #category : #'events - processing' }
 BlMorphicSpaceHostMorph >> processEvent: anEvent using: defaultDispatcher [
 	
 	((self isInSpaceArea: anEvent) and: [
@@ -162,7 +162,7 @@ BlMorphicSpaceHostMorph >> requestRedraw [
 	self currentWorld ifNotNil: [ :w | w defer: [ self changed ] ]
 ]
 
-{ #category : #testing }
+{ #category : #'event handling' }
 BlMorphicSpaceHostMorph >> takesKeyboardFocus [
 	"Answer whether the receiver can normally take keyboard focus."
 
@@ -175,7 +175,7 @@ BlMorphicSpaceHostMorph >> textInput: aTextInputEvent [
 	aTextInputEvent sentTo: eventHandler
 ]
 
-{ #category : #testing }
+{ #category : #'event handling' }
 BlMorphicSpaceHostMorph >> wantsKeyboardFocus [
 	"Answer whether the receiver would like keyboard focus
 	in the general case (mouse action normally)."

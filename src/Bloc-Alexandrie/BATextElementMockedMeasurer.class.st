@@ -68,7 +68,7 @@ BATextElementMockedMeasurer >> initialize [
 	measurer height: 15
 ]
 
-{ #category : #initialization }
+{ #category : #'host space - rendering' }
 BATextElementMockedMeasurer >> measureTextParagraph: aBlTextParagraph of: aTextElement [
 
 	measurer measureTextParagraph: aBlTextParagraph

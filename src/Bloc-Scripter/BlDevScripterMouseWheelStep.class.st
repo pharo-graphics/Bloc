@@ -36,7 +36,7 @@ BlDevScripterMouseWheelStep >> horizontallyBy: aNumber [
 	self vector: (BlVector x: 0 y: aNumber)
 ]
 
-{ #category : #actions }
+{ #category : #initialization }
 BlDevScripterMouseWheelStep >> initialize [
 	super initialize.
 	

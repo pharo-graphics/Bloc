@@ -33,7 +33,7 @@ BlBackgroundBuilder >> initialize [
 	opacity := 1.0
 ]
 
-{ #category : #building }
+{ #category : #testing }
 BlBackgroundBuilder >> isOpaque [
 
 	^ self opacity closeTo: 1

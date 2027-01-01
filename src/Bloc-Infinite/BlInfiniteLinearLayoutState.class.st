@@ -143,7 +143,7 @@ BlInfiniteLinearLayoutState >> initialize [
 	boundsUpdaterHasChanges := false
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlInfiniteLinearLayoutState >> isInfinite [
 	"Return true if there is no limit in how many elements can be laid out"
 

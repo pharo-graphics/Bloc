@@ -26,7 +26,7 @@ BlZoomableLayoutConstraints >> initialize [
 	isDirty := false
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlZoomableLayoutConstraints >> isDirty [
 	<return: #Boolean>
 

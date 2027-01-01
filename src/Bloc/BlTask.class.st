@@ -128,7 +128,7 @@ BlTask >> setQueued [
 	state := #queued
 ]
 
-{ #category : #'api - running' }
+{ #category : #evaluating }
 BlTask >> value [
 	"To support defer:"
 	self run

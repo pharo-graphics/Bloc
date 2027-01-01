@@ -16,7 +16,7 @@ Class {
 	#category : #'Bloc-Paint'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 BlImagePatternPaint class >> form: aForm [
 	^ self new form: aForm
 ]

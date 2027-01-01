@@ -12,7 +12,7 @@ Class {
 	#category : #'Bloc-Tests-KeyBinding'
 }
 
-{ #category : #initialization }
+{ #category : #running }
 BlKeyCombinationTest >> setUp [
 	super setUp.
 

@@ -17,7 +17,7 @@ Class {
 	#category : #'Bloc-Effect'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #'instance creation' }
 BlCompositeEffect class >> effects: aCollection [
 	^ self new
 		addAll: aCollection;

@@ -93,12 +93,12 @@ BlCharacterText >> hash [
 	^ hash
 ]
 
-{ #category : #'string - compatibility' }
+{ #category : #testing }
 BlCharacterText >> isByteString [
 	^ false
 ]
 
-{ #category : #'string - compatibility' }
+{ #category : #testing }
 BlCharacterText >> isString [
 	^ true
 ]

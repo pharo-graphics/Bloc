@@ -1054,7 +1054,7 @@ BlInfiniteElement >> onLayoutDone [
 
 ]
 
-{ #category : #measurement }
+{ #category : #layout }
 BlInfiniteElement >> onMeasure: anExtentMeasurementSpec [
 
 	layout shouldAutoMeasure

@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Tests-Basic-Support'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlInsetsTest >> assertInset: anInsets [
 	 
 	self 

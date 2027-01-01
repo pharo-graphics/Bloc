@@ -182,7 +182,7 @@ BlInsets >> - anInsets [
 		left: (left - anInsets left max: 0)
 ]
 
-{ #category : #testing }
+{ #category : #comparing }
 BlInsets >> = anObject [
 
 	self == anObject ifTrue: [ ^ true ].

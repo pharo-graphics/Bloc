@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Tests-Events'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventTest >> newBlueElement [
 
 	^ BlElement new
@@ -15,7 +15,7 @@ BlEventTest >> newBlueElement [
 		  yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventTest >> newCustomEvent [
 
 	^ BlMockedEvent new
@@ -23,7 +23,7 @@ BlEventTest >> newCustomEvent [
 		  yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventTest >> newCustomEventListener [
 
 	^ BlEventHandler
@@ -31,13 +31,13 @@ BlEventTest >> newCustomEventListener [
 		  do: [ :aCustomEvent | aCustomEvent consume ]
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventTest >> newCustomEventTarget [
 
 	^ BlMockedEventTarget new
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventTest >> newGrayElement [
 
 	^ BlElement new
@@ -45,7 +45,7 @@ BlEventTest >> newGrayElement [
 		  yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventTest >> newRedElement [
 
 	^ BlElement new
@@ -53,7 +53,7 @@ BlEventTest >> newRedElement [
 		  yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlEventTest >> simulate: aSymbol on: anElement [
 
 	anElement isAttachedToSceneGraph ifFalse: [
@@ -328,7 +328,7 @@ BlEventTest >> testSimulateClickOnChildInUnresponsiveParent [
 	self assert: click equals: 0
 ]
 
-{ #category : #fixture }
+{ #category : #tests }
 BlEventTest >> testSimulateClickOnOverlapped [
 	"By default, the blue element would be below the red element, but elevation inverts it."
 

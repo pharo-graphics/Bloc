@@ -47,7 +47,7 @@ BlLayoutExactResizer class >> hundred [
 	^ hundred ifNil: [ hundred := self new size: 100.0 ]
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlLayoutExactResizer class >> size: aNumber [
 	aNumber isZero
 		ifTrue: [ ^ self zero ].

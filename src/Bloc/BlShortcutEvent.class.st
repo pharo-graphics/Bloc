@@ -54,7 +54,7 @@ BlShortcutEvent >> initialize [
 	isRepeated := false
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlShortcutEvent >> isRepeated [
 	"Return true if this shortcut is a repeated event giving handlers a chance to ignore such shortcuts"
 

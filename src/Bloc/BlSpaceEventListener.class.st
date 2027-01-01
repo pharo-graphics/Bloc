@@ -51,7 +51,7 @@ BlSpaceEventListener >> mouseDownEvent: anEvent [
 	self focusProcessor handleMouseDown: anEvent
 ]
 
-{ #category : #'other handlers' }
+{ #category : #'mouse handlers' }
 BlSpaceEventListener >> mouseEvent: anEvent [
 	
 ]
@@ -92,13 +92,13 @@ BlSpaceEventListener >> space: aBlSpace [
 	space := aBlSpace
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceCloseRequest: anEvent [
 
 	space close
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceClosedEvent: anEvent [
 
 	self mouseProcessor onSpaceClosed
@@ -229,38 +229,38 @@ BlSpaceEventListener >> spaceEventsProcessedEvent: anEvent [
 	self space keyboardProcessor handleSpaceEventProcessedEvent: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceFocusInEvent: anEvent [
 
 	self focusProcessor processWindowFocusIn: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceFocusOutEvent: anEvent [
 
 	self focusProcessor processWindowFocusOut: anEvent.
 	self keyboardProcessor processWindowFocusOut: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceMouseEnterEvent: anEvent [
 
 	self mouseProcessor handleMouseEntered: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceMouseLeaveEvent: anEvent [
 
 	self mouseProcessor handleMouseLeft: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceMovedEvent: anEvent [
 
   space setPosition: anEvent position
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceResizedEvent: anEvent [
 	"Is sent after window size was changed"
 

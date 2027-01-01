@@ -16,7 +16,7 @@ Class {
 	#category : #'Bloc-Infinite-DataSource'
 }
 
-{ #category : #'instance creation' }
+{ #category : #accessing }
 BlInfiniteDataSource class >> noId [
 	^ NoId
 ]

@@ -21,7 +21,7 @@ BlTextElementHostMeasurer class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
 ]
 
-{ #category : #initialization }
+{ #category : #'host space - rendering' }
 BlTextElementHostMeasurer >> measureTextParagraph: aBlTextParagraph of: aTextElement [
 
 	aTextElement isAttachedToSceneGraph
