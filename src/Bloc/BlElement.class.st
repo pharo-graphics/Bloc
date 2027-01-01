@@ -1841,6 +1841,15 @@ BlElement >> geometryBoundsInSpace [
 	^ boundsCache geometryBoundsInSpace
 ]
 
+{ #category : #'focus requesting' }
+BlElement >> giveFocusToParent [
+	"I am hidden, so I give my focus, or the one of my child, to my closest parent that can take it"
+
+	(self isAttachedToSceneGraph and: [ self space hasFocus: self ]) ifFalse: [ ^ self ].
+
+	(BlFocusChain of: self) deepestAttachedElementDo: [ :newFocusOwner | newFocusOwner requestFocus ] ifAbsent: [ self loseFocus ]
+]
+
 { #category : #'geometry bounds convertion' }
 BlElement >> globalBoundsToLocal: aBounds [
 	"In-place transform bounds from global space coordinates to local coordinates.
@@ -4176,29 +4185,28 @@ BlElement >> visibility [
 
 { #category : #accessing }
 BlElement >> visibility: aVisibility [
-	"Change the visibility of the element and request layout if needed"
-	| shouldRequestLayout |
+	"Change the visibility of the element and request layout if needed.
+	A hidden element cannot have the focus, so I give it to a parent."
 
-	aVisibility = self visibility
-		ifTrue: [ ^ self ].
+	| shouldRequestLayout |
+	aVisibility = self visibility ifTrue: [ ^ self ].
 
 	"hidden and visible types of visibility do not remove
 	an element from the layout process, therefore we should only request
 	layout if visibility changes from or to gone"
-	shouldRequestLayout := self visibility = BlVisibility gone
-		or: [ aVisibility = BlVisibility gone ].
+	shouldRequestLayout := self visibility = BlVisibility gone or: [ aVisibility = BlVisibility gone ].
 
 	visuals := visuals visibility: aVisibility.
 
-	shouldRequestLayout
-		ifTrue: [ self requestLayout ].
+	shouldRequestLayout ifTrue: [ self requestLayout ].
 
 	"visibility does not change how *this* element is rendered,
 	instead it affects the rendering of the parent"
-	self hasParent
-		ifTrue: [ self parent invalidate ].
-	
-	self eventDispatcher dispatchVisibilityChanged 
+	self hasParent ifTrue: [ self parent invalidate ].
+
+	self isVisible ifFalse: [ self giveFocusToParent ].
+
+	self eventDispatcher dispatchVisibilityChanged
 ]
 
 { #category : #'geometry bounds' }
