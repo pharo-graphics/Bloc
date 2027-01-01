@@ -13,13 +13,16 @@ BlTextDecorationAttribute >> aeDrawAboveOn: aeCanvas span: aBASpan [
 			decoration typesDo: [ :eachType |
 				eachType = BlTextDecorationType underline
 					ifTrue: [ fromY := 2 ]
-					ifFalse: [ eachType = BlTextDecorationType lineThrough ifTrue: [ fromY := aBASpan ascent / 4.0 ] ifFalse: [ self notYetImplemented ] ].
+					ifFalse: [
+						eachType = BlTextDecorationType lineThrough
+							ifTrue: [ fromY := aBASpan ascent / 4.0 ]
+							ifFalse: [ self notYetImplemented ] ].
 
 				cairoContext
 					rectangleX: 0.0
 					y: fromY
 					width: aBASpan advance
-					height: fromY + self thickness ] ].
+					height: self thickness ] ].
 
 		aeCanvas drawFigure ]
 ]
