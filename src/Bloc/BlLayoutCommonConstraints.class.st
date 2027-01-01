@@ -147,10 +147,11 @@ BlLayoutCommonConstraints >> ignoredByLayout [
 
 { #category : #initialization }
 BlLayoutCommonConstraints >> initialize [
+
 	super initialize.
-	
-	position := 0.0@0.0.
-	
+
+	position := 0.0 @ 0.0.
+
 	margin := BlInsets empty.
 	padding := BlInsets empty.
 
@@ -158,12 +159,9 @@ BlLayoutCommonConstraints >> initialize [
 	maxWidth := Float infinity.
 	minHeight := 0.0.
 	minWidth := 0.0.
-	
+
 	ignoredByLayout := false.
-	accountTransformation := false.
-	
-	"Initialzed lazily in at:"
-	constraints := nil
+	accountTransformation := false
 ]
 
 { #category : #'api - constraints' }

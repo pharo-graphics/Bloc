@@ -216,13 +216,6 @@ BlRopedText >> generation [
 ]
 
 { #category : #initialization }
-BlRopedText >> initialize [
-	super initialize.
-	
-	attributesFinder := nil
-]
-
-{ #category : #initialization }
 BlRopedText >> initializeWith: aRope [
 	rope := aRope.
 	attributesFinder := nil

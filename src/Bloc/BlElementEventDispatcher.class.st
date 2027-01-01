@@ -360,11 +360,8 @@ BlElementEventDispatcher >> initialize [
 
 	super initialize.
 
-	activatedElementEvents := BlElementEventDispatcherActivatedEvents new.
-	
-	"IdentitySet on 64bit systems occupies in total 72 bytes, which is quite a lot.
-	Since we do not provide accessors it is fine to initialize it lazily"
-	activatedGeneralEvents := nil
+	"activatedGeneralEvents is initialized lazily: an IdentitySet occupies in total 72 bytes on 64bit systems, which is quite a lot, and we do not provide accessors."
+	activatedElementEvents := BlElementEventDispatcherActivatedEvents new
 ]
 
 { #category : #initialization }

@@ -102,6 +102,8 @@ BlDragAndDropLetterExample >> initLetters [
 { #category : #initialization }
 BlDragAndDropLetterExample >> initialize [
 
+	super initialize.
+
 	self initLetters.
 	self initDragArea.
 	^ dragArea

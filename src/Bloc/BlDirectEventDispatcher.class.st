@@ -129,8 +129,6 @@ BlDirectEventDispatcher >> initialize [
 	of handler registry just for a single shortcut handler, that we know, always presents.
 	However, shortcut handler is of type handler and *virtually* belongs to handlers registry. It is just
 	not visible to users, think of it as implementation detail"
-	filters := nil. "BlHandlerRegistry"
-	handlers := nil. "BlHandlerRegistry"
 	shortcutHandler := BlShortcutHandlerWithoutShortcuts uniqueInstance
 ]
 

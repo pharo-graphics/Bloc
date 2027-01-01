@@ -504,24 +504,19 @@ BlInfiniteLayout >> infoRemoveHolder: anElementHolder [
 BlInfiniteLayout >> initialize [
 
 	super initialize.
-	
-	horizontalChildFinder :=
-		BlInfiniteHorizontalChildBoundsBasedFinder new
-			layout: self;
-			yourself.
-	verticalChildFinder :=
-		BlInfiniteVerticalChildBoundsBasedFinder new
-			layout: self;
-			yourself.
-	
+
+	horizontalChildFinder := BlInfiniteHorizontalChildBoundsBasedFinder new
+		                         layout: self;
+		                         yourself.
+	verticalChildFinder := BlInfiniteVerticalChildBoundsBasedFinder new
+		                       layout: self;
+		                       yourself.
+
 	autoMeasure := self defaultAutoMeasure.
 
 	"InfiniteLayout has its own more strict measurement cache to avoid re-measuring a child
 	if the space that will be given to it is already larger than what it has measured before"
-	measurementCacheEnabled := true.
-
-	
-	smoothScroller := nil "when not running smoothScroller is nil"
+	measurementCacheEnabled := true
 ]
 
 { #category : #testing }

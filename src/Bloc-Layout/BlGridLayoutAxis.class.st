@@ -410,37 +410,22 @@ BlGridLayoutAxis >> initLocations: theLocations [
 BlGridLayoutAxis >> initialize [
 
 	super initialize.
-	
+
 	isHorizontal := false.
 
 	maxIndex := UNDEFINED.
 	definedCount := UNDEFINED.
-	
-	groupBounds := nil.
 	groupBoundsValid := false.
-	
-	forwardLinks := nil.
 	forwardLinksValid := false.
-	
-	backwardLinks := nil.
 	backwardLinksValid := false.
-	
-	leadingMargins := nil.
 	leadingMarginsValid := false.
-	
-	trailingMargins := nil.
 	trailingMarginsValid := false.
-	
-	arcs := nil.
 	arcsValid := false.
-	
-	locations := nil.
 	locationsValid := false.
 
 	hasWeights := false.
 	hasWeightsValid := false.
-	deltas := nil.
-	
+
 	orderPreserved := self defaultOrderPreserved.
 
 	parentMin := BlGridMutableInteger value: 0.

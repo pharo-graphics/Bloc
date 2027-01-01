@@ -125,15 +125,15 @@ BlInfiniteState >> focusedSubChild: anObject [
 
 { #category : #initialization }
 BlInfiniteState >> initialize [
+
 	super initialize.
-	
+
 
 	layoutStep := self defaultLayoutStep.
 	itemCount := 0.
 	deletedInvisibleItemCountSincePreviousLayout := 0.
 	focusedItemPosition := NoPosition.
-	focusedItemId := NoId.
-	focusedSubChild := nil
+	focusedItemId := NoId
 ]
 
 { #category : #'testing - step' }

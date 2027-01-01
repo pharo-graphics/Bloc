@@ -76,6 +76,8 @@ BlTextParagraphMeasurer >> hostTextMeasurer: aBlHostTextMeasurer maxWidth: aWidt
 { #category : #initialization }
 BlTextParagraphMeasurer >> initialize [
 
+	super initialize.
+
 	maxWidth := Float infinity.
 	maxHeight := Float infinity.
 

@@ -24,13 +24,6 @@ Class {
 	#category : #'Bloc-Demo-Halos'
 }
 
-{ #category : #initialization }
-BlSpaceHalosEventListenerNewPrototype >> initialize [
-
-	super initialize.
-	haloContainer := nil
-]
-
 { #category : #'mouse handlers' }
 BlSpaceHalosEventListenerNewPrototype >> mouseDownEvent: anEvent [
 
