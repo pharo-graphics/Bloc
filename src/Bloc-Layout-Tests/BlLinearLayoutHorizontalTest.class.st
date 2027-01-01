@@ -306,6 +306,17 @@ BlLinearLayoutHorizontalTest >> testElementsShareTheRoomLeftByTheShortestOnes [
 ]
 
 { #category : #tests }
+BlLinearLayoutHorizontalTest >> testFitContentRowRespectsItsMaximumExtent [
+
+	| row |
+	row := self newRowOf: { (BlElement new extent: 1000 @ 500) }.
+	row maxExtent: 300 @ 100.
+	row measure: BlMeasurementSpec unspecified @ BlMeasurementSpec unspecified.
+
+	self assert: row measuredExtent equals: 300 @ 100
+]
+
+{ #category : #tests }
 BlLinearLayoutHorizontalTest >> testOneChildSetVisibilityGone [
 
 	| aContainer aRed aBlue |
@@ -521,4 +532,17 @@ BlLinearLayoutHorizontalTest >> testRowWithoutLimitGivesTheWidthThatItsElementsN
 
 	self assert: wrapping measuredExtent equals: 300 @ 50.
 	self assert: row measuredExtent equals: 300 @ 50
+]
+
+{ #category : #tests }
+BlLinearLayoutHorizontalTest >> testRowWrapsItsElementsInItsMaximumWidth [
+
+	| wrapping row |
+	wrapping := self newWrappingElementOf: 4.
+	row := self newRowOf: { wrapping }.
+	row maxWidth: 100.
+	row measure: (BlMeasurementSpec atMost: 350) @ BlMeasurementSpec unspecified.
+
+	self assert: wrapping measuredExtent equals: 100 @ 100.
+	self assert: row measuredExtent equals: 100 @ 100
 ]

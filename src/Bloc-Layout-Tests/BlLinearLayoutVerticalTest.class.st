@@ -224,6 +224,21 @@ BlLinearLayoutVerticalTest >> testElementWithThreeExactChildrenAlignInExactParen
 ]
 
 { #category : #tests }
+BlLinearLayoutVerticalTest >> testFitContentColumnRespectsItsMaximumExtent [
+
+	| column |
+	column := BlElement new
+		          layout: BlLinearLayout vertical;
+		          fitContent;
+		          maxExtent: 300 @ 100;
+		          addChild: (BlElement new extent: 1000 @ 500);
+		          yourself.
+	column measure: BlMeasurementSpec unspecified @ BlMeasurementSpec unspecified.
+
+	self assert: column measuredExtent equals: 300 @ 100
+]
+
+{ #category : #tests }
 BlLinearLayoutVerticalTest >> testFitContentParentShrinksWithItsWeightedChild [
 	"The child matches the width of a parent that fits its content, and takes the height that is left"
 

@@ -107,8 +107,11 @@ BlFlowLayout >> layout: anElement in: newBounds context: aBlElementBoundsUpdateC
 
 { #category : #measure }
 BlFlowLayout >> measure: anElement with: anExtentSpec [
-	measurer measure: anElement with: anExtentSpec.
-	self measureIgnored: anElement with: anExtentSpec
+
+	| extentSpec |
+	extentSpec := anExtentSpec limitedTo: anElement maxExtent.
+	measurer measure: anElement with: extentSpec.
+	self measureIgnored: anElement with: extentSpec
 ]
 
 { #category : #initialization }

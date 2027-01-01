@@ -98,6 +98,13 @@ BlExtentMeasurementSpec >> isExact [
 ]
 
 { #category : #geometry }
+BlExtentMeasurementSpec >> limitedTo: aMaximumExtent [
+	"Answer a spec that gives no more than this extent"
+
+	^ (widthSpec limitedTo: aMaximumExtent x) @ (heightSpec limitedTo: aMaximumExtent y)
+]
+
+{ #category : #geometry }
 BlExtentMeasurementSpec >> min: aMinSize max: aMaxSize [
 
 	^ (widthSpec min: aMinSize x max: aMaxSize x)

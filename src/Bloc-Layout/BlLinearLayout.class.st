@@ -284,21 +284,19 @@ BlLinearLayout >> leftToRight [
 
 { #category : #measure }
 BlLinearLayout >> measure: anElement with: anExtentSpec [
-	| aMeasurer |
 	"I measure a new extent of myself and my children"
-	
+
+	| aMeasurer |
 	aMeasurer := self newMeasurer.
 	aMeasurer
 		initializeWith: anElement
 		layout: self
-		extentSpec: anExtentSpec
+		extentSpec: (anExtentSpec limitedTo: anElement maxExtent)
 		orientation: self orientation.
-	
+
 	aMeasurer measureOn: anElement.
-	
-	self
-		measureIgnored: anElement
-		with: (BlExtentMeasurementSpec exact: anElement measuredExtent)
+
+	self measureIgnored: anElement with: (BlExtentMeasurementSpec exact: anElement measuredExtent)
 ]
 
 { #category : #measure }
