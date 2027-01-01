@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-Scripter-Scripter-Targets'
 }
 
+{ #category : #testing }
+BlDevScripterTarget class >> isAbstract [
+
+	^ self == BlDevScripterTarget
+]
+
 { #category : #factory }
 BlDevScripterTarget class >> null [
 	^ BlDevScripterNullTarget uniqueInstance

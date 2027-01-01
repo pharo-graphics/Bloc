@@ -91,6 +91,12 @@ BlLayout class >> constraints [
 	^ self subclassResponsibility
 ]
 
+{ #category : #testing }
+BlLayout class >> isAbstract [
+
+	^ self == BlLayout
+]
+
 { #category : #'private - alignment' }
 BlLayout >> align: anElement bounds: elementBounds in: theParentBounds with: aBlElementAlignment [
 	"I don't additionally take element margin or parent padding"

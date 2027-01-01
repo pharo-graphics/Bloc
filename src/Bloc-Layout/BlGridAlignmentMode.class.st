@@ -36,6 +36,12 @@ BlGridAlignmentMode class >> initialize [
 	ALIGN_BOUNDS := BlGridAlignBoundsMode new
 ]
 
+{ #category : #testing }
+BlGridAlignmentMode class >> isAbstract [
+
+	^ self == BlGridAlignmentMode
+]
+
 { #category : #comparing }
 BlGridAlignmentMode >> = anObject [
 	self == anObject ifTrue: [ ^ true ].

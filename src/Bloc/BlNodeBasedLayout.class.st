@@ -9,6 +9,12 @@ Class {
 	#category : #'Bloc-Layouts-Basic'
 }
 
+{ #category : #testing }
+BlNodeBasedLayout class >> isAbstract [
+
+	^ self == BlNodeBasedLayout
+]
+
 { #category : #layout }
 BlNodeBasedLayout >> layout: aParentLayoutNode [
 ]

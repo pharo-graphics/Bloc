@@ -49,6 +49,12 @@ Class {
 	#category : #'Bloc-Animation-Basic'
 }
 
+{ #category : #testing }
+BlBaseAnimation class >> isAbstract [
+
+	^ self == BlBaseAnimation
+]
+
 { #category : #'action  handling' }
 BlBaseAnimation >> addOnFinishedHandler: anActionHandler [
 

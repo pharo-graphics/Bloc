@@ -12,6 +12,12 @@ Class {
 }
 
 { #category : #testing }
+BlTextIndex class >> isAbstract [
+
+	^ self == BlTextIndex
+]
+
+{ #category : #testing }
 BlTextIndex >> < aNumber [ 
 
 	^ self index < aNumber

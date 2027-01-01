@@ -9,6 +9,12 @@ Class {
 }
 
 { #category : #testing }
+BlCompositingWithLayerMode class >> isAbstract [
+
+	^ self == BlCompositingWithLayerMode
+]
+
+{ #category : #testing }
 BlCompositingWithLayerMode >> wantsCompositionLayer [
 	^ true
 ]

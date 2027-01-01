@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Events-Dispatcher'
 }
 
+{ #category : #testing }
+BlEventDispatcher class >> isAbstract [
+
+	^ self == BlEventDispatcher
+]
+
 { #category : #'api - event managing' }
 BlEventDispatcher >> dispatchEvent: anEvent [
 

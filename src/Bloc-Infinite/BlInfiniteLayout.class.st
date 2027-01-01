@@ -30,6 +30,12 @@ BlInfiniteLayout class >> constraints [
 	^ BlInfiniteLayoutConstraints new
 ]
 
+{ #category : #testing }
+BlInfiniteLayout class >> isAbstract [
+
+	^ self == BlInfiniteLayout
+]
+
 { #category : #'children - add/remove' }
 BlInfiniteLayout >> addChild: anElement [
 	"Add an element to the currently attached infinite element if needed.

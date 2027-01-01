@@ -23,6 +23,12 @@ BlEasing class >> bounceOut [
 	^ BlEasingBounceOut default
 ]
 
+{ #category : #testing }
+BlEasing class >> isAbstract [
+
+	^ self == BlEasing
+]
+
 { #category : #factory }
 BlEasing class >> linear [
 	^ BlLinearInterpolator default

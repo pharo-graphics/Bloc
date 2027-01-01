@@ -28,6 +28,12 @@ BlStencil class >> asStencil [
 	^ self new
 ]
 
+{ #category : #testing }
+BlStencil class >> isAbstract [
+
+	^ self == BlStencil
+]
+
 { #category : #converting }
 BlStencil >> asElement [
 	<return: #BlElement>

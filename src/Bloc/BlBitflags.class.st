@@ -188,6 +188,12 @@ BlBitflags class >> initializeFlags [
 					value: flagValue ) ] ]
 ]
 
+{ #category : #testing }
+BlBitflags class >> isAbstract [
+
+	^ self == BlBitflags
+]
+
 { #category : #private }
 BlBitflags class >> rebuildFlagsAccessors [
 	self flagsDictionary keysDo: [ :each | 

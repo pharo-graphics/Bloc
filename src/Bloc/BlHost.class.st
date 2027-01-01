@@ -20,6 +20,12 @@ Class {
 }
 
 { #category : #testing }
+BlHost class >> isAbstract [
+
+	^ self == BlHost
+]
+
+{ #category : #testing }
 BlHost class >> isSupported [
 
 	^ false

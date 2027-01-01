@@ -31,6 +31,12 @@ BlInfiniteLinearLayoutItemDirection class >> head [
 	^ head ifNil: [ head := BlInfiniteLinearLayoutItemDirectionHead new ]
 ]
 
+{ #category : #testing }
+BlInfiniteLinearLayoutItemDirection class >> isAbstract [
+
+	^ self == BlInfiniteLinearLayoutItemDirection
+]
+
 { #category : #accessing }
 BlInfiniteLinearLayoutItemDirection class >> tail [
 	^ tail ifNil: [ tail := BlInfiniteLinearLayoutItemDirectionTail new ]

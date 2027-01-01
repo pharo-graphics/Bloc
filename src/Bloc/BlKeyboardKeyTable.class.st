@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-Universe'
 }
 
+{ #category : #testing }
+BlKeyboardKeyTable class >> isAbstract [
+
+	^ self == BlKeyboardKeyTable
+]
+
 { #category : #initialization }
 BlKeyboardKeyTable >> initialize: aMapDictionary withKeys: aMapArray [
 

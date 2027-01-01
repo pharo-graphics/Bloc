@@ -28,6 +28,12 @@ Class {
 	#category : #'Bloc-Basic-Children'
 }
 
+{ #category : #testing }
+BlChildren class >> isAbstract [
+
+	^ self == BlChildren
+]
+
 { #category : #'children - subsets' }
 BlChildren >> accountedByLayout [
 	<return: #BlChildren>

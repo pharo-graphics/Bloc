@@ -12,6 +12,12 @@ Class {
 	#category : #'Bloc-Text-Text'
 }
 
+{ #category : #testing }
+BlTextIterator class >> isAbstract [
+
+	^ self == BlTextIterator
+]
+
 { #category : #'iterator - accessing' }
 BlTextIterator >> attributes [
 	"Return a collection of rope attributes at a current position without duplicates"

@@ -13,6 +13,12 @@ Class {
 	#category : #'Bloc-Text-Text-Paragraph'
 }
 
+{ #category : #testing }
+BlTextParagraphSegmentLeaf class >> isAbstract [
+
+	^ self == BlTextParagraphSegmentLeaf
+]
+
 { #category : #'accessing - span' }
 BlTextParagraphSegmentLeaf >> attributes [
 	"Return a set of attributes applied on this span"

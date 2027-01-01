@@ -20,6 +20,12 @@ BlSDLHost class >> driverClassName [
 ]
 
 { #category : #testing }
+BlSDLHost class >> isAbstract [
+
+	^ self == BlSDLHost
+]
+
+{ #category : #testing }
 BlSDLHost class >> isSupported [
 
 	^ self driverClassName

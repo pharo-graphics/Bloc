@@ -21,6 +21,12 @@ Class {
 	#category : #'Bloc-Basic-Math'
 }
 
+{ #category : #testing }
+BlMatrixDecomposition class >> isAbstract [
+
+	^ self == BlMatrixDecomposition
+]
+
 { #category : #'matrix - mathematical functions' }
 BlMatrixDecomposition >> composition [
 	"Compose and return a `BlMatrix` for this decomposition"

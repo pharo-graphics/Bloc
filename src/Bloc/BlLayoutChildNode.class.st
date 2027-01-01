@@ -135,15 +135,6 @@ BlLayoutChildNode >> userData [
 ]
 
 { #category : #converting }
-BlLayoutChildNode >> withElement: aBlElement [
-
-	^ BlLayoutChildNodeWithElement new
-		  childNode: self;
-		  element: aBlElement;
-		  yourself
-]
-
-{ #category : #converting }
 BlLayoutChildNode >> withMatrix: aBlMatrix [
 
 	^ BlLayoutChildNodeWithTransformation new

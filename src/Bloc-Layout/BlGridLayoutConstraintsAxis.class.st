@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Layout-Grid'
 }
 
+{ #category : #testing }
+BlGridLayoutConstraintsAxis class >> isAbstract [
+
+	^ self == BlGridLayoutConstraintsAxis
+]
+
 { #category : #alignment }
 BlGridLayoutConstraintsAxis >> alignCenter [
 	self subclassResponsibility

@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Basic-Support'
 }
 
+{ #category : #testing }
+BlCompositingMode class >> isAbstract [
+
+	^ self == BlCompositingMode
+]
+
 { #category : #accessing }
 BlCompositingMode class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]

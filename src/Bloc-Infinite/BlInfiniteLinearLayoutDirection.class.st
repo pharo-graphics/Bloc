@@ -31,6 +31,12 @@ BlInfiniteLinearLayoutDirection class >> end [
 	^ end ifNil: [ end := BlInfiniteLinearLayoutDirectionEnd new ]
 ]
 
+{ #category : #testing }
+BlInfiniteLinearLayoutDirection class >> isAbstract [
+
+	^ self == BlInfiniteLinearLayoutDirection
+]
+
 { #category : #accessing }
 BlInfiniteLinearLayoutDirection class >> start [
 	^ start ifNil: [ start := BlInfiniteLinearLayoutDirectionStart new ]

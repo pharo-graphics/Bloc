@@ -12,6 +12,12 @@ Class {
 	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
+{ #category : #testing }
+BAFileExporter class >> isAbstract [
+
+	^ self == BAFileExporter
+]
+
 { #category : #private }
 BAFileExporter >> defaultTarget [
 

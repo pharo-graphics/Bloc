@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Infinite-DataSource'
 }
 
+{ #category : #testing }
+BlInfiniteDataSourceObserver class >> isAbstract [
+
+	^ self == BlInfiniteDataSourceObserver
+]
+
 { #category : #events }
 BlInfiniteDataSourceObserver >> eventClass [
 	^ BlInfiniteDataSourceEvent

@@ -16,6 +16,12 @@ Class {
 	#category : #'Bloc-Infinite-DataSource'
 }
 
+{ #category : #testing }
+BlInfiniteDataSource class >> isAbstract [
+
+	^ self == BlInfiniteDataSource
+]
+
 { #category : #accessing }
 BlInfiniteDataSource class >> noId [
 	^ NoId

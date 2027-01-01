@@ -9,6 +9,12 @@ Class {
 	#category : #'Bloc-Rules-Rules'
 }
 
+{ #category : #testing }
+ReBlocCompatibilityRule class >> isAbstract [
+
+	^ self == ReBlocCompatibilityRule
+]
+
 { #category : #accessing }
 ReBlocCompatibilityRule >> group [
 	

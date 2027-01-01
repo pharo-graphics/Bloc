@@ -18,6 +18,12 @@ Class {
 	#category : #'Bloc-Infinite-Scrollable-Core'
 }
 
+{ #category : #testing }
+BlSmoothScroller class >> isAbstract [
+
+	^ self == BlSmoothScroller
+]
+
 { #category : #initialization }
 BlSmoothScroller >> initialize [
 

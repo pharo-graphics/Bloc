@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Infinite-Core'
 }
 
+{ #category : #testing }
+BlInfinteSideDecoration class >> isAbstract [
+
+	^ self == BlInfinteSideDecoration
+]
+
 { #category : #geometry }
 BlInfinteSideDecoration >> gap [
 	^ 0

@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-Basic-Math'
 }
 
+{ #category : #testing }
+BlMatrix class >> isAbstract [
+
+	^ self == BlMatrix
+]
+
 { #category : #comparing }
 BlMatrix >> = anObject [
 
@@ -107,6 +113,20 @@ BlMatrix >> scaleBy: aBlVector [
 	self subclassResponsibility
 ]
 
+{ #category : #accessing }
+BlMatrix >> sx [
+	"Answer the horizontal scale of the transformation."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlMatrix >> sy [
+	"Answer the vertical scale of the transformation."
+
+	^ self subclassResponsibility
+]
+
 { #category : #'matrix - transforming points' }
 BlMatrix >> transformBounds: aBlBounds [
 	"In-place transform given `BlBounds` according to my transformation.
@@ -151,4 +171,18 @@ BlMatrix >> translateBy: aBlVector [
 	"Apply a translation by a given vector"
 	
 	self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlMatrix >> x [
+	"Answer the horizontal translation of the transformation."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlMatrix >> y [
+	"Answer the vertical translation of the transformation."
+
+	^ self subclassResponsibility
 ]

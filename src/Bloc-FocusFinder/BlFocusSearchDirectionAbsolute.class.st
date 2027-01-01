@@ -9,6 +9,12 @@ Class {
 }
 
 { #category : #testing }
+BlFocusSearchDirectionAbsolute class >> isAbstract [
+
+	^ self == BlFocusSearchDirectionAbsolute
+]
+
+{ #category : #testing }
 BlFocusSearchDirectionAbsolute >> beam: aFirstBlBounds beats: aSecondBlBounds in: aSourceBlBounds [
 	"Return true if first bounds are better then second bounds based on
 	wether they are in the beam of source bounds, false otherwise."

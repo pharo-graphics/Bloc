@@ -19,6 +19,12 @@ Class {
 	#category : #'Bloc-Basic-Background'
 }
 
+{ #category : #testing }
+BlBackgroundBuilder class >> isAbstract [
+
+	^ self == BlBackgroundBuilder
+]
+
 { #category : #building }
 BlBackgroundBuilder >> build [
 	<return: #BlBackground>

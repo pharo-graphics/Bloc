@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Layouts-Model'
 }
 
+{ #category : #testing }
+BlLayoutGraphEdgesIterator class >> isAbstract [
+
+	^ self == BlLayoutGraphEdgesIterator
+]
+
 { #category : #'api - iterator' }
 BlLayoutGraphEdgesIterator >> nodes [
 

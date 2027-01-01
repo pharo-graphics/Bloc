@@ -36,6 +36,19 @@ BlFlowLayoutDisplay class >> inline [
 ]
 
 { #category : #testing }
+BlFlowLayoutDisplay class >> isAbstract [
+
+	^ self == BlFlowLayoutDisplay
+]
+
+{ #category : #testing }
 BlFlowLayoutDisplay >> isFloating [
+	^ self subclassResponsibility
+]
+
+{ #category : #testing }
+BlFlowLayoutDisplay >> isInline [
+	"Answer true if the element is placed in the lines of the layout."
+
 	^ self subclassResponsibility
 ]

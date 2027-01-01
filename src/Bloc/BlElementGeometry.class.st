@@ -43,6 +43,12 @@ Class {
 	#category : #'Bloc-Basic-Geometry'
 }
 
+{ #category : #testing }
+BlElementGeometry class >> isAbstract [
+
+	^ self == BlElementGeometry
+]
+
 { #category : #converting }
 BlElementGeometry >> asElement [
 	"Answer an element with me as its geometry, with appropriate default values."

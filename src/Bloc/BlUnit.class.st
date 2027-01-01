@@ -23,6 +23,12 @@ BlUnit class >> em [
 	^ BlEmUnit uniqueInstance
 ]
 
+{ #category : #testing }
+BlUnit class >> isAbstract [
+
+	^ self == BlUnit
+]
+
 { #category : #'instance creation' }
 BlUnit class >> percent [
 	^ BlPercentUnit uniqueInstance

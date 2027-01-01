@@ -19,6 +19,12 @@ BlRelativeAlignment class >> initialize [
 	self initializeSingletons
 ]
 
+{ #category : #testing }
+BlRelativeAlignment class >> isAbstract [
+
+	^ self == BlRelativeAlignment
+]
+
 { #category : #factory }
 BlRelativeAlignment class >> oriented: aBlLayoutOrientation [
 	^ aBlLayoutOrientation of: self

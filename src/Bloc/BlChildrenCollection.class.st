@@ -25,6 +25,12 @@ Class {
 	#category : #'Bloc-Basic-Children'
 }
 
+{ #category : #testing }
+BlChildrenCollection class >> isAbstract [
+
+	^ self == BlChildrenCollection
+]
+
 { #category : #adding }
 BlChildrenCollection >> add: anElement [
 	"Adds aChild as a last one in a collection"

@@ -34,6 +34,12 @@ BlGridFlexibility class >> inflexible [
 	^ BlGridInflexible uniqueInstance
 ]
 
+{ #category : #testing }
+BlGridFlexibility class >> isAbstract [
+
+	^ self == BlGridFlexibility
+]
+
 { #category : #accessing }
 BlGridFlexibility class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]

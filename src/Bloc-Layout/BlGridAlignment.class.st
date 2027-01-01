@@ -51,6 +51,12 @@ BlGridAlignment class >> fill [
 	^ BlGridFillAlignment uniqueInstance
 ]
 
+{ #category : #testing }
+BlGridAlignment class >> isAbstract [
+
+	^ self == BlGridAlignment
+]
+
 { #category : #factory }
 BlGridAlignment class >> leading [
 	^ BlGridLeadingAlignment uniqueInstance

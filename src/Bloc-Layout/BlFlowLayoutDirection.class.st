@@ -8,6 +8,12 @@ Class {
 }
 
 { #category : #testing }
+BlFlowLayoutDirection class >> isAbstract [
+
+	^ self == BlFlowLayoutDirection
+]
+
+{ #category : #testing }
 BlFlowLayoutDirection >> isLeftToRight [
 	^ self subclassResponsibility
 ]

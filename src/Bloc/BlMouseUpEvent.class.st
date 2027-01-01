@@ -19,27 +19,6 @@ BlMouseUpEvent class >> button: aMouseButton [
 		  yourself
 ]
 
-{ #category : #'instance creation' }
-BlMouseUpEvent class >> middle [
-	"Create a sample middle button up event for testing purposes"
-
-	^ self button: BlMouseButton middle
-]
-
-{ #category : #'instance creation' }
-BlMouseUpEvent class >> primary [
-	"Create a sample primary button up event for testing purposes"
-	
-	^ self button: BlMouseButton primary
-]
-
-{ #category : #'instance creation' }
-BlMouseUpEvent class >> secondary [
-	"Create a sample secondary button up event for testing purposes"
-	
-	^ self button: BlMouseButton secondary
-]
-
 { #category : #converting }
 BlMouseUpEvent >> asDoubleClickEvent [
 	^ BlDoubleClickEvent new

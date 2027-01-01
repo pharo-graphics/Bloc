@@ -23,6 +23,12 @@ BlTextElementMeasurementStrategy class >> cleanUp [
 	uniqueInstance := nil
 ]
 
+{ #category : #testing }
+BlTextElementMeasurementStrategy class >> isAbstract [
+
+	^ self == BlTextElementMeasurementStrategy
+]
+
 { #category : #accessing }
 BlTextElementMeasurementStrategy class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]

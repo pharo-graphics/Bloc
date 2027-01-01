@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Layout-Flow-Utilities'
 }
 
+{ #category : #testing }
+BlFlowLayoutOrientation class >> isAbstract [
+
+	^ self == BlFlowLayoutOrientation
+]
+
 { #category : #measuring }
 BlFlowLayoutOrientation >> breadthModeOf: aMeasurer [
 	^ self subclassResponsibility

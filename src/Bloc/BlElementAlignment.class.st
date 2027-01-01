@@ -73,6 +73,12 @@ BlElementAlignment class >> initializeSingletons [
 	vertical := BlVerticalAlignment new
 ]
 
+{ #category : #testing }
+BlElementAlignment class >> isAbstract [
+
+	^ self == BlElementAlignment
+]
+
 { #category : #factory }
 BlElementAlignment class >> left [
 	^ self horizontal class left

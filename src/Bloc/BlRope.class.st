@@ -72,6 +72,12 @@ BlRope class >> concatenationRope [
 	^ BlConcatenationRope
 ]
 
+{ #category : #testing }
+BlRope class >> isAbstract [
+
+	^ self == BlRope
+]
+
 { #category : #types }
 BlRope class >> subRope [
 	^ BlSubRope

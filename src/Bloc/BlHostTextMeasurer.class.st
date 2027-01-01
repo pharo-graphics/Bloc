@@ -12,6 +12,12 @@ Class {
 	#category : #'Bloc-Universe - Renderer'
 }
 
+{ #category : #testing }
+BlHostTextMeasurer class >> isAbstract [
+
+	^ self == BlHostTextMeasurer
+]
+
 { #category : #measurement }
 BlHostTextMeasurer >> measureTextParagraph: aBlTextParagraph [
 

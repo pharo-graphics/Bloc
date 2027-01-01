@@ -29,6 +29,12 @@ BlOutskirts class >> inside [
 	^ Inside ifNil: [ Inside := BlOutskirtsInside new  ]
 ]
 
+{ #category : #testing }
+BlOutskirts class >> isAbstract [
+
+	^ self == BlOutskirts
+]
+
 { #category : #'predefined instances' }
 BlOutskirts class >> outside [
 	^ Outside ifNil: [ Outside := BlOutskirtsOutside new ]

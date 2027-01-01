@@ -109,6 +109,12 @@ BlElementVisuals class >> initialize [
 	DefaultMouseCursor := nil
 ]
 
+{ #category : #testing }
+BlElementVisuals class >> isAbstract [
+
+	^ self == BlElementVisuals
+]
+
 { #category : #accessing }
 BlElementVisuals >> background [
 	^ self subclassResponsibility

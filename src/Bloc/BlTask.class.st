@@ -27,6 +27,12 @@ Class {
 	#category : #'Bloc-Space - Tasks'
 }
 
+{ #category : #testing }
+BlTask class >> isAbstract [
+
+	^ self == BlTask
+]
+
 { #category : #initialization }
 BlTask >> initialize [
 

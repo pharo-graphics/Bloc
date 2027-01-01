@@ -42,6 +42,12 @@ BlDevScripterStepState class >> haltHere [
 	^ BlDevScripterStepHaltState default
 ]
 
+{ #category : #testing }
+BlDevScripterStepState class >> isAbstract [
+
+	^ self == BlDevScripterStepState
+]
+
 { #category : #accessing }
 BlDevScripterStepState class >> ready [
 	^ BlDevScripterStepReadyState default

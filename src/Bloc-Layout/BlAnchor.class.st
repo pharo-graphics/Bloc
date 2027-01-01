@@ -91,6 +91,12 @@ P.S. Of course , anchors are in conflict with layouts, because you
 cannot have both. But some combination of them could still be used. "
 ]
 
+{ #category : #testing }
+BlAnchor class >> isAbstract [
+
+	^ self == BlAnchor
+]
+
 { #category : #arithmetic }
 BlAnchor >> * aValuable [
 	"answer a new anchor, which is a combination of receiver, offset by some value.

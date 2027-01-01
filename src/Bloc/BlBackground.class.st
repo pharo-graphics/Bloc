@@ -83,6 +83,12 @@ BlBackground class >> image: aForm [
 	^ BlImageBackground image: aForm
 ]
 
+{ #category : #testing }
+BlBackground class >> isAbstract [
+
+	^ self == BlBackground
+]
+
 { #category : #'instance creation' }
 BlBackground class >> paint: aColorOrBlPaint [
 

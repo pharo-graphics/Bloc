@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Layouts-Model'
 }
 
+{ #category : #testing }
+BlAbstractLayoutChildNode class >> isAbstract [
+
+	^ self == BlAbstractLayoutChildNode
+]
+
 { #category : #'api - geometry' }
 BlAbstractLayoutChildNode >> bottom [
 
@@ -17,19 +23,6 @@ BlAbstractLayoutChildNode >> bottom [
 BlAbstractLayoutChildNode >> bounds [
 
 	^ BlBounds origin: self position extent: self extent
-]
-
-{ #category : #'api - geometry' }
-BlAbstractLayoutChildNode >> extent [
-	"Return a `Point` that represents the size of the node in the parent coordinate system"
-
-	^ self subclassResponsibility
-]
-
-{ #category : #'api - geometry' }
-BlAbstractLayoutChildNode >> height [
-
-	^ self extent y
 ]
 
 { #category : #'api - geometry' }
@@ -52,13 +45,6 @@ BlAbstractLayoutChildNode >> measurement: aBlLayoutNodeMeasurement [
 ]
 
 { #category : #accessing }
-BlAbstractLayoutChildNode >> parent [
-	"Answer a `BlLayoutParentNode` that represents my parent node."
-
-	^ self subclassResponsibility
-]
-
-{ #category : #accessing }
 BlAbstractLayoutChildNode >> parent: aBlLayoutParentNode [
 
 	self subclassResponsibility
@@ -78,21 +64,6 @@ BlAbstractLayoutChildNode >> popActions [
 	^ Array streamContents: [ :aStream |
 		| eachAction |
 		[ (eachAction := self popAction) isNotNil ] whileTrue: [ aStream nextPut: eachAction ] ]
-]
-
-{ #category : #'api - geometry' }
-BlAbstractLayoutChildNode >> position [
-	"Return a `Point` that represents the position of the top left corner
-	of this node in the parent coordinate system."
-	
-	^ self subclassResponsibility
-]
-
-{ #category : #'api - geometry' }
-BlAbstractLayoutChildNode >> position: aPoint [
-	"Set position of the top left corner in the parent coordinate system"
-	
-	self subclassResponsibility
 ]
 
 { #category : #accessing }
@@ -121,12 +92,6 @@ BlAbstractLayoutChildNode >> userData [
 	^ self subclassResponsibility
 ]
 
-{ #category : #'api - geometry' }
-BlAbstractLayoutChildNode >> width [
-
-	^ self extent x
-]
-
 { #category : #converting }
 BlAbstractLayoutChildNode >> withEdges: aCollectionOfLayoutEdges [
 
@@ -134,4 +99,27 @@ BlAbstractLayoutChildNode >> withEdges: aCollectionOfLayoutEdges [
 		  childNode: self;
 		  connectedEdges: aCollectionOfLayoutEdges;
 		  yourself
+]
+
+{ #category : #converting }
+BlAbstractLayoutChildNode >> withElement: aBlElement [
+
+	^ BlLayoutChildNodeWithElement new
+		  childNode: self;
+		  element: aBlElement;
+		  yourself
+]
+
+{ #category : #converting }
+BlAbstractLayoutChildNode >> withTransformation: aBlElementTransformation [
+	"Answer a node like me, to which the transformation is applied."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #converting }
+BlAbstractLayoutChildNode >> withoutTransformation [
+	"Answer a node like me without its transformation."
+
+	^ self subclassResponsibility
 ]

@@ -39,6 +39,12 @@ BlText class >> empty [
 	^ BlEmptyText uniqueInstance
 ]
 
+{ #category : #testing }
+BlText class >> isAbstract [
+
+	^ self == BlText
+]
+
 { #category : #'text - modifications' }
 BlText >> , aText [
 	self append: aText

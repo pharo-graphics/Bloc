@@ -29,6 +29,12 @@ Class {
 }
 
 { #category : #testing }
+BlHandlerRegistry class >> isAbstract [
+
+	^ self == BlHandlerRegistry
+]
+
+{ #category : #testing }
 BlHandlerRegistry class >> isSupported [
 	
 	^ false

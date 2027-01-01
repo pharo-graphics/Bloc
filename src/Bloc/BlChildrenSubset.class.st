@@ -27,6 +27,12 @@ Class {
 	#category : #'Bloc-Basic-Children'
 }
 
+{ #category : #testing }
+BlChildrenSubset class >> isAbstract [
+
+	^ self == BlChildrenSubset
+]
+
 { #category : #'instance creation' }
 BlChildrenSubset class >> on: aBlChildren [
 	^ self new initializeFrom: aBlChildren

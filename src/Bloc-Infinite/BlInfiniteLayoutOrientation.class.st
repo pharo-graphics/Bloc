@@ -18,6 +18,12 @@ Class {
 	#category : #'Bloc-Infinite-Layout'
 }
 
+{ #category : #testing }
+BlInfiniteLayoutOrientation class >> isAbstract [
+
+	^ self == BlInfiniteLayoutOrientation
+]
+
 { #category : #'children - geometry' }
 BlInfiniteLayoutOrientation >> decoratedEnd: anElement [
 	"Return the end of the element including its decoration and margin"

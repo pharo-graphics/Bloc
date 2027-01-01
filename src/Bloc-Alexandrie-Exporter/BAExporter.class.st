@@ -17,6 +17,12 @@ BAExporter class >> form [
 	^ BAFormExporter new
 ]
 
+{ #category : #testing }
+BAExporter class >> isAbstract [
+
+	^ self == BAExporter
+]
+
 { #category : #'instance creation' }
 BAExporter class >> jpg [
 	^ BAJpgExporter new

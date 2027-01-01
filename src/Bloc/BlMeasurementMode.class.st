@@ -44,6 +44,12 @@ BlMeasurementMode class >> exact [
 	^ exact ifNil: [ exact := BlMeasurementExactMode new ]
 ]
 
+{ #category : #testing }
+BlMeasurementMode class >> isAbstract [
+
+	^ self == BlMeasurementMode
+]
+
 { #category : #accessing }
 BlMeasurementMode class >> unspecified [
 	<return: #BlMeasurementMode>

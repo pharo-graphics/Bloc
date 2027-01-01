@@ -6,3 +6,9 @@ Class {
 	#superclass : #BlElementGeometryAnchor,
 	#category : #'Bloc-Layout-Anchor'
 }
+
+{ #category : #testing }
+BlElementLocationAnchor class >> isAbstract [
+
+	^ self == BlElementLocationAnchor
+]

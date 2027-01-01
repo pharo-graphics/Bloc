@@ -25,6 +25,12 @@ Class {
 	#category : #'Bloc-Events-KeyBinding'
 }
 
+{ #category : #testing }
+BlBasicShortcut class >> isAbstract [
+
+	^ self == BlBasicShortcut
+]
+
 { #category : #converting }
 BlBasicShortcut >> asShortcut [
 	<return: #BlBasicShortcut>

@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Infinite-Recycler'
 }
 
+{ #category : #testing }
+BlInfiniteRecyclerFetcher class >> isAbstract [
+
+	^ self == BlInfiniteRecyclerFetcher
+]
+
 { #category : #'element fetching' }
 BlInfiniteRecyclerFetcher >> elementFor: aPosition in: anInfiniteElement [
 

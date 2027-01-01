@@ -30,6 +30,12 @@ BlLinearLayoutOrientation class >> horizontal [
 	^ BlLinearLayoutHorizontalOrientation new
 ]
 
+{ #category : #testing }
+BlLinearLayoutOrientation class >> isAbstract [
+
+	^ self == BlLinearLayoutOrientation
+]
+
 { #category : #factory }
 BlLinearLayoutOrientation class >> vertical [
 

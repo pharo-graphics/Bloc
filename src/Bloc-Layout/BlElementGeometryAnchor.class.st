@@ -16,6 +16,12 @@ Class {
 	#category : #'Bloc-Layout-Anchor'
 }
 
+{ #category : #testing }
+BlElementGeometryAnchor class >> isAbstract [
+
+	^ self == BlElementGeometryAnchor
+]
+
 { #category : #applying }
 BlElementGeometryAnchor >> checkInParent: anElement forChild: aChild [
 

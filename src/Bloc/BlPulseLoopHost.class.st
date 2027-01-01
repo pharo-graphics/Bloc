@@ -24,6 +24,12 @@ Class {
 	#category : #'Bloc-Universe - Host'
 }
 
+{ #category : #testing }
+BlPulseLoopHost class >> isAbstract [
+
+	^ self == BlPulseLoopHost
+]
+
 { #category : #'api - spaces' }
 BlPulseLoopHost >> closeSpace: aSpace [
 	"Close aSpace managed by this host."

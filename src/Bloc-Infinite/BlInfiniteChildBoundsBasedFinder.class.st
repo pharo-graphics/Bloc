@@ -16,6 +16,12 @@ Class {
 	#category : #'Bloc-Infinite-Layout'
 }
 
+{ #category : #testing }
+BlInfiniteChildBoundsBasedFinder class >> isAbstract [
+
+	^ self == BlInfiniteChildBoundsBasedFinder
+]
+
 { #category : #accessing }
 BlInfiniteChildBoundsBasedFinder >> childAt: anIndex [
 	

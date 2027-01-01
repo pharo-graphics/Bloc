@@ -12,6 +12,12 @@ Class {
 	#category : #'Bloc-Demo-DemoPresenterNodes'
 }
 
+{ #category : #testing }
+BlDemoBasicNode class >> isAbstract [
+
+	^ self == BlDemoBasicNode
+]
+
 { #category : #'instance creation' }
 BlDemoBasicNode class >> withItem: anObject [
 
@@ -35,6 +41,13 @@ BlDemoBasicNode >> children [
 BlDemoBasicNode >> children: anOrderedCollection [
 
 	children :=anOrderedCollection 
+]
+
+{ #category : #accessing }
+BlDemoBasicNode >> icon [
+	"Answer the name of the icon shown beside my label."
+
+	^ self subclassResponsibility
 ]
 
 { #category : #initialization }

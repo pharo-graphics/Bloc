@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-FocusFinder-Core'
 }
 
+{ #category : #testing }
+BlFocusFinderReference class >> isAbstract [
+
+	^ self == BlFocusFinderReference
+]
+
 { #category : #'api - focus' }
 BlFocusFinderReference >> focusBoundsIn: anElement [
 	"Answer a Rectangle."

@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Basic-Math'
 }
 
+{ #category : #testing }
+BlPoint class >> isAbstract [
+
+	^ self == BlPoint
+]
+
 { #category : #comparing }
 BlPoint >> < aPoint [
 	"Answer whether the receiver is above and to the left of aPoint."
@@ -43,5 +49,19 @@ BlPoint >> min: aBlPoint [
 BlPoint >> transformedOn: aBlMatrix [
 	"Answer a `BlPoint2D`"
 	
+	^ self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlPoint >> x [
+	"Answer my horizontal coordinate."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlPoint >> y [
+	"Answer my vertical coordinate."
+
 	^ self subclassResponsibility
 ]

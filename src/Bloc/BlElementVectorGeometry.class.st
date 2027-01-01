@@ -52,6 +52,12 @@ BlElementVectorGeometry class >> initialize [
 	DefaultExtent := 150@100
 ]
 
+{ #category : #testing }
+BlElementVectorGeometry class >> isAbstract [
+
+	^ self == BlElementVectorGeometry
+]
+
 { #category : #converting }
 BlElementVectorGeometry >> asElement [
 

@@ -37,6 +37,12 @@ Class {
 	#category : #'Bloc-Layout-Flow-Utilities'
 }
 
+{ #category : #testing }
+BlFlowLayoutChild class >> isAbstract [
+
+	^ self == BlFlowLayoutChild
+]
+
 { #category : #'instance creation' }
 BlFlowLayoutChild class >> measurer: aMeasurer element: aChildElement [
 	^ self new

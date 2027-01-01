@@ -19,6 +19,12 @@ Class {
 	#category : #'Bloc-Text-Text-Paragraph'
 }
 
+{ #category : #testing }
+BlTextParagraphSegment class >> isAbstract [
+
+	^ self == BlTextParagraphSegment
+]
+
 { #category : #accessing }
 BlTextParagraphSegment >> advance [
 

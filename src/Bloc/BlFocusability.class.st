@@ -57,6 +57,12 @@ BlFocusability class >> ignore [
 	^ ignore ifNil: [ ignore := BlFocusabilityIgnore new ]
 ]
 
+{ #category : #testing }
+BlFocusability class >> isAbstract [
+
+	^ self == BlFocusability
+]
+
 { #category : #accessing }
 BlFocusability class >> none [
 	^ none ifNil: [ none := BlFocusabilityNone new ]

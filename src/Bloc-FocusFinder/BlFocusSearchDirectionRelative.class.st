@@ -6,3 +6,9 @@ Class {
 	#superclass : #BlFocusSearchDirection,
 	#category : #'Bloc-FocusFinder-Directions'
 }
+
+{ #category : #testing }
+BlFocusSearchDirectionRelative class >> isAbstract [
+
+	^ self == BlFocusSearchDirectionRelative
+]

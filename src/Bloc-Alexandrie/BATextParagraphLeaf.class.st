@@ -25,6 +25,12 @@ Class {
 	#category : #'Bloc-Alexandrie-Text'
 }
 
+{ #category : #testing }
+BATextParagraphLeaf class >> isAbstract [
+
+	^ self == BATextParagraphLeaf
+]
+
 { #category : #accessing }
 BATextParagraphLeaf class >> tabStopWidth [
 	^ TabStopWidth ifNil: [ TabStopWidth := 36 ]

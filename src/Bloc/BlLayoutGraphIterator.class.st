@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Layouts-Model'
 }
 
+{ #category : #testing }
+BlLayoutGraphIterator class >> isAbstract [
+
+	^ self == BlLayoutGraphIterator
+]
+
 { #category : #'instance creation' }
 BlLayoutGraphIterator class >> new [
 	self error: '(Use on: instead) I must be always created in a context of a layout node'

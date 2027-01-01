@@ -24,6 +24,12 @@ BlDisplaySize class >> fromPoint: aPoint [
 	^ self width: aPoint x height: aPoint y
 ]
 
+{ #category : #testing }
+BlDisplaySize class >> isAbstract [
+
+	^ self == BlDisplaySize
+]
+
 { #category : #'instance creation' }
 BlDisplaySize class >> width: aWidth height: aHeight [
 

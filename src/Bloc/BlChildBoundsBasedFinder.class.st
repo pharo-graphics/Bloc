@@ -16,6 +16,12 @@ Class {
 	#category : #'Bloc-Basic-Bounds'
 }
 
+{ #category : #testing }
+BlChildBoundsBasedFinder class >> isAbstract [
+
+	^ self == BlChildBoundsBasedFinder
+]
+
 { #category : #accessing }
 BlChildBoundsBasedFinder >> acceptableConstraints [
 

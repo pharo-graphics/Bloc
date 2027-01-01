@@ -9,6 +9,12 @@ Class {
 	#category : #'Bloc-Text-Text-Attributes'
 }
 
+{ #category : #testing }
+BlFontEmphasisAttribute class >> isAbstract [
+
+	^ self == BlFontEmphasisAttribute
+]
+
 { #category : #'instance creation' }
 BlFontEmphasisAttribute class >> italic [
 	^ BlFontItalicAttribute new

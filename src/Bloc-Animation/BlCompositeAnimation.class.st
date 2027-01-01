@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Animation-Basic'
 }
 
+{ #category : #testing }
+BlCompositeAnimation class >> isAbstract [
+
+	^ self == BlCompositeAnimation
+]
+
 { #category : #'instance creation' }
 BlCompositeAnimation class >> with: anAnimation with: anotherAnimation [
 

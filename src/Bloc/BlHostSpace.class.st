@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Universe - Host'
 }
 
+{ #category : #testing }
+BlHostSpace class >> isAbstract [
+
+	^ self == BlHostSpace
+]
+
 { #category : #'host space - displaying' }
 BlHostSpace >> close [
 

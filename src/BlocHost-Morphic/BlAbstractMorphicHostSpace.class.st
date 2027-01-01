@@ -20,6 +20,12 @@ Class {
 	#category : #'BlocHost-Morphic-Common'
 }
 
+{ #category : #testing }
+BlAbstractMorphicHostSpace class >> isAbstract [
+
+	^ self == BlAbstractMorphicHostSpace
+]
+
 { #category : #initialization }
 BlAbstractMorphicHostSpace >> initializeRenderer [
 

@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-Text-Elements-Measurement'
 }
 
+{ #category : #testing }
+BlTextElementMeasurer class >> isAbstract [
+
+	^ self == BlTextElementMeasurer
+]
+
 { #category : #'host space - rendering' }
 BlTextElementMeasurer >> measureTextParagraph: aBlTextParagraph of: aTextElement [
 	self subclassResponsibility

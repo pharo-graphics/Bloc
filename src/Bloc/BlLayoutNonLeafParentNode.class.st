@@ -16,6 +16,12 @@ Class {
 	#category : #'Bloc-Layouts-Model'
 }
 
+{ #category : #testing }
+BlLayoutNonLeafParentNode class >> isAbstract [
+
+	^ self == BlLayoutNonLeafParentNode
+]
+
 { #category : #accessing }
 BlLayoutNonLeafParentNode >> children [
 

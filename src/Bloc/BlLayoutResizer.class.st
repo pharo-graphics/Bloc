@@ -30,6 +30,12 @@ BlLayoutResizer class >> fitContentLimitedOffset: aNumber [
 	^ BlLayoutFitContentLimitedOffsetResizer offset: aNumber
 ]
 
+{ #category : #testing }
+BlLayoutResizer class >> isAbstract [
+
+	^ self == BlLayoutResizer
+]
+
 { #category : #'instance creation' }
 BlLayoutResizer class >> matchParent [
 	^ BlLayoutMatchParentResizer uniqueInstance

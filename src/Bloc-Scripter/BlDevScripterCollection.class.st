@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Scripter-Scripter-Utilities'
 }
 
+{ #category : #testing }
+BlDevScripterCollection class >> isAbstract [
+
+	^ self == BlDevScripterCollection
+]
+
 { #category : #accessing }
 BlDevScripterCollection >> at: anIndex [
 	^ self subclassResponsibility
@@ -66,6 +72,13 @@ BlDevScripterCollection >> detectEventOfClass: anEventClass satisfying: anOneArg
 		detect: [ :eachEvent | eachEvent class = anEventClass and: [ anOneArgBlock value: eachEvent ] ] 
 		ifFound: aFoundBlock 
 		ifNone: aNoneBlock
+]
+
+{ #category : #enumerating }
+BlDevScripterCollection >> do: aBlock [
+	"Evaluate a block with each of my items, in my order."
+
+	self subclassResponsibility
 ]
 
 { #category : #accessing }

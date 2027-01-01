@@ -23,6 +23,12 @@ Class {
 	#category : #'Bloc-Text-Text-Styler'
 }
 
+{ #category : #testing }
+BlTextStyler class >> isAbstract [
+
+	^ self == BlTextStyler
+]
+
 { #category : #'api - text style' }
 BlTextStyler >> announceStateChanged [
 

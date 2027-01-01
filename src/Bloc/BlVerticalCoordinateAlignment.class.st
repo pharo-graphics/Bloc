@@ -24,6 +24,12 @@ BlVerticalCoordinateAlignment class >> initialize [
 	self initializeSingletons
 ]
 
+{ #category : #testing }
+BlVerticalCoordinateAlignment class >> isAbstract [
+
+	^ self == BlVerticalCoordinateAlignment
+]
+
 { #category : #accessing }
 BlVerticalCoordinateAlignment >> coordinate [
 	^ coordinate

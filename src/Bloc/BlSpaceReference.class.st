@@ -21,6 +21,19 @@ Class {
 }
 
 { #category : #testing }
+BlSpaceReference class >> isAbstract [
+
+	^ self == BlSpaceReference
+]
+
+{ #category : #accessing }
+BlSpaceReference class >> uniqueInstance [
+	"Answer my only instance, shared by all the elements in the same attachment state."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #testing }
 BlSpaceReference >> isAttachedToSceneGraph [
 	^ false
 ]

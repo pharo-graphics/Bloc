@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Basic-Interpolators'
 }
 
+{ #category : #testing }
+BlEasingBaseBounce class >> isAbstract [
+
+	^ self == BlEasingBaseBounce
+]
+
 { #category : #interpolation }
 BlEasingBaseBounce >> computeBounce: aProgress [
 	| a b |

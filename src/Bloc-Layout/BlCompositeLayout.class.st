@@ -17,6 +17,12 @@ Class {
 	#category : #'Bloc-Layout-Composite'
 }
 
+{ #category : #testing }
+BlCompositeLayout class >> isAbstract [
+
+	^ self == BlCompositeLayout
+]
+
 { #category : #adding }
 BlCompositeLayout >> addLayout: aBlLayout [
 	layouts add: aBlLayout
