@@ -26,6 +26,16 @@ BlLinearLayoutHorizontalMeasurer >> baselineMeasure [
 		maxBreadth := maxBreadth max: (anAscent + aDescent) ]
 ]
 
+{ #category : #'private - measurement' }
+BlLinearLayoutHorizontalMeasurer >> hasContent: aNode [
+	"An element without children can still need some width, like a text.
+	In a row of exact width, an element that expands is not measured yet, so I measure it here. #weightedMeasure gives it its width later."
+
+	aNode element hasChildren ifTrue: [ ^ true ].
+	self isLengthExact ifTrue: [ aNode measure: BlMeasurementSpec unspecified @ (self childBreadthSpecForNode: aNode) ].
+	^ aNode measuredLength > 0
+]
+
 { #category : #initialization }
 BlLinearLayoutHorizontalMeasurer >> initialize [
 	super initialize.
@@ -37,17 +47,17 @@ BlLinearLayoutHorizontalMeasurer >> initialize [
 { #category : #measurement }
 BlLinearLayoutHorizontalMeasurer >> limitedMeasure [
 	"I find the width that each limited element needs, then I serve the shortest ones first: what they leave of their share goes to the others.
-	Each element that expands keeps a share too, or it could disappear."
+	Each element that expands keeps a share too, or its content could disappear. An empty spacer only takes the room left."
 
 	| limitedNodes expandingNodes |
 	lengthSpec isUnspecified ifTrue: [ ^ self ].
 
 	limitedNodes := self nodes select: [ :node | node lengthResizer isFitContentLimited ].
 	limitedNodes ifEmpty: [ ^ self ].
-	expandingNodes := self nodes select: [ :node | node shouldUseExcessSpace ].
 	limitedNodes do: [ :node |
 		totalLength := totalLength - node measuredLength.
 		node measure: BlMeasurementSpec unspecified @ (self childBreadthSpecForNode: node) ].
+	expandingNodes := self nodes select: [ :node | node shouldUseExcessSpace and: [ self hasContent: node ] ].
 
 	(limitedNodes sorted: #measuredLength ascending) withIndexDo: [ :node :index |
 		| waitingNodesCount room share |

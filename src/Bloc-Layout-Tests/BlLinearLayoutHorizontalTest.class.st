@@ -41,6 +41,7 @@ BlLinearLayoutHorizontalTest >> testElementThatExpandsKeepsAShareOfTheRoom [
 	expanding := BlElement new
 		             hMatchParent;
 		             height: 50;
+		             addChild: (BlElement new extent: 30 @ 30);
 		             yourself.
 	row := self newRowOf: {
 		       long.
@@ -306,6 +307,25 @@ BlLinearLayoutHorizontalTest >> testElementsShareTheRoomLeftByTheShortestOnes [
 ]
 
 { #category : #tests }
+BlLinearLayoutHorizontalTest >> testEmptySpacerOnlyTakesTheRoomLeft [
+
+	| wrapping spacer row |
+	wrapping := self newWrappingElementOf: 4.
+	spacer := BlElement new
+		          hMatchParent;
+		          height: 50;
+		          yourself.
+	row := self newRowOf: {
+		       wrapping.
+		       spacer.
+		       (BlElement new extent: 50 @ 50) }.
+	row measure: (BlMeasurementSpec exact: 400) @ BlMeasurementSpec unspecified.
+
+	self assert: wrapping measuredExtent equals: 200 @ 50.
+	self assert: spacer measuredWidth equals: 150
+]
+
+{ #category : #tests }
 BlLinearLayoutHorizontalTest >> testFitContentRowRespectsItsMaximumExtent [
 
 	| row |
@@ -545,4 +565,22 @@ BlLinearLayoutHorizontalTest >> testRowWrapsItsElementsInItsMaximumWidth [
 
 	self assert: wrapping measuredExtent equals: 100 @ 100.
 	self assert: row measuredExtent equals: 100 @ 100
+]
+
+{ #category : #tests }
+BlLinearLayoutHorizontalTest >> testTextThatExpandsKeepsAShareOfTheRoom [
+
+	| long text row |
+	long := self newWrappingElementOf: 8.
+	text := BlTextElement new
+		        text: 'Some text' asRopedText;
+		        hMatchParent;
+		        yourself.
+	row := self newRowOf: {
+		       long.
+		       text }.
+	row measure: (BlMeasurementSpec exact: 400) @ BlMeasurementSpec unspecified.
+
+	self assert: long measuredExtent equals: 200 @ 100.
+	self assert: text measuredWidth equals: 200
 ]
