@@ -24,7 +24,7 @@ BlHandlerAnnouncerRegistry class >> label [
 { #category : #testing }
 BlHandlerAnnouncerRegistry class >> priority [
 
-	^ 1
+	^ 2
 ]
 
 { #category : #'api - adding / removing' }

@@ -1,5 +1,6 @@
 "
 I'm a handler registry based on `Array`.
+I give an event to the handlers in the order in which they were added.
 "
 Class {
 	#name : #BlHandlerArrayRegistry,
@@ -25,37 +26,36 @@ BlHandlerArrayRegistry class >> label [
 { #category : #accessing }
 BlHandlerArrayRegistry class >> priority [
 
-	^ 2
+	^ 1
 ]
 
 { #category : #'api - adding / removing' }
 BlHandlerArrayRegistry >> add: aHandler [
-	"Adds a given event handler to the registry.
-	aHandler must not be nil and must not be already registered"
-	
-	self
-		assert: [ aHandler isNotNil ]
-		description: [ 'Handler must not be nil!' ].
+	"Adds a given event handler to the registry, after the ones that are already there. aHandler must not be nil"
 
-	self
-		assert: [ (handlers includes: aHandler) not ]
-		description: [ 'Handler must not be registered!' ].
+	self assert: [ aHandler isNotNil ] description: [ 'Handler must not be nil!' ].
 
 	handlers := handlers copyWith: aHandler
 ]
 
 { #category : #'api - event managing' }
 BlHandlerArrayRegistry >> dispatchEvent: anEvent [
-	"Dispatch a given event to all registered handlers that are interested in it"
-	| theHandlers |
+	"Dispatch a given event to all registered handlers that are interested in it, in the order of their additions.
+	The array is replaced and never modified, so a handler can add or remove handlers"
 
-	"inlined version of select:thenDo:"
-	theHandlers := handlers. "we must store reference to previous handlers"
-	1 to: theHandlers size do: [ :index | | each |
-		((each := theHandlers at: index) wantsEvent: anEvent)
-			ifTrue: [
-				anEvent prepareForDelivery.
-				each handleEvent: anEvent ] ]
+	self dispatchEvent: anEvent to: handlers startingAt: 1
+]
+
+{ #category : #'private - dispatching' }
+BlHandlerArrayRegistry >> dispatchEvent: anEvent to: someHandlers startingAt: startIndex [
+
+	startIndex to: someHandlers size do: [ :index |
+		| handler |
+		handler := someHandlers at: index.
+		(handler wantsEvent: anEvent) ifTrue: [
+			anEvent prepareForDelivery.
+			"An error in a handler does not prevent the next ones from running"
+			[ handler handleEvent: anEvent ] ifCurtailed: [ self dispatchEvent: anEvent to: someHandlers startingAt: index + 1 ] ] ]
 ]
 
 { #category : #'api - enumerating' }
@@ -90,18 +90,11 @@ BlHandlerArrayRegistry >> numberOfHandlers [
 
 { #category : #'api - adding / removing' }
 BlHandlerArrayRegistry >> remove: aHandler [
-	"Remove given event handler from my registry.
-	Provided handler must not be nil and must be registered"
-	
-	self
-		assert: [ aHandler isNotNil ]
-		description: [ 'Handler must not be nil!' ].
+	"Remove given event handler from my registry, and not the ones that are only equal to it. aHandler must not be nil"
 
-	self
-		assert: [ handlers includes: aHandler ]
-		description: [ 'Handler must be registered!' ].
+	self assert: [ aHandler isNotNil ] description: [ 'Handler must not be nil!' ].
 
-	handlers := handlers copyWithout: aHandler
+	handlers := handlers reject: [ :handler | handler == aHandler ]
 ]
 
 { #category : #'api - adding / removing' }
