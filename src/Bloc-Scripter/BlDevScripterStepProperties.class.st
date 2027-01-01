@@ -39,11 +39,11 @@ BlDevScripterStepProperties >> properties [
 
 { #category : #accessing }
 BlDevScripterStepProperties >> reference [
+
 	<return: #BlDevScripterReference>
-	^ self properties 
-		detect: [ :eachProperty | eachProperty isReference ]
-		ifFound: [ :aReference | aReference ]
-		ifNone: [ BlDevScripterReference null ]
+	^ self properties
+		  detect: [ :eachProperty | eachProperty isReference ]
+		  ifNone: [ BlDevScripterReference null ]
 ]
 
 { #category : #accessing }

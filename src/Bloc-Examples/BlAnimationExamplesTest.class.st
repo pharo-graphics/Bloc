@@ -112,13 +112,10 @@ BlAnimationExamplesTest >> colorAt: anIndex [
 
 	| normalizedIndex |
 	normalizedIndex := anIndex.
-	normalizedIndex > 1 ifTrue: [ normalizedIndex := 1 ].
-	normalizedIndex < 0 ifTrue: [ normalizedIndex := 0 ].
-	
-	^ Color
-		r: (self redAt: normalizedIndex)
-		g: (self greenAt: normalizedIndex)
-		b: (self blueAt: normalizedIndex)
+	normalizedIndex := normalizedIndex min: 1.
+	normalizedIndex := normalizedIndex max: 0.
+
+	^ Color r: (self redAt: normalizedIndex) g: (self greenAt: normalizedIndex) b: (self blueAt: normalizedIndex)
 ]
 
 { #category : #'examples - base animation' }

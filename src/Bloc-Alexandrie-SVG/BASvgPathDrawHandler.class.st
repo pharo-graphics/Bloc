@@ -63,7 +63,6 @@ BASvgPathDrawHandler >> ellipticalArcRotation: radiiPoint xAxisRotation: xAxisRo
 	Based on Athens-SVG-PathConverter"
 
 	| x1 y1 x2 y2 dx2 dy2 rx ry coeff cx1 cy1 ux uy vx vy sign xPrime1 yPrime1 radical startAngle sweepAngle cx cy absoluteToPosition aCenter uySign phi cosAngle sinAngle |
-
 	absoluteToPosition := self toAbsolute: toPosition.
 
 	rx := radiiPoint x.
@@ -72,8 +71,8 @@ BASvgPathDrawHandler >> ellipticalArcRotation: radiiPoint xAxisRotation: xAxisRo
 	y1 := currentPosition y.
 	x2 := absoluteToPosition x.
 	y2 := absoluteToPosition y.
-	dx2 := (x1 - x2) / 2.0.
-	dy2 := (y1 - y2) / 2.0.
+	dx2 := x1 - x2 / 2.0.
+	dy2 := y1 - y2 / 2.0.
 
 	phi := (xAxisRotationInDegrees \\ 360) degreesToRadians.
 	cosAngle := phi cos.
@@ -82,67 +81,56 @@ BASvgPathDrawHandler >> ellipticalArcRotation: radiiPoint xAxisRotation: xAxisRo
 	yPrime1 := cosAngle * dy2 - (sinAngle * dx2).
 
 	"Step 2: Compute (cx1, cy1) "
-	radical :=
-		(rx squared * ry squared
-			- (rx squared * yPrime1 squared)
-			- (ry squared * xPrime1 squared))
-				/ (rx squared * yPrime1 squared + (ry squared * xPrime1 squared)).
-	(radical closeTo: 0.0)
-		ifTrue: [
-			radical := 0.0.
-			coeff := 0.0 ]
-		ifFalse: [
-			coeff := radical abs sqrt ].
+	radical := rx squared * ry squared - (rx squared * yPrime1 squared) - (ry squared * xPrime1 squared) / (rx squared * yPrime1 squared + (ry squared * xPrime1 squared)).
+	coeff := (radical closeTo: 0.0)
+		         ifTrue: [
+				         radical := 0.0.
+				         0.0 ]
+		         ifFalse: [ radical abs sqrt ].
 	isSweep = isLargeArc ifTrue: [ coeff := coeff negated ].
 	cx1 := coeff * yPrime1.
 	cy1 := (coeff * xPrime1) negated.
 
 	"Step 3: Compute (cx, cy)"
-	cx := cosAngle * cx1 - (sinAngle * cy1) + ((x1 + x2) / 2.0).
-	cy := sinAngle * cx1 + (cosAngle * cy1) + ((y1 + y2) / 2.0).
+	cx := cosAngle * cx1 - (sinAngle * cy1) + (x1 + x2 / 2.0).
+	cy := sinAngle * cx1 + (cosAngle * cy1) + (y1 + y2 / 2.0).
 	aCenter := cx @ cy.
-		
+
 	"Step 4: Compute startAngle and sweepAngle"
-	ux := (xPrime1 - cx1) / rx.
-	uy := (yPrime1 - cy1) / ry.
-	vx := (xPrime1 negated - cx1) / rx.
-	vy := (yPrime1 negated - cy1) / ry.
+	ux := xPrime1 - cx1 / rx.
+	uy := yPrime1 - cy1 / ry.
+	vx := xPrime1 negated - cx1 / rx.
+	vy := yPrime1 negated - cy1 / ry.
 	sign := ux * vy - (uy * vx) <= 0.0
-		ifTrue: [ -1 ]
-		ifFalse: [ 1 ].
+		        ifTrue: [ -1 ]
+		        ifFalse: [ 1 ].
 	uySign := uy = 0
-		ifTrue: [ 1 ]
-		ifFalse: [ uy sign ].
-	startAngle :=
-		((ux / (ux squared + uy squared) sqrt) arcCos * uySign)
-			radiansToDegrees \\ 360.
-	sweepAngle :=
-		(((ux * vx + (uy * vy))
-			/ ((ux squared + uy squared) * (vx squared + vy squared)) abs sqrt)
-			asFloat arcCos * sign) radiansToDegrees \\ 360.
+		          ifTrue: [ 1 ]
+		          ifFalse: [ uy sign ].
+	startAngle := ((ux / (ux squared + uy squared) sqrt) arcCos * uySign) radiansToDegrees \\ 360.
+	sweepAngle := ((ux * vx + (uy * vy) / (ux squared + uy squared * (vx squared + vy squared)) abs sqrt) asFloat arcCos * sign) radiansToDegrees \\ 360.
 	(isLargeArc and: [ sweepAngle abs < 180 ]) ifTrue: [
-		sweepAngle := sweepAngle negative
-			ifTrue: [ 360 + sweepAngle ]
-			ifFalse: [ sweepAngle - 360 ]].
+			sweepAngle := sweepAngle negative
+				              ifTrue: [ 360 + sweepAngle ]
+				              ifFalse: [ sweepAngle - 360 ] ].
 	isSweep
-		ifTrue: [ sweepAngle < 0 ifTrue: [ sweepAngle := sweepAngle + 360 ]]
-		ifFalse: [ sweepAngle > 0 ifTrue: [ sweepAngle := sweepAngle - 360 ]].
+		ifTrue: [ sweepAngle < 0 ifTrue: [ sweepAngle := sweepAngle + 360 ] ]
+		ifFalse: [ sweepAngle > 0 ifTrue: [ sweepAngle := sweepAngle - 360 ] ].
 
-	cairoContext restoreStateAfter: [
-		"Rotate around center"
-		cairoContext
-			translateBy: aCenter;
-			rotateByRadians: phi;
-			translateBy: aCenter negated.
+	cairoContext restoreStateAfter: [ "Rotate around center"
+			cairoContext
+				translateBy: aCenter;
+				rotateByRadians: phi;
+				translateBy: aCenter negated.
 
-		"Inspired on: https://www.cairographics.org/cookbook/ellipses/"
-		cairoContext
-			translateBy: aCenter - radiiPoint;
-			scaleBy: radiiPoint.
+			"Inspired on: https://www.cairographics.org/cookbook/ellipses/"
+			cairoContext
+				translateBy: aCenter - radiiPoint;
+				scaleBy: radiiPoint.
 
-		cairoContext
-			arcCenter: 1.0 @ 1.0
-	 			radius: 1.0
+			cairoContext
+				arcCenter: 1.0 @ 1.0
+				radius: 1.0
 				startAngle: startAngle degreesToRadians
 				sweep: sweepAngle degreesToRadians ].
 

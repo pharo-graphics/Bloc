@@ -434,38 +434,37 @@ BlTextElement >> onParagraphMeasure: anExtentMeasurementSpec [
 
 { #category : #layout }
 BlTextElement >> onPostMeasure: anExtentMeasurementSpec [
-
 	"If I am executed it means that measurement specification changed.
 	We have to recreate a text layout with new parameters"
 
 	| measuredWidth measuredHeight maxWidth maxHeight widthSpec heightSpec padding paragraphBounds localParagraph |
 	localParagraph := paragraph.
 	localParagraph ifNil: [
-		self measuredExtent: 0@0.
-		^ self ].
+			self measuredExtent: 0 @ 0.
+			^ self ].
 
 	widthSpec := anExtentMeasurementSpec widthSpec.
 	heightSpec := anExtentMeasurementSpec heightSpec.
 	paragraphBounds := measurement boundsOf: localParagraph.
 
 	"If measurement spec is exact I must ignore size measured by textLayout"
-	widthSpec isExact
-		ifTrue: [ measuredWidth := widthSpec size ]
-		ifFalse: [
-			maxWidth := self computeMaxWidth: anExtentMeasurementSpec.
-			measuredWidth := paragraphBounds width min: maxWidth ].
-	heightSpec isExact
-		ifTrue: [ measuredHeight := heightSpec size ]
-		ifFalse: [
-			maxHeight := self computeMaxHeight: anExtentMeasurementSpec.
-			measuredHeight := paragraphBounds height min: maxHeight ].
+	measuredWidth := widthSpec isExact
+		                 ifTrue: [ widthSpec size ]
+		                 ifFalse: [
+				                 maxWidth := self computeMaxWidth: anExtentMeasurementSpec.
+				                 paragraphBounds width min: maxWidth ].
+	measuredHeight := heightSpec isExact
+		                  ifTrue: [ heightSpec size ]
+		                  ifFalse: [
+				                  maxHeight := self computeMaxHeight: anExtentMeasurementSpec.
+				                  paragraphBounds height min: maxHeight ].
 
 	"Take minimal width and height into account"
 	padding := self constraints padding.
 	measuredWidth := measuredWidth max: self constraints minWidth - padding width.
 	measuredHeight := measuredHeight max: self constraints minHeight - padding height.
 	"Take padding into account to finally set measured extent"
-	self measuredExtent: (measuredWidth + padding width) @ (measuredHeight + padding height)
+	self measuredExtent: measuredWidth + padding width @ (measuredHeight + padding height)
 ]
 
 { #category : #'hooks - session' }

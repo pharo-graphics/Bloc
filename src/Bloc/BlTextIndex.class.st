@@ -85,14 +85,14 @@ BlTextIndex >> isZero [
 BlTextIndex >> max: aMagnitude [
 
 	^ self index > aMagnitude
-		ifTrue: [^self]
-		ifFalse: [^aMagnitude]
+		  ifTrue: [ self ]
+		  ifFalse: [ aMagnitude ]
 ]
 
 { #category : #comparing }
-BlTextIndex >> min: aMagnitude [ 
+BlTextIndex >> min: aMagnitude [
 
 	^ self index < aMagnitude
-		ifTrue: [^self]
-		ifFalse: [^aMagnitude]
+		  ifTrue: [ self ]
+		  ifFalse: [ aMagnitude ]
 ]

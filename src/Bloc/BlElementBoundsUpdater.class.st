@@ -56,17 +56,18 @@ BlElementBoundsUpdater >> commitChanges [
 
 { #category : #'private - changes' }
 BlElementBoundsUpdater >> extractRoots: aSetOfElements [
+
 	| roots |
 	roots := IdentitySet withAll: aSetOfElements.
-	aSetOfElements do: [ :each | 
-		| current |
-		current := each parent.
-		[ current isNil ] whileFalse: [
-			(roots includes: current)
-				ifTrue: [ 
-					roots remove: each ifAbsent: [  ].
-					current := nil ]
-				ifFalse: [ current := current parent ] ] ].
+	aSetOfElements do: [ :each |
+			| current |
+			current := each parent.
+			[ current isNil ] whileFalse: [
+					current := (roots includes: current)
+						           ifTrue: [
+								           roots remove: each ifAbsent: [ ].
+								           nil ]
+						           ifFalse: [ current parent ] ] ].
 	^ roots
 ]
 

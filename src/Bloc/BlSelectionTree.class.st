@@ -59,10 +59,10 @@ BlSelectionTree >> containsIndex: anIndex [
 { #category : #'tree - searching' }
 BlSelectionTree >> containsMonotoneSelection: aSelection [
 	"Return true if selection interval include a given interval, false otherwise. "
-	
-	self hasRoot
-		ifTrue: [ ^ self root containsMonotoneSelection: aSelection ]
-		ifFalse: [ ^ false ]
+
+	^ self hasRoot
+		  ifTrue: [ self root containsMonotoneSelection: aSelection ]
+		  ifFalse: [ false ]
 ]
 
 { #category : #'tree - deletion' }

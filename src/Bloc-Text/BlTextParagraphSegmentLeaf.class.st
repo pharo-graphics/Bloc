@@ -46,59 +46,45 @@ BlTextParagraphSegmentLeaf >> indexAtPosition: aPoint [
 
 	^ (self spanStart to: self spanEnd)
 		  findBinary: [ :anIndex | "exact match"
-			  | aSubSpan aParagraph |
-			  aSubSpan := BlSpan
-				              text: (span text from: (1 min: anIndex) to: anIndex)
-				              attributes: self attributes.
+				  | aSubSpan aParagraph |
+				  aSubSpan := BlSpan text: (span text from: (1 min: anIndex) to: anIndex) attributes: self attributes.
 
-			  aParagraph := hostMeasurer measureTextSpan: aSubSpan.
+				  aParagraph := hostMeasurer measureTextSpan: aSubSpan.
 
-			  (aWidth closeTo: aParagraph advance epsilon: 0.1)
-				  ifTrue: [ 0 ]
-				  ifFalse: [ (aWidth - aParagraph advance) sign ] ]
-		  do: [ :anIndex | "need to measure a bit more" 
-		  self from + anIndex - 1 ]
-		  ifNone: [ :a :b | 
-			  | leftIndex rightIndex leftWidth leftSpanIndex rightWidth rightSpanIndex spanIndex |
-			  leftIndex := a ifNil: [ self spanStart - 1 ].
-			  rightIndex := b ifNil: [ self spanEnd + 1 ].
+				  (aWidth closeTo: aParagraph advance epsilon: 0.1)
+					  ifTrue: [ 0 ]
+					  ifFalse: [ (aWidth - aParagraph advance) sign ] ]
+		  do: [ :anIndex | "need to measure a bit more" self from + anIndex - 1 ]
+		  ifNone: [ :a :b |
+				  | leftIndex rightIndex leftWidth leftSpanIndex rightWidth rightSpanIndex spanIndex |
+				  leftIndex := a ifNil: [ self spanStart - 1 ].
+				  rightIndex := b ifNil: [ self spanEnd + 1 ].
+				  leftSpanIndex := leftIndex < self spanStart
+					                   ifTrue: [
+							                   leftWidth := 0.
+							                   self spanStart - 1 max: 0 ]
+					                   ifFalse: [
+							                   | aSubSpan aParagraph |
+							                   aSubSpan := BlSpan text: (span text from: (1 min: leftIndex) to: leftIndex) attributes: self attributes.
+							                   aParagraph := hostMeasurer measureTextSpan: aSubSpan.
+							                   leftWidth := aParagraph advance.
+							                   leftIndex ].
+				  rightSpanIndex := rightIndex > self spanEnd
+					                    ifTrue: [
+							                    rightWidth := self advance.
+							                    self spanEnd ]
+					                    ifFalse: [
+							                    | aSubSpan aParagraph |
+							                    aSubSpan := BlSpan text: (span text from: (1 min: rightIndex) to: rightIndex) attributes: self attributes.
+							                    aParagraph := hostMeasurer measureTextSpan: aSubSpan.
+							                    rightWidth := aParagraph advance.
+							                    rightIndex ].
 
-			  leftIndex < self spanStart
-				  ifTrue: [ 
-					  leftWidth := 0.
-					  leftSpanIndex := self spanStart - 1 max: 0 ]
-				  ifFalse: [ 
-					  | aSubSpan aParagraph |
-					  aSubSpan := BlSpan
-						              text:
-						              (span text from: (1 min: leftIndex) to: leftIndex)
-						              attributes: self attributes.
-					  aParagraph := hostMeasurer measureTextSpan: aSubSpan.
-					  leftWidth := aParagraph advance.
-					  leftSpanIndex := leftIndex ].
+				  spanIndex := aWidth <= (leftWidth + (rightWidth - leftWidth / 2.0))
+					               ifTrue: [ leftSpanIndex ]
+					               ifFalse: [ rightSpanIndex ].
 
-			  rightIndex > self spanEnd
-				  ifTrue: [ 
-					  rightWidth := self advance.
-					  rightSpanIndex := self spanEnd ]
-				  ifFalse: [ 
-					  | aSubSpan aParagraph |
-					  aSubSpan := BlSpan
-						              text:
-						              (span text
-							               from: (1 min: rightIndex)
-							               to: rightIndex)
-						              attributes: self attributes.
-					  aParagraph := hostMeasurer measureTextSpan: aSubSpan.
-					  rightWidth := aParagraph advance.
-					  rightSpanIndex := rightIndex ].
-
-			  spanIndex := aWidth
-			               <= (leftWidth + (rightWidth - leftWidth / 2.0))
-				               ifTrue: [ leftSpanIndex ]
-				               ifFalse: [ rightSpanIndex ].
-
-			  self from + spanIndex - 1 ]
+				  self from + spanIndex - 1 ]
 ]
 
 { #category : #building }

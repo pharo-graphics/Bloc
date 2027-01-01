@@ -40,18 +40,18 @@ BlSpace class >> pulseUntilSpaceOpenedAndEmptyTaskQueue: aSpace timeout: aDurati
 { #category : #'*Bloc-Simulation' }
 BlSpace class >> simulate: anElement during: aBlock [
 
-	anElement isAttachedToSceneGraph
-		ifTrue: [
-			| result |
-			result := aBlock value.
-			anElement space ifNotNil: [ :s | s settle ].
-			^ result ]
-		ifFalse: [
-			^ anElement topMostParent inNewHeadlessSpaceDo: [ :space |
-				| result |
-				result := aBlock value.
-				space settle.
-				result ] ]
+	^ anElement isAttachedToSceneGraph
+		  ifTrue: [
+				  | result |
+				  result := aBlock value.
+				  anElement space ifNotNil: [ :s | s settle ].
+				  result ]
+		  ifFalse: [
+				  anElement topMostParent inNewHeadlessSpaceDo: [ :space |
+						  | result |
+						  result := aBlock value.
+						  space settle.
+						  result ] ]
 ]
 
 { #category : #'*Bloc-Simulation' }

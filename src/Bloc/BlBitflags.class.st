@@ -94,32 +94,30 @@ BlBitflags class >> flagsDecl [
 
 { #category : #private }
 BlBitflags class >> flagsDictionary [
+
 	| decl theCurrentDeclarations |
-	
-	self = BlBitflags
-		ifTrue: [ ^ Dictionary new ].
-	
+	self = BlBitflags ifTrue: [ ^ Dictionary new ].
+
 	theCurrentDeclarations := Dictionary new.
-	
+
 	self flagsDecl doWithIndex: [ :eachDeclaration :eachIndex |
-		| aKey aValue |
-		
-		(eachDeclaration isKindOf: Association)
-			ifTrue: [
-				aKey := eachDeclaration key.
-				aValue := eachDeclaration value isClosure
-					ifTrue: [ eachDeclaration value cull: theCurrentDeclarations ]
-					ifFalse: [ eachDeclaration value value ] ]
-			ifFalse: [
-				aKey := eachDeclaration.
-				aValue := (1 << (eachIndex - 1)) ].
-		theCurrentDeclarations at: aKey put: aValue ].
+			| aKey aValue |
+			aValue := (eachDeclaration isKindOf: Association)
+				          ifTrue: [
+						          aKey := eachDeclaration key.
+						          eachDeclaration value isClosure
+							          ifTrue: [ eachDeclaration value cull: theCurrentDeclarations ]
+							          ifFalse: [ eachDeclaration value value ] ]
+				          ifFalse: [
+						          aKey := eachDeclaration.
+						          1 << (eachIndex - 1) ].
+			theCurrentDeclarations at: aKey put: aValue ].
 
 	decl := theCurrentDeclarations.
 	decl := (decl associations collect: [ :each |
-		| key |
-		key := self generateFlagName: each key.
-		key -> each value ]) asDictionary.
+			         | key |
+			         key := self generateFlagName: each key.
+			         key -> each value ]) asDictionary.
 	^ decl
 ]
 

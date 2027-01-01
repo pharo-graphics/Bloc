@@ -528,10 +528,10 @@ BlBounds >> merge: aRectangle [
 BlBounds >> mergeLeft: aLeft top: aTop right: aRight bottom: aBottom [
 	"Merge provided rectangle into me."
 
-	aLeft < left ifTrue: [ left := aLeft ].
-	aRight > right ifTrue: [ right := aRight ].
-	aTop < top ifTrue: [ top := aTop ].
-	aBottom > bottom ifTrue: [ bottom := aBottom ]
+	left := left min: aLeft.
+	right := right max: aRight.
+	top := top min: aTop.
+	bottom := bottom max: aBottom
 ]
 
 { #category : #accessing }

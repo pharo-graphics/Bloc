@@ -156,43 +156,33 @@ BlFrameLayout >> measureParentNode: aParentNode [
 
 { #category : #private }
 BlFrameLayout >> measurementSpecFor: aChildNode parentExtent: aParentExtent [
-	
+
 	| aParentWidth aParentHeight childWidthMeasureSpec childHeightMeasureSpec aParentPadding aParentWidthSpec aParentHeightSpec |
 	aParentWidth := aParentExtent x.
 	aParentHeight := aParentExtent y.
 	aParentPadding := aChildNode parent
-		ifNil: [ BlInsets empty ]
-		ifNotNil: [ :p | p padding ].
+		                  ifNil: [ BlInsets empty ]
+		                  ifNotNil: [ :p | p padding ].
 	aParentWidthSpec := aChildNode parent
-		ifNil: [ BlMeasurementSpec unspecified ]
-		ifNotNil: [ :p | p widthSpec ].
+		                    ifNil: [ BlMeasurementSpec unspecified ]
+		                    ifNotNil: [ :p | p widthSpec ].
 	aParentHeightSpec := aChildNode parent
-		ifNil: [ BlMeasurementSpec unspecified ]
-		ifNotNil: [ :p | p heightSpec ].
-
-	aChildNode isHorizontalMatchParent
-		ifTrue: [ 
-			| weight width |
-			weight := (aChildNode constraints frame horizontal weight max: 0.0).
-			width := ((aParentWidth - aParentPadding width - aChildNode margin width) * weight) max: aChildNode constraints minWidth.
-			childWidthMeasureSpec := BlMeasurementSpec exact: width ]
-		ifFalse: [ 
-			childWidthMeasureSpec := self
-				measurementSpecFor: aParentWidthSpec
-				usedSize: aParentPadding width + aChildNode padding width
-				resizer: aChildNode horizontalResizer ].
- 
-	aChildNode isVerticalMatchParent
-		ifTrue: [ 
-			| weight height |
-			weight := (aChildNode  constraints frame vertical weight max: 0.0).
-			height := ((aParentHeight - aParentPadding height - aChildNode margin height) * weight) max: aChildNode constraints minHeight.
-			childHeightMeasureSpec := BlMeasurementSpec exact: height ]
-		ifFalse: [ 
-			childHeightMeasureSpec := self
-				measurementSpecFor: aParentHeightSpec
-				usedSize: aParentPadding height + aChildNode margin height
-				resizer: aChildNode verticalResizer ].
+		                     ifNil: [ BlMeasurementSpec unspecified ]
+		                     ifNotNil: [ :p | p heightSpec ].
+	childWidthMeasureSpec := aChildNode isHorizontalMatchParent
+		                         ifTrue: [
+				                         | weight width |
+				                         weight := aChildNode constraints frame horizontal weight max: 0.0.
+				                         width := aParentWidth - aParentPadding width - aChildNode margin width * weight max: aChildNode constraints minWidth.
+				                         BlMeasurementSpec exact: width ]
+		                         ifFalse: [ self measurementSpecFor: aParentWidthSpec usedSize: aParentPadding width + aChildNode padding width resizer: aChildNode horizontalResizer ].
+	childHeightMeasureSpec := aChildNode isVerticalMatchParent
+		                          ifTrue: [
+				                          | weight height |
+				                          weight := aChildNode constraints frame vertical weight max: 0.0.
+				                          height := aParentHeight - aParentPadding height - aChildNode margin height * weight max: aChildNode constraints minHeight.
+				                          BlMeasurementSpec exact: height ]
+		                          ifFalse: [ self measurementSpecFor: aParentHeightSpec usedSize: aParentPadding height + aChildNode margin height resizer: aChildNode verticalResizer ].
 
 	^ childWidthMeasureSpec @ childHeightMeasureSpec
 ]
