@@ -85,10 +85,10 @@ BlAffineCompositeTransformation >> multiplyOn: aBlMatrix [
 ]
 
 { #category : #'mathematical functions' }
-BlAffineCompositeTransformation >> multiplyOn: aBlMatrix in: aBlElement [
+BlAffineCompositeTransformation >> multiplyOn: aBlMatrix in: aRectangle [
 
 	transformations do: [ :each | 
-		each multiplyOn: aBlMatrix in: aBlElement ]
+		each multiplyOn: aBlMatrix in: aRectangle ]
 ]
 
 { #category : #printing }

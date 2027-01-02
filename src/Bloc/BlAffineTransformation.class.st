@@ -138,10 +138,10 @@ BlAffineTransformation >> multiplyOn: aBlMatrix [
 ]
 
 { #category : #'mathematical functions' }
-BlAffineTransformation >> multiplyOn: aBlMatrix in: aBlElement [
+BlAffineTransformation >> multiplyOn: aBlMatrix in: aRectangle [
 
 	| aBlVector |
-	aBlVector := (self origin originIn: aBlElement) asBlocVector.
+	aBlVector := (self origin originIn: aRectangle) asBlocVector.
 	
 	aBlMatrix translateBy: aBlVector negated.
 	self multiplyOn: aBlMatrix.
