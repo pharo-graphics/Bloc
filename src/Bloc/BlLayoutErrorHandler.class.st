@@ -20,9 +20,8 @@ BlLayoutErrorHandler >> processError: aBlHandledError [
 
 	"Temporary reset the layout of the parent if it's an infinite element.
 	Should be replaced with a more generic solution."
-	aBlHandledError element withAllParentsDo: [ :aParentElement | 
-		(aParentElement class name = #BlInfiniteElement)
-			ifTrue: [ aParentElement state beStepStart ] ].
+	aBlHandledError element withAllParentsDo: [ :aParentElement | aParentElement class name = #BlInfiniteElement ifTrue: [ aParentElement state beStepStart ] ].
 
-	aBlHandledError debug
+	"The debugger keeps the process that opens it, and the loop of the host must go on"
+	[ aBlHandledError debug ] fork
 ]

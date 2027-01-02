@@ -273,20 +273,20 @@ BlParallelUniverse >> pulse [
 	pulsing := true.
 	[
 		mutex critical: [
-				toOpen := spacesToOpen asArray.
-				spacesToOpen removeAll.
-				toClose := spacesToClose asArray.
-				spacesToClose removeAll ].
+			toOpen := spacesToOpen asArray.
+			spacesToOpen removeAll.
+			toClose := spacesToClose asArray.
+			spacesToClose removeAll ].
 
 		[
 			toOpen do: [ :eachSpace | self openSpaceNow: eachSpace ].
-			toClose do: [ :eachSpace | self closeSpaceNow: eachSpace ].
-			"Deferred actions must be run before spaces"
-			self evaluateDeferredActions.
-			spaces do: [ :eachSpace | eachSpace basicPulse ] ] ifCurtailed: [
+			toClose do: [ :eachSpace | self closeSpaceNow: eachSpace ] ] ifCurtailed: [
 				mutex critical: [
-						spacesToClose addAll: (toClose select: [ :s | spaces includes: s ]).
-						spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ] ] ensure: [
+					spacesToClose addAll: (toClose select: [ :s | spaces includes: s ]).
+					spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ].
+		"Deferred actions must be run before spaces"
+		self evaluateDeferredActions.
+		spaces do: [ :eachSpace | eachSpace basicPulse ] ] ensure: [
 			pulsing := false.
 			(spaces isEmpty and: [ self isSettled ]) ifTrue: [
 				host requestStop.

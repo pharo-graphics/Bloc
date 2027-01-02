@@ -80,6 +80,26 @@ BlSpaceLayoutSettledTest >> testActionRunsOnceWhenTheLayoutIsDone [
 ]
 
 { #category : #tests }
+BlSpaceLayoutSettledTest >> testActionsAfterAnErrorRunWhileItsDebuggerIsOpen [
+
+	| order |
+	"The monitor of the test only sees the errors of a loop that the test starts"
+	space host stop.
+	order := OrderedCollection new.
+	space whenLayoutSettledDo: [ order add: 1 ].
+	space whenLayoutSettledDo: [
+		order add: 2.
+		self error: 'Error of an action' ].
+	space whenLayoutSettledDo: [ order add: 3 ].
+	space settleForMilliseconds: 2000.
+
+	"The monitor of the test suspends the process of the error, like a debugger"
+	self assert: self executionProcessMonitor testBackgroundFailures size equals: 1.
+	self assert: order asArray equals: #( 1 2 3 ).
+	self executionProcessMonitor testFailures removeAll
+]
+
+{ #category : #tests }
 BlSpaceLayoutSettledTest >> testActionsRunInTheOrderTheyWereAdded [
 
 	| order |
