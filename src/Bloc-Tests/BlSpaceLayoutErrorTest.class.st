@@ -91,6 +91,26 @@ BlSpaceLayoutErrorTest >> testLayoutsWaitForTheEndOfTheDebugger [
 ]
 
 { #category : #tests }
+BlSpaceLayoutErrorTest >> testSpaceClosedWhileItsDebuggerIsOpenStaysClosed [
+
+	| otherSpace |
+	otherSpace := BlSpace new.
+	otherSpace host: BlHeadlessHost default.
+	otherSpace root addChild: (BlElement new
+		 addEventHandlerOn: BlElementExtentChangedEvent doOnce: [ self error: 'Error of a first layout' ];
+		 extent: 10 @ 10;
+		 yourself).
+	otherSpace show.
+	self waitForAnError.
+	otherSpace close.
+	space waitUntilTrue: [ otherSpace isOpened not ] forDuration: 2 seconds.
+
+	self closeDebuggers.
+	space waitUntilTrue: [ otherSpace isOpened ] forDuration: 300 milliSeconds.
+	self deny: otherSpace isOpened
+]
+
+{ #category : #tests }
 BlSpaceLayoutErrorTest >> testSpaceRunsItsTasksWhileTheDebuggerIsOpen [
 
 	| ran |
