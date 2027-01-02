@@ -322,30 +322,42 @@ BlSpace >> dispatchTimeEvent: aSpacePhaseEventClass during: aBlock [
 { #category : #'change - layout' }
 BlSpace >> doLayout [
 	"Compute the layouts requested in this frame, at most BlSpace class>>#maxLayoutPassesPerFrame passes, then send the blocks given to #whenLayoutSettledDo: if no layout is requested anymore.
-	An error in a layout is kept while its debugger is open, to prevent the infinite spawn of debuggers"
+	Do nothing while the debugger of an error in a previous layout is open, to prevent the infinite spawn of debuggers"
 
-	self isLayoutRequested ifFalse: [
-			layoutLoop := false.
-			self runLayoutSettledActions.
-			^ self ].
+	self hasLayoutError ifTrue: [ ^ self ].
+
+	self isLayoutRequested
+		ifTrue: [ self doRequestedLayouts ]
+		ifFalse: [ layoutLoop := false ].
+	self isLayoutRequested ifFalse: [ self runLayoutSettledActions ]
+]
+
+{ #category : #'change - layout' }
+BlSpace >> doRequestedLayouts [
+	"An error is passed to the loop of the host, which goes on in another process while the debugger keeps this one.
+	The error is kept until this process leaves the layout, because the debugger is closed or because the user proceeds: the loop must not compute the same layouts meanwhile"
 
 	[
-		| layoutCounter maxLayoutCount |
-		layoutCounter := 0.
-		maxLayoutCount := self class maxLayoutPassesPerFrame.
+		[
+			| layoutCounter maxLayoutCount |
+			layoutCounter := 0.
+			maxLayoutCount := self class maxLayoutPassesPerFrame.
 
-		[ self hasLayoutError not and: [ self isLayoutRequested and: [ layoutCounter < maxLayoutCount ] ] ] whileTrue: [
+			[ self isLayoutRequested and: [ layoutCounter < maxLayoutCount ] ] whileTrue: [
 				self doUpdateLayout.
 				layoutCounter := layoutCounter + 1.
 				layoutCounter = 50 ifTrue: [ 'Warning: Layout was performed 50 times per frame!' traceCr ] ].
 
-		self updateLayoutLoopAfter: layoutCounter limit: maxLayoutCount.
-		self root dispatchLayoutDone.
-		self isLayoutRequested ifFalse: [ self runLayoutSettledActions ] ]
-		on: Error
-		do: [ :anError |
-				layoutError := anError.
-				[ layoutError debug ] ensure: [ layoutError := nil ] ]
+			self updateLayoutLoopAfter: layoutCounter limit: maxLayoutCount.
+			self root dispatchLayoutDone ]
+			on: UnhandledException
+			do: [ :anException |
+				layoutError := anException.
+				self requestPulse.
+				anException pass ] ] ensure: [
+			self hasLayoutError ifTrue: [
+				layoutError := nil.
+				self requestPulse ] ]
 ]
 
 { #category : #'focus managing' }
@@ -1281,18 +1293,14 @@ BlSpace >> rootDo: aBlock [
 
 { #category : #'private - layout' }
 BlSpace >> runLayoutSettledActions [
-	"Evaluate the blocks given to #whenLayoutSettledDo:, each once. An error in one of them does not prevent the following ones, and opens a debugger like an error in a layout"
+	"Evaluate the blocks given to #whenLayoutSettledDo:, each once. The blocks added meanwhile wait for the next frame.
+	An error in one of them is passed to the loop of the host, which evaluates the following ones in the next frame while the debugger is open: this process can find none left if the user proceeds"
 
-	| actions |
-	layoutSettledActions ifEmpty: [ ^ self ].
-	actions := layoutSettledActions copy.
-	layoutSettledActions removeAll.
-	actions do: [ :action |
-			[ action value ]
-				on: Error
-				do: [ :anError |
-						layoutError := anError.
-						[ layoutError debug ] ensure: [ layoutError := nil ] ] ]
+	[ layoutSettledActions size timesRepeat: [ layoutSettledActions ifNotEmpty: [ :actions | actions removeFirst value ] ] ]
+		on: UnhandledException
+		do: [ :anException |
+			self requestPulse.
+			anException pass ]
 ]
 
 { #category : #pulse }
