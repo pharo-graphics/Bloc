@@ -52,6 +52,18 @@ BlEventDispatcherTest >> testFilteredEventIsNotHandled2 [
 ]
 
 { #category : #tests }
+BlEventDispatcherTest >> testHandlersRunInTheOrderOfTheirAdditions [
+
+	| element order |
+	element := BlElement new.
+	order := OrderedCollection new.
+	1 to: 10 do: [ :index | element addEventHandlerOn: BlClickEvent do: [ order add: index ] ].
+	element dispatchEvent: BlClickEvent new.
+
+	self assert: order asArray equals: (1 to: 10) asArray
+]
+
+{ #category : #tests }
 BlEventDispatcherTest >> testNonFilteredEventIsHandled [
 
 	| aDispatcher wasHandled |

@@ -68,6 +68,77 @@ BlHandlerRegistryTest >> testAddMouseDownTwiceAndMouseUp [
 ]
 
 { #category : #tests }
+BlHandlerRegistryTest >> testAddTwoEqualHandlers [
+
+	| registry action first second |
+	registry := self newRegistryToTest.
+	action := [ ].
+	first := BlEventHandler
+		         on: BlClickEvent
+		         do: action.
+	second := BlEventHandler
+		          on: BlClickEvent
+		          do: action.
+	registry add: first.
+	registry add: second.
+	self assert: registry numberOfHandlers equals: 2.
+
+	registry remove: first.
+	self assert: registry numberOfHandlers equals: 1.
+	self assert: registry handlers first identicalTo: second
+]
+
+{ #category : #tests }
+BlHandlerRegistryTest >> testDispatchToAHandlerRemovedByAnotherOne [
+
+	| registry removed isRemovedHandlerRun |
+	registry := self newRegistryToTest.
+	isRemovedHandlerRun := false.
+	removed := BlEventHandler
+		           on: BlClickEvent
+		           do: [ isRemovedHandlerRun := true ].
+	registry add: (BlEventHandler
+		 on: BlClickEvent
+		 do: [ registry remove: removed ]).
+	registry add: removed.
+	registry dispatchEvent: BlClickEvent new.
+
+	self assert: isRemovedHandlerRun
+]
+
+{ #category : #tests }
+BlHandlerRegistryTest >> testDispatchToTheOtherHandlersAfterAnError [
+
+	| registry isSecondHandlerRun |
+	registry := self newRegistryToTest.
+	isSecondHandlerRun := false.
+	registry add: (BlEventHandler
+		 on: BlClickEvent
+		 do: [ self error: 'An error in a handler' ]).
+	registry add: (BlEventHandler
+		 on: BlClickEvent
+		 do: [ isSecondHandlerRun := true ]).
+	self should: [ registry dispatchEvent: BlClickEvent new ] raise: Error.
+
+	self assert: isSecondHandlerRun
+]
+
+{ #category : #tests }
+BlHandlerRegistryTest >> testRemoveAHandlerThatIsNotRegistered [
+
+	| registry handler |
+	registry := self newRegistryToTest.
+	handler := BlEventHandler
+		           on: BlClickEvent
+		           do: [ ].
+	registry add: handler.
+	registry remove: handler.
+	registry remove: handler.
+
+	self assert: registry isEmpty
+]
+
+{ #category : #tests }
 BlHandlerRegistryTest >> testRemoveAllMouseDownFromTwice [
 	
 	| aRegistry |
