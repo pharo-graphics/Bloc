@@ -100,3 +100,23 @@ BlSHRBTextStyler >> style: aBlText ast: ast [
 
 	^ aBlText
 ]
+
+{ #category : #formatting }
+BlSHRBTextStyler >> styleDocExpression: aPharoDocExpression in: aComment [
+	"The attributes of the example replace the ones of the comment. A double quote of the example is doubled in the comment, and both characters take its attributes."
+
+	| expressionNode expressionText iterator start |
+	expressionNode := aPharoDocExpression expressionNode.
+	expressionText := expressionNode source asRopedText.
+	self class new style: expressionText ast: expressionNode.
+
+	blocText unstyle: aComment start + 1 to: aComment stop - 1.
+	start := aComment start + 1.
+	iterator := expressionText iterator.
+	[ iterator hasNext ] whileTrue: [
+		| span stop |
+		span := iterator nextSpan.
+		stop := start + span size + (span asString occurrencesOf: $") - 1.
+		self addAttributes: span attributes from: start to: stop.
+		start := stop + 1 ]
+]
