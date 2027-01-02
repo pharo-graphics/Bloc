@@ -56,6 +56,28 @@ BlSpaceLayoutErrorTest >> tearDown [
 ]
 
 { #category : #tests }
+BlSpaceLayoutErrorTest >> testErrorInTheLayoutOfAnElementDoesNotStopTheLoop [
+
+	| debuggerClosed debuggerOpened ran error |
+	ran := debuggerOpened := false.
+	debuggerClosed := Semaphore new.
+	error := MockObject new.
+	error on: #debug verify: [
+		debuggerOpened := true.
+		debuggerClosed wait ].
+	space defer: [
+		BlLayoutErrorHandler new processError: (BlHandledError new
+			 error: error;
+			 element: element;
+			 yourself) ].
+	space defer: [ ran := true ].
+	space settleForMilliseconds: 500.
+	self assert: debuggerOpened.
+	self assert: ran.
+	debuggerClosed signal
+]
+
+{ #category : #tests }
 BlSpaceLayoutErrorTest >> testLayoutsWaitForTheEndOfTheDebugger [
 
 	self failOnceInTheLayout.
