@@ -9,7 +9,7 @@ Class {
 }
 
 { #category : #math }
-BlAffineTransformationLeftCenterOrigin >> originIn: anElement [
+BlAffineTransformationLeftCenterOrigin >> originIn: aRectangle [
 
-	^ 0 @ (anElement height / 2.0)
+	^ 0 @ (aRectangle height / 2.0)
 ]

@@ -9,7 +9,7 @@ Class {
 }
 
 { #category : #math }
-BlAffineTransformationTopLeftOrigin >> originIn: anElement [
+BlAffineTransformationTopLeftOrigin >> originIn: aRectangle [
 
 	^ 0 @ 0
 ]

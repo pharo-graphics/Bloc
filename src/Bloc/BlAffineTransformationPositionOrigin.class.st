@@ -27,7 +27,7 @@ BlAffineTransformationPositionOrigin >> = anObject [
 ]
 
 { #category : #math }
-BlAffineTransformationPositionOrigin >> originIn: anElement [
+BlAffineTransformationPositionOrigin >> originIn: aRectangle [
 
 	^ position
 ]
