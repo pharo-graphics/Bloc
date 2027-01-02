@@ -5,7 +5,7 @@ The path data is a string of commands, each moving the virtual pen: `M` moves, `
 `A` draws an arc, `Z` closes the shape, and so on (lowercase letters use relative coordinates).
 
 ### Responsibility
-- Keep the path string, and parse it each time I am drawn, sending the commands to the Cairo context.
+- Keep the path string, and parse it into a Cairo path the first time it is needed. I keep this path until `pathString:` or a new image session releases it.
 - Use the winding fill rule (the default) or the even-odd one, which decides whether overlapping parts are filled or are holes.
 
 ### Collaborators
@@ -18,13 +18,12 @@ BlSvgPath pathString: 'M50,65 C20,45 5,30 15,15 C25,0 45,5 50,20 C55,5 75,0 85,1
 aPath useEvenOddFillRule.
 aPath asElement. ""black fill and no border, the default style of SVG""
 ```
-See `BlSvgPath class >> #exampleHeart`, and run `BlSvgPath class >> #scriptFilledAndStroked` and `BlSvgPath class >> #scriptFillRules`.
+See `BlSvgPath class >> #exampleHeart`.
 
 ### Implementation Points
 - `matchExtent:` is ignored: the path keeps its coordinates. My extent stays the default one (150 x 100), so set the extent of the element yourself.
 - `hasCaps` always answers true, so that open paths are stroked correctly.
-- `containsPoint:alreadyInGeometryBoundsOf:` answers true for every point of my bounds: hit testing is not precise yet.
-- The path string is parsed again at each drawing (see the `#todo` flag in `aeApplyTo:element:`).
+- `containsPoint:alreadyInGeometryBoundsOf:` asks Cairo if the point is in my fill, or in my stroke with the width of the border.
 
 **Instance Variables**
 - pathString: the SVG path data.
@@ -93,7 +92,7 @@ BlSvgPath >> initialize [
 	self useWindingFillRule
 ]
 
-{ #category : #accessing }
+{ #category : #geometry }
 BlSvgPath >> matchExtent: anExtent [
 	"Ignored"
 ]

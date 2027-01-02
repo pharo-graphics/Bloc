@@ -10,3 +10,9 @@ Class {
 	#superclass : #BlElementTransformation,
 	#category : #'Bloc-Basic-Transformations'
 }
+
+{ #category : #testing }
+BlElementDynamicTransformation class >> isAbstract [
+
+	^ self == BlElementDynamicTransformation
+]

@@ -1,3 +1,6 @@
+"
+I go through the items of the data source toward the last one.
+"
 Class {
 	#name : #BlInfiniteLinearLayoutItemDirectionTail,
 	#superclass : #BlInfiniteLinearLayoutItemDirection,

@@ -1,3 +1,12 @@
+"
+I am a child that floats: when I am higher than my line, I also occupy the next ones, and their other children are placed around me. Only the first line has me among its children.
+
+## Variables
+
+### Instance variables
+
+- **lines** (`OrderedCollection of BlFlowLayoutLine`): the lines I occupy.
+"
 Class {
 	#name : #BlFlowLayoutFloatingChild,
 	#superclass : #BlFlowLayoutChild,

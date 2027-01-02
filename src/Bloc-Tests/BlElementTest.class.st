@@ -133,7 +133,7 @@ BlElementTest >> tearDown [
 	super tearDown
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDepthDo [
 
 	| parent idsAndDepths |
@@ -146,7 +146,7 @@ BlElementTest >> testAllChildrenBreadthFirstDepthDo [
 		equals: {#child1->1. #child2->1. #subChild1_1->2. #subChild1_2->2. #subChild2_1->2. #subChild2_2->2}
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDepthDo2 [
 
 	| parent idsAndDepths |
@@ -158,7 +158,7 @@ BlElementTest >> testAllChildrenBreadthFirstDepthDo2 [
 		equals: { #AA->1. #AB->1. #AAA->2. #AAB->2. #AAAA->3. #AAAB->3. #ABA->2. #ABB->2. #ABAA->3 }
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDo [
 
 	| parent allElements |
@@ -171,7 +171,7 @@ BlElementTest >> testAllChildrenBreadthFirstDo [
 			#(#child1 #child2 #subChild1_1 #subChild1_2 #subChild2_1 #subChild2_2)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDo2 [
 
 	self
@@ -180,7 +180,7 @@ BlElementTest >> testAllChildrenBreadthFirstDo2 [
 		equals: #(#AA #AB #AAA #AAB #ABA #ABB #AAAA #AAAB #ABAA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenBreadthFirstDoWhile [
 
 	| parent allElements |
@@ -194,7 +194,7 @@ BlElementTest >> testAllChildrenBreadthFirstDoWhile [
 		equals:  #(#AA #AB #AAA #ABA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenDepthFirstDo [
 
 	| parent allElements |
@@ -208,7 +208,7 @@ BlElementTest >> testAllChildrenDepthFirstDo [
 		   #child2 )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testAllChildrenDepthFirstDoWhile [
 
 	| parent allElements |
@@ -222,7 +222,7 @@ BlElementTest >> testAllChildrenDepthFirstDoWhile [
 		equals: #( #child1 #child2 )
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithId [
 
 	| blElement blChild error |
@@ -244,7 +244,7 @@ BlElementTest >> testChildWithId [
 	self assert: (blElement childWithId: #aChild) equals: blChild
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithIdIfFound [
 
 	| blElement blChild result |
@@ -272,53 +272,35 @@ BlElementTest >> testChildWithIdIfFound [
 	self assert: result
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithIdIfFoundIfNone [
 
 	| blElement blChild result |
 	blElement := self newElement.
 
 	"Test with nil key (simulate an malfunction)"
-	result := blElement
-		          childWithId: nil
-		          ifFound: [ :e | true ]
-		          ifNone: [ false ].
-	self assert: result not.
-	result := blElement
-		          childWithId: nil
-		          ifFound: [ true ]
-		          ifNone: [ false ]. "cull version"
-	self assert: result not.
+	result := blElement childWithId: nil ifFound: [ :e | true ] ifNone: [ false ].
+	self deny: result.
+	result := blElement childWithId: nil ifFound: [ true ] ifNone: [ false ]. "cull version"
+	self deny: result.
 
 	"Test with no-existing child key"
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ :e | true ]
-		          ifNone: [ false ].
-	self assert: result not.
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ true ]
-		          ifNone: [ false ]. "cull version"
-	self assert: result not.
+	result := blElement childWithId: #aChild ifFound: [ :e | true ] ifNone: [ false ].
+	self deny: result.
+	result := blElement childWithId: #aChild ifFound: [ true ] ifNone: [ false ]. "cull version"
+	self deny: result.
 
 	"Test with existing child key"
 	blChild := BlElement id: #aChild.
 	blElement addChild: blChild.
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ :e | e ]
-		          ifNone: [ false ].
+	result := blElement childWithId: #aChild ifFound: [ :e | e ] ifNone: [ false ].
 	self assert: result equals: blChild.
 
-	result := blElement
-		          childWithId: #aChild
-		          ifFound: [ true ]
-		          ifNone: [ false ]. "cull version"
+	result := blElement childWithId: #aChild ifFound: [ true ] ifNone: [ false ]. "cull version"
 	self assert: result
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementTest >> testChildWithIdIfNone [
 
 	| blElement blChild |
@@ -338,7 +320,7 @@ BlElementTest >> testChildWithIdIfNone [
 		equals: blChild
 ]
 
-{ #category : #default }
+{ #category : #tests }
 BlElementTest >> testDefault [
 
 	| element |
@@ -389,7 +371,7 @@ BlElementTest >> testDeferIfAttachedToSceneGraphWhenDetachedDoesNothing [
 
 	element deferIfAttachedToSceneGraph: [ executed := true ].
 	self deny: executed.
-	self assert: element taskQueue tasks isEmpty
+	self assertEmpty: element taskQueue tasks
 ]
 
 { #category : #tests }
@@ -424,7 +406,7 @@ BlElementTest >> testForceLayoutOnAttachedElementErrors [
 		self should: [ element forceLayout ] raise: Error ]
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testHasFocus [
 
 	| element child |
@@ -432,12 +414,12 @@ BlElementTest >> testHasFocus [
 	child := self newElement.
 
 	element addChild: child.
-	self assert: element hasFocus not.
-	self assert: child hasFocus not.
+	self deny: element hasFocus.
+	self deny: child hasFocus.
 
 	element focused: true.
 	self assert: element hasFocus.
-	self assert: child hasFocus not.
+	self deny: child hasFocus.
 
 	element focused: false.
 	child focused: true.
@@ -446,7 +428,7 @@ BlElementTest >> testHasFocus [
 	self assert: child hasFocus
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testHasFocusable [
 
 	| element child |
@@ -462,12 +444,12 @@ BlElementTest >> testHasFocusable [
 	self assert: child hasFocusable.
 
 	child visibility: BlVisibility hidden.
-	self assert: element hasFocusable not.
-	self assert: child hasFocusable not.
+	self deny: element hasFocusable.
+	self deny: child hasFocusable.
 
 	element visibility: BlVisibility visible.
 	self assert: element hasFocusable.
-	self assert: child hasFocusable not.
+	self deny: child hasFocusable.
 
 	child visibility: BlVisibility visible.
 	self assert: element hasFocusable.
@@ -532,7 +514,7 @@ BlElementTest >> testInSpace [
 	self deny: aSpace isOpened
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testIsFocusable [
 
 	| element |
@@ -540,10 +522,10 @@ BlElementTest >> testIsFocusable [
 	self assert: element isFocusable.
 
 	element visibility: BlVisibility gone.
-	self assert: element isFocusable not.
+	self deny: element isFocusable.
 
 	element visibility: BlVisibility hidden.
-	self assert: element isFocusable not.
+	self deny: element isFocusable.
 
 	element visibility: BlVisibility visible.
 	self assert: element isFocusable.
@@ -552,26 +534,26 @@ BlElementTest >> testIsFocusable [
 	self assert: element isFocusable.
 
 	element preventMouseEvents.
-	self assert: element isFocusable not.
+	self deny: element isFocusable.
 
 	element allowMouseEvents.
 	self assert: element isFocusable
 ]
 
-{ #category : #'focus testing' }
+{ #category : #tests }
 BlElementTest >> testIsFocused [
 
 	| element |
 	element := self newElement.
 
 	space root addChild: element.
-	self assert: element isFocused not.
+	self deny: element isFocused.
 
 	element focused: true.
 	self assert: element isFocused
 ]
 
-{ #category : #printing }
+{ #category : #tests }
 BlElementTest >> testPrintOn [
 
 	| element hash |
@@ -581,7 +563,7 @@ BlElementTest >> testPrintOn [
 	self assert: element printString equals: ('BlElement @ ', hash printString)
 ]
 
-{ #category : #'children - add/remove' }
+{ #category : #tests }
 BlElementTest >> testRemoveChildWithId [
 
 	| element child |
@@ -598,7 +580,7 @@ BlElementTest >> testRemoveChildWithId [
 
 ]
 
-{ #category : #'focus requesting' }
+{ #category : #tests }
 BlElementTest >> testRequestFocus [
 
 	| element child another elementEvents childEvents anotherEvents |
@@ -607,100 +589,87 @@ BlElementTest >> testRequestFocus [
 	anotherEvents := OrderedCollection new.
 
 	element := self newElement.
-	element
-		addEventHandlerOn: BlFocusEvent
-		do: [ :anEvent | elementEvents add: anEvent ].
-	element
-		addEventHandlerOn: BlBlurEvent
-		do: [ :anEvent | elementEvents add: anEvent ].
+	element addEventHandlerOn: BlFocusEvent do: [ :anEvent | elementEvents add: anEvent ].
+	element addEventHandlerOn: BlBlurEvent do: [ :anEvent | elementEvents add: anEvent ].
 	child := self newElement.
-	child
-		addEventHandlerOn: BlFocusEvent
-		do: [ :anEvent | childEvents add: anEvent ].
-	child
-		addEventHandlerOn: BlBlurEvent
-		do: [ :anEvent | childEvents add: anEvent ].
+	child addEventHandlerOn: BlFocusEvent do: [ :anEvent | childEvents add: anEvent ].
+	child addEventHandlerOn: BlBlurEvent do: [ :anEvent | childEvents add: anEvent ].
 	another := self newElement.
-	another
-		addEventHandlerOn: BlFocusEvent
-		do: [ :anEvent | anotherEvents add: anEvent ].
-	another
-		addEventHandlerOn: BlBlurEvent
-		do: [ :anEvent | anotherEvents add: anEvent ].
+	another addEventHandlerOn: BlFocusEvent do: [ :anEvent | anotherEvents add: anEvent ].
+	another addEventHandlerOn: BlBlurEvent do: [ :anEvent | anotherEvents add: anEvent ].
 
 	another addChild: child.
 	space root addChildren: {
 			element.
 			another }.
-
-	self assert: element isFocused not.
-	self assert: child isFocused not.
-	self assert: another isFocused not.
+	self deny: element isFocused.
+	self deny: child isFocused.
+	self deny: another isFocused.
 	self assert: elementEvents size equals: 0.
 	self assert: anotherEvents size equals: 0.
 	self assert: childEvents size equals: 0.
 
 	element requestFocus.
 	self assert: element isFocused.
-	self assert: child isFocused not.
-	self assert: another isFocused not.
+	self deny: child isFocused.
+	self deny: another isFocused.
 	self assert: elementEvents size equals: 1.
 	self assert: elementEvents first isFocus.
-	self assert: elementEvents first target == element.
+	self assert: elementEvents first target identicalTo: element.
 	self assert: anotherEvents size equals: 0.
 	self assert: childEvents size equals: 0.
 	elementEvents removeAll.
 
 	another requestFocus.
-	self assert: element isFocused not.
-	self assert: child isFocused not.
+	self deny: element isFocused.
+	self deny: child isFocused.
 	self assert: another isFocused.
 	self assert: elementEvents size equals: 1.
 	self assert: elementEvents first isBlur.
-	self assert: elementEvents first target == element.
+	self assert: elementEvents first target identicalTo: element.
 	self assert: anotherEvents size equals: 1.
 	self assert: anotherEvents first isFocus.
-	self assert: anotherEvents first target == another.
+	self assert: anotherEvents first target identicalTo: another.
 	self assert: childEvents size equals: 0.
 	elementEvents removeAll.
 	anotherEvents removeAll.
 
 	child requestFocus.
-	self assert: element isFocused not.
+	self deny: element isFocused.
 	self assert: child isFocused.
-	self assert: another isFocused not.
+	self deny: another isFocused.
 	self assert: elementEvents size equals: 0.
 	self assert: anotherEvents size equals: 1.
 	self assert: anotherEvents first isBlur.
-	self assert: anotherEvents first target == another.
+	self assert: anotherEvents first target identicalTo: another.
 	self assert: childEvents size equals: 1.
 	self assert: childEvents first isFocus.
-	self assert: childEvents first target == child
+	self assert: childEvents first target identicalTo: child
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testSelectChildrenWithId [
 
 	| element child list child2 |
 	element := self newElement.
 	list := element selectChildrenWithId: #child1.
-	self assert: list isEmpty.
-	
+	self assertEmpty: list.
+
 	child := BlElement id: #child1.
 	element addChild: child.
 	list := element selectChildrenWithId: #child1.
 	self assert: list size equals: 1.
 	self assert: list first identicalTo: child.
-	
+
 	child2 := BlElement id: #child1.
 	element addChild: child2.
 	list := element selectChildrenWithId: #child1.
 	self assert: list size equals: 2.
 	self assert: list first identicalTo: child.
-	self assert: list second identicalTo: child2.
+	self assert: list second identicalTo: child2
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirst [
 
 	| parent ids |
@@ -712,7 +681,7 @@ BlElementTest >> testWithAllChildrenBreadthFirst [
 		equals: #(#parent #child1 #child2 #subChild1_1 #subChild1_2 #subChild2_1 #subChild2_2)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirst2 [
 
 	| parent ids |
@@ -724,7 +693,7 @@ BlElementTest >> testWithAllChildrenBreadthFirst2 [
 		equals: #(#A #AA #AB #AAA #AAB #ABA #ABB #AAAA #AAAB #ABAA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDo [
 
 	| parent allElements |
@@ -738,7 +707,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDo [
 			   #subChild2_2 )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDo2 [
 
 	| parent allElements |
@@ -750,7 +719,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDo2 [
 		equals: #(#A #AA #AB #AAA #AAB #ABA #ABB #AAAA #AAAB #ABAA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDoWhile [
 
 	| parent allElements |
@@ -764,7 +733,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDoWhile [
 		equals: #( #parent #child1 #child2 )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenBreadthFirstDoWhile2 [
 
 	| parent allElements |
@@ -778,7 +747,7 @@ BlElementTest >> testWithAllChildrenBreadthFirstDoWhile2 [
 		equals:  #(#A #AA #AB #AAA #ABA)
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenDepthFirstDo [
 
 	| parent allElements |
@@ -793,7 +762,7 @@ BlElementTest >> testWithAllChildrenDepthFirstDo [
 			   #child2 #parent )
 ]
 
-{ #category : #'api - children enumeration' }
+{ #category : #tests }
 BlElementTest >> testWithAllChildrenDepthFirstDoWhile [
 
 	| parent allElements |

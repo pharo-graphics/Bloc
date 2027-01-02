@@ -1,11 +1,11 @@
 "
-I have been automatically converted and probably manually tweaked from BlRopedTextExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
+I have been automatically converted and probably manually tweaked from BlRopedTextExamples. Pay attention there is an important design decision in such tests. First to let people execute them, the tests and helpers are tagged with <sampleInstance> do not remove them.
 	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlRopedTextTest2,
 	#superclass : #TestCase,
-	#category : #'Bloc-Text-Tests'
+	#category : #'Bloc-Text-Tests-Text'
 }
 
 { #category : #tests }
@@ -125,25 +125,22 @@ BlRopedTextTest2 >> testNextSpanFontColorOnHelloWorldWithColor [
 
 	anIterator := aText iterator.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 	self assert: aSpan start equals: 1.
 	self assert: aSpan end equals: 5.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: 'Hello'.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 	self assert: aSpan start equals: 6.
 	self assert: aSpan end equals: 6.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: ' '.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 	self assert: aSpan start equals: 7.
 	self assert: aSpan end equals: 11.
-	self assert: anIterator hasNext not.
+	self deny: anIterator hasNext.
 	self assert: aSpan asString equals: 'World'.
 
 	^ aText

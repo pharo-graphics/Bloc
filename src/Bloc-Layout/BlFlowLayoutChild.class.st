@@ -1,3 +1,23 @@
+"
+I represent a child element while `BlFlowLayoutMeasurer` places it in a line. I copy its measured size and its flow constraints, and I hold its computed position.
+Length is the size along a line and breadth the size across the lines. The orientation says which one is the width.
+
+## Variables
+
+### Instance variables
+
+- **width** (`Number`): the measured width of the element.
+- **height** (`Number`): the measured height of the element.
+- **margin** (`BlInsets`): the margin of the element.
+- **weight** (`Number`): the share of the free space of the line that the element receives.
+- **newLine** (`Boolean`): whether the element starts a new line.
+- **startLength** (`Number`): the position in the line, along its length.
+- **startBreadth** (`Number`): the position in the line, across it.
+- **element** (`BlElement`): the element I represent.
+- **alignment** (`BlElementAlignment`): the alignment of the element in its part of the line.
+- **measurer** (`BlFlowLayoutMeasurer`): the measurer that created me, which gives the orientation and the direction.
+- **display** (`BlFlowLayoutDisplay`): whether the element is inline or floating.
+"
 Class {
 	#name : #BlFlowLayoutChild,
 	#superclass : #Object,
@@ -16,6 +36,12 @@ Class {
 	],
 	#category : #'Bloc-Layout-Flow-Utilities'
 }
+
+{ #category : #testing }
+BlFlowLayoutChild class >> isAbstract [
+
+	^ self == BlFlowLayoutChild
+]
 
 { #category : #'instance creation' }
 BlFlowLayoutChild class >> measurer: aMeasurer element: aChildElement [

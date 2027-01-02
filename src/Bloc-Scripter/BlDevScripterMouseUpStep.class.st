@@ -1,3 +1,6 @@
+"
+I release the mouse button at the last position of the mouse.
+"
 Class {
 	#name : #BlDevScripterMouseUpStep,
 	#superclass : #BlDevScripterMouseStep,

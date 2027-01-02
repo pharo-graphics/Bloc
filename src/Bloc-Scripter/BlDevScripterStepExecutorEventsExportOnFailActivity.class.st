@@ -1,3 +1,7 @@
+"
+I export the recorded events when a step fails, to help to debug it.
+I write two JSON files: one with all the events and one with the events of the user interface only.
+"
 Class {
 	#name : #BlDevScripterStepExecutorEventsExportOnFailActivity,
 	#superclass : #BlDevScripterStepExecutorStepActivity,

@@ -1,3 +1,7 @@
+"
+I am the alignment on the end of an axis that is not known yet.
+I become the bottom on the vertical axis, and the end on the horizontal one.
+"
 Class {
 	#name : #BlEndAlignment,
 	#superclass : #BlRelativeAlignment,

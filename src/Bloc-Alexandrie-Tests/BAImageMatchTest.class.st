@@ -4,7 +4,7 @@ I am an abstract test case for Bloc visual regression tests using Alexandrie.
 Class {
 	#name : #BAImageMatchTest,
 	#superclass : #AeImageMatchTest,
-	#category : #'Bloc-Alexandrie-Tests'
+	#category : #'Bloc-Alexandrie-Tests-Core'
 }
 
 { #category : #accessing }

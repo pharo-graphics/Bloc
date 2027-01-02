@@ -1,6 +1,5 @@
 "
-I have been automatically converted and probably manually tweaked from BlOpacityExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
-	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
+I have been automatically converted and probably manually tweaked from BlOpacityExamples. Pay attention there is an important design decision in such tests. Such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlOpacityTest,
@@ -37,8 +36,8 @@ BlOpacityTest >> testDefaultOpacity [
 	| anElement |
 	anElement := self colorfulElement.
 	self assert: anElement opacity equals: 1.
-	self assert: anElement isTransparent not.
-	self assert: anElement isTranslucent not.
+	self deny: anElement isTransparent.
+	self deny: anElement isTranslucent.
 	self assert: anElement isOpaque.
 	^ anElement
 ]
@@ -50,8 +49,8 @@ BlOpacityTest >> testMakeOpaque [
 	anElement := self colorfulElement.
 	anElement opacity: 1.
 	self assert: anElement opacity equals: 1.
-	self assert: anElement isTransparent not.
-	self assert: anElement isTranslucent not.
+	self deny: anElement isTransparent.
+	self deny: anElement isTranslucent.
 	self assert: anElement isOpaque.
 	^ anElement
 ]
@@ -63,9 +62,9 @@ BlOpacityTest >> testMakeTranslucent [
 	anElement := self colorfulElement.
 	anElement opacity: 0.5.
 	self assert: anElement opacity equals: 0.5.
-	self assert: anElement isTransparent not.
+	self deny: anElement isTransparent.
 	self assert: anElement isTranslucent.
-	self assert: anElement isOpaque not.
+	self deny: anElement isOpaque.
 	^ anElement
 ]
 
@@ -77,7 +76,7 @@ BlOpacityTest >> testMakeTransparent [
 	anElement opacity: 0.
 	self assert: anElement opacity equals: 0.
 	self assert: anElement isTransparent.
-	self assert: anElement isTranslucent not.
-	self assert: anElement isOpaque not.
+	self deny: anElement isTranslucent.
+	self deny: anElement isOpaque.
 	^ anElement
 ]

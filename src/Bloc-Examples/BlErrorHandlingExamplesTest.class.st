@@ -54,18 +54,15 @@ BlErrorHandlingExamplesTest >> sceneWith: aFaultyElement [
 { #category : #'error - examples' }
 BlErrorHandlingExamplesTest >> testSceneElementThatHasBrokenDrawing [
 
-	| aFaultyElement theErrors aSceneElement |
+	| aFaultyElement theErrors |
 	aFaultyElement := BlExampleElementWithBrokenDrawing new.
 	aFaultyElement background: Color gray.
-
-	aSceneElement := self sceneWith: aFaultyElement.
+	self sceneWith: aFaultyElement.
 
 	theErrors := aFaultyElement errorHandler errors.
 	self assert: theErrors size equals: 1.
 	self assert: (theErrors first error isKindOf: ZeroDivide).
-	self
-		assert: theErrors first errorHandler
-		equals: aFaultyElement errorHandler.
+	self assert: theErrors first errorHandler equals: aFaultyElement errorHandler.
 	self assert: theErrors first framePhase isDrawingPhase.
 	self assert: theErrors first element equals: aFaultyElement
 ]
@@ -73,25 +70,20 @@ BlErrorHandlingExamplesTest >> testSceneElementThatHasBrokenDrawing [
 { #category : #'error - examples' }
 BlErrorHandlingExamplesTest >> testSceneElementThatHasBrokenDrawingAndOnLayout [
 
-	| aFaultyElement theErrors aSceneElement |
+	| aFaultyElement theErrors |
 	aFaultyElement := BlExampleElementWithBrokenDrawingAndOnLayout new.
 	aFaultyElement background: Color gray.
-
-	aSceneElement := self sceneWith: aFaultyElement.
+	self sceneWith: aFaultyElement.
 
 	theErrors := aFaultyElement errorHandler errors.
 	self assert: theErrors size equals: 2.
 	self assert: (theErrors first error isKindOf: SubscriptOutOfBounds).
-	self
-		assert: theErrors first errorHandler
-		equals: aFaultyElement errorHandler.
+	self assert: theErrors first errorHandler equals: aFaultyElement errorHandler.
 	self assert: theErrors first framePhase isLayoutPhase.
 	self assert: theErrors first element equals: aFaultyElement.
 
 	self assert: (theErrors second error isKindOf: ZeroDivide).
-	self
-		assert: theErrors second errorHandler
-		equals: aFaultyElement errorHandler.
+	self assert: theErrors second errorHandler equals: aFaultyElement errorHandler.
 	self assert: theErrors second framePhase isDrawingPhase.
 	self assert: theErrors second element equals: aFaultyElement
 ]
@@ -99,18 +91,15 @@ BlErrorHandlingExamplesTest >> testSceneElementThatHasBrokenDrawingAndOnLayout [
 { #category : #'error - examples' }
 BlErrorHandlingExamplesTest >> testSceneElementThatHasBrokenOnLayout [
 
-	| aSceneElement aFaultyElement theErrors |
+	| aFaultyElement theErrors |
 	aFaultyElement := BlExampleElementWithBrokenOnLayout new.
 	aFaultyElement background: Color gray.
-
-	aSceneElement := self sceneWith: aFaultyElement.
+	self sceneWith: aFaultyElement.
 
 	theErrors := aFaultyElement errorHandler errors.
 	self assert: theErrors size equals: 1.
 	self assert: (theErrors first error isKindOf: SubscriptOutOfBounds).
-	self
-		assert: theErrors first errorHandler
-		equals: aFaultyElement errorHandler.
+	self assert: theErrors first errorHandler equals: aFaultyElement errorHandler.
 	self assert: theErrors first framePhase isLayoutPhase.
 	self assert: theErrors first element equals: aFaultyElement
 ]

@@ -1,3 +1,13 @@
+"
+I check that a value computed from my target is equal to an expected one. `BlDevScripterCheckElementEqualsStep` compares the target itself.
+
+## Variables
+
+### Instance variables
+
+- **valueBlock** (`BlockClosure`): computes the value to check from the target and the user data.
+- **equalsBlock** (`Object`): expected value, or a block that computes it from the target and the user data.
+"
 Class {
 	#name : #BlDevScripterCheckElementValueStep,
 	#superclass : #BlDevScripterCheckStep,

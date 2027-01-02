@@ -9,7 +9,7 @@ How to:
 Class {
 	#name : #BlFocusExamples,
 	#superclass : #BlExamplesTest,
-	#category : #'Bloc-FocusFinder-Examples'
+	#category : #'Bloc-FocusFinder-Examples-Examples'
 }
 
 { #category : #examples }

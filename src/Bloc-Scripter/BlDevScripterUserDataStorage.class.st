@@ -1,3 +1,13 @@
+"
+I store the computed value in the user data of the scripter, under a key.
+
+## Variables
+
+### Instance variables
+
+- **key** (`Object`): answers the key when it receives `value`: a block or the key itself.
+- **value** (`BlockClosure`): computes the value from the target and the scripter, both optional.
+"
 Class {
 	#name : #BlDevScripterUserDataStorage,
 	#superclass : #BlDevScripterSetStepStorage,

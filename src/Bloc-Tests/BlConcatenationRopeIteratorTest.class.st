@@ -1,11 +1,11 @@
 "
-I have been automatically converted and probably manually tweaked from BlConcatenationRopeIteratorExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
+I have been automatically converted and probably manually tweaked from BlConcatenationRopeIteratorExamples. Pay attention there is an important design decision in such tests. First to let people execute them, the tests and helpers are tagged with <sampleInstance> do not remove them.
 	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlConcatenationRopeIteratorTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Tests'
+	#category : #'Bloc-Tests-Rope'
 }
 
 { #category : #metadata }
@@ -28,7 +28,7 @@ BlConcatenationRopeIteratorTest >> testSmall [
 	self assert: anIterator rope identicalTo: aRope.
 
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 	self assert: anIterator currentIterator rope identicalTo: aRope left.
 	self assert: anIterator currentIterator position equals: 0.
 
@@ -43,7 +43,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt0 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 0.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 0.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 0.
@@ -59,7 +59,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt1 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 1.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 1.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 1.
@@ -75,7 +75,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt10 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 10.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 5.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 5.
@@ -91,7 +91,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt2 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 2.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 2.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 2.
@@ -107,7 +107,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt3 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 3.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 3.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 3.
@@ -123,7 +123,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt4 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 4.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 4.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 4.
@@ -139,7 +139,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt5 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 5.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 5.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 5.
@@ -155,7 +155,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt6 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 6.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 1.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 1.
@@ -171,7 +171,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt7 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 7.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 2.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 2.
@@ -187,7 +187,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt8 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 8.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 3.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 3.
@@ -203,7 +203,7 @@ BlConcatenationRopeIteratorTest >> testSmallBackwardIteratorAt9 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator backwardIteratorAt: 9.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 4.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 4.
@@ -219,7 +219,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt0 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 0.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 0.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 5.
@@ -235,7 +235,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt1 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 1.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 1.
 	self assert: aSubIterator start equals: 1.
 	self assert: aSubIterator end equals: 5.
@@ -251,7 +251,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt10 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 10.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 5.
 	self assert: aSubIterator start equals: 5.
 	self assert: aSubIterator end equals: 5.
@@ -267,7 +267,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt2 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 2.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 2.
 	self assert: aSubIterator start equals: 2.
 	self assert: aSubIterator end equals: 5.
@@ -283,7 +283,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt3 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 3.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 3.
 	self assert: aSubIterator start equals: 3.
 	self assert: aSubIterator end equals: 5.
@@ -299,7 +299,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt4 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 4.
 
-	self assert: aSubIterator rope == anIterator rope left.
+	self assert: aSubIterator rope identicalTo: anIterator rope left.
 	self assert: aSubIterator position equals: 4.
 	self assert: aSubIterator start equals: 4.
 	self assert: aSubIterator end equals: 5.
@@ -315,7 +315,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt5 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 5.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 0.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 5.
@@ -331,7 +331,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt6 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 6.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 1.
 	self assert: aSubIterator start equals: 1.
 	self assert: aSubIterator end equals: 5.
@@ -347,7 +347,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt7 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 7.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 2.
 	self assert: aSubIterator start equals: 2.
 	self assert: aSubIterator end equals: 5.
@@ -363,7 +363,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt8 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 8.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 3.
 	self assert: aSubIterator start equals: 3.
 	self assert: aSubIterator end equals: 5.
@@ -379,7 +379,7 @@ BlConcatenationRopeIteratorTest >> testSmallForwardIteratorAt9 [
 	anIterator := self testSmall.
 	aSubIterator := anIterator forwardIteratorAt: 9.
 
-	self assert: aSubIterator rope == anIterator rope right.
+	self assert: aSubIterator rope identicalTo: anIterator rope right.
 	self assert: aSubIterator position equals: 4.
 	self assert: aSubIterator start equals: 4.
 	self assert: aSubIterator end equals: 5.
@@ -401,7 +401,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt0 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 1.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -423,7 +423,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt1 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 2.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -463,7 +463,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt2 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 3.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -485,7 +485,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt3 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 4.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -507,7 +507,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt4 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 0.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -529,7 +529,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt5 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 1.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -551,7 +551,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt6 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 2.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -573,7 +573,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt7 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 3.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -595,7 +595,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt8 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 4.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -614,10 +614,10 @@ BlConcatenationRopeIteratorTest >> testSmallNextAt9 [
 
 	self assert: anItem equals: $d.
 	self assert: anIterator position equals: 10.
-	self assert: anIterator hasNext not.
+	self deny: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 5.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -633,7 +633,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextSpanAt0 [
 	anIterator := self testSmall.
 	aSpan := anIterator nextSpan.
 
-	self assert: aSpan == anIterator rope left.
+	self assert: aSpan identicalTo: anIterator rope left.
 	self assert: anIterator position equals: 5.
 
 	^ anIterator
@@ -723,7 +723,7 @@ BlConcatenationRopeIteratorTest >> testSmallNextSpanAt5 [
 
 	self assert: aSpan attributes equals: { 1 }.
 	self assert: aSpan rope collection equals: 'World'.
-	self assert: aSpan == anIterator rope right.
+	self assert: aSpan identicalTo: anIterator rope right.
 	self assert: anIterator position equals: 10.
 
 	^ anIterator
@@ -801,7 +801,7 @@ BlConcatenationRopeIteratorTest >> testSmallPeekAt0 [
 	self assert: anItem equals: $H.
 	self assert: anIterator position equals: 0.
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 
 	^ anIterator
 ]
@@ -1007,9 +1007,9 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt1 [
 	self assert: anItem equals: $H.
 	self assert: anIterator position equals: 0.
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 0.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 0.
@@ -1031,7 +1031,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt10 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 4.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1053,7 +1053,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt2 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 1.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1075,7 +1075,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt3 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 2.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1097,7 +1097,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt4 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 3.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1119,7 +1119,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt5 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 4.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1141,7 +1141,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt6 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 5.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1163,7 +1163,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt7 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 1.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1185,7 +1185,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt8 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 2.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1207,7 +1207,7 @@ BlConcatenationRopeIteratorTest >> testSmallPreviousAt9 [
 	self assert: anIterator hasNext.
 	self assert: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 3.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1225,7 +1225,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip0At0 [
 
 	self assert: anIterator position equals: 0.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 0.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1243,7 +1243,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip10At0 [
 
 	self assert: anIterator position equals: 10.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 5.
 
 	"we skip by more than 5 therefore the algorithm creates a new sub-iterator"
@@ -1281,7 +1281,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip1At0 [
 
 	self assert: anIterator position equals: 1.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 1.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1299,7 +1299,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip2At0 [
 
 	self assert: anIterator position equals: 2.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 2.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1317,7 +1317,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip3At0 [
 
 	self assert: anIterator position equals: 3.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 3.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1335,7 +1335,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip4At0 [
 
 	self assert: anIterator position equals: 4.
 
-	self assert: anIterator currentIterator rope == anIterator rope left.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope left.
 	self assert: anIterator currentIterator position equals: 4.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1353,7 +1353,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip5At0 [
 
 	self assert: anIterator position equals: 5.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 0.
 	self assert: anIterator currentIterator start equals: 0.
 	self assert: anIterator currentIterator end equals: 5.
@@ -1371,7 +1371,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip6At0 [
 
 	self assert: anIterator position equals: 6.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 1.
 
 	"we skip by more than 5 therefore the algorithm creates a new sub-iterator"
@@ -1391,7 +1391,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip7At0 [
 
 	self assert: anIterator position equals: 7.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 2.
 
 	"we skip by more than 5 therefore the algorithm creates a new sub-iterator"
@@ -1411,7 +1411,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip8At0 [
 
 	self assert: anIterator position equals: 8.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 3.
 
 	"we skip by more than 5 therefore the algorithm creates a new sub-iterator"
@@ -1431,7 +1431,7 @@ BlConcatenationRopeIteratorTest >> testSmallSkip9At0 [
 
 	self assert: anIterator position equals: 9.
 
-	self assert: anIterator currentIterator rope == anIterator rope right.
+	self assert: anIterator currentIterator rope identicalTo: anIterator rope right.
 	self assert: anIterator currentIterator position equals: 4.
 
 	"we skip by more than 5 therefore the algorithm creates a new sub-iterator"
@@ -1450,13 +1450,8 @@ BlConcatenationRopeIteratorTest >> testSmallTree [
 
 	aRope := BlConcatenationRope
 		         left: (BlSubRope rope: aCollectionRope offset: 0 length: 5)
-		         right: (BlConcatenationRope
-				          left: (BlAttributeRope
-						           attributes: { 0 }
-						           rope:
-						           (BlSubRope rope: aCollectionRope offset: 5 length: 5))
-				          right:
-				          (BlSubRope rope: aCollectionRope offset: 10 length: 5)).
+		         right:
+		         (BlConcatenationRope left: (BlAttributeRope attributes: { 0 } rope: (BlSubRope rope: aCollectionRope offset: 5 length: 5)) right: (BlSubRope rope: aCollectionRope offset: 10 length: 5)).
 
 
 	anIterator := aRope iterator: 0 to: 15.
@@ -1464,12 +1459,12 @@ BlConcatenationRopeIteratorTest >> testSmallTree [
 	self assert: anIterator position equals: 0.
 	self assert: anIterator start equals: 0.
 	self assert: anIterator end equals: 15.
-	self assert: anIterator rope == aRope.
+	self assert: anIterator rope identicalTo: aRope.
 
 	self assert: anIterator hasNext.
-	self assert: anIterator hasPrevious not.
+	self deny: anIterator hasPrevious.
 
-	self assert: anIterator currentIterator rope == aCollectionRope.
+	self assert: anIterator currentIterator rope identicalTo: aCollectionRope.
 	self assert: anIterator currentIterator position equals: 0.
 
 	^ anIterator
@@ -1483,7 +1478,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt0 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 0.
 
-	self assert: aSubIterator rope == anIterator rope left rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope left rope.
 	self assert: aSubIterator position equals: 0.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 5.
@@ -1499,7 +1494,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt1 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 1.
 
-	self assert: aSubIterator rope == anIterator rope left rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope left rope.
 	self assert: aSubIterator position equals: 1.
 	self assert: aSubIterator start equals: 1.
 	self assert: aSubIterator end equals: 5.
@@ -1515,7 +1510,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt10 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 10.
 
-	self assert: aSubIterator rope == anIterator rope right right rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope right right rope.
 	self assert: aSubIterator position equals: 10.
 	self assert: aSubIterator start equals: 10.
 	self assert: aSubIterator end equals: 15.
@@ -1531,7 +1526,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt11 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 11.
 
-	self assert: aSubIterator rope == anIterator rope right right rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope right right rope.
 	self assert: aSubIterator position equals: 11.
 	self assert: aSubIterator start equals: 11.
 	self assert: aSubIterator end equals: 15.
@@ -1547,7 +1542,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt12 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 12.
 
-	self assert: aSubIterator rope == anIterator rope right right rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope right right rope.
 	self assert: aSubIterator position equals: 12.
 	self assert: aSubIterator start equals: 12.
 	self assert: aSubIterator end equals: 15.
@@ -1563,7 +1558,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt13 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 13.
 
-	self assert: aSubIterator rope == anIterator rope right right rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope right right rope.
 	self assert: aSubIterator position equals: 13.
 	self assert: aSubIterator start equals: 13.
 	self assert: aSubIterator end equals: 15.
@@ -1579,7 +1574,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt14 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 14.
 
-	self assert: aSubIterator rope == anIterator rope right right rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope right right rope.
 	self assert: aSubIterator position equals: 14.
 	self assert: aSubIterator start equals: 14.
 	self assert: aSubIterator end equals: 15.
@@ -1595,7 +1590,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt15 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 15.
 
-	self assert: aSubIterator rope == anIterator rope right right rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope right right rope.
 	self assert: aSubIterator position equals: 15.
 	self assert: aSubIterator start equals: 15.
 	self assert: aSubIterator end equals: 15.
@@ -1611,7 +1606,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt2 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 2.
 
-	self assert: aSubIterator rope == anIterator rope left rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope left rope.
 	self assert: aSubIterator position equals: 2.
 	self assert: aSubIterator start equals: 2.
 	self assert: aSubIterator end equals: 5.
@@ -1627,7 +1622,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt3 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 3.
 
-	self assert: aSubIterator rope == anIterator rope left rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope left rope.
 	self assert: aSubIterator position equals: 3.
 	self assert: aSubIterator start equals: 3.
 	self assert: aSubIterator end equals: 5.
@@ -1643,7 +1638,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt4 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 4.
 
-	self assert: aSubIterator rope == anIterator rope left rope.
+	self assert: aSubIterator rope identicalTo: anIterator rope left rope.
 	self assert: aSubIterator position equals: 4.
 	self assert: aSubIterator start equals: 4.
 	self assert: aSubIterator end equals: 5.
@@ -1659,7 +1654,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt5 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 5.
 
-	self assert: aSubIterator rope == anIterator rope right left.
+	self assert: aSubIterator rope identicalTo: anIterator rope right left.
 	self assert: aSubIterator position equals: 0.
 	self assert: aSubIterator start equals: 0.
 	self assert: aSubIterator end equals: 5.
@@ -1675,7 +1670,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt6 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 6.
 
-	self assert: aSubIterator rope == anIterator rope right left.
+	self assert: aSubIterator rope identicalTo: anIterator rope right left.
 	self assert: aSubIterator position equals: 1.
 	self assert: aSubIterator start equals: 1.
 	self assert: aSubIterator end equals: 5.
@@ -1691,7 +1686,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt7 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 7.
 
-	self assert: aSubIterator rope == anIterator rope right left.
+	self assert: aSubIterator rope identicalTo: anIterator rope right left.
 	self assert: aSubIterator position equals: 2.
 	self assert: aSubIterator start equals: 2.
 	self assert: aSubIterator end equals: 5.
@@ -1707,7 +1702,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt8 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 8.
 
-	self assert: aSubIterator rope == anIterator rope right left.
+	self assert: aSubIterator rope identicalTo: anIterator rope right left.
 	self assert: aSubIterator position equals: 3.
 	self assert: aSubIterator start equals: 3.
 	self assert: aSubIterator end equals: 5.
@@ -1723,7 +1718,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeForwardIteratorAt9 [
 	anIterator := self testSmallTree.
 	aSubIterator := anIterator forwardIteratorAt: 9.
 
-	self assert: aSubIterator rope == anIterator rope right left.
+	self assert: aSubIterator rope identicalTo: anIterator rope right left.
 	self assert: aSubIterator position equals: 4.
 	self assert: aSubIterator start equals: 4.
 	self assert: aSubIterator end equals: 5.
@@ -1741,7 +1736,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeNextSpanAt0 [
 	aSpan := anIterator nextSpan.
 
 	self assert: aSpan isScoped.
-	self assert: aSpan == anIterator rope left.
+	self assert: aSpan identicalTo: anIterator rope left.
 	self assert: anIterator position equals: 5.
 
 	^ anIterator
@@ -1756,7 +1751,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeNextSpanAt10 [
 
 	aSpan := anIterator nextSpan.
 
-	self assert: aSpan == anIterator rope right right.
+	self assert: aSpan identicalTo: anIterator rope right right.
 	self assert: anIterator position equals: 15.
 
 	^ anIterator
@@ -1771,7 +1766,7 @@ BlConcatenationRopeIteratorTest >> testSmallTreeNextSpanAt5 [
 
 	aSpan := anIterator nextSpan.
 
-	self assert: aSpan == anIterator rope right left.
+	self assert: aSpan identicalTo: anIterator rope right left.
 	self assert: anIterator position equals: 10.
 
 	^ anIterator

@@ -1,3 +1,17 @@
+"
+I hold the algorithm of `BlGridLayout`, which creates me and delegates the measure and the layout to me.
+I keep the computed axes out of this public class, and I compute them again when the constraints of the children change.
+
+## Variables
+
+### Instance variables
+
+- **horizontalAxis** (`BlGridLayoutAxis`): locations of the columns.
+- **verticalAxis** (`BlGridLayoutAxis`): locations of the rows.
+- **lastLayoutParamsHashCode** (`Integer`): hash of the constraints of the children at the last check, used to detect their changes. It is `nil` after an invalidation.
+- **measurer** (`BlGridMeasurer`): measures the children with their margins.
+- **layout** (`BlGridLayout`): public layout that holds the alignment mode, the cell spacing and the orientation.
+"
 Class {
 	#name : #BlGridLayoutImpl,
 	#superclass : #BlLayout,

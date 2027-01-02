@@ -1,3 +1,6 @@
+"
+I oscillate around the start value with a growing amplitude, like a spring, before I reach the end value.
+"
 Class {
 	#name : #BlEasingElastic,
 	#superclass : #BlEasing,

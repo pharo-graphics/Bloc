@@ -68,7 +68,7 @@ BlCompulsoryCombination >> hash [
 	^ combinations hash
 ]
 
-{ #category : #testing }
+{ #category : #'key matching' }
 BlCompulsoryCombination >> includes: aKey [
 	^ self combinations anySatisfy: [ :aCombination | aCombination includes: aKey ]
 ]

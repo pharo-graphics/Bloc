@@ -1,3 +1,12 @@
+"
+I find a direct child by its index.
+
+## Variables
+
+### Instance variables
+
+- **index** (`Integer`): position of the child in its parent.
+"
 Class {
 	#name : #BlDevScripterIndexedChildEventTarget,
 	#superclass : #BlDevScripterEventTarget,

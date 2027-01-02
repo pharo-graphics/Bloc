@@ -1,3 +1,6 @@
+"
+I am the state of a step that raised an error. This step counts as executed.
+"
 Class {
 	#name : #BlDevScripterStepFailureState,
 	#superclass : #BlDevScripterStepState,

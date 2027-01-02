@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Tests-Basic-Support'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlInsetsTest >> assertInset: anInsets [
 	 
 	self 
@@ -44,53 +44,56 @@ BlInsetsTest >> testEmpty [
 
 { #category : #tests }
 BlInsetsTest >> testEqual [
+
 	self
-		assert:
-			(BlInsets
-				top: 1
-				right: 4
-				bottom: 3
-				left: 2)
-				=
-					(BlInsets
-						top: 1
-						left: 2
-						bottom: 3
-						right: 4)
+		assert: (BlInsets
+				 top: 1
+				 right: 4
+				 bottom: 3
+				 left: 2)
+		equals: (BlInsets
+				 top: 1
+				 left: 2
+				 bottom: 3
+				 right: 4)
 ]
 
 { #category : #tests }
 BlInsetsTest >> testExpand [
+
 	| insets rectangle |
 	insets := BlInsets all: 10.
 	rectangle := 0 @ 0 corner: 100 @ 100.
-	self assert: (insets expand: rectangle) = (-10 @ -10 corner: 110 @ 110)
+	self assert: (insets expand: rectangle) equals: (-10 @ -10 corner: 110 @ 110)
 ]
 
 { #category : #tests }
 BlInsetsTest >> testExpandEmptyDoesNothing [
+
 	| insets rectangle |
 	insets := BlInsets empty.
 	rectangle := 0 @ 0 corner: 100 @ 100.
-	self assert: (insets expand: rectangle) = rectangle.
-	self assert: (insets expand: rectangle) == rectangle.
+	self assert: (insets expand: rectangle) equals: rectangle.
+	self assert: (insets expand: rectangle) identicalTo: rectangle
 ]
 
 { #category : #tests }
 BlInsetsTest >> testInset [
+
 	| insets rectangle |
 	insets := BlInsets all: 10.
 	rectangle := 0 @ 0 corner: 100 @ 100.
-	self assert: (insets inset: rectangle) = (10 @ 10 corner: 90 @ 90)
+	self assert: (insets inset: rectangle) equals: (10 @ 10 corner: 90 @ 90)
 ]
 
 { #category : #tests }
 BlInsetsTest >> testInsetEmptyDoesNothing [
+
 	| insets rectangle |
 	insets := BlInsets empty.
 	rectangle := 0 @ 0 corner: 100 @ 100.
-	self assert: (insets inset: rectangle) = rectangle.
-	self assert: (insets inset: rectangle) == rectangle
+	self assert: (insets inset: rectangle) equals: rectangle.
+	self assert: (insets inset: rectangle) identicalTo: rectangle
 ]
 
 { #category : #tests }
@@ -98,26 +101,31 @@ BlInsetsTest >> testIsEmpty [
 
 	| insets |
 	insets := BlInsets empty.
-	self assert: insets isEmpty.
-	self 
-		assert: insets left 		equals: 0;
-		assert: insets right 		equals: 0;
-		assert: insets top 		equals: 0;
-		assert: insets bottom 	equals: 0;
-		assert: insets width 		equals: 0;
-		assert: insets height 	equals: 0.
-	
-	
+	self assertEmpty: insets.
+	self
+		assert: insets left equals: 0;
+		assert: insets right equals: 0;
+		assert: insets top equals: 0;
+		assert: insets bottom equals: 0;
+		assert: insets width equals: 0;
+		assert: insets height equals: 0
 ]
 
 { #category : #tests }
 BlInsetsTest >> testSubstraction [
 
 	| res |
-	res := (BlInsets top: 1 right: 4 bottom: 3 left: 2) - 
-			 (BlInsets top: 1 left: 2 bottom: 3 right: 4).
-			
-	self assert: res isEmpty
+	res := (BlInsets
+		        top: 1
+		        right: 4
+		        bottom: 3
+		        left: 2) - (BlInsets
+		        top: 1
+		        left: 2
+		        bottom: 3
+		        right: 4).
+
+	self assertEmpty: res
 ]
 
 { #category : #tests }

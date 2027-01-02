@@ -13,6 +13,12 @@ Class {
 	#category : #'Bloc-Paint'
 }
 
+{ #category : #testing }
+BlPaint class >> isAbstract [
+
+	^ self == BlPaint
+]
+
 { #category : #'instance creation' }
 BlPaint class >> transparent [
 	"Return a completely transparent paint"

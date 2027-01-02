@@ -1,5 +1,5 @@
 "
-I am an observer for watching changes to an DataSource
+I am an observer for watching changes to a `BlInfiniteDataSource`
 "
 Class {
 	#name : #BlInfiniteDataSourceObserver,
@@ -7,12 +7,18 @@ Class {
 	#category : #'Bloc-Infinite-DataSource'
 }
 
+{ #category : #testing }
+BlInfiniteDataSourceObserver class >> isAbstract [
+
+	^ self == BlInfiniteDataSourceObserver
+]
+
 { #category : #events }
 BlInfiniteDataSourceObserver >> eventClass [
 	^ BlInfiniteDataSourceEvent
 ]
 
-{ #category : #events }
+{ #category : #'api - event managing' }
 BlInfiniteDataSourceObserver >> handleEvent: anEvent [
 	anEvent sendTo: self
 ]
@@ -52,7 +58,7 @@ BlInfiniteDataSourceObserver >> infiniteDataSourceItemRangeRemoved: anEvent [
 	self subclassResponsibility
 ]
 
-{ #category : #events }
+{ #category : #'api - event managing' }
 BlInfiniteDataSourceObserver >> wantsEvent: anEvent [
 	^ anEvent class == self eventClass or: [ anEvent class inheritsFrom: self eventClass ]
 ]

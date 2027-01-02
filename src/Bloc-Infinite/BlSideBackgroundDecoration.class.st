@@ -1,3 +1,13 @@
+"
+I draw a background on the left side of an infinite element and I push its children to the right. My width can only grow: when a larger one is measured, I request a new layout.
+
+## Variables
+
+### Instance variables
+
+- **background** (`BlBackground`): the background I draw, a transparent light gray by default.
+- **actualWidth** (`Number`): the width of the side, the largest one measured so far.
+"
 Class {
 	#name : #BlSideBackgroundDecoration,
 	#superclass : #BlInfinteSideDecoration,

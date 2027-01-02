@@ -1,3 +1,12 @@
+"
+I check the number of direct children of my target. `BlDevScripterCheckTotalChildrenCountStep` counts the deeper ones too.
+
+## Variables
+
+### Instance variables
+
+- **childrenCount** (`Integer`): expected number of children.
+"
 Class {
 	#name : #BlDevScripterCheckChildrenCountStep,
 	#superclass : #BlDevScripterCheckStep,

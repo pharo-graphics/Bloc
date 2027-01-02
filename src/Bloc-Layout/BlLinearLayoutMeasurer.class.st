@@ -49,6 +49,12 @@ Class {
 	#category : #'Bloc-Layout-Linear-Utilities'
 }
 
+{ #category : #testing }
+BlLinearLayoutMeasurer class >> isAbstract [
+
+	^ self == BlLinearLayoutMeasurer
+]
+
 { #category : #measurement }
 BlLinearLayoutMeasurer >> baselineMeasure [
 	self subclassResponsibility
@@ -126,7 +132,7 @@ BlLinearLayoutMeasurer >> interspace [
 	^ interSpacing
 ]
 
-{ #category : #'accessing - properties' }
+{ #category : #testing }
 BlLinearLayoutMeasurer >> isBaselineAligned [
 	^ isBaselineAligned
 ]

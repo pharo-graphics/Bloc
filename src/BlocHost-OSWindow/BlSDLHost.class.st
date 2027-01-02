@@ -4,7 +4,7 @@ I am an abstract host for OSWindow SDL-based windows. My concrete subclasses rep
 Class {
 	#name : #BlSDLHost,
 	#superclass : #BlPulseLoopHost,
-	#category : #'BlocHost-OSWindow'
+	#category : #'BlocHost-OSWindow-Core'
 }
 
 { #category : #'driver selection' }
@@ -19,7 +19,13 @@ BlSDLHost class >> driverClassName [
 	^ nil
 ]
 
-{ #category : #'driver selection' }
+{ #category : #testing }
+BlSDLHost class >> isAbstract [
+
+	^ self == BlSDLHost
+]
+
+{ #category : #testing }
 BlSDLHost class >> isSupported [
 
 	^ self driverClassName

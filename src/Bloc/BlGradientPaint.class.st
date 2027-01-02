@@ -12,6 +12,12 @@ Class {
 	#category : #'Bloc-Paint'
 }
 
+{ #category : #testing }
+BlGradientPaint class >> isAbstract [
+
+	^ self == BlGradientPaint
+]
+
 { #category : #comparing }
 BlGradientPaint >> = aBlPaint [
 

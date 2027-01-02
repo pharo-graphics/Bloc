@@ -1,11 +1,7 @@
 "
 I am a holder that uses a `LinkedList` to store children of bloc elements.
 
-Internally I maintain one single `LinkedList` instance. When children are added or removed I add or remove them from the wrapped list. 
-
-## Examples
-Examples are provided by the class `BlChildrenLinkedListExamples`
-
+Internally I maintain one single `LinkedList` instance. When children are added or removed I add or remove them from the wrapped list.
 "
 Class {
 	#name : #BlChildrenLinkedList,
@@ -31,13 +27,13 @@ BlChildrenLinkedList >> add: aChild at: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - adding' }
+{ #category : #adding }
 BlChildrenLinkedList >> addAll: aSequenceableCollection [
 	list addAll: aSequenceableCollection.
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenLinkedList >> at: anIndex [
 	"Return an element at a given index"
 	<return: #BlElement>
@@ -45,7 +41,7 @@ BlChildrenLinkedList >> at: anIndex [
 	^ list at: anIndex
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenLinkedList >> do: aBlock [
 	list do: aBlock
 ]
@@ -63,7 +59,7 @@ BlChildrenLinkedList >> name [
 	^ 'Children linked list'
 ]
 
-{ #category : #'children - removing' }
+{ #category : #removing }
 BlChildrenLinkedList >> removeAll: aCollectionOfBlElement [
 	list removeAll: aCollectionOfBlElement.
 	self resetCache
@@ -78,7 +74,7 @@ BlChildrenLinkedList >> removeAt: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenLinkedList >> size [
 	<return: #Number>
 

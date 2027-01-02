@@ -20,7 +20,7 @@ An affine transformation keeps straight lines straight and parallel lines parall
 ## Public API and Key Messages
 
 - `#multiplyOn: aBlMatrix` multiplies me into the matrix, ignoring my origin (subclass responsibility).
-- `#multiplyOn: aBlMatrix in: aRectangle` translates the matrix to my origin resolved in the element bounds, multiplies me in, then translates back.
+- `#multiplyOn: aBlMatrix in: aBlElement` translates the matrix to my origin resolved in the element bounds, multiplies me in, then translates back.
 - `#asMatrix` answers the `BlMatrix2D` or `BlMatrix3D` equivalent to me, without taking the origin into account.
 - `#origin` and `#origin:` access my origin.
 - `#is2D` (subclass responsibility), `#is3D`, `#isIdentity`, `#isTranslation`.
@@ -36,9 +36,9 @@ element transformDo: [ :t |
 	t rotateBy: 45 ]
 ```
 
-The same transformation gives a different result depending on its origin. Run `BlAffineTransformation class >> #scriptRotationOrigins` to see a 30 degree rotation applied around three different origins.
+The same transformation gives a different result depending on its origin. See `BlAffineTransformationDemo >> #rotationOrigins` for a 30 degree rotation applied around three different origins.
 
-Run `BlAffineTransformation class >> #scriptDemo` to see every concrete transformation next to an untransformed square, or send `scriptDemo` to one subclass (e.g. `BlRotationTransformation scriptDemo`) to see only that one. Each subclass provides the instance shown through its class-side `#exampleTransformation`.
+Run `BlAffineTransformationDemo exampleShowAll` to see every concrete transformation next to an untransformed square, or give one subclass to `BlAffineTransformationDemo >> #transformationsOf:` to see only that one. Each subclass provides the instance shown through its class-side `#exampleTransformation`.
 
 ## Internal Representation
 

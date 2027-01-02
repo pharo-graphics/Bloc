@@ -1,3 +1,12 @@
+"
+I apply several targets in order, each one to the result of the previous one.
+
+## Variables
+
+### Instance variables
+
+- **targets** (`Array of BlDevScripterTarget`): targets to apply, empty by default.
+"
 Class {
 	#name : #BlDevScripterNestedChildEventTarget,
 	#superclass : #BlDevScripterEventTarget,

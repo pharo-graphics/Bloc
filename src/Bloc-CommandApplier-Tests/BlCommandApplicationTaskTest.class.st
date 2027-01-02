@@ -7,7 +7,7 @@ Class {
 	#instVars : [
 		'applied'
 	],
-	#category : #'Bloc-CommandApplier-Tests'
+	#category : #'Bloc-CommandApplier-Tests-Tasks'
 }
 
 { #category : #helpers }

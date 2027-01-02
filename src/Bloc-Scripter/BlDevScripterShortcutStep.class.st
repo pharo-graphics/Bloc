@@ -1,3 +1,12 @@
+"
+I fire a `BlShortcutEvent` for a key combination on my target. I do not simulate the keys one by one.
+
+## Variables
+
+### Instance variables
+
+- **combination** (`BlKeyCombination`): keys of the shortcut.
+"
 Class {
 	#name : #BlDevScripterShortcutStep,
 	#superclass : #BlDevScripterInteractionStep,

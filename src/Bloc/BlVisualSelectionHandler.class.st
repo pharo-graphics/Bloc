@@ -21,18 +21,13 @@ BlVisualSelectionHandler >> dragEndEvent: anEvent [
 ]
 
 { #category : #'dnd handlers' }
-BlVisualSelectionHandler >> dragEvent: anEvent [
-	super dragEvent: anEvent.
-]
-
-{ #category : #'dnd handlers' }
 BlVisualSelectionHandler >> dragStartEvent: anEvent [
 	super dragStartEvent: anEvent.
 
 	container addChild: selection
 ]
 
-{ #category : #accessing }
+{ #category : #'api - accessing' }
 BlVisualSelectionHandler >> eventsToHandle [
 	^ super eventsToHandle, {
 		BlMouseDownEvent
@@ -48,7 +43,7 @@ BlVisualSelectionHandler >> mouseDownEvent: anEvent [
 	oldSelected keysDo: [ :anElement | self handleDeselected: anElement ]
 ]
 
-{ #category : #installation }
+{ #category : #'api - hooks' }
 BlVisualSelectionHandler >> onInstalledIn: anElement [
 	super onInstalledIn: anElement.
 

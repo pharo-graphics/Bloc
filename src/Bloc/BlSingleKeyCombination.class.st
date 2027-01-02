@@ -37,7 +37,7 @@ Class {
 	#category : #'Bloc-Events-KeyBinding'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlSingleKeyCombination class >> key: aKey [
 	^ self new key: aKey
 ]

@@ -1,51 +1,52 @@
 "
-I have been automatically converted and probably manually tweaked from BlTransformationAnimationExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
+I have been automatically converted and probably manually tweaked from BlTransformationAnimationExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <sampleInstance> do not remove them, let also the <label:...>.
 	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlTransformationAnimationTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Animation-Tests'
+	#category : #'Bloc-Animation-Tests-Core'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> animationElement [
 	^ self testAnimationElement
 ]
 
 { #category : #helpers }
 BlTransformationAnimationTest >> assertNotStartedAnimation: animation [
-	self assert: animation isStarted not.
-	self assert: animation isRunning not.
+
+	self deny: animation isStarted.
+	self deny: animation isRunning.
 	self assert: animation progress equals: 0.0.
 	self assert: animation loopCount equals: 0
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> containerElement [
 	^ self testContainerElement
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> containerWithOneElement [
 	<sampleInstance>	
 	^ self testContainerWithOneElement
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> linearTranslationAnimation [
 	<sampleInstance>	
 	^ self testLinearTranslationAnimation
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> linearTranslationAnimationWithDelayAndLoop [
 	<sampleInstance>
 	^ self testLinearTranslationAnimationWithDelayAndLoop
 	
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTransformationAnimationTest >> linearTranslationAnimationWithDurationAndEasing [
 	<sampleInstance>
 	^ self testLinearTranslationAnimationWithDurationAndEasing
@@ -83,7 +84,7 @@ BlTransformationAnimationTest >> testContainerWithOneElement [
 	^ container
 ]
 
-{ #category : #'smoke tests' }
+{ #category : #tests }
 BlTransformationAnimationTest >> testElementWithLinearTranslationAnimation [
 	<sampleInstance>
 	<demo>

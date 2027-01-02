@@ -1,3 +1,6 @@
+"
+I am the direction from right to left.
+"
 Class {
 	#name : #BlFlowLayoutRightToLeft,
 	#superclass : #BlFlowLayoutDirection,

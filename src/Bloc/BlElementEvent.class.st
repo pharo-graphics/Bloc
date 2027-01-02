@@ -17,6 +17,12 @@ BlElementEvent class >> enableIn: anEventDispatcher [
 	self subclassResponsibility
 ]
 
+{ #category : #testing }
+BlElementEvent class >> isAbstract [
+
+	^ self == BlElementEvent
+]
+
 { #category : #'api - enable / disable' }
 BlElementEvent class >> wantedIn: anEventDispatcher [
 	self subclassResponsibility

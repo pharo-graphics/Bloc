@@ -1,3 +1,16 @@
+"
+I am a read only map whose values can be reached by the index of the association that gave them.
+Several associations with equal keys share one key and one value, the last one given.
+`BlGridLayoutAxis` uses me to go from the index of a child to the data of its group of cells.
+
+## Variables
+
+### Instance variables
+
+- **values** (`Array`): one value for each distinct key.
+- **indices** (`Array of Integer`): for each original association, the position of its key in `keys` and of its value in `values`.
+- **keys** (`Array`): distinct keys, in order of first appearance.
+"
 Class {
 	#name : #BlGridPackedMap,
 	#superclass : #Object,

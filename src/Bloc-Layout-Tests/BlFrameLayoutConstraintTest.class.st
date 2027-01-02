@@ -5,7 +5,7 @@ Class {
 		'child',
 		'parent'
 	],
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Frame'
 }
 
 { #category : #running }

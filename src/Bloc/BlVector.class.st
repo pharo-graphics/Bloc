@@ -46,6 +46,12 @@ BlVector class >> cleanUp [
 	One := nil
 ]
 
+{ #category : #testing }
+BlVector class >> isAbstract [
+
+	^ self == BlVector
+]
+
 { #category : #'instance creation' }
 BlVector class >> one [
 	"Return a vector with all components being ones."
@@ -120,6 +126,13 @@ BlVector >> - anotherVector [
 
 { #category : #comparing }
 BlVector >> = anObject [
+
+	^ self subclassResponsibility
+]
+
+{ #category : #converting }
+BlVector >> adaptToNumber: aNumber andSend: aSelector [
+	"Answer the result of an arithmetic operation between a number, converted to a vector of my dimension, and me."
 
 	^ self subclassResponsibility
 ]
@@ -264,5 +277,19 @@ BlVector >> subtract3D: aVector3D [
 	"Substruct me from a given 3D vector"
 	<return: #BlVector>
 	
+	^ self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlVector >> x [
+	"Answer my horizontal coordinate."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlVector >> y [
+	"Answer my vertical coordinate."
+
 	^ self subclassResponsibility
 ]

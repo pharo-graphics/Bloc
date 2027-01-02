@@ -1,3 +1,14 @@
+"
+I am a perspective: I change how the depth of an element is projected.
+I am always a 3D transformation.
+Alone I have no visible effect on a flat element: combine me with a 3D transformation.
+
+## Variables
+
+### Instance variables
+
+- **depth** (`Number`): a positive number, the distance given to `perspective:` of the matrix. It has no default value: create me with `BlPerspectiveTransformation class>>#depth:`.
+"
 Class {
 	#name : #BlPerspectiveTransformation,
 	#superclass : #BlAffineTransformation,

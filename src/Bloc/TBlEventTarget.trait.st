@@ -152,17 +152,17 @@ TBlEventTarget >> fireEvent: anEvent [
 	aDispatcherChain dispatchEvent: anEvent
 ]
 
-{ #category : #'event management' }
+{ #category : #testing }
 TBlEventTarget >> hasEventFilter: anEventHandler [
 	^ self eventDispatcher hasFilter: anEventHandler
 ]
 
-{ #category : #'event management' }
+{ #category : #testing }
 TBlEventTarget >> hasEventHandler: anEventHandler [
 	^ self eventDispatcher hasHandler: anEventHandler
 ]
 
-{ #category : #'event management accessing' }
+{ #category : #testing }
 TBlEventTarget >> hasNextEventTarget [
 	"Return true if this event target has a logical successor within a dispatch chain.
 	For example, in case of visual components next event target is a parent, meaning

@@ -1,3 +1,19 @@
+"
+I give the element an exact size, whatever its parent allows.
+I share my instances for the sizes 0, 50 and 100.
+
+## Variables
+
+### Instance variables
+
+- **size** (`Float`): the size of the element, finite and not negative.
+
+### Class instance variables
+
+- **zero** (`BlLayoutExactResizer`): the shared instance for the size 0, created on demand.
+- **fifty** (`BlLayoutExactResizer`): the shared instance for the size 50, which is the default size of an element, created on demand.
+- **hundred** (`BlLayoutExactResizer`): the shared instance for the size 100, created on demand.
+"
 Class {
 	#name : #BlLayoutExactResizer,
 	#superclass : #BlLayoutResizer,
@@ -31,7 +47,7 @@ BlLayoutExactResizer class >> hundred [
 	^ hundred ifNil: [ hundred := self new size: 100.0 ]
 ]
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlLayoutExactResizer class >> size: aNumber [
 	aNumber isZero
 		ifTrue: [ ^ self zero ].

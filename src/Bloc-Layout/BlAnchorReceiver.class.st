@@ -1,3 +1,6 @@
+"
+I say on which element an anchor is taken, and I create the anchors of this element. `BlAnchorReceiver>>#inParent:forChild:` answers the receiver that holds the element, once the child and its parent are known.
+"
 Class {
 	#name : #BlAnchorReceiver,
 	#superclass : #Object,

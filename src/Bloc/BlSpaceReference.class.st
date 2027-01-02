@@ -21,6 +21,19 @@ Class {
 }
 
 { #category : #testing }
+BlSpaceReference class >> isAbstract [
+
+	^ self == BlSpaceReference
+]
+
+{ #category : #accessing }
+BlSpaceReference class >> uniqueInstance [
+	"Answer my only instance, shared by all the elements in the same attachment state."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #testing }
 BlSpaceReference >> isAttachedToSceneGraph [
 	^ false
 ]
@@ -35,7 +48,7 @@ BlSpaceReference >> isNull [
 	^ false
 ]
 
-{ #category : #'text input' }
+{ #category : #testing }
 BlSpaceReference >> isTextInputActive [
 	"Check whether or not Unicode text input events are enabled"
 	self spaceDo: [:sp | ^sp isTextInputActive].

@@ -17,7 +17,7 @@ element size: 400@200.
 Class {
 	#name : #BASvgExporter,
 	#superclass : #BAFileExporter,
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
 { #category : #accessing }
@@ -26,7 +26,7 @@ BASvgExporter >> extension [
 	^ 'svg'
 ]
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BASvgExporter >> finishExport: aCanvas [
 	"Answer a file reference to the exported SVG."
 
@@ -36,7 +36,7 @@ BASvgExporter >> finishExport: aCanvas [
 	^ self target
 ]
 
-{ #category : #private }
+{ #category : #'instance creation' }
 BASvgExporter >> newCanvas: anExtent [
 
 	| aSurface |

@@ -28,18 +28,11 @@ BlRowNumberDecoration >> aeMeasuredActualWidthFor: aNumber on: aeCanvas in: anIn
 	" return the necessary width according to the line number.
 	Based on Alexandrie text measurement   "
 
-	| holder cairoScaledFont fontExtents cairoGlyphsArray |
+	| cairoScaledFont cairoGlyphsArray |
 	anInfiniteElement hasChildren ifFalse: [ ^ 0 ].
-	holder := anInfiniteElement childHolderOf:
-		          anInfiniteElement children last.
 	cairoScaledFont := self aeCairoScaledFontOn: aeCanvas in: anInfiniteElement.
-	fontExtents := cairoScaledFont fontExtents.
-	cairoGlyphsArray := cairoScaledFont glyphArrayForString:
-		                    aNumber asString.
-	aeCanvas
-		textExtentsFor: cairoGlyphsArray
-		scaledFont: cairoScaledFont
-		do: [ :aTextExtents | ^ aTextExtents width + 10 ]
+	cairoGlyphsArray := cairoScaledFont glyphArrayForString: aNumber asString.
+	aeCanvas textExtentsFor: cairoGlyphsArray scaledFont: cairoScaledFont do: [ :aTextExtents | ^ aTextExtents width + 10 ]
 ]
 
 { #category : #'*Bloc-Alexandrie' }

@@ -1,3 +1,7 @@
+"
+I am the array of the child nodes of a layout parent node.
+I add operations on all the nodes at once, such as `#boundingBox`, `#normalizePositions` or `#withoutTransformation`.
+"
 Class {
 	#name : #BlLayoutNodeChildren,
 	#superclass : #Array,
@@ -9,14 +13,18 @@ Class {
 BlLayoutNodeChildren >> boundingBox [
 
 	| aBoundingBox |
-	self isEmpty ifTrue: [ ^ Rectangle left: 0 right: 0 top: 0 bottom: 0 ].
+	self ifEmpty: [
+			^ Rectangle
+				  left: 0
+				  right: 0
+				  top: 0
+				  bottom: 0 ].
 
 	aBoundingBox := self first bounds.
-	self allButFirstDo: [ :aChild |
-		aBoundingBox merge: aChild bounds ].
+	self allButFirstDo: [ :aChild | aBoundingBox merge: aChild bounds ].
 
 	aBoundingBox expand.
-	
+
 	^ aBoundingBox asRectangle
 ]
 

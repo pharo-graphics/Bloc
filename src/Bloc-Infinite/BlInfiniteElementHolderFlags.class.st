@@ -1,3 +1,19 @@
+"
+I hold the state of a `BlInfiniteHolder` as bit flags. My accessors are generated from `flagsDecl`.
+
+## Variables
+
+### Shared variables
+
+- **Bound** (`Integer`): the holder is bound to an item of the data source.
+- **DataSourcePositionUnknown** (`Integer`): the data source changed, so the position of the item is not known.
+- **Ignore** (`Integer`): the layout must ignore the holder.
+- **Invalid** (`Integer`): the element may show outdated data and must be bound again.
+- **Removed** (`Integer`): the item was removed from the data source.
+- **ReturnedFromScrap** (`Integer`): the holder was taken from the scrap of the recycler.
+- **TmpDetached** (`Integer`): the element is temporarily detached from the infinite element.
+- **Update** (`Integer`): the content of the item changed.
+"
 Class {
 	#name : #BlInfiniteElementHolderFlags,
 	#superclass : #BlBitflags,

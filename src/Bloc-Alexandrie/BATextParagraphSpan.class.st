@@ -30,7 +30,6 @@ BATextParagraphSpan >> appendPathOn: aeCanvas [
 
 { #category : #building }
 BATextParagraphSpan >> measure [
-
 	"build an abstract font and resolve not yet resolved properties"
 
 	| metrics canvas font usedSpan fontSize face |
@@ -58,11 +57,11 @@ BATextParagraphSpan >> measure [
 	left := metrics bearingX.
 	top := metrics bearingY.
 	height := metrics height.
-	self span isTabulation
-		ifTrue: [ 
-			advance := self tabStopWidth.
-			width := self tabStopWidth ]
-		ifFalse: [ 
-			advance := metrics advanceX.
-			width := metrics width ]
+	width := self span isTabulation
+		         ifTrue: [
+				         advance := self tabStopWidth.
+				         self tabStopWidth ]
+		         ifFalse: [
+				         advance := metrics advanceX.
+				         metrics width ]
 ]

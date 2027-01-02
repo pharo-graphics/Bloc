@@ -1,3 +1,13 @@
+"
+I iterate over the items connected to a layout node, edges or nodes, without creating a collection.
+I must be created with `#on:`, and `#size` is linear because it goes through all the items.
+
+## Variables
+
+### Instance variables
+
+- **layoutNode** (`BlLayoutChildNode`): the node whose neighbours I iterate over.
+"
 Class {
 	#name : #BlLayoutGraphIterator,
 	#superclass : #Object,
@@ -6,6 +16,12 @@ Class {
 	],
 	#category : #'Bloc-Layouts-Model'
 }
+
+{ #category : #testing }
+BlLayoutGraphIterator class >> isAbstract [
+
+	^ self == BlLayoutGraphIterator
+]
 
 { #category : #'instance creation' }
 BlLayoutGraphIterator class >> new [
@@ -86,7 +102,7 @@ BlLayoutGraphIterator >> select: selectBlock thenDo: doBlock [
 			ifTrue: [ doBlock value: anElement ] ]
 ]
 
-{ #category : #'api - accessing' }
+{ #category : #accessing }
 BlLayoutGraphIterator >> size [
 	"Return amount of items that can be returned by this iterator.
 	Please note, I have to iterate over all items, so complexity is linear"

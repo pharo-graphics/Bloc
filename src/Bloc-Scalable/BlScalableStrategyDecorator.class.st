@@ -13,6 +13,12 @@ Class {
 	#category : #'Bloc-Scalable-Strategies'
 }
 
+{ #category : #testing }
+BlScalableStrategyDecorator class >> isAbstract [
+
+	^ self == BlScalableStrategyDecorator
+]
+
 { #category : #'instance creation' }
 BlScalableStrategyDecorator class >> on: aScalableStrategy [
 	"Create a new decorator instance that decorates a given strategy."

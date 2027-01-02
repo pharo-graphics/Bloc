@@ -1,3 +1,6 @@
+"
+I place the element at the start of its cell: at the left or at the top.
+"
 Class {
 	#name : #BlGridLeadingAlignment,
 	#superclass : #BlGridAlignment,

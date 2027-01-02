@@ -93,7 +93,7 @@ BlDirectEventDispatcher >> handlersDo: aBlock [
 	handlers ifNotNil: [ :aRegistry | aRegistry handlers do: aBlock ]
 ]
 
-{ #category : #'api - accessing' }
+{ #category : #testing }
 BlDirectEventDispatcher >> hasEventFilterSuchThat: aBlock [
 
 	self filtersDo: [ :eachfilter |
@@ -129,8 +129,6 @@ BlDirectEventDispatcher >> initialize [
 	of handler registry just for a single shortcut handler, that we know, always presents.
 	However, shortcut handler is of type handler and *virtually* belongs to handlers registry. It is just
 	not visible to users, think of it as implementation detail"
-	filters := nil. "BlHandlerRegistry"
-	handlers := nil. "BlHandlerRegistry"
 	shortcutHandler := BlShortcutHandlerWithoutShortcuts uniqueInstance
 ]
 
@@ -177,6 +175,7 @@ BlDirectEventDispatcher >> removeAllShortcutsWithCombination: aBlKeyCombination 
 { #category : #'api - adding/removing' }
 BlDirectEventDispatcher >> removeEventFilter: aFilter [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	(self hasFilter: aFilter) ifFalse: [ ^ self ].
 
 	filters ifNil: [ ^ self ].
@@ -191,6 +190,7 @@ BlDirectEventDispatcher >> removeEventFilter: aFilter [
 BlDirectEventDispatcher >> removeEventFiltersSuchThat: aBlock [
 	"Remove all event handlers for those aBlock returns true"
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| toBeRemoved |
 	filters ifNil: [ ^ self ].
 
@@ -203,6 +203,7 @@ BlDirectEventDispatcher >> removeEventFiltersSuchThat: aBlock [
 { #category : #'api - adding/removing' }
 BlDirectEventDispatcher >> removeEventHandler: anHandler [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	(self hasHandler: anHandler) ifFalse: [ ^ self ].
 
 	handlers ifNil: [ ^ self ].
@@ -231,6 +232,7 @@ BlDirectEventDispatcher >> removeEventHandlers [
 BlDirectEventDispatcher >> removeEventHandlersSuchThat: aBlock [
 	"Remove all event handlers for those aBlock returns true"
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| toBeRemoved |
 	handlers ifNil: [ ^ self ].
 

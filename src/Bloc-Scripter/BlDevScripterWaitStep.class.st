@@ -1,3 +1,13 @@
+"
+I make the scenario wait for a semaphore or for the tasks of the space.
+
+## Variables
+
+### Instance variables
+
+- **waitingBlock** (`BlockClosure`): receives the target and returns when the wait is over.
+- **cycles** (`Integer`): number of times I made the space work while I waited for its tasks.
+"
 Class {
 	#name : #BlDevScripterWaitStep,
 	#superclass : #BlDevScripterInteractionStep,
@@ -8,7 +18,7 @@ Class {
 	#category : #'Bloc-Scripter-Scripter-Steps'
 }
 
-{ #category : #initialization }
+{ #category : #accessing }
 BlDevScripterWaitStep >> defaultLabel [
 	^ 'Wait'
 ]

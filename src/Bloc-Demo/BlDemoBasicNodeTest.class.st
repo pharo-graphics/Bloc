@@ -79,7 +79,7 @@ BlDemoBasicNodeTest >> testOneClassWithoutPragma [
 	collector pragma: #demoTestingPragma_Empty.
 	collector collectClass: BlFakeDemo.
 
-	self assert: collector classes isEmpty
+	self assertEmpty: collector classes
 ]
 
 { #category : #tests }

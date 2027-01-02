@@ -1,3 +1,12 @@
+"
+I give the element the size of its content, but never more than the size of its parent. `BlLayoutFitContentResizer` has no such limit.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlLayoutFitContentLimitedResizer`): the shared instance, created on demand.
+"
 Class {
 	#name : #BlLayoutFitContentLimitedResizer,
 	#superclass : #BlLayoutResizer,

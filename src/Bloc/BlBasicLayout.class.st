@@ -11,7 +11,7 @@ Class {
 	#category : #'Bloc-Layouts-Basic'
 }
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlBasicLayout class >> cleanUp [
 	uniqueInstance := nil
 ]

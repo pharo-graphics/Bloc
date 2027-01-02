@@ -1,3 +1,13 @@
+"
+I decorate a parent node so that it only shows the children that a filter accepts.
+
+## Variables
+
+### Instance variables
+
+- **filter** (`BlockClosure`): the condition on the child nodes. I keep it to avoid filtering twice with the same one.
+- **children** (`BlLayoutNodeChildren`): the child nodes that the filter accepted.
+"
 Class {
 	#name : #BlLayoutParentNodeWithFilter,
 	#superclass : #BlLayoutNonLeafParentNode,

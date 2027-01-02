@@ -1,3 +1,6 @@
+"
+I align the elements of a row on their baseline, with a `BlGridLayoutBaselineBounds`. My alignment value is undefined.
+"
 Class {
 	#name : #BlGridBaselineAlignment,
 	#superclass : #BlGridAlignment,

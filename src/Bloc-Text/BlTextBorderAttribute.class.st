@@ -1,3 +1,11 @@
+"
+I draw a border around the shape of the characters, below or above the text.
+
+## Variables
+### Instance variables
+- **border** (`BlBorder`): the border to draw, with its paint, width and style.
+- **isAbove** (`Boolean`): whether the border is drawn above the text. False by default, the border is then below the text.
+"
 Class {
 	#name : #BlTextBorderAttribute,
 	#superclass : #BlTextAttribute,

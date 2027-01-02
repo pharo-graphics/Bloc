@@ -65,25 +65,25 @@ BlExamplesMock >> performTest [
 	enabled ifTrue: [ super performTest ]
 ]
 
-{ #category : #examples }
+{ #category : #tests }
 BlExamplesMock >> testExampleError [
 
 	self error
 ]
 
-{ #category : #examples }
+{ #category : #tests }
 BlExamplesMock >> testExampleFail [
 
 	self fail
 ]
 
-{ #category : #examples }
+{ #category : #tests }
 BlExamplesMock >> testExamplePass [
  
 	
 ]
 
-{ #category : #examples }
+{ #category : #tests }
 BlExamplesMock >> testExampleSkip [
 
 	self skip

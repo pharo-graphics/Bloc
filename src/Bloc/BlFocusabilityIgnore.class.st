@@ -1,3 +1,6 @@
+"
+I let the visible children of an element receive the focus, but never the element itself.
+"
 Class {
 	#name : #BlFocusabilityIgnore,
 	#superclass : #BlFocusability,

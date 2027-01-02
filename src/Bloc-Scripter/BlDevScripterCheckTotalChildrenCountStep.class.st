@@ -1,3 +1,12 @@
+"
+I check the number of children of my target at all levels, the target excluded.
+
+## Variables
+
+### Instance variables
+
+- **totalChildrenCount** (`Integer`): expected number of children.
+"
 Class {
 	#name : #BlDevScripterCheckTotalChildrenCountStep,
 	#superclass : #BlDevScripterCheckStep,

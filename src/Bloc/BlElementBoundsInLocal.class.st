@@ -1,3 +1,7 @@
+"
+I am the bounds of an element in its own coordinates.
+My origin is 0 @ 0.
+"
 Class {
 	#name : #BlElementBoundsInLocal,
 	#superclass : #BlElementComputedBounds,

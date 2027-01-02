@@ -1,3 +1,7 @@
+"
+I give the position and the extent of a layout node. `#measure:with:` answers the measurement that replaces me once the node is measured.
+I am at 0@0 with an empty extent by default.
+"
 Class {
 	#name : #BlLayoutNodeMeasurement,
 	#superclass : #Object,

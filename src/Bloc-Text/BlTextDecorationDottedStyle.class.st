@@ -1,7 +1,6 @@
 "
-# Dotted style
-{{gtExample:BlTextDecorationStyleExamples>>#dotted|codeExpanded=false|previewExpanded=true|previewShow=#gtPreviewFor:|previewHeight=50}}
-
+I am the style of a `BlTextDecoration` whose line is dotted, made of points.
+Get an instance with `BlTextDecorationStyle class>>#dotted`.
 "
 Class {
 	#name : #BlTextDecorationDottedStyle,

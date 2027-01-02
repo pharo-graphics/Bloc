@@ -1,6 +1,5 @@
 "
-I am an element with a broken onLayout method that throws Error (SubscriptOutOfBounds)
-
+I am an element with a broken `onLayout:context:` method that throws Error (SubscriptOutOfBounds)
 "
 Class {
 	#name : #BlExampleElementWithBrokenOnLayout,

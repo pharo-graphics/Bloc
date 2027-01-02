@@ -90,23 +90,22 @@ BlSpaceExamplesMigratedTest >> testEmptySpace [
 
 	| aSpace |
 	aSpace := BlSpace new.
-
-	self assert: aSpace root hasChildren not.
+	self deny: aSpace root hasChildren.
 	self deny: aSpace hasDirtyElements.
 	self assert: aSpace extent equals: aSpace defaultExtent.
 	self assert: aSpace height equals: aSpace defaultExtent y.
 	self assert: aSpace width equals: aSpace defaultExtent x.
 	self assert: aSpace position equals: 0 @ 0.
 	self assert: aSpace isResizable.
-	self assert: aSpace isBorderless not.
-	self assert: aSpace isFullscreen not.
-	self assert: aSpace isFocused not.
-	self assert: aSpace hasHostSpace not.
+	self deny: aSpace isBorderless.
+	self deny: aSpace isFullscreen.
+	self deny: aSpace isFocused.
+	self deny: aSpace hasHostSpace.
 	self deny: aSpace hasDirtyElements.
-	self assert: aSpace hasLayoutError not.
+	self deny: aSpace hasLayoutError.
 	self assert: aSpace isLayoutRequested.
-	self assert: aSpace isVisible not.
-	self assert: aSpace title isEmpty.
+	self deny: aSpace isVisible.
+	self assertEmpty: aSpace title.
 	self assert: aSpace icon isNil
 ]
 

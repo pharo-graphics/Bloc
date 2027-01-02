@@ -1,11 +1,4 @@
 "
-I'm a replacement for `BlSpace`. The idea is to simplify and to remove complex  computations that are implemented in `BlSpace`. 
-For now
-- I don't use layout resizing propagation rules at all (compare `BlSpace>>#doStyle` and `ToSpace>>#doStyle`)
-
-- I bring a different toplevel structure. I'm made of a `layerHolder` with owns all top level holders which are layouted on top of each other, with the same extent (`rootLayer`, `contextMenuLayer` and `popupLayer`) 
-
-## Comments from `BlSpace`
 I am the logical representation of a window in Bloc regardless of the current Host in use.
 Here are some of the important objects I use and talk to:
 - `BlTime`
@@ -14,7 +7,6 @@ Here are some of the important objects I use and talk to:
 
 ## Gracefully closing the image when a space is closed
 A common use case is to quit the application when some particular space is closed. To do this, we provide `BlSpaceShutdownOnCloseListener` which can be added to any space as an event handler. It listens for a `BlSpaceClosedEvent`, which is sent after a space is closed. See the listener class for configuration options.
-
 "
 Class {
 	#name : #BlSpace,
@@ -487,8 +479,9 @@ BlSpace >> enqueueTask: aBlTask [
 { #category : #'api - tasks' }
 BlSpace >> enqueueTasksFrom: aTaskQueue [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	aTaskQueue isEmpty ifTrue: [ ^ self ].
-	aTaskQueue tasks do: [ :eachTask | eachTask onEnqueued: self ].	
+	aTaskQueue tasks do: [ :eachTask | eachTask onEnqueued: self ].
 	self taskQueue enqueueFrom: aTaskQueue.
 	self requestPulse
 ]
@@ -612,18 +605,20 @@ BlSpace >> grabFocus [
 	self focused: true
 ]
 
-{ #category : #'change - rendering' }
+{ #category : #testing }
 BlSpace >> hasDirtyElements [
 
 	^ elementsNeedingPaint isNotEmpty
 ]
 
-{ #category : #'api - events' }
+{ #category : #testing }
 BlSpace >> hasEvents [
+
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	^ eventQueue isEmpty not
 ]
 
-{ #category : #'focus managing' }
+{ #category : #testing }
 BlSpace >> hasFocus: anElement [
 	"Return true if a given element is within the focus chain"
 
@@ -634,7 +629,7 @@ BlSpace >> hasFocus: anElement [
 	^ self focusOwner allParentsInclude: anElement
 ]
 
-{ #category : #'host space - accessing' }
+{ #category : #testing }
 BlSpace >> hasHostSpace [
 	"Return true if I have a host space, false otherwise"
 
@@ -656,14 +651,14 @@ BlSpace >> hasLayoutError [
 	^ layoutError isNotNil
 ]
 
-{ #category : #'change - layout' }
+{ #category : #testing }
 BlSpace >> hasLayoutLoop [
 	"Answer true when the last layout of the space stopped at the limit of passes of a frame with the layout still requested: some element asks for a layout each time it is laid out. The layout goes on in the next frame, see #layoutLoopDescription"
 
 	^ layoutLoop == true
 ]
 
-{ #category : #'change - layout' }
+{ #category : #testing }
 BlSpace >> hasLayoutSettledActions [
 	"Answer true when some blocks given to #whenLayoutSettledDo: still wait for the layouts of the space to be done"
 
@@ -879,7 +874,7 @@ BlSpace >> invalidateAll [
 			self markNeedsPaint: each from: each ] ]
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isBorderless [
 
 	^ self
@@ -894,13 +889,13 @@ BlSpace >> isClosing [
 	^ host isSpaceClosing: self
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isFocused [
 
 	^ focused
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isFullscreen [
 	"Return true if an underlying window is in fullscreen mode, false otherwise."
 
@@ -909,7 +904,7 @@ BlSpace >> isFullscreen [
 		ifAbsent: [ fullscreen ]
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isFullsize [
 	"Return true if an underlying window is in fullsize mode, false otherwise.
 	Fullsize means that the content of a window is rendered underneath the title bar, which is transparent and has no window title."
@@ -919,7 +914,7 @@ BlSpace >> isFullsize [
 		ifAbsent: [ fullsize ]
 ]
 
-{ #category : #'change - layout' }
+{ #category : #testing }
 BlSpace >> isLayoutRequested [
 	"Indicates whether or not root element's layout needs to be updated next frame"
 	
@@ -940,21 +935,21 @@ BlSpace >> isOpening [
 	^ host isSpaceOpening: self
 ]
 
-{ #category : #pulse }
+{ #category : #testing }
 BlSpace >> isPulseProcessActive [
 	"Return true if the active process is the pulse loop process for this space"
 
 	^ host isPulseProcessActive
 ]
 
-{ #category : #pulse }
+{ #category : #testing }
 BlSpace >> isPulseRequested [
 	"Return true if space pulse was requested, false otherwise"
 
 	^ pulseRequested
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlSpace >> isResizable [
 	"Return true if underlying window is resizable, false otherwise"
 
@@ -963,14 +958,14 @@ BlSpace >> isResizable [
 		ifAbsent: [ resizable ]
 ]
 
-{ #category : #pulse }
+{ #category : #testing }
 BlSpace >> isSettled [
 	"Return true if all frame phases (tasks, layout, skins, events) have reached equilibrium in this space, and there are no pending host lifecycle actions for this space."
 
 	^ host isSpaceSettled: self
 ]
 
-{ #category : #'host space - text input' }
+{ #category : #testing }
 BlSpace >> isTextInputActive [
 	"Check whether or not Unicode text input events are enabled"
 
@@ -1289,7 +1284,7 @@ BlSpace >> runLayoutSettledActions [
 	"Evaluate the blocks given to #whenLayoutSettledDo:, each once. An error in one of them does not prevent the following ones, and opens a debugger like an error in a layout"
 
 	| actions |
-	layoutSettledActions isEmpty ifTrue: [ ^ self ].
+	layoutSettledActions ifEmpty: [ ^ self ].
 	actions := layoutSettledActions copy.
 	layoutSettledActions removeAll.
 	actions do: [ :action |

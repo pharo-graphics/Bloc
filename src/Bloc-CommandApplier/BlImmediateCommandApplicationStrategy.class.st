@@ -18,7 +18,7 @@ Use me when the effect of a command is needed right after it is added. See `BlCo
 Class {
 	#name : #BlImmediateCommandApplicationStrategy,
 	#superclass : #BlCommandApplicationStrategy,
-	#category : #'Bloc-CommandApplier'
+	#category : #'Bloc-CommandApplier-Strategies'
 }
 
 { #category : #accessing }

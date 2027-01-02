@@ -1,8 +1,5 @@
 "
 I represent a subset of children that are ignored by layout.
-
-{{gtExample:BlChildrenSubsetExamples>>#ignoredByLayoutFromElement}}
-
 "
 Class {
 	#name : #BlChildrenIgnoredByLayout,

@@ -1,3 +1,7 @@
+"
+I am the flexibility of a group of cells that can grow beyond the size of its elements.
+Combined with another flexibility, the other one wins.
+"
 Class {
 	#name : #BlGridCanStretch,
 	#superclass : #BlGridFlexibility,

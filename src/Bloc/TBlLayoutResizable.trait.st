@@ -1,3 +1,8 @@
+"
+I give a `BlElement` the messages that set and test how it is sized on each axis: an exact size, the size of its content or the size of its parent.
+The messages that start with `h` or `v` work on the horizontal or the vertical axis only, and the others on both.
+The constraints of the element hold the result, as a `BlLayoutResizer` for each axis.
+"
 Trait {
 	#name : #TBlLayoutResizable,
 	#category : #'Bloc-Layouts-Support'

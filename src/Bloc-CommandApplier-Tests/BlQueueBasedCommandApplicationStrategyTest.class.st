@@ -4,7 +4,7 @@ I test what is specific to `BlQueueBasedCommandApplicationStrategy`: one task fo
 Class {
 	#name : #BlQueueBasedCommandApplicationStrategyTest,
 	#superclass : #BlDeferredCommandApplicationStrategyTest,
-	#category : #'Bloc-CommandApplier-Tests'
+	#category : #'Bloc-CommandApplier-Tests-Strategies'
 }
 
 { #category : #helpers }

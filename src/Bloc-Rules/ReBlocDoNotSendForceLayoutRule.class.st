@@ -13,10 +13,10 @@
 Class {
 	#name : #ReBlocDoNotSendForceLayoutRule,
 	#superclass : #ReBlocCompatibilityRule,
-	#category : #'Bloc-Rules'
+	#category : #'Bloc-Rules-Rules'
 }
 
-{ #category : #testing }
+{ #category : #'testing - interest' }
 ReBlocDoNotSendForceLayoutRule class >> checksMethod [
 
 	^ true
@@ -34,7 +34,7 @@ ReBlocDoNotSendForceLayoutRule class >> ruleName [
 	^ 'Do not send forceLayout'
 ]
 
-{ #category : #accessing }
+{ #category : #manifest }
 ReBlocDoNotSendForceLayoutRule class >> uniqueIdentifierName [
 	"This number should be unique and should change only when the rule completely change semantics"
 

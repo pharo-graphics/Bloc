@@ -92,7 +92,7 @@ BlLineGeometry >> from: aFromPoint to: aToPoint [
 	to := aToPoint
 ]
 
-{ #category : #geometry }
+{ #category : #'api - bounds' }
 BlLineGeometry >> geometryBounds: aBlBounds [
 
 	^ aBlBounds rectangle: 

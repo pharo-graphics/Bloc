@@ -1,5 +1,5 @@
 "
-Is responsible for processing `BlMouseEvent` which are sent by the `TBlHostSpace` to the `BlSpace`. In addition, the mouse event processor manage events for drag&drop.
+Is responsible for processing `BlMouseEvent` which are sent by the `BlHostSpace` to the `BlSpace`. In addition, the mouse event processor manage events for drag&drop.
 "
 Class {
 	#name : #BlMouseProcessor,
@@ -437,7 +437,7 @@ BlMouseProcessor >> isMouseEventValid: anEvent [
 { #category : #'event testing' }
 BlMouseProcessor >> isValidDragTarget: aEvent [
 
-	^ (aEvent target = self space root) not
+	^ aEvent target ~= self space root
 ]
 
 { #category : #accessing }
@@ -467,7 +467,7 @@ BlMouseProcessor >> lastOverTarget [
 	^ lastOverTarget
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlMouseProcessor >> onSpaceClosed [
 	
 	self reset
@@ -610,7 +610,7 @@ BlMouseProcessor >> processPicking: aMouseEvent [
 	^ aMouseEvent findTargetFrom: self space
 ]
 
-{ #category : #'initialize-release' }
+{ #category : #initialization }
 BlMouseProcessor >> reset [
 
 	lastEnteredTargets := #().

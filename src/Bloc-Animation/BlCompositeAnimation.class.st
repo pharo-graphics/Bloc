@@ -1,3 +1,13 @@
+"
+I am an animation made of other animations. My subclasses decide whether they run together or one after the other.
+I give my time to my children, and stop those that run when I am stopped.
+
+## Variables
+
+### Instance variables
+
+- **animations** (`OrderedCollection of BlBaseAnimation`): my children.
+"
 Class {
 	#name : #BlCompositeAnimation,
 	#superclass : #BlBaseAnimation,
@@ -6,6 +16,12 @@ Class {
 	],
 	#category : #'Bloc-Animation-Basic'
 }
+
+{ #category : #testing }
+BlCompositeAnimation class >> isAbstract [
+
+	^ self == BlCompositeAnimation
+]
 
 { #category : #'instance creation' }
 BlCompositeAnimation class >> with: anAnimation with: anotherAnimation [
@@ -53,7 +69,7 @@ BlCompositeAnimation >> initialize [
 	animations := OrderedCollection new
 ]
 
-{ #category : #'api - running' }
+{ #category : #running }
 BlCompositeAnimation >> stop [
 
 	super stop.

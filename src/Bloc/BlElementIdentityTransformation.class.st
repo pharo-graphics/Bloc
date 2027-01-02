@@ -12,7 +12,7 @@ Class {
 	#category : #'Bloc-Basic-Transformations'
 }
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlElementIdentityTransformation class >> cleanUp [
 
 	uniqueInstance := nil

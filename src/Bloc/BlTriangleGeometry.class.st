@@ -15,7 +15,7 @@ anElement geometry: (BlTriangleGeometry new beTop; yourself).
 BlTriangleGeometry new beRight; beBottom; beLeft.
 BlTriangleGeometry new isTop.
 ```
-See `BlTriangleGeometry class >> #exampleTriangleTop`, and run `BlTriangleGeometry class >> #scriptOrientations`.
+See `BlTriangleGeometry class >> #exampleTriangleTop`, and the demo `BlElementGeometryDemo >> #triangleOrientations`.
 
 ### Implementation Points
 - The orientation is one of the symbols held by the class variables `Top`, `Right`, `Bottom` and `Left`.

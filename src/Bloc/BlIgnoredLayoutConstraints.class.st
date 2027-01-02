@@ -1,3 +1,7 @@
+"
+I hold the constraints of the elements that the layout of their parent ignores.
+They only support an alignment in the parent and a weight, for each axis.
+"
 Class {
 	#name : #BlIgnoredLayoutConstraints,
 	#superclass : #BlLayoutConstraints,

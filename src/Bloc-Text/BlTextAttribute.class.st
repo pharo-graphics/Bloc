@@ -1,3 +1,12 @@
+"
+I am the abstract superclass of the properties of a piece of text, such as the size of the font or its color.
+Two attributes of the same `#type` replace each other on the same piece of text.
+My subclasses change the font with `#applyOnFontAndStyleBuilder:`, or draw below or above the text with `#aeDrawBelowOn:span:` and `#aeDrawAboveOn:span:`.
+
+## Variables
+### Instance variables
+- **isOverwritableByStyler** (`Boolean`): whether a styler can replace or remove me. True by default.
+"
 Class {
 	#name : #BlTextAttribute,
 	#superclass : #Object,
@@ -125,7 +134,7 @@ BlTextAttribute >> ropeAttributeType [
 	^ self type
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextAttribute >> storeOn: aStream [
 	aStream
 		nextPutAll: self class name;

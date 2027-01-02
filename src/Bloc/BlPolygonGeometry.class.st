@@ -16,7 +16,7 @@ I am a closed shape made of straight segments through a list of points, in the c
 BlPolygonGeometry vertices: { 10 @ 25. 60 @ 25. 60 @ 10. 90 @ 35. 60 @ 60. 60 @ 45. 10 @ 45 }.
 anElement geometry: (BlPolygonGeometry vertices: { 0 @ 0. 50 @ 0. 25 @ 40 }).
 ```
-See `BlPolygonGeometry class >> #exampleArrow`, and run `BlPolylineGeometry class >> #scriptOpenVersusClosed`.
+See `BlPolygonGeometry class >> #exampleArrow`, and the demo `BlElementGeometryDemo >> #polylineOpenVersusClosed`.
 
 ### Implementation Points
 - `vertices:` does nothing when the new vertices are equal to the current ones; otherwise it sets my extent

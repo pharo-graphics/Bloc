@@ -11,7 +11,7 @@ BlFormSetBackgroundTest >> newBlueFormSet [
 		(Form extent: 50 @ 50 * scale depth: 32) fillColor: Color blue; yourself ])
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testBlueImageBackgroundExplicitInitialization [
 
 	| aBackground |
@@ -25,7 +25,7 @@ BlFormSetBackgroundTest >> testBlueImageBackgroundExplicitInitialization [
 	self assert: (aBackground formSet forms collect: #bits) equals: (self newBlueFormSet forms collect: #bits)
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testBlueImageBackgroundExplicitInstantiation [
 
 	| aBackground |
@@ -36,7 +36,7 @@ BlFormSetBackgroundTest >> testBlueImageBackgroundExplicitInstantiation [
 	self assert: (aBackground formSet forms collect: #bits) equals: (self newBlueFormSet forms collect: #bits)
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testBlueImageWithPositiveExtentBackground [
 
 	| aBackground |
@@ -48,7 +48,7 @@ BlFormSetBackgroundTest >> testBlueImageWithPositiveExtentBackground [
 	self assert: (aBackground formSet forms collect: #bits) equals: (self newBlueFormSet forms collect: #bits)
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testEmptyImageBackground [
 
 	| aBackground |
@@ -60,7 +60,7 @@ BlFormSetBackgroundTest >> testEmptyImageBackground [
 	self assert: (aBackground formSet forms collect: #bits) equals: { (Form extent: 0@0) bits }
 ]
 
-{ #category : #'background - image' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testEmptyImageWithPositiveExtentBackground [
 
 	| aBackground |
@@ -72,7 +72,7 @@ BlFormSetBackgroundTest >> testEmptyImageWithPositiveExtentBackground [
 	self assert: (aBackground formSet forms collect: #bits) equals: { (Form extent: 50@50) bits }
 ]
 
-{ #category : #'background - icon' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testIconImageBackground [
 
 	| aBackground |
@@ -84,7 +84,7 @@ BlFormSetBackgroundTest >> testIconImageBackground [
 	self assert: (aBackground formSet forms collect: #bits) equals: (self newBlueFormSet forms collect: #bits)
 ]
 
-{ #category : #'background - icon' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testImageWithOpacityBackground [
 
 	| aBackground |
@@ -97,7 +97,7 @@ BlFormSetBackgroundTest >> testImageWithOpacityBackground [
 	self assert: (aBackground formSet forms collect: #bits) equals: (self newBlueFormSet forms collect: #bits)
 ]
 
-{ #category : #'background - icon' }
+{ #category : #tests }
 BlFormSetBackgroundTest >> testImageWithZeroOpacityBackground [
 
 	| aBackground |

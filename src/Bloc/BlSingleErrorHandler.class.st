@@ -10,6 +10,12 @@ Class {
 	#category : #'Bloc-Basic-Errors'
 }
 
+{ #category : #testing }
+BlSingleErrorHandler class >> isAbstract [
+
+	^ self == BlSingleErrorHandler
+]
+
 { #category : #comparing }
 BlSingleErrorHandler >> = anObject [
 

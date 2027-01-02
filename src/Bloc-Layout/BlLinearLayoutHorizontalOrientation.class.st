@@ -49,7 +49,7 @@ BlLinearLayoutHorizontalOrientation >> extentSpecBreadth: breadthSpec lengthSpec
 		  heightSpec: breadthSpec
 ]
 
-{ #category : #factory }
+{ #category : #accessing }
 BlLinearLayoutHorizontalOrientation >> inverted [
 
 	^ BlLinearLayoutVerticalOrientation new

@@ -1,3 +1,6 @@
+"
+I let an element receive the focus, but none of its descendants.
+"
 Class {
 	#name : #BlFocusabilityBlock,
 	#superclass : #BlFocusability,

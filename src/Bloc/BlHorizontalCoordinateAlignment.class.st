@@ -1,3 +1,13 @@
+"
+I am the abstract superclass of the horizontal alignments on a coordinate of the container, instead of one of its sides.
+
+## Variables
+
+### Instance variables
+
+- **coordinate** (`Number`): the position in the container, as a fraction of its width, 0.0 by default.
+- **relativeAlignment** (`BlElementAlignment`): the part of the element placed on the coordinate: its start, its center or its end.
+"
 Class {
 	#name : #BlHorizontalCoordinateAlignment,
 	#superclass : #BlHorizontalAlignment,
@@ -12,6 +22,12 @@ Class {
 BlHorizontalCoordinateAlignment class >> initialize [
 
 	self initializeSingletons
+]
+
+{ #category : #testing }
+BlHorizontalCoordinateAlignment class >> isAbstract [
+
+	^ self == BlHorizontalCoordinateAlignment
 ]
 
 { #category : #accessing }

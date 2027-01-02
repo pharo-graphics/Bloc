@@ -91,6 +91,7 @@ BlKeyboardProcessor >> processKeyDown: anEvent [
 { #category : #'event processing' }
 BlKeyboardProcessor >> processKeyUp: anEvent [
 
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
 	| aTarget |
 	(buffer hasEvent: anEvent key) ifFalse: [ ^ self ].
 

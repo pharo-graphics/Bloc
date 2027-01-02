@@ -8,7 +8,7 @@ Class {
 	#instVars : [
 		'originalText'
 	],
-	#category : #'Bloc-Text-Elements'
+	#category : #'Bloc-Text-Elements-Elements'
 }
 
 { #category : #layout }

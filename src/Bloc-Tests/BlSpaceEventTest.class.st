@@ -32,6 +32,7 @@ BlSpaceEventTest >> tearDown [
 
 { #category : #tests }
 BlSpaceEventTest >> testEnqueueEventAndDequeue [
+
 	| event dequeued |
 	self deny: space hasEvents.
 
@@ -42,7 +43,7 @@ BlSpaceEventTest >> testEnqueueEventAndDequeue [
 	dequeued := space dequeuedEvents.
 	self deny: space hasEvents.
 	self assert: dequeued size equals: 1.
-	self assert: dequeued first == event
+	self assert: dequeued first identicalTo: event
 ]
 
 { #category : #tests }

@@ -12,7 +12,7 @@ Class {
 	#category : #'Bloc-Events-Dispatcher'
 }
 
-{ #category : #adding }
+{ #category : #'api - adding/removing' }
 BlElementEventDispatcher >> addEventHandler: aHandler [
 	"It is not very common to have event handlers so we initialize registry lazily"
 
@@ -360,11 +360,8 @@ BlElementEventDispatcher >> initialize [
 
 	super initialize.
 
-	activatedElementEvents := BlElementEventDispatcherActivatedEvents new.
-	
-	"IdentitySet on 64bit systems occupies in total 72 bytes, which is quite a lot.
-	Since we do not provide accessors it is fine to initialize it lazily"
-	activatedGeneralEvents := nil
+	"activatedGeneralEvents is initialized lazily: an IdentitySet occupies in total 72 bytes on 64bit systems, which is quite a lot, and we do not provide accessors."
+	activatedElementEvents := BlElementEventDispatcherActivatedEvents new
 ]
 
 { #category : #initialization }

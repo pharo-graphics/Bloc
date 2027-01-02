@@ -1,3 +1,13 @@
+"
+I am an anchor whose value is computed by a block from the value of another anchor. The arithmetic operators of `BlAnchor` create me.
+
+## Variables
+
+### Instance variables
+
+- **baseAnchor** (`BlAnchor`): the anchor that gives the value, a `BlNeutralAnchor` by default.
+- **action** (`BlockClosure`): computes my value from the value of the base anchor and, if the block takes a second argument, its element.
+"
 Class {
 	#name : #BlActionAnchor,
 	#superclass : #BlAnchor,

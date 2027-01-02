@@ -1,3 +1,13 @@
+"
+I am signalled when a child is added before or after an element that is not a direct child of the parent.
+
+## Variables
+
+### Instance variables
+
+- **parent** (`BlElement`): the element that receives the new child.
+- **child** (`BlElement`): the element that is not one of its children.
+"
 Class {
 	#name : #BlChildDoesNotExistError,
 	#superclass : #Error,

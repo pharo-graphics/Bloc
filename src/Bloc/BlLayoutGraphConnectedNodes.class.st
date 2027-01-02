@@ -1,3 +1,12 @@
+"
+I iterate over the nodes at the other end of some edges of a layout node, and skip that node itself.
+
+## Variables
+
+### Instance variables
+
+- **edges** (`BlLayoutGraphEdgesIterator`): the edges whose nodes I iterate over.
+"
 Class {
 	#name : #BlLayoutGraphConnectedNodes,
 	#superclass : #BlLayoutGraphIterator,

@@ -102,7 +102,7 @@ BlMonotoneSelection >> complement: aMonotoneTextSelection [
 				ifFalse: [ self class from: (aMonotoneTextSelection to max: self from)  to: self to ]	]
 ]
 
-{ #category : #testing }
+{ #category : #'api - testing' }
 BlMonotoneSelection >> contains: anIndex [
 	"Return true if this selection interval includes a given index, false otherwise.
 	If selection is [0.. 1] both 0 and 1 are within this selection"
@@ -110,7 +110,7 @@ BlMonotoneSelection >> contains: anIndex [
 	^ self rangeIncludes: anIndex
 ]
 
-{ #category : #testing }
+{ #category : #'api - testing' }
 BlMonotoneSelection >> containsIndex: anIndex [
 	"Return true if selection indices include a given index, false otherwise.
 	I am conceptually same as (self indices includes: anIndex)"
@@ -140,7 +140,7 @@ BlMonotoneSelection >> copyFrom: aStartIndex to: anEndIndex [
 		to: (anEndIndex min: self to)
 ]
 
-{ #category : #enumerating }
+{ #category : #'api - enumerating' }
 BlMonotoneSelection >> do: aBlock [
 	aBlock value: self
 ]
@@ -250,14 +250,14 @@ BlMonotoneSelection >> invariant [
 			and: [ to >= 0 ] ]
 ]
 
-{ #category : #testing }
+{ #category : #'api - testing' }
 BlMonotoneSelection >> isEmpty [
 	"Return true if selection is empty, false otherwise"
 
 	^ self to <= self from
 ]
 
-{ #category : #testing }
+{ #category : #'api - testing' }
 BlMonotoneSelection >> isNotEmpty [
 	"Return true if selection is empty, false otherwise"
 	<return: #Boolean>
@@ -307,7 +307,7 @@ BlMonotoneSelection >> rangeIncludes: aNumber [
 	^ aNumber between: self from and: self to
 ]
 
-{ #category : #enumerating }
+{ #category : #'api - enumerating' }
 BlMonotoneSelection >> reverseDo: aBlock [
 	"Evaluate a given block with all recorded selection intervals in reverse direction"
 

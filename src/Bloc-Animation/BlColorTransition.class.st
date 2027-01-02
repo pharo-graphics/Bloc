@@ -1,3 +1,6 @@
+"
+I am a transition between two colors. I interpolate the red, green, blue and alpha components separately.
+"
 Class {
 	#name : #BlColorTransition,
 	#superclass : #BlTransition,

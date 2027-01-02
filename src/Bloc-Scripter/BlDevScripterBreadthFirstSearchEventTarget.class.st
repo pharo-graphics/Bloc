@@ -1,3 +1,13 @@
+"
+I apply another target to each child of an element at all levels, in breadth first order, and answer the first result found.
+I can not contain another search like me.
+
+## Variables
+
+### Instance variables
+
+- **target** (`BlDevScripterEventTarget`): target to apply to each child.
+"
 Class {
 	#name : #BlDevScripterBreadthFirstSearchEventTarget,
 	#superclass : #BlDevScripterEventTarget,

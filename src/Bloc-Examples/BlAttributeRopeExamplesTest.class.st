@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Examples-Rope'
 }
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testAttributes_empty_0_to_0 [
 
 	<sampleInstance>
@@ -16,14 +16,14 @@ BlAttributeRopeExamplesTest >> testAttributes_empty_0_to_0 [
 	aRope := self testSmall_empty.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 0.
 
-	self assert: anAttributedRope isNotEmpty.
+	self denyEmpty: anAttributedRope.
 	self assert: anAttributedRope attributes equals: { 0. 1 }.
-	self assert: anAttributedRope rope == aRope rope.
+	self assert: anAttributedRope rope identicalTo: aRope rope.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testAttributes_small_0_to_0 [
 
 	<sampleInstance>
@@ -34,12 +34,12 @@ BlAttributeRopeExamplesTest >> testAttributes_small_0_to_0 [
 	self assert: anAttributedRope left attributes equals: { 0. 1 }.
 	self assert: anAttributedRope left rope collection equals: ''.
 
-	self assert: anAttributedRope right == aRope.
+	self assert: anAttributedRope right identicalTo: aRope.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testAttributes_small_0_to_1 [
 
 	<sampleInstance>
@@ -56,7 +56,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_0_to_1 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testAttributes_small_0_to_5 [
 
 	<sampleInstance>
@@ -64,13 +64,13 @@ BlAttributeRopeExamplesTest >> testAttributes_small_0_to_5 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 5.
 
-	self assert: anAttributedRope rope == aRope rope.
+	self assert: anAttributedRope rope identicalTo: aRope rope.
 	self assert: anAttributedRope attributes equals: { 0. 1 }.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testAttributes_small_2_to_2 [
 
 	<sampleInstance>
@@ -92,7 +92,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_2_to_2 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testAttributes_small_4_to_5 [
 
 	<sampleInstance>
@@ -109,7 +109,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_4_to_5 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testAttributes_small_5_to_5 [
 
 	<sampleInstance>
@@ -117,7 +117,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_5_to_5 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 5 to: 5.
 
-	self assert: anAttributedRope left == aRope.
+	self assert: anAttributedRope left identicalTo: aRope.
 
 	self assert: anAttributedRope right attributes equals: { 0. 1 }.
 	self assert: anAttributedRope right rope collection equals: ''.
@@ -125,7 +125,7 @@ BlAttributeRopeExamplesTest >> testAttributes_small_5_to_5 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testClear_attributes_empty_0_to_0 [
 
 	<sampleInstance>
@@ -135,14 +135,14 @@ BlAttributeRopeExamplesTest >> testClear_attributes_empty_0_to_0 [
 	"clearing attributes on the empty attributed rope actually completely removes attributes"
 	aRopeWithoutAttributes := anEmptyRope clearAttributes: 0 to: 0.
 
-	self assert: aRopeWithoutAttributes isEmpty.
+	self assertEmpty: aRopeWithoutAttributes.
 	self assert: aRopeWithoutAttributes collection equals: ''.
-	self assert: aRopeWithoutAttributes == anEmptyRope rope.
+	self assert: aRopeWithoutAttributes identicalTo: anEmptyRope rope.
 
 	^ aRopeWithoutAttributes
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testClear_attributes_small_0_to_0 [
 
 	<sampleInstance>
@@ -150,12 +150,12 @@ BlAttributeRopeExamplesTest >> testClear_attributes_small_0_to_0 [
 	aRope := self testSmall.
 	aRopeWithoutAttributes := aRope clearAttributes: 0 to: 0.
 
-	self assert: aRopeWithoutAttributes == aRope.
+	self assert: aRopeWithoutAttributes identicalTo: aRope.
 
 	^ aRopeWithoutAttributes
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testClear_attributes_small_0_to_1 [
 
 	<sampleInstance>
@@ -173,7 +173,7 @@ BlAttributeRopeExamplesTest >> testClear_attributes_small_0_to_1 [
 	^ aRopeWithoutAttributes
 ]
 
-{ #category : #'examples - utility' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testMergeAttributes [
 
 	<sampleInstance>
@@ -183,7 +183,7 @@ BlAttributeRopeExamplesTest >> testMergeAttributes [
 	secondDuplicate := String fromString: 'Haba'.
 
 	self assert: firstDuplicate equals: secondDuplicate.
-	self assert: (firstDuplicate == secondDuplicate) not.
+	self deny: firstDuplicate identicalTo: secondDuplicate.
 
 	theOriginalAttributes := {
 		                         firstDuplicate.
@@ -193,10 +193,7 @@ BlAttributeRopeExamplesTest >> testMergeAttributes [
 		                      3.
 		                      secondDuplicate }.
 
-	theAttributesWithoutDuplicates := BlAttributeRope
-		                                  mergeAttributes:
-		                                  theOriginalAttributes
-		                                  and: theAddedAttributes.
+	theAttributesWithoutDuplicates := BlAttributeRope mergeAttributes: theOriginalAttributes and: theAddedAttributes.
 
 	self assert: theAttributesWithoutDuplicates equals: {
 			secondDuplicate.
@@ -207,20 +204,20 @@ BlAttributeRopeExamplesTest >> testMergeAttributes [
 	^ theAttributesWithoutDuplicates
 ]
 
-{ #category : #'examples - utility' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testRemoveDuplicates [
 
 	<sampleInstance>
 	| firstDuplicate secondDuplicate theOriginalAttributes theAttributesWithoutDuplicates |
 	"they are equal but not identical"
 	self skip.
-	self flag:'BlAttributeRope removeDuplicates: is missing'.
-	
+	self flag: 'BlAttributeRope removeDuplicates: is missing'.
+
 	firstDuplicate := String fromString: 'Haba'.
 	secondDuplicate := String fromString: 'Haba'.
 
 	self assert: firstDuplicate equals: secondDuplicate.
-	self assert: (firstDuplicate == secondDuplicate) not.
+	self deny: firstDuplicate identicalTo: secondDuplicate.
 
 	theOriginalAttributes := {
 		                         firstDuplicate.
@@ -228,8 +225,7 @@ BlAttributeRopeExamplesTest >> testRemoveDuplicates [
 		                         2.
 		                         3.
 		                         secondDuplicate }.
-	theAttributesWithoutDuplicates := BlAttributeRope removeDuplicates:
-		                                  theOriginalAttributes.
+	theAttributesWithoutDuplicates := BlAttributeRope removeDuplicates: theOriginalAttributes.
 
 	self assert: theAttributesWithoutDuplicates equals: {
 			secondDuplicate.
@@ -240,28 +236,26 @@ BlAttributeRopeExamplesTest >> testRemoveDuplicates [
 	^ theAttributesWithoutDuplicates
 ]
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall [
 	"Creates an instance of the rope of size smaller than combineLength with one attribute applied on the whole rope"
 
 	<sampleInstance>
 	| aRope |
-	aRope := BlAttributeRope
-		         attributes: { 0 }
-		         rope: (BlCollectionRope collection: 'Hello').
+	aRope := BlAttributeRope attributes: { 0 } rope: (BlCollectionRope collection: 'Hello').
 
 	"attribute rope does not increase depth because it is just a plain wrapper"
 	self assert: aRope depth equals: 1.
 	self assert: aRope size equals: 5.
 	self assert: aRope attributes equals: { 0 }.
 	self assert: aRope rope collection equals: 'Hello'.
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 	self assert: aRope size <= BlRope combineLength.
 
 	^ aRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_at_each [
 
 	<sampleInstance>
@@ -277,7 +271,7 @@ BlAttributeRopeExamplesTest >> testSmall_at_each [
 	^ aRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_children [
 
 	<sampleInstance>
@@ -289,7 +283,7 @@ BlAttributeRopeExamplesTest >> testSmall_children [
 	^ aRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_0_to_0 [
 
 	<sampleInstance>
@@ -297,12 +291,12 @@ BlAttributeRopeExamplesTest >> testSmall_delete_0_to_0 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 0.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_0_to_1 [
 
 	<sampleInstance>
@@ -317,7 +311,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_0_to_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_0_to_5 [
 
 	<sampleInstance>
@@ -332,7 +326,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_0_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_1_to_1 [
 
 	<sampleInstance>
@@ -340,12 +334,12 @@ BlAttributeRopeExamplesTest >> testSmall_delete_1_to_1 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 1 to: 1.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_1_to_3 [
 
 	<sampleInstance>
@@ -360,7 +354,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_1_to_3 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_1_to_5 [
 
 	<sampleInstance>
@@ -375,7 +369,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_1_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_4_to_5 [
 
 	<sampleInstance>
@@ -390,7 +384,7 @@ BlAttributeRopeExamplesTest >> testSmall_delete_4_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - deletion' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_delete_5_to_5 [
 
 	<sampleInstance>
@@ -398,12 +392,12 @@ BlAttributeRopeExamplesTest >> testSmall_delete_5_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 5 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_depth [
 
 	<sampleInstance>
@@ -415,7 +409,7 @@ BlAttributeRopeExamplesTest >> testSmall_depth [
 	^ aRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_do [
 
 	<sampleInstance>
@@ -430,7 +424,7 @@ BlAttributeRopeExamplesTest >> testSmall_do [
 	^ theIterated
 ]
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_empty [
 
 	<sampleInstance>
@@ -440,14 +434,14 @@ BlAttributeRopeExamplesTest >> testSmall_empty [
 
 	self assert: anEmpty size equals: 0.
 	"is not actually empty, because it preserves the attributes of the original rope"
-	self assert: anEmpty isNotEmpty.
+	self denyEmpty: anEmpty.
 	self assert: anEmpty attributes equals: { 0 }.
 	self assert: anEmpty rope collection equals: ''.
 
 	^ anEmpty
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_0_to_0 [
 
 	<sampleInstance>
@@ -462,7 +456,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_0_to_0 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_0_to_0_do [
 
 	<sampleInstance>
@@ -480,7 +474,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_0_to_0_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_0_to_1 [
 
 	<sampleInstance>
@@ -495,7 +489,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_0_to_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_0_to_1_do [
 
 	<sampleInstance>
@@ -513,7 +507,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_0_to_1_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_0_to_5 [
 
 	<sampleInstance>
@@ -521,12 +515,12 @@ BlAttributeRopeExamplesTest >> testSmall_from_0_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 5.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_0_to_5_do [
 
 	<sampleInstance>
@@ -544,7 +538,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_0_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_1_to_1 [
 
 	<sampleInstance>
@@ -559,7 +553,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_1_to_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_1_to_1_do [
 
 	<sampleInstance>
@@ -577,7 +571,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_1_to_1_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_1_to_2 [
 
 	<sampleInstance>
@@ -592,7 +586,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_1_to_2 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_1_to_2_do [
 
 	<sampleInstance>
@@ -610,7 +604,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_1_to_2_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_1_to_5 [
 
 	<sampleInstance>
@@ -625,7 +619,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_1_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_1_to_5_do [
 
 	<sampleInstance>
@@ -643,7 +637,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_1_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_3_to_5 [
 
 	<sampleInstance>
@@ -658,7 +652,7 @@ BlAttributeRopeExamplesTest >> testSmall_from_3_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_from_3_to_5_do [
 
 	<sampleInstance>
@@ -676,43 +670,41 @@ BlAttributeRopeExamplesTest >> testSmall_from_3_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - testing' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_isEmpty [
 
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isEmpty not.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]
 
-{ #category : #'examples - testing' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_isLeaf [
 
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
-
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 
 	^ aRope
 ]
 
-{ #category : #'examples - testing' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_isNotEmpty [
 
 	<sampleInstance>
 	| aRope |
 	aRope := self testSmall.
 
-	self assert: aRope isNotEmpty.
+	self denyEmpty: aRope.
 
 	^ aRope
 ]
 
-{ #category : #'examples - accessing' }
+{ #category : #tests }
 BlAttributeRopeExamplesTest >> testSmall_size [
 
 	<sampleInstance>

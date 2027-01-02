@@ -9,7 +9,7 @@ Class {
 		'strategy',
 		'applied'
 	],
-	#category : #'Bloc-CommandApplier-Tests'
+	#category : #'Bloc-CommandApplier-Tests-Strategies'
 }
 
 { #category : #helpers }

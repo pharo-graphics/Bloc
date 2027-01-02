@@ -1,3 +1,6 @@
+"
+I am a size in logical points, which do not depend on the density of the display. I convert myself to a `BlPhysicalDisplaySize` by multiplying my width and height by a scale factor.
+"
 Class {
 	#name : #BlLogicalDisplaySize,
 	#superclass : #BlDisplaySize,

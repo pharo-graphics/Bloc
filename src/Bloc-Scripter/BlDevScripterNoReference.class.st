@@ -1,3 +1,12 @@
+"
+I am the reference of a `BlDevScripterStep` whose origin is not known.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlDevScripterNoReference`): my only instance, released by `cleanUp`.
+"
 Class {
 	#name : #BlDevScripterNoReference,
 	#superclass : #BlDevScripterReference,

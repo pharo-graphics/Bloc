@@ -1,3 +1,11 @@
+"
+I print a string with its tabs and line returns replaced by visible names, such as `<TAB>` or `<CR>`.
+I make the printed form of a `BlText` readable on one line.
+
+## Variables
+### Shared variables
+- **CharacterMap** (`Dictionary` of `Character` to `String`): the visible name of each character to replace, created on demand.
+"
 Class {
 	#name : #BlTextNonPrintableCharacterPrinter,
 	#superclass : #Object,

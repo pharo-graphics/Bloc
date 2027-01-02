@@ -1,15 +1,22 @@
 "
-An example of drag&drop of letters, inspired by GToolkit example, but using only bare drag&drop event.
+I show how to sort letters by drag and drop with the bare events, without any drag handler: the vowels go in one container and the consonants in another, which reject the other letters.
+I am a copy of `BlDragAndDropLetterExample` for the demos.
 
-Event are managed in this order: 
-**BlDragStartEvent** -> an element is picked with mouse
-**BlDragEvent** -> an element is moved
-**BlDragEndEvent** -> an element is released from mouse 
+The events are sent in this order:
+- **BlDragStartEvent**: a letter is picked with the mouse.
+- **BlDragEvent**: the letter is moved.
+- **BlDragEnterEvent** and **BlDragLeaveEvent**: the letter enters or leaves a container.
+- **BlDropEvent**: the letter is dropped in a container.
+- **BlDragEndEvent**: the letter is released from the mouse, after the drop.
 
-When you go over a drop container, you'll **BlDragEnterEvent** and **BlDragLeaveEvent** when you quit it.
-When you drop your element, you'll get a **BlDropEvent**
+## Variables
 
-Note that **BlDropEvent** is fired before **BlDragEndEvent**
+### Instance variables
+
+- **letters** (`BlElement`): the container of the letters to sort. A rejected letter comes back to it.
+- **dragArea** (`BlElement`): the area that shows the three containers, and holds the letter while it is dragged.
+- **vowels** (`BlElement`): the container that only accepts vowels.
+- **consonants** (`BlElement`): the container that only accepts consonants.
 "
 Class {
 	#name : #BlDragAndDropLetterExampleDemo,
@@ -91,6 +98,8 @@ BlDragAndDropLetterExampleDemo >> initLetters [
 
 { #category : #initialization }
 BlDragAndDropLetterExampleDemo >> initialize [
+
+	super initialize.
 
 	self initLetters.
 	self initDragArea.

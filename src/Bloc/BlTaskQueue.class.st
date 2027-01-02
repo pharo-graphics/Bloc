@@ -1,3 +1,14 @@
+"
+I hold the tasks that wait for the next pulse. An element uses me to keep its tasks, and a `BlSpace` uses a `BlSpaceTaskQueue`.
+I can be used from several processes, and a task can only be once in me.
+
+## Variables
+
+### Instance variables
+
+- **tasks** (`OrderedCollection of BlTask`): the waiting tasks. It is nil after a flush and until the first task is added.
+- **lock** (`Monitor`): protects the access to the tasks.
+"
 Class {
 	#name : #BlTaskQueue,
 	#superclass : #Object,
@@ -97,7 +108,7 @@ BlTaskQueue >> initialize [
 	lock := Monitor new
 ]
 
-{ #category : #'api - accessing' }
+{ #category : #testing }
 BlTaskQueue >> isEmpty [
 
 	tasks ifNil: [ ^ true ].

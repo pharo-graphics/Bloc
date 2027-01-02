@@ -22,6 +22,12 @@ BlLayoutDirection class >> initialize [
 	rightToLeft := BlLayoutRightToLeft new
 ]
 
+{ #category : #testing }
+BlLayoutDirection class >> isAbstract [
+
+	^ self == BlLayoutDirection
+]
+
 { #category : #factory }
 BlLayoutDirection class >> leftToRight [
 	^ leftToRight

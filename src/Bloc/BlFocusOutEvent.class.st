@@ -16,7 +16,7 @@ BlFocusOutEvent >> dueToRemoval: aBoolean [
 	dueToRemoval := aBoolean
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlFocusOutEvent >> isDueToRemoval [
 
 	^ dueToRemoval

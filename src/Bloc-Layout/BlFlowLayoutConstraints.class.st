@@ -1,3 +1,14 @@
+"
+I am the constraints of a child of an element with a `BlFlowLayout`.
+
+## Variables
+
+### Instance variables
+
+- **newLine** (`Boolean`): true if the child must start a new line, false by default.
+- **weight** (`Number`): part of the free length of its line that the child receives, compared with the weights of the other children of this line. 0 by default.
+- **display** (`BlFlowLayoutDisplay`): how the child takes part in the flow: inline, the default, or float.
+"
 Class {
 	#name : #BlFlowLayoutConstraints,
 	#superclass : #BlLayoutConstraints,

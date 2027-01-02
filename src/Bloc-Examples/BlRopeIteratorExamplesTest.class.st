@@ -8,81 +8,67 @@ Class {
 	#category : #'Bloc-Examples-Rope'
 }
 
-{ #category : #'examples - next span' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNextSpanFontColorOnA [
 
 	<sampleInstance>
 	| aRope anIterator aSpan |
 	aRope := BlCollectionRope collection: 'A'.
 	anIterator := aRope iterator.
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 
-	self assert: aSpan == aRope.
-	self assert: anIterator hasNext not.
+	self assert: aSpan identicalTo: aRope.
+	self deny: anIterator hasNext.
 
 	^ aSpan
 ]
 
-{ #category : #'examples - next span' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNextSpanFontColorOnAWithColor [
 
 	<sampleInstance>
 	| aRope anIterator aSpan |
-	aRope := (BlCollectionRope collection: 'A') attributes:
-		         { (BlTextForegroundAttribute paint: Color red) }.
+	aRope := (BlCollectionRope collection: 'A') attributes: { (BlTextForegroundAttribute paint: Color red) }.
 
 	anIterator := aRope iterator.
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
 
-	self assert: aSpan == aRope.
-	self assert: anIterator hasNext not.
+	self assert: aSpan identicalTo: aRope.
+	self deny: anIterator hasNext.
 
 	^ aSpan
 ]
 
-{ #category : #'examples - next span' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNextSpanFontColorOnHelloWorldWithColor [
 
 	<sampleInstance>
 	| aRope anIterator aSpan |
 	aRope := BlCollectionRope collection: 'Hello World'.
-	aRope := aRope
-		         attributes:
-		         { (BlTextForegroundAttribute paint: Color red) }
-		         from: 0
-		         to: 5.
-	aRope := aRope
-		         attributes:
-		         { (BlTextForegroundAttribute paint: Color blue) }
-		         from: 6
-		         to: 11.
+	aRope := aRope attributes: { (BlTextForegroundAttribute paint: Color red) } from: 0 to: 5.
+	aRope := aRope attributes: { (BlTextForegroundAttribute paint: Color blue) } from: 6 to: 11.
 
 	anIterator := aRope iterator.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
-	self assert: aSpan == aRope left.
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
+	self assert: aSpan identicalTo: aRope left.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: 'Hello'.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
-	self assert: aSpan == aRope right left.
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
+	self assert: aSpan identicalTo: aRope right left.
 	self assert: anIterator hasNext.
 	self assert: aSpan asString equals: ' '.
 
-	aSpan := anIterator nextSpan: [ :eachAttribute |
-		         eachAttribute isKindOf: BlTextForegroundAttribute ].
-	self assert: aSpan == aRope right right.
-	self assert: anIterator hasNext not.
+	aSpan := anIterator nextSpan: [ :eachAttribute | eachAttribute isKindOf: BlTextForegroundAttribute ].
+	self assert: aSpan identicalTo: aRope right right.
+	self deny: anIterator hasNext.
 	self assert: aSpan asString equals: 'World'.
 
 	^ aSpan
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_123Cr_at_0 [
 
 	<sampleInstance>
@@ -100,7 +86,7 @@ BlRopeIteratorExamplesTest >> testNext_line_123Cr_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_123Crabc_at_0 [
 
 	<sampleInstance>
@@ -118,7 +104,7 @@ BlRopeIteratorExamplesTest >> testNext_line_123Crabc_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_123Crabc_at_4 [
 
 	<sampleInstance>
@@ -135,7 +121,7 @@ BlRopeIteratorExamplesTest >> testNext_line_123Crabc_at_4 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_123_at_0 [
 
 	<sampleInstance>
@@ -152,7 +138,7 @@ BlRopeIteratorExamplesTest >> testNext_line_123_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_Cr123_at_0 [
 
 	<sampleInstance>
@@ -170,7 +156,7 @@ BlRopeIteratorExamplesTest >> testNext_line_Cr123_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_Cr123_at_1 [
 
 	<sampleInstance>
@@ -187,7 +173,7 @@ BlRopeIteratorExamplesTest >> testNext_line_Cr123_at_1 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_Cr1_at_0 [
 
 	<sampleInstance>
@@ -204,7 +190,7 @@ BlRopeIteratorExamplesTest >> testNext_line_Cr1_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_Cr1_at_1 [
 
 	<sampleInstance>
@@ -221,7 +207,7 @@ BlRopeIteratorExamplesTest >> testNext_line_Cr1_at_1 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_CrCr_at_0 [
 
 	<sampleInstance>
@@ -239,7 +225,7 @@ BlRopeIteratorExamplesTest >> testNext_line_CrCr_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_CrCr_at_1 [
 
 	<sampleInstance>
@@ -256,7 +242,7 @@ BlRopeIteratorExamplesTest >> testNext_line_CrCr_at_1 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_CrLf_at_0 [
 
 	<sampleInstance>
@@ -273,7 +259,7 @@ BlRopeIteratorExamplesTest >> testNext_line_CrLf_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_Cr_at_0 [
 
 	<sampleInstance>
@@ -290,7 +276,7 @@ BlRopeIteratorExamplesTest >> testNext_line_Cr_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next line' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_line_Lf_at_0 [
 
 	<sampleInstance>
@@ -307,7 +293,7 @@ BlRopeIteratorExamplesTest >> testNext_line_Lf_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next segment' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_segment_123abc_at_0 [
 
 	<sampleInstance>
@@ -323,7 +309,7 @@ BlRopeIteratorExamplesTest >> testNext_segment_123abc_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next segment' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_segment_123abc_at_3 [
 
 	<sampleInstance>
@@ -338,7 +324,7 @@ BlRopeIteratorExamplesTest >> testNext_segment_123abc_at_3 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next segment' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_segment_123abc_at_6 [
 	"Iterator throws an error when the end is reached"
 
@@ -356,7 +342,7 @@ BlRopeIteratorExamplesTest >> testNext_segment_123abc_at_6 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next segment' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_segment_a_at_0 [
 
 	<sampleInstance>
@@ -372,7 +358,7 @@ BlRopeIteratorExamplesTest >> testNext_segment_a_at_0 [
 	^ anIterator
 ]
 
-{ #category : #'examples - next segment' }
+{ #category : #tests }
 BlRopeIteratorExamplesTest >> testNext_segment_abc_at_0 [
 
 	<sampleInstance>

@@ -15,6 +15,18 @@ BlMockedKeyCombination >> accept: aKeyCombinationVisitor [
 	
 ]
 
+{ #category : #converting }
+BlMockedKeyCombination >> asBufferKeys [
+
+	^ Set new
+]
+
+{ #category : #'key matching' }
+BlMockedKeyCombination >> includes: aKey [
+
+	^ false
+]
+
 { #category : #'key matching' }
 BlMockedKeyCombination >> match: aKeyboardBuffer [
 	^ 0

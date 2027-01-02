@@ -1,3 +1,21 @@
+"
+I do the computation of a `BlFlowLayout`: I measure the children, distribute them into lines, align them and give them their position.
+I work with length and breadth, and my orientation translates them into width and height.
+
+## Variables
+
+### Instance variables
+
+- **layout** (`BlFlowLayout`): the layout that created me.
+- **children** (`OrderedCollection of BlFlowLayoutChild`): the children to place.
+- **lines** (`OrderedCollection of BlFlowLayoutLine`): the lines of the last measure.
+- **orientation** (`BlFlowLayoutOrientation`): horizontal or vertical.
+- **maxWidth** (`Number`): the width available without the padding, infinity when there is no limit.
+- **maxHeight** (`Number`): the height available without the padding, infinity when there is no limit.
+- **widthMode** (`BlMeasurementSpec`): the width specification given by the parent.
+- **heightMode** (`BlMeasurementSpec`): the height specification given by the parent.
+- **checkCanFit** (`Boolean`): whether a child that does not fit in the line goes to a new one. It is false when the length has no limit.
+"
 Class {
 	#name : #BlFlowLayoutMeasurer,
 	#superclass : #Object,
@@ -24,38 +42,37 @@ BlFlowLayoutMeasurer class >> for: aLayout [
 
 { #category : #calculating }
 BlFlowLayoutMeasurer >> alignLine: aLine [
-	| totalWeight lastChild excessLength excessOffset |
-	aLine isEmpty
-		ifTrue: [ ^ self ].
 
-	totalWeight := aLine children
-		inject: 0
-		into: [ :aTotalWeight :aChild | aTotalWeight + aChild weight ].
+	<ignoreChanelCleaners: #( #ChanelEmptyConditionalSimplifierCleaner )>
+	| totalWeight lastChild excessLength excessOffset |
+	aLine isEmpty ifTrue: [ ^ self ].
+
+	totalWeight := aLine children inject: 0 into: [ :aTotalWeight :aChild | aTotalWeight + aChild weight ].
 
 	lastChild := aLine children last.
 	excessLength := aLine length - (lastChild length + lastChild spacingLength + lastChild startLength).
 	excessOffset := 0.
 
 	aLine children do: [ :aChild |
-		| extraLength childLength childBreadth allowedBounds origin alignment |
-		extraLength := totalWeight isZero
-			ifTrue: [ excessLength / aLine children size ]
-			ifFalse: [ excessLength * aChild weight / totalWeight ].
-		childLength := aChild length + aChild spacingLength.
-		childBreadth := aChild breadth + aChild spacingBreadth.
-	
-		alignment := aChild alignment.
-		alignment := alignment directed: self direction.
-		alignment := self orientation isHorizontal
-			ifTrue: [ alignment ]
-			ifFalse: [ alignment inverted ].
+			| extraLength childLength childBreadth allowedBounds origin alignment |
+			extraLength := totalWeight isZero
+				               ifTrue: [ excessLength / aLine children size ]
+				               ifFalse: [ excessLength * aChild weight / totalWeight ].
+			childLength := aChild length + aChild spacingLength.
+			childBreadth := aChild breadth + aChild spacingBreadth.
 
-		allowedBounds := 0 @ excessOffset extent: (childLength + extraLength) @ aLine breadth.
-		origin := alignment translationOf: (0 @ excessOffset extent: childLength @ childBreadth) in: allowedBounds.
-		excessOffset := excessOffset + extraLength.
-		
-		aChild startLength: origin x + aChild startLength.
-		aChild startBreadth: origin y ]
+			alignment := aChild alignment.
+			alignment := alignment directed: self direction.
+			alignment := self orientation isHorizontal
+				             ifTrue: [ alignment ]
+				             ifFalse: [ alignment inverted ].
+
+			allowedBounds := 0 @ excessOffset extent: childLength + extraLength @ aLine breadth.
+			origin := alignment translationOf: (0 @ excessOffset extent: childLength @ childBreadth) in: allowedBounds.
+			excessOffset := excessOffset + extraLength.
+
+			aChild startLength: origin x + aChild startLength.
+			aChild startBreadth: origin y ]
 ]
 
 { #category : #calculating }

@@ -1,3 +1,7 @@
+"
+I align an element on the end of its container.
+I do not compute a translation: `directed:` converts me to right in the left to right direction, and to left in the right to left direction.
+"
 Class {
 	#name : #BlHorizontalEndAlignment,
 	#superclass : #BlHorizontalAlignment,

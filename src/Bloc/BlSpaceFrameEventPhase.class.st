@@ -1,3 +1,7 @@
+"
+I update the focus, then dispatch the events that wait in the space, and let the host space and the mouse processor generate new ones.
+The focus comes first, because a keyboard event would otherwise go to the wrong element.
+"
 Class {
 	#name : #BlSpaceFrameEventPhase,
 	#superclass : #BlSpaceFramePhase,

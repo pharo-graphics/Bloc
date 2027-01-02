@@ -1,3 +1,13 @@
+"
+I wrap the events recorded by a `BlDevScripter`, to find one by its class and a condition.
+My subclasses define the order in which I go through them.
+
+## Variables
+
+### Instance variables
+
+- **collection** (`OrderedCollection of BlEvent`): recorded events, from the oldest to the newest.
+"
 Class {
 	#name : #BlDevScripterCollection,
 	#superclass : #Object,
@@ -6,6 +16,12 @@ Class {
 	],
 	#category : #'Bloc-Scripter-Scripter-Utilities'
 }
+
+{ #category : #testing }
+BlDevScripterCollection class >> isAbstract [
+
+	^ self == BlDevScripterCollection
+]
 
 { #category : #accessing }
 BlDevScripterCollection >> at: anIndex [
@@ -56,6 +72,13 @@ BlDevScripterCollection >> detectEventOfClass: anEventClass satisfying: anOneArg
 		detect: [ :eachEvent | eachEvent class = anEventClass and: [ anOneArgBlock value: eachEvent ] ] 
 		ifFound: aFoundBlock 
 		ifNone: aNoneBlock
+]
+
+{ #category : #enumerating }
+BlDevScripterCollection >> do: aBlock [
+	"Evaluate a block with each of my items, in my order."
+
+	self subclassResponsibility
 ]
 
 { #category : #accessing }

@@ -132,7 +132,7 @@ BlSpaceLifecycleTest >> testHostCloseSpacesClosesAllAndStopsHost [
 	host settle.
 	self deny: space1 isOpened.
 	self deny: space2 isOpened.
-	self assert: host spaces isEmpty.
+	self assertEmpty: host spaces.
 	self deny: host isRunning
 ]
 

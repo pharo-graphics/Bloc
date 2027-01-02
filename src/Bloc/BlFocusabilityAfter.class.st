@@ -1,3 +1,6 @@
+"
+I let the visible children of an element receive the focus, and the element itself only when none of its descendants can.
+"
 Class {
 	#name : #BlFocusabilityAfter,
 	#superclass : #BlFocusability,

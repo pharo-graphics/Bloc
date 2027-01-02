@@ -1,3 +1,15 @@
+"
+I store the properties of a font.
+My accessors are private: use me together with `TBlFontDescriptor`, which gives the public API to read and change them.
+
+## Variables
+### Instance variables
+- **fontFamilyName** (`String`): the family name of the font.
+- **fontSize** (`BlValueWithUnit`): the size of the font with its unit.
+- **fontStretch** (`BlFontStretch`): how narrow or wide the characters are.
+- **fontSlant** (`BlFontSlant`): the slant of the characters.
+- **fontWeight** (`BlFontWeight`): the thickness of the strokes.
+"
 Trait {
 	#name : #TBlFont,
 	#instVars : [
