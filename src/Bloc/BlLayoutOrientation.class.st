@@ -27,6 +27,12 @@ BlLayoutOrientation class >> initialize [
 	vertical := BlLayoutVertical new
 ]
 
+{ #category : #testing }
+BlLayoutOrientation class >> isAbstract [
+
+	^ self == BlLayoutOrientation
+]
+
 { #category : #factory }
 BlLayoutOrientation class >> vertical [
 	^ vertical

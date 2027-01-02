@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Tests-Layouts-Support'
 }
 
-{ #category : #initialization }
+{ #category : #running }
 BlLayoutExactResizerTest >> setUp [
 	super setUp.
 	

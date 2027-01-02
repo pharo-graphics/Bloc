@@ -86,6 +86,7 @@ BlGaussianShadowEffect >> initializeColor: aColor width: aWidth offset: aPoint [
 BlGaussianShadowEffect >> wantsCompositionLayer [
 	"See: https://github.com/pharo-graphics/Bloc/issues/543"
 
+	<ignoreChanelCleaners: #( #ChanelRemoveMethodsWithEquivalentInSuperClassCleaner )>
 	^ false
 ]
 

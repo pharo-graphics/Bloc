@@ -10,7 +10,7 @@ Class {
 	#category : #'Bloc-Basic-Support'
 }
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlElementNoId class >> cleanUp [
 
 	uniqueInstance := nil

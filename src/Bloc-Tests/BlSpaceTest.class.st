@@ -187,7 +187,7 @@ BlSpaceTest >> testResizable [
 BlSpaceTest >> testTitle [
 
 	| aSpace |
-	self assert: BlSpace new title isEmpty.
+	self assertEmpty: BlSpace new title.
 
 	aSpace := self newUnopenedTestingSpace.
 	self assert: aSpace title equals: self asString.

@@ -1,3 +1,13 @@
+"
+I decorate a child node with a transformation, so that the layout works with its transformed extent and position.
+`#layoutBounds` answers the bounds before the transformation, moved so that the transformed element is at the position that the layout asked for.
+
+## Variables
+
+### Instance variables
+
+- **transformation** (`BlElementCachedTransformation`): the transformation of the node, cached for its measured extent.
+"
 Class {
 	#name : #BlLayoutChildNodeWithTransformation,
 	#superclass : #BlLayoutNonLeafChildNode,

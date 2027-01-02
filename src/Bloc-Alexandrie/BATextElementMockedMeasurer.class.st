@@ -1,3 +1,12 @@
+"
+I measure a text element with fixed metrics, through a `BAMockedTextMeasurer`, so the result does not depend on the installed fonts.
+
+## Variables
+
+### Instance variables
+
+- **measurer** (`BAMockedTextMeasurer`): holds the metrics and measures the paragraph.
+"
 Class {
 	#name : #BATextElementMockedMeasurer,
 	#superclass : #BlTextElementMeasurer,
@@ -59,7 +68,7 @@ BATextElementMockedMeasurer >> initialize [
 	measurer height: 15
 ]
 
-{ #category : #initialization }
+{ #category : #'host space - rendering' }
 BATextElementMockedMeasurer >> measureTextParagraph: aBlTextParagraph of: aTextElement [
 
 	measurer measureTextParagraph: aBlTextParagraph

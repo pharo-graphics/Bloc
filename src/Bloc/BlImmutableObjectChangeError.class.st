@@ -1,3 +1,12 @@
+"
+I am signalled by the setters of an immutable object, such as a `BlBorder` or a `BlPaintBackground`, when it already has its value.
+
+## Variables
+
+### Instance variables
+
+- **object** (`Object`): the immutable object.
+"
 Class {
 	#name : #BlImmutableObjectChangeError,
 	#superclass : #Error,
@@ -7,7 +16,7 @@ Class {
 	#category : #'Bloc-Basic-Errors'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlImmutableObjectChangeError class >> object: anObject [
 	^ self new object: anObject
 ]

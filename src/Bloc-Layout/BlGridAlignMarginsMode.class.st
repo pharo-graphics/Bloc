@@ -1,3 +1,7 @@
+"
+I align the bounds of the children extended by their margins.
+Each child keeps its own margin, whatever the margins of its neighbours. I am the default mode of a grid.
+"
 Class {
 	#name : #BlGridAlignMarginsMode,
 	#superclass : #BlGridAlignmentMode,

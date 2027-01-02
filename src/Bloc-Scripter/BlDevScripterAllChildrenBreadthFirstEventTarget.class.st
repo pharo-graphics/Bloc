@@ -1,3 +1,6 @@
+"
+I find the collection of all the children of an element at all levels, in breadth first order and without the element itself.
+"
 Class {
 	#name : #BlDevScripterAllChildrenBreadthFirstEventTarget,
 	#superclass : #BlDevScripterEventTarget,

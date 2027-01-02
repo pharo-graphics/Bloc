@@ -1,3 +1,11 @@
+"
+I am the abstract superclass of the types that describe only one line.
+My subclasses have no state, so each of them shares one instance.
+
+## Variables
+### Class instance variables
+- **uniqueInstance** (`BlTextDecorationSingleType`): the only instance of each subclass, created on demand.
+"
 Class {
 	#name : #BlTextDecorationSingleType,
 	#superclass : #BlTextDecorationType,
@@ -53,7 +61,7 @@ BlTextDecorationSingleType >> printOn: aStream [
 	aStream nextPutAll: self class label
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextDecorationSingleType >> storeOn: aStream [
 	aStream
 		nextPutAll: BlTextDecorationType name;

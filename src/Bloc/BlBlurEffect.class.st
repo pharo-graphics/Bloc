@@ -1,3 +1,13 @@
+"
+I am the abstract superclass of the blur effects.
+The Alexandrie backend draws none of them.
+
+## Variables
+
+### Instance variables
+
+- **radius** (`Number`): the standard deviation of the gaussian blur.
+"
 Class {
 	#name : #BlBlurEffect,
 	#superclass : #BlElementEffect,
@@ -7,7 +17,7 @@ Class {
 	#category : #'Bloc-Effect'
 }
 
-{ #category : #accessing }
+{ #category : #'instance creation' }
 BlBlurEffect class >> radius: aNumber [
 	^ self new
 		radius: aNumber;

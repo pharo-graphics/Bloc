@@ -1,3 +1,6 @@
+"
+I give the element the whole size of its cell. I am the only alignment that changes the size of the element.
+"
 Class {
 	#name : #BlGridFillAlignment,
 	#superclass : #BlGridAlignment,

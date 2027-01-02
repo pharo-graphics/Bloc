@@ -1,3 +1,6 @@
+"
+I add a screenshot of the space to each step before it is played.
+"
 Class {
 	#name : #BlDevScripterStepExecutorScreenshotActivity,
 	#superclass : #BlDevScripterStepExecutorStepActivity,

@@ -1,3 +1,6 @@
+"
+I am the anchor on the bottom edge of an element. I move a child vertically.
+"
 Class {
 	#name : #BlElementBottomAnchor,
 	#superclass : #BlElementEdgeAnchor,

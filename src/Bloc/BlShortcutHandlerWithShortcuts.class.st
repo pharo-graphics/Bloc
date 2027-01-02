@@ -1,3 +1,17 @@
+"
+I am a shortcut handler that has at least one shortcut.
+When several shortcuts match the keys pressed, I perform only the one with the best match.
+When the event is repeated, I consider only the repeatable shortcuts.
+I consume the event before the action, so that the action can set it back to not consumed.
+
+When my last shortcut is removed, the remove messages answer the `BlShortcutHandlerWithoutShortcuts`: always use their answer.
+
+## Variables
+
+### Instance variables
+
+- **shortcutRegistry** (`BlShortcutRegistry`): my shortcuts.
+"
 Class {
 	#name : #BlShortcutHandlerWithShortcuts,
 	#superclass : #BlShortcutHandler,
@@ -11,10 +25,9 @@ Class {
 BlShortcutHandlerWithShortcuts >> addShortcut: aBlShortcut [
 	"Return a shortcut handler with an added given shortcut.
 	Note: We do not return a new instance in case of a handler with shortcuts"
-	<return: #BlShortcutHandler>
 
-	self shortcuts add: aBlShortcut.
-	^ self
+	<return: #BlShortcutHandler>
+	self shortcuts add: aBlShortcut
 ]
 
 { #category : #'private - accessing' }

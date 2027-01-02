@@ -1,3 +1,16 @@
+"
+I am the abstract superclass of the horizontal alignments: I translate on the x axis only.
+The start and the end depend on the layout direction: `directed:` converts them to left or right.
+My class side answers the shared instances.
+
+## Variables
+
+### Class instance variables
+
+- **center** (`BlHorizontalCenterAlignment`): the shared instance that centers.
+- **left** (`BlLeftAlignment`): the shared instance that aligns on the left.
+- **right** (`BlRightAlignment`): the shared instance that aligns on the right.
+"
 Class {
 	#name : #BlHorizontalAlignment,
 	#superclass : #BlElementAlignment,

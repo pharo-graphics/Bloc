@@ -5,7 +5,7 @@ I have been automatically converted and probably manually tweaked from BlLinearL
 Class {
 	#name : #BlLinearLayoutUsageTest,
 	#superclass : #BlLinearLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Linear'
 }
 
 { #category : #tests }
@@ -885,7 +885,7 @@ BlLinearLayoutUsageTest >> testTwoChildrenOnOppositeSidesWithSpan [
 	^ parent
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlLinearLayoutUsageTest >> twoChildrenMatchParentInFitContent [
 
 	<sampleInstance>

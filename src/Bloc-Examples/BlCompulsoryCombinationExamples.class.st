@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Examples-KeyBinding'
 }
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testCombinationWithA [
 
 	<sampleInstance>
@@ -20,7 +20,7 @@ BlCompulsoryCombinationExamples >> testCombinationWithA [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testCombinationWithAB [
 
 	<sampleInstance>
@@ -38,7 +38,7 @@ BlCompulsoryCombinationExamples >> testCombinationWithAB [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testCombinationWithABC [
 
 	<sampleInstance>
@@ -57,7 +57,7 @@ BlCompulsoryCombinationExamples >> testCombinationWithABC [
 	^ aCombination
 ]
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testEmptyCombination [
 
 	<sampleInstance>
@@ -65,13 +65,13 @@ BlCompulsoryCombinationExamples >> testEmptyCombination [
 	aCombination := BlCompulsoryCombination new.
 
 	self assert: aCombination isCompulsory.
-	self assert: aCombination combinations isEmpty.
+	self assertEmpty: aCombination combinations.
 	self assert: aCombination printString equals: '()'.
 
 	^ aCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testStoreCombinationWithA [
 
 	| aCombination aStoreString aRestoredCombination |
@@ -85,7 +85,7 @@ BlCompulsoryCombinationExamples >> testStoreCombinationWithA [
 	self assert: aRestoredCombination equals: aCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testStoreCombinationWithAB [
 
 	| aCombination aStoreString aRestoredCombination |
@@ -99,7 +99,7 @@ BlCompulsoryCombinationExamples >> testStoreCombinationWithAB [
 	self assert: aRestoredCombination equals: aCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testStoreCombinationWithABC [
 
 	| aCombination aStoreString aRestoredCombination |
@@ -114,7 +114,7 @@ BlCompulsoryCombinationExamples >> testStoreCombinationWithABC [
 	self assert: aRestoredCombination equals: aCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlCompulsoryCombinationExamples >> testStoreEmptyCombination [
 
 	| aCombination aStoreString aRestoredCombination |

@@ -91,7 +91,8 @@ BlParallelUniverse >> evaluateDeferredActions [
 
 { #category : #testing }
 BlParallelUniverse >> hasDeferredActions [
-	
+
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	^ deferredActions isEmpty not
 ]
 
@@ -104,21 +105,21 @@ BlParallelUniverse >> hasPostponedActions [
 	^ self hasDeferredActions
 ]
 
-{ #category : #'api - spaces' }
+{ #category : #testing }
 BlParallelUniverse >> hasSpace: aSpace [
 	"Return true if a given space is registered, false otherwise"
 	
 	^ spaces includes: aSpace
 ]
 
-{ #category : #'api - spaces' }
+{ #category : #testing }
 BlParallelUniverse >> hasSpaces [
 	"Return true if there are registered spaces, false otherwise"
 
 	^ spaces isNotEmpty
 ]
 
-{ #category : #'api - pulse process' }
+{ #category : #testing }
 BlParallelUniverse >> hasUIProcess [
 
 	self
@@ -272,10 +273,10 @@ BlParallelUniverse >> pulse [
 	pulsing := true.
 	[
 		mutex critical: [
-			toOpen := spacesToOpen asArray.
-			spacesToOpen removeAll.
-			toClose := spacesToClose asArray.
-			spacesToClose removeAll ].
+				toOpen := spacesToOpen asArray.
+				spacesToOpen removeAll.
+				toClose := spacesToClose asArray.
+				spacesToClose removeAll ].
 
 		[
 			toOpen do: [ :eachSpace | self openSpaceNow: eachSpace ].
@@ -284,8 +285,8 @@ BlParallelUniverse >> pulse [
 			self evaluateDeferredActions.
 			spaces do: [ :eachSpace | eachSpace basicPulse ] ] ifCurtailed: [
 				mutex critical: [
-					spacesToClose addAll: (toClose reject: [ :s | (spaces includes: s) not ]).
-					spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ] ] ensure: [
+						spacesToClose addAll: (toClose select: [ :s | spaces includes: s ]).
+						spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ] ] ensure: [
 			pulsing := false.
 			(spaces isEmpty and: [ self isSettled ]) ifTrue: [
 				host requestStop.

@@ -1,3 +1,12 @@
+"
+I keep the objects of a collection that satisfy a condition. Use me after a target that answers a collection, such as `BlDevScripterAllChildrenBreadthFirstEventTarget`.
+
+## Variables
+
+### Instance variables
+
+- **block** (`BlockClosure`): condition. It receives an object of the collection and answers a boolean.
+"
 Class {
 	#name : #BlDevScripterSelectFilterEventTarget,
 	#superclass : #BlDevScripterEventTarget,

@@ -1,6 +1,5 @@
 "
-I have been automatically converted and probably manually tweaked from BlElementAttachmentExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
-	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
+I have been automatically converted and probably manually tweaked from BlElementAttachmentExamples.
 "
 Class {
 	#name : #BlElementAttachmentTest,
@@ -137,19 +136,15 @@ BlElementAttachmentTest >> testDetachRequestFocusAndAttachChild [
 
 	| focusEvents |
 	focusEvents := OrderedCollection new.
-	container
-		addEventHandlerOn: BlFocusInEvent
-		do: [ :anEvent | focusEvents add: anEvent currentTarget ].
-	leaf
-		addEventHandlerOn: BlFocusEvent
-		do: [ :anEvent | focusEvents add: anEvent currentTarget ].
+	container addEventHandlerOn: BlFocusInEvent do: [ :anEvent | focusEvents add: anEvent currentTarget ].
+	leaf addEventHandlerOn: BlFocusEvent do: [ :anEvent | focusEvents add: anEvent currentTarget ].
 
 	self deny: leaf isFocused.
 
 	container detachChild: leaf.
 	leaf requestFocus.
 	self assert: container isAttachedToSceneGraph.
-	self assert: leaf isAttachedToSceneGraph not.
+	self deny: leaf isAttachedToSceneGraph.
 	self assert: leaf isDetachedFromSceneGraph.
 	self assert: leaf space isNil.
 	self assert: leaf parent isNil.
@@ -160,6 +155,7 @@ BlElementAttachmentTest >> testDetachRequestFocusAndAttachChild [
 	self assert: container isAttachedToSceneGraph.
 	self assert: leaf isAttachedToSceneGraph.
 	self assert: leaf space focusOwner equals: leaf.
-	self assert: focusEvents asArray equals: { leaf. container }.
-
+	self assert: focusEvents asArray equals: {
+			leaf.
+			container }
 ]

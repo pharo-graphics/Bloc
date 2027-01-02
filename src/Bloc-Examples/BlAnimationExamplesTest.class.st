@@ -112,13 +112,10 @@ BlAnimationExamplesTest >> colorAt: anIndex [
 
 	| normalizedIndex |
 	normalizedIndex := anIndex.
-	normalizedIndex > 1 ifTrue: [ normalizedIndex := 1 ].
-	normalizedIndex < 0 ifTrue: [ normalizedIndex := 0 ].
-	
-	^ Color
-		r: (self redAt: normalizedIndex)
-		g: (self greenAt: normalizedIndex)
-		b: (self blueAt: normalizedIndex)
+	normalizedIndex := normalizedIndex min: 1.
+	normalizedIndex := normalizedIndex max: 0.
+
+	^ Color r: (self redAt: normalizedIndex) g: (self greenAt: normalizedIndex) b: (self blueAt: normalizedIndex)
 ]
 
 { #category : #'examples - base animation' }
@@ -304,7 +301,7 @@ BlAnimationExamplesTest >> testAnimationStoppedBeforeRunningNeverRuns [
 	self assert: steps equals: 0
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimation [
 
 	| aBaseAnimation |
@@ -315,14 +312,14 @@ BlAnimationExamplesTest >> testBaseAnimation [
 	self assert: aBaseAnimation progress equals: 0.
 	self assert: aBaseAnimation delay equals: 0 seconds.
 	self assert: aBaseAnimation duration equals: 1 seconds.
-	self assert: aBaseAnimation isStarted not.
-	self assert: aBaseAnimation isRunning not.
-	self assert: aBaseAnimation isInfinite not.
+	self deny: aBaseAnimation isStarted.
+	self deny: aBaseAnimation isRunning.
+	self deny: aBaseAnimation isInfinite.
 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationTolaratesRedundantStartAndStop [
 
 	| anAnimation |
@@ -347,7 +344,7 @@ BlAnimationExamplesTest >> testBaseAnimationTolaratesRedundantStartAndStop [
 	self deny: anAnimation isRunning
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationWithDelay [
 
 	| aBaseAnimation |
@@ -360,13 +357,13 @@ BlAnimationExamplesTest >> testBaseAnimationWithDelay [
 	self assert: aBaseAnimation progress equals: 0.
 	self assert: aBaseAnimation delay equals: self exampleDelay.
 	self assert: aBaseAnimation duration equals: 1 seconds.
-	self assert: aBaseAnimation isStarted not.
-	self assert: aBaseAnimation isRunning not.
+	self deny: aBaseAnimation isStarted.
+	self deny: aBaseAnimation isRunning.
 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationWithDelayAndDurationAndTwoLoops [
 
 	| aBaseAnimation |
@@ -381,13 +378,13 @@ BlAnimationExamplesTest >> testBaseAnimationWithDelayAndDurationAndTwoLoops [
 	self assert: aBaseAnimation progress equals: 0.
 	self assert: aBaseAnimation delay equals: self exampleDelay.
 	self assert: aBaseAnimation duration equals: self exampleDuration.
-	self assert: aBaseAnimation isStarted not.
-	self assert: aBaseAnimation isRunning not.
+	self deny: aBaseAnimation isStarted.
+	self deny: aBaseAnimation isRunning.
 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testBaseAnimationWithDelayAndTwoLoops [
 
 	| aBaseAnimation |
@@ -401,13 +398,13 @@ BlAnimationExamplesTest >> testBaseAnimationWithDelayAndTwoLoops [
 	self assert: aBaseAnimation progress equals: 0.
 	self assert: aBaseAnimation delay equals: self exampleDelay.
 	self assert: aBaseAnimation duration equals: 1 seconds.
-	self assert: aBaseAnimation isStarted not.
-	self assert: aBaseAnimation isRunning not.
+	self deny: aBaseAnimation isStarted.
+	self deny: aBaseAnimation isRunning.
 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testInfiniteAnimation [
 
 	| aBaseAnimation |
@@ -421,13 +418,13 @@ BlAnimationExamplesTest >> testInfiniteAnimation [
 	self assert: aBaseAnimation progress equals: 0.
 	self assert: aBaseAnimation delay equals: 0 seconds.
 	self assert: aBaseAnimation duration equals: 1 seconds.
-	self assert: aBaseAnimation isStarted not.
-	self assert: aBaseAnimation isRunning not.
+	self deny: aBaseAnimation isStarted.
+	self deny: aBaseAnimation isRunning.
 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAddFirstChild [
 
 	| aSequentialAnimation |
@@ -445,7 +442,7 @@ BlAnimationExamplesTest >> testSequentialAddFirstChild [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAnimation [
 
 	| aSequentialAnimation |
@@ -457,13 +454,13 @@ BlAnimationExamplesTest >> testSequentialAnimation [
 	self assert: aSequentialAnimation loops equals: 1.
 	self assert: aSequentialAnimation loopCount equals: 0.
 	self assert: aSequentialAnimation progress equals: 0.
-	self assert: aSequentialAnimation isStarted not.
-	self assert: aSequentialAnimation isRunning not.
+	self deny: aSequentialAnimation isStarted.
+	self deny: aSequentialAnimation isRunning.
 
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAnimationWithDelay [
 
 	| aSequentialAnimation |
@@ -476,13 +473,13 @@ BlAnimationExamplesTest >> testSequentialAnimationWithDelay [
 	self assert: aSequentialAnimation delay equals: self exampleDelay.
 	self assert: aSequentialAnimation loops equals: 1.
 	self assert: aSequentialAnimation progress equals: 0.
-	self assert: aSequentialAnimation isStarted not.
-	self assert: aSequentialAnimation isRunning not.
+	self deny: aSequentialAnimation isStarted.
+	self deny: aSequentialAnimation isRunning.
 
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> testSequentialAnimationWithDelayAndTwoLoops [
 
 	| aSequentialAnimation |
@@ -497,13 +494,13 @@ BlAnimationExamplesTest >> testSequentialAnimationWithDelayAndTwoLoops [
 	self assert: aSequentialAnimation loops equals: 2.
 	self assert: aSequentialAnimation loopCount equals: 0.
 	self assert: aSequentialAnimation progress equals: 0.
-	self assert: aSequentialAnimation isStarted not.
-	self assert: aSequentialAnimation isRunning not.
+	self deny: aSequentialAnimation isStarted.
+	self deny: aSequentialAnimation isRunning.
 
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_1_sequential_addFirstChild [
 	
 	| aSequentialAnimation |
@@ -521,7 +518,7 @@ BlAnimationExamplesTest >> test_1_1_sequential_addFirstChild [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_2_sequential_addSecondChild [
 
 	| aSequentialAnimation aTotalDuration |
@@ -543,7 +540,7 @@ BlAnimationExamplesTest >> test_1_2_sequential_addSecondChild [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_baseAnimation_start [
 
 	| aBaseAnimation |
@@ -568,7 +565,7 @@ BlAnimationExamplesTest >> test_1_baseAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_massive_infiniteAnimation_start [
 
 	| aBaseAnimation |
@@ -594,7 +591,7 @@ BlAnimationExamplesTest >> test_1_massive_infiniteAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_massive_oneLoopAnimation_start [
 
 	| aBaseAnimation |
@@ -618,7 +615,7 @@ BlAnimationExamplesTest >> test_1_massive_oneLoopAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_1_massive_twoLoopAnimation_start [
 
 	| aBaseAnimation |
@@ -643,7 +640,7 @@ BlAnimationExamplesTest >> test_1_massive_twoLoopAnimation_start [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_baseAnimation_step [
 
 	| aBaseAnimation |
@@ -669,7 +666,7 @@ BlAnimationExamplesTest >> test_2_1_baseAnimation_step [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_massive_infiniteAnimation_step_oneDuration [
 
 	| aBaseAnimation |
@@ -698,7 +695,7 @@ BlAnimationExamplesTest >> test_2_1_massive_infiniteAnimation_step_oneDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_massive_oneLoopAnimation_step_oneDuration [
 
 	| aBaseAnimation |
@@ -726,7 +723,7 @@ BlAnimationExamplesTest >> test_2_1_massive_oneLoopAnimation_step_oneDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_massive_twoLoopAnimation_step_oneDuration [
 
 	| aBaseAnimation |
@@ -754,7 +751,7 @@ BlAnimationExamplesTest >> test_2_1_massive_twoLoopAnimation_step_oneDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_1_sequential_step [
 
 	| aSequentialAnimation |
@@ -780,7 +777,7 @@ BlAnimationExamplesTest >> test_2_1_sequential_step [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_baseAnimation_step_halfDelay [
 	"in this example we see what exactly happens when half of delay elapsed"
 
@@ -809,7 +806,7 @@ BlAnimationExamplesTest >> test_2_2_baseAnimation_step_halfDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_massive_infiniteAnimation_step_twiceDuration [
 
 	| aBaseAnimation |
@@ -838,7 +835,7 @@ BlAnimationExamplesTest >> test_2_2_massive_infiniteAnimation_step_twiceDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_massive_oneLoopAnimation_step_twiceDuration [
 
 	| aBaseAnimation |
@@ -866,7 +863,7 @@ BlAnimationExamplesTest >> test_2_2_massive_oneLoopAnimation_step_twiceDuration 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_2_massive_twoLoopAnimation_step_twiceDuration [
 
 	| aBaseAnimation |
@@ -878,14 +875,10 @@ BlAnimationExamplesTest >> test_2_2_massive_twoLoopAnimation_step_twiceDuration 
 	self assert: aBaseAnimation elapsedTime equals: self exampleDuration.
 
 	self assert: aBaseAnimation isStarted.
-	self assert: aBaseAnimation isRunning not.
+	self deny: aBaseAnimation isRunning.
 
-	self
-		assert: aBaseAnimation startTime
-		equals: self exampleDate + self exampleDuration.
-	self
-		assert: aBaseAnimation delayedStartTime
-		equals: self exampleDate + self exampleDuration.
+	self assert: aBaseAnimation startTime equals: self exampleDate + self exampleDuration.
+	self assert: aBaseAnimation delayedStartTime equals: self exampleDate + self exampleDuration.
 
 	self assert: aBaseAnimation loops equals: 2.
 	self assert: aBaseAnimation delay equals: 0 seconds.
@@ -894,7 +887,7 @@ BlAnimationExamplesTest >> test_2_2_massive_twoLoopAnimation_step_twiceDuration 
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_baseAnimation_step_fullDelay [
 	"in this example we see what exactly happens when the whole delay elapsed"
 
@@ -923,7 +916,7 @@ BlAnimationExamplesTest >> test_2_3_baseAnimation_step_fullDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDuration [
 
 	| aBaseAnimation |
@@ -952,7 +945,7 @@ BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDuratio
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - infinite' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDurationAndHalf [
 
 	| aBaseAnimation |
@@ -983,7 +976,7 @@ BlAnimationExamplesTest >> test_2_3_massive_infiniteAnimation_step_tripleDuratio
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - one' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_oneLoopAnimation_step_tripleDuration [
 
 	| aBaseAnimation |
@@ -1011,7 +1004,7 @@ BlAnimationExamplesTest >> test_2_3_massive_oneLoopAnimation_step_tripleDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - massive time delta - two' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_2_3_massive_twoLoopAnimation_step_tripleDuration [
 
 	| aBaseAnimation |
@@ -1023,14 +1016,10 @@ BlAnimationExamplesTest >> test_2_3_massive_twoLoopAnimation_step_tripleDuration
 	self assert: aBaseAnimation elapsedTime equals: self exampleDuration.
 
 	self assert: aBaseAnimation isStarted.
-	self assert: aBaseAnimation isRunning not.
+	self deny: aBaseAnimation isRunning.
 
-	self
-		assert: aBaseAnimation startTime
-		equals: self exampleDate + self exampleDuration.
-	self
-		assert: aBaseAnimation delayedStartTime
-		equals: self exampleDate + self exampleDuration.
+	self assert: aBaseAnimation startTime equals: self exampleDate + self exampleDuration.
+	self assert: aBaseAnimation delayedStartTime equals: self exampleDate + self exampleDuration.
 
 	self assert: aBaseAnimation loops equals: 2.
 	self assert: aBaseAnimation delay equals: 0 seconds.
@@ -1039,7 +1028,7 @@ BlAnimationExamplesTest >> test_2_3_massive_twoLoopAnimation_step_tripleDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_1_baseAnimation_step_quarterOfDuration [
 	"in this example we see what exactly happens when one quarter of duration is passed"
 
@@ -1070,7 +1059,7 @@ BlAnimationExamplesTest >> test_3_1_baseAnimation_step_quarterOfDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_1_sequential_step_halfDelay [
 	"in this example we see what exactly happens when a half of the delay elapsed"
 
@@ -1098,7 +1087,7 @@ BlAnimationExamplesTest >> test_3_1_sequential_step_halfDelay [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_2_baseAnimation_step_halfOfDuration [
 	"in this example we see what exactly happens when half of the duration is passed"
 
@@ -1129,7 +1118,7 @@ BlAnimationExamplesTest >> test_3_2_baseAnimation_step_halfOfDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_2_sequential_step_fullDelay [
 
 	| aSequentialAnimation |
@@ -1156,7 +1145,7 @@ BlAnimationExamplesTest >> test_3_2_sequential_step_fullDelay [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_3_3_baseAnimation_step_fullDuration [
 	"in this example we see what exactly happens when the whole duration is passed"
 
@@ -1195,7 +1184,7 @@ BlAnimationExamplesTest >> test_3_3_baseAnimation_step_fullDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_1_baseAnimation_secondLoop_step_halfDelay [
 
 	| aBaseAnimation |
@@ -1225,7 +1214,7 @@ BlAnimationExamplesTest >> test_4_1_baseAnimation_secondLoop_step_halfDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_1_sequential_first_step_halfOfDuration [
 
 	| aSequentialAnimation aFirstAnimation aSecondAnimation |
@@ -1287,7 +1276,7 @@ BlAnimationExamplesTest >> test_4_1_sequential_first_step_halfOfDuration [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_2_baseAnimation_secondLoop_step_fullDelay [
 
 	| aBaseAnimation |
@@ -1317,7 +1306,7 @@ BlAnimationExamplesTest >> test_4_2_baseAnimation_secondLoop_step_fullDelay [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDuration [
 
 	| aSequentialAnimation aFirstAnimation aSecondAnimation |
@@ -1380,7 +1369,7 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDuration [
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 	"The animation state must be equal to _5_1_sequential_first_secondStep_halfDuration,
 	because we move time by the same amount"
@@ -1391,18 +1380,14 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 
 	aSequentialAnimation run.
 
-	self assert: (aSequentialAnimation progress closeTo: 0.545454545).
-	self
-		assert: aSequentialAnimation elapsedTime
-		equals: self firstSequentialDuration + (self firstSequentialDuration / 2.0).
+	self assert: aSequentialAnimation progress closeTo: 0.545454545.
+	self assert: aSequentialAnimation elapsedTime equals: self firstSequentialDuration + (self firstSequentialDuration / 2.0).
 
 	self assert: aSequentialAnimation isStarted.
 	self assert: aSequentialAnimation isRunning.
 
 	self assert: aSequentialAnimation startTime equals: self exampleDate.
-	self
-		assert: aSequentialAnimation delayedStartTime
-		equals: self exampleDate + self exampleDelay.
+	self assert: aSequentialAnimation delayedStartTime equals: self exampleDate + self exampleDelay.
 
 	self assert: aSequentialAnimation loops equals: 2.
 	self assert: aSequentialAnimation delay equals: self exampleDelay.
@@ -1410,19 +1395,13 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 	aFirstAnimation := aSequentialAnimation animations first.
 
 	self assert: aFirstAnimation progress equals: 0.5.
-	self
-		assert: aFirstAnimation elapsedTime
-		equals: self firstSequentialDuration / 2.0.
+	self assert: aFirstAnimation elapsedTime equals: self firstSequentialDuration / 2.0.
 
 	self assert: aFirstAnimation isStarted.
 	self assert: aFirstAnimation isRunning.
 
-	self
-		assert: aFirstAnimation startTime
-		equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
-	self
-		assert: aFirstAnimation delayedStartTime
-		equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
+	self assert: aFirstAnimation startTime equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
+	self assert: aFirstAnimation delayedStartTime equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
 
 	self assert: aFirstAnimation loops equals: self firstSequentialLoops.
 	self assert: aFirstAnimation delay equals: 0 seconds.
@@ -1434,17 +1413,13 @@ BlAnimationExamplesTest >> test_4_2_sequential_first_step_fullDurationAndHalf [
 	self deny: aSecondAnimation isStarted.
 	self deny: aSecondAnimation isRunning.
 
-	self
-		assert: aSecondAnimation loops
-		equals: self secondSequentialLoops.
-	self
-		assert: aSecondAnimation delay
-		equals: self secondSequentialDelay.
+	self assert: aSecondAnimation loops equals: self secondSequentialLoops.
+	self assert: aSecondAnimation delay equals: self secondSequentialDelay.
 
 	^ aSequentialAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_3_baseAnimation_secondLoop_step_quarterOfDuration [
 
 	| aBaseAnimation |
@@ -1476,7 +1451,7 @@ BlAnimationExamplesTest >> test_4_3_baseAnimation_secondLoop_step_quarterOfDurat
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_4_baseAnimation_secondLoop_step_halfOfDuration [
 
 	| aBaseAnimation |
@@ -1508,7 +1483,7 @@ BlAnimationExamplesTest >> test_4_4_baseAnimation_secondLoop_step_halfOfDuration
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - base animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_4_5_baseAnimation_secondLoop_step_fullDuration [
 
 	| aBaseAnimation loopDoneCount loopDoneListener |
@@ -1516,10 +1491,9 @@ BlAnimationExamplesTest >> test_4_5_baseAnimation_secondLoop_step_fullDuration [
 	aBaseAnimation time wait: self exampleDuration / 2.0.
 
 	loopDoneCount := 0.
-	loopDoneListener :=
-		BlEventHandler
-			on: BlAnimationLoopDoneEvent
-			do: [ :anEvent | loopDoneCount := loopDoneCount + 1 ].
+	loopDoneListener := BlEventHandler
+		                    on: BlAnimationLoopDoneEvent
+		                    do: [ :anEvent | loopDoneCount := loopDoneCount + 1 ].
 	aBaseAnimation addEventHandler: loopDoneListener.
 	aBaseAnimation run.
 
@@ -1528,15 +1502,10 @@ BlAnimationExamplesTest >> test_4_5_baseAnimation_secondLoop_step_fullDuration [
 	self assert: loopDoneCount equals: 1.
 
 	self assert: aBaseAnimation isStarted.
-	self assert: aBaseAnimation isRunning not.
+	self deny: aBaseAnimation isRunning.
 
-	self
-		assert: aBaseAnimation startTime
-		equals: self exampleDate + self exampleDelay + self exampleDuration.
-	self
-		assert: aBaseAnimation delayedStartTime
-		equals: self exampleDate + self exampleDelay + self exampleDuration
-			+ self exampleDelay.
+	self assert: aBaseAnimation startTime equals: self exampleDate + self exampleDelay + self exampleDuration.
+	self assert: aBaseAnimation delayedStartTime equals: self exampleDate + self exampleDelay + self exampleDuration + self exampleDelay.
 
 	self assert: aBaseAnimation loops equals: 2.
 	self assert: aBaseAnimation delay equals: self exampleDelay.
@@ -1547,7 +1516,7 @@ BlAnimationExamplesTest >> test_4_5_baseAnimation_secondLoop_step_fullDuration [
 	^ aBaseAnimation
 ]
 
-{ #category : #'examples - sequential animation' }
+{ #category : #tests }
 BlAnimationExamplesTest >> test_5_1_sequential_first_secondStep_halfDuration [
 
 	| aSequentialAnimation aFirstAnimation aSecondAnimation |
@@ -1556,19 +1525,14 @@ BlAnimationExamplesTest >> test_5_1_sequential_first_secondStep_halfDuration [
 
 	aSequentialAnimation run.
 
-	self assert: (aSequentialAnimation progress closeTo: 0.545454545).
-	self
-		assert: aSequentialAnimation elapsedTime
-		equals:
-		self firstSequentialDuration + (self firstSequentialDuration / 2.0).
+	self assert: aSequentialAnimation progress closeTo: 0.545454545.
+	self assert: aSequentialAnimation elapsedTime equals: self firstSequentialDuration + (self firstSequentialDuration / 2.0).
 
 	self assert: aSequentialAnimation isStarted.
 	self assert: aSequentialAnimation isRunning.
 
 	self assert: aSequentialAnimation startTime equals: self exampleDate.
-	self
-		assert: aSequentialAnimation delayedStartTime
-		equals: self exampleDate + self exampleDelay.
+	self assert: aSequentialAnimation delayedStartTime equals: self exampleDate + self exampleDelay.
 
 	self assert: aSequentialAnimation loops equals: 2.
 	self assert: aSequentialAnimation delay equals: self exampleDelay.
@@ -1576,21 +1540,13 @@ BlAnimationExamplesTest >> test_5_1_sequential_first_secondStep_halfDuration [
 	aFirstAnimation := aSequentialAnimation animations first.
 
 	self assert: aFirstAnimation progress equals: 0.5.
-	self
-		assert: aFirstAnimation elapsedTime
-		equals: self firstSequentialDuration / 2.0.
+	self assert: aFirstAnimation elapsedTime equals: self firstSequentialDuration / 2.0.
 
 	self assert: aFirstAnimation isStarted.
 	self assert: aFirstAnimation isRunning.
 
-	self
-		assert: aFirstAnimation startTime
-		equals:
-		self exampleDate + self exampleDelay + self firstSequentialDuration.
-	self
-		assert: aFirstAnimation delayedStartTime
-		equals:
-		self exampleDate + self exampleDelay + self firstSequentialDuration.
+	self assert: aFirstAnimation startTime equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
+	self assert: aFirstAnimation delayedStartTime equals: self exampleDate + self exampleDelay + self firstSequentialDuration.
 
 	self assert: aFirstAnimation loops equals: self firstSequentialLoops.
 	self assert: aFirstAnimation delay equals: 0 seconds.
@@ -1598,16 +1554,11 @@ BlAnimationExamplesTest >> test_5_1_sequential_first_secondStep_halfDuration [
 	aSecondAnimation := aSequentialAnimation animations second.
 
 	self assert: aSecondAnimation progress equals: 0.
+	self deny: aSecondAnimation isStarted.
+	self deny: aSecondAnimation isRunning.
 
-	self assert: aSecondAnimation isStarted not.
-	self assert: aSecondAnimation isRunning not.
-
-	self
-		assert: aSecondAnimation loops
-		equals: self secondSequentialLoops.
-	self
-		assert: aSecondAnimation delay
-		equals: self secondSequentialDelay.
+	self assert: aSecondAnimation loops equals: self secondSequentialLoops.
+	self assert: aSecondAnimation delay equals: self secondSequentialDelay.
 
 	^ aSequentialAnimation
 ]

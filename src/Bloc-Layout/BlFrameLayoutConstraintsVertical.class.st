@@ -1,3 +1,13 @@
+"
+I place a child vertically in a `BlFrameLayout`: aligned on a side or on the center of the parent, or on a coordinate relative to the height of the parent (`alignTopAt:`, `alignCenterAt:`, `alignBottomAt:`).
+
+## Variables
+
+### Instance variables
+
+- **alignment** (`BlElementAlignment`): vertical alignment of the child, top by default.
+- **weight** (`Number`): part of the parent height taken by a child that matches its parent, 1.0 by default.
+"
 Class {
 	#name : #BlFrameLayoutConstraintsVertical,
 	#superclass : #BlLayoutConstraintsAxis,

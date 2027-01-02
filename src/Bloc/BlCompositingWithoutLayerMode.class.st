@@ -1,3 +1,7 @@
+"
+I draw the element without its own composition layer.
+I am the default mode of an element.
+"
 Class {
 	#name : #BlCompositingWithoutLayerMode,
 	#superclass : #BlCompositingMode,

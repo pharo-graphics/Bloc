@@ -1,8 +1,7 @@
 "
 I am a special layout that uses measured positions of children to determine parent's extent.
 
-I should be considered to be a root of graph or visualisation layouts. For that purpose override measurePositions: with:
-
+I should be considered to be a root of graph or visualisation layouts. For that purpose override measureChildrenPositions:
 "
 Class {
 	#name : #BlFitLayout,
@@ -14,15 +13,18 @@ Class {
 BlFitLayout >> childrenBoundingBox: aParentNode [
 
 	| aBoundingBox |
-	aParentNode children isEmpty ifTrue: [
-		^ Rectangle left: 0 right: 0 top: 0 bottom: 0 ].
+	aParentNode children ifEmpty: [
+			^ Rectangle
+				  left: 0
+				  right: 0
+				  top: 0
+				  bottom: 0 ].
 
 	aBoundingBox := aParentNode children first bounds.
-	aParentNode children allButFirstDo: [ :aChild |
-		aBoundingBox merge: aChild bounds ].
+	aParentNode children allButFirstDo: [ :aChild | aBoundingBox merge: aChild bounds ].
 
 	aBoundingBox expand.
-	
+
 	^ aBoundingBox asRectangle
 ]
 

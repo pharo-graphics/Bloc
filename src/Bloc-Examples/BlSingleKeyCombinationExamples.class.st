@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Examples-KeyBinding'
 }
 
-{ #category : #'examples - combination' }
+{ #category : #tests }
 BlSingleKeyCombinationExamples >> testArrowLeftCombination [
 
 	<sampleInstance>
@@ -16,7 +16,7 @@ BlSingleKeyCombinationExamples >> testArrowLeftCombination [
 	^ aKeyCombination
 ]
 
-{ #category : #'examples - store' }
+{ #category : #tests }
 BlSingleKeyCombinationExamples >> testStoreArrowLeftCombination [
 
 	<sampleInstance>

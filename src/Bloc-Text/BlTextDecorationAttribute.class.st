@@ -1,3 +1,11 @@
+"
+I draw lines with the text, such as an underline or a line through.
+I offer the messages that build my decoration, and `BlTextDecoration` holds its description.
+
+## Variables
+### Instance variables
+- **decoration** (`BlTextDecoration`): the lines to draw, with their color, thickness, style and position.
+"
 Class {
 	#name : #BlTextDecorationAttribute,
 	#superclass : #BlTextAttribute,

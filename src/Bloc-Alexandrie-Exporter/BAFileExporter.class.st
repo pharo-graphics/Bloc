@@ -9,8 +9,14 @@ Class {
 	#instVars : [
 		'target'
 	],
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
+
+{ #category : #testing }
+BAFileExporter class >> isAbstract [
+
+	^ self == BAFileExporter
+]
 
 { #category : #private }
 BAFileExporter >> defaultTarget [
@@ -26,7 +32,7 @@ BAFileExporter >> extension [
 	^ self subclassResponsibility
 ]
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BAFileExporter >> finishExport: aeCanvas [
 
 	^ target

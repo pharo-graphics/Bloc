@@ -1,3 +1,6 @@
+"
+I press the mouse button at the last position of the mouse, without releasing it.
+"
 Class {
 	#name : #BlDevScripterMouseDownStep,
 	#superclass : #BlDevScripterMouseStep,

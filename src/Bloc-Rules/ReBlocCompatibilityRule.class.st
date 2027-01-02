@@ -6,8 +6,14 @@ See: https://github.com/pharo-graphics/Bloc/issues/791
 Class {
 	#name : #ReBlocCompatibilityRule,
 	#superclass : #ReAbstractRule,
-	#category : #'Bloc-Rules'
+	#category : #'Bloc-Rules-Rules'
 }
+
+{ #category : #testing }
+ReBlocCompatibilityRule class >> isAbstract [
+
+	^ self == ReBlocCompatibilityRule
+]
 
 { #category : #accessing }
 ReBlocCompatibilityRule >> group [

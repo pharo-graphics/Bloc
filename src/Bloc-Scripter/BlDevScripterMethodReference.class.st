@@ -1,3 +1,12 @@
+"
+I reference the method that created a `BlDevScripterStep`.
+
+## Variables
+
+### Instance variables
+
+- **definition** (`RGMethodDefinition`): definition of this method.
+"
 Class {
 	#name : #BlDevScripterMethodReference,
 	#superclass : #BlDevScripterReference,

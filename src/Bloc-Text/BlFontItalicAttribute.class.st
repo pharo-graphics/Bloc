@@ -1,3 +1,6 @@
+"
+I make the font italic.
+"
 Class {
 	#name : #BlFontItalicAttribute,
 	#superclass : #BlFontEmphasisAttribute,

@@ -1,8 +1,5 @@
 "
-I an already measured abstract paragraph segment. I'm a composite to design lines (`BlTextParagraphLine`) and lines elements (`BlTextParagraphLeaf`). spans are canvas specific.
-
-
-
+I an already measured abstract paragraph segment. I'm a composite to design lines (`BlTextParagraphLine`) and lines elements (`BlTextParagraphSegmentLeaf`). spans are canvas specific.
 "
 Class {
 	#name : #BlTextParagraphSegment,
@@ -21,6 +18,12 @@ Class {
 	],
 	#category : #'Bloc-Text-Text-Paragraph'
 }
+
+{ #category : #testing }
+BlTextParagraphSegment class >> isAbstract [
+
+	^ self == BlTextParagraphSegment
+]
 
 { #category : #accessing }
 BlTextParagraphSegment >> advance [

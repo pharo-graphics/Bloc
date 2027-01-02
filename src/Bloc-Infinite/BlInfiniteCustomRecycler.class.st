@@ -1,3 +1,6 @@
+"
+I am the place to add a specific recycling of elements. I am asked after `BlRecyclerPositionScrapFetcher` and before `BlRecyclerDataSourceFetcher`. By default I recycle nothing.
+"
 Class {
 	#name : #BlInfiniteCustomRecycler,
 	#superclass : #BlInfiniteRecyclerFetcher,

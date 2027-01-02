@@ -40,7 +40,7 @@ Being able to display those three bounds helps when elements are not visually al
 
 {{gtExample:BlGeometryVisualAndLayoutBoundsExamples>>#misalignedIcon|previewExpanded}}
 
-The triangle (icon) and text are not vertically centered despide the fact that we have `BlLinearLayout horizontal alignCenter` in the code. To understand why it happens, `aTriangleElement debug: true` can be added to the code with the following result:
+The triangle (icon) and text are not vertically centered despide the fact that we have `BlLinearLayout horizontal alignCenter` in the code. To understand why it happens, we can display the bounds of the triangle:
 
 {{gtExample:BlGeometryVisualAndLayoutBoundsExamples>>#debuggingMisalignedIcon|previewExpanded}}
 
@@ -56,12 +56,9 @@ The icon and text are aligned as expected:
 
 {{gtExample:BlGeometryVisualAndLayoutBoundsExamples>>#debuggingAlignedIcon|previewExpanded}}
 
-And we can disactivate the debug mode:
+And without the bounds:
 
 {{gtExample:BlGeometryVisualAndLayoutBoundsExamples>>#alignedIcon|previewExpanded}}
-
-The debugging mode is also possible to activate in the GT-Inspector's menu, next to the tabs.
-
 "
 Class {
 	#name : #BlGeometryVisualAndLayoutBoundsExamples,

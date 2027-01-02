@@ -7,7 +7,7 @@ Class {
 	#category : #'Bloc-Text-Tests-Text-Styler'
 }
 
-{ #category : #tests }
+{ #category : #testing }
 BlPharoCodeStylerTest >> expectedFailures [
 
 	^ SystemVersion current major < 12

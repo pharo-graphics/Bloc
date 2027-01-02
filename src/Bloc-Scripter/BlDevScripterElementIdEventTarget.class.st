@@ -1,3 +1,13 @@
+"
+I find a child at any level by its id, in breadth first order.
+
+## Variables
+
+### Instance variables
+
+- **elementId** (`BlElementId`): id of the child.
+- **index** (`Integer`): which one to take when several children have this id, 1 by default.
+"
 Class {
 	#name : #BlDevScripterElementIdEventTarget,
 	#superclass : #BlDevScripterEventTarget,

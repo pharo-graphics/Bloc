@@ -1,3 +1,12 @@
+"
+I iterate over a `BlSubText` with an iterator of its underlying text.
+I convert the positions, so that my users only see indices relative to the sub-text.
+
+## Variables
+### Instance variables
+- **text** (`BlSubText`): the sub-text I iterate over.
+- **iterator** (`BlTextIterator`): the iterator of the underlying text, limited to the part that I cover.
+"
 Class {
 	#name : #BlSubTextIterator,
 	#superclass : #BlTextIterator,
@@ -8,7 +17,7 @@ Class {
 	#category : #'Bloc-Text-Text'
 }
 
-{ #category : #initialization }
+{ #category : #'instance creation' }
 BlSubTextIterator class >> text: aBlSubText from: aStartIndex to: anEndIndex [
 
 	^ self new
@@ -196,7 +205,7 @@ BlSubTextIterator >> text [
 	^ text
 ]
 
-{ #category : #initialization }
+{ #category : #accessing }
 BlSubTextIterator >> text: aBlSubText from: aStartIntegerIndex to: anEndIntegerIndex [
 	"aStartIntegerIndex and anEndIntegerIndex are integers."
 

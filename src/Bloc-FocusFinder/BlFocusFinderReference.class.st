@@ -1,8 +1,17 @@
+"
+I represent the place from which `BlFocusFinder` starts its search. I answer the bounds of this place in the root element, and the element to use as the current focus.
+"
 Class {
 	#name : #BlFocusFinderReference,
 	#superclass : #Object,
 	#category : #'Bloc-FocusFinder-Core'
 }
+
+{ #category : #testing }
+BlFocusFinderReference class >> isAbstract [
+
+	^ self == BlFocusFinderReference
+]
 
 { #category : #'api - focus' }
 BlFocusFinderReference >> focusBoundsIn: anElement [

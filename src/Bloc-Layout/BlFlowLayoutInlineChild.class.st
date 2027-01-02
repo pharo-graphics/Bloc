@@ -1,3 +1,6 @@
+"
+I am a child placed in the line after the previous one. I belong to one line, and I take part in its breadth.
+"
 Class {
 	#name : #BlFlowLayoutInlineChild,
 	#superclass : #BlFlowLayoutChild,

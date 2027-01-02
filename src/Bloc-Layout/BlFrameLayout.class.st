@@ -13,66 +13,37 @@ I am similar to the frame layout from Android. The main differences are that I:
 - the `'gravity'`  attribute is not present; instead the `'alignment'`  attribute should be used.
 
 ## Alignment
-The alignment attribute controls the position of children within a FrameLayout. Children can be aligned both vertically and horizontally as follows:
+The alignment attribute controls the position of children within a `BlFrameLayout`. Children can be aligned both vertically and horizontally as follows:
 - horizontally children can be aligned to left, center or right;
 - vertically children can be aligned to top, center or bottom.
 
-For example, below we align a fixed-size child horizontally to the right and vertically to the bottom. Alignment is a constraint specific to frame layouts, as it's not relevant to all layouts. To access frame-specific contraints, we send `BlLayoutCommonConstraints>>#frame` to the current constraint object, which returns an instance of `BlFrameLayoutConstraints` that we can use to set the desired alignment. Other constraints like the size of an element are common to all layouts and can be set directly without requesting a specific constraint object. Both cases are illustrated by the following example:
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementDocumentationWithOneExactChildAlignBottomRightInExactParent|previewExpanded|previewHeight=400}}
+Alignment is a constraint specific to frame layouts, as it's not relevant to all layouts. To access frame-specific contraints, we send `BlLayoutCommonConstraints>>#frame` to the current constraint object, which returns an instance of `BlFrameLayoutConstraints` that we can use to set the desired alignment. Other constraints like the size of an element are common to all layouts and can be set directly without requesting a specific constraint object.
 
 When using multiple children, if we do not specify any alignment they will be placed in the top-left corner in the order in which they were added to the parent.
-{{gtExample:BlFrameLayoutMultipleChildrenExamples>>#elementWithTwoExactChildrenAndNoAlignment|previewExpanded|previewHeight=400}}
 
 With an alignment, we can better arrange these children. For example, we can place one to the right and center it. This will result in no overlapping.
-{{gtExample:BlFrameLayoutMultipleChildrenExamples>>#elementWithExactChildAlignTopLeftAndExactChildRightCenter|previewExpanded|previewHeight=400}}
 
 We can also use a different alignment that results in partial overapping. 
-{{gtExample:BlFrameLayoutMultipleChildrenExamples>>#elementWithExactChildAlignLeftCenterAndExactChildCenter|previewExpanded|previewHeight=400}}
-
-Here is an example of more advanced child placement:
-{{gtExample:BlFrameLayoutCompositionExamples>>#example|previewExpanded|previewHeight=400}}
-
-To wrap up, below are all nine ways in which we can place a child using alignment.
-{{gtExample:BlFrameLayoutMultipleChildrenExamples>>#elementWithNineExactChildrenWithAllAlignments|previewExpanded|previewHeight=400}}
 
 ## Weight
 Above we saw that one way to set the size of a child element is by using an exact size. A second option is for a child to match the size of the parent. In this case, children that match their parent can also be configured to occupy only a fraction of the parent's size using the `weight` attribute.
 
 A child can match its parent both horizontally and vertically. If no padding or margin is used, the child will overlap the parent completely.
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementWithOneChildMatchExactParent|previewExpanded|previewHeight=400}}
 
-Let's try adding some padding so we can see that, indeed, the parent is also rendered.
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementWithOneChildMatchExactParentWithPadding|previewExpanded|previewHeight=400}}
+By indicating a weight value when the child matches its parent, we can control the actual space it occupies.
 
-By indicating a weight value when the child matches its parent, we can control the actual space it occupies. For example, in the code below the child takes 90% of the space horizontally and 50% vertically, starting from the top left corner. 
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementForDocumentationWithOneChildMatchExactParentWithWeight|previewExpanded|previewHeight=400}}
-
-We can also have multiple children that match the same parent and take different proportions of the available space, as in the following example.
-{{gtExample:BlFrameLayoutMultipleChildrenExamples>>#elementWithTwoChildrenMatchingParentWithWeight|previewExpanded|previewHeight=400}}
+We can also have multiple children that match the same parent and take different proportions of the available space.
 
 Setting this attribute only works when the element matches its parent. In other scenarios, like when the element has a fixed size, any weight specified will be ignored.
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementWithOneChildWithExactSizeParentWithWeight|previewExpanded|previewHeight=400}}
 
 If a child element has an alignment in addition to a fixed size, the weight will also be ignored.
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementWithOneExactChildAlignBottomCenterAndWithWeightInExactParent|previewExpanded|previewHeight=400}}
 
 ## Fit content in parent 
-The previous examples assumened that the parent had a fixed size. That, or having the parent use a ""match parent"" strategy are the common ways to use a frame layout. It is however also possible to have the parent match to its content, if the child has a fixed size. In that case, the parent size will be the same a the child's, if no padding or margin is used.
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementWithOneExactChildAndFitContentParent|previewExpanded|previewHeight=400}}
+The previous sections assume that the parent has a fixed size. That, or having the parent use a ""match parent"" strategy are the common ways to use a frame layout. It is however also possible to have the parent match to its content, if the child has a fixed size. In that case, the parent size will be the same a the child's, if no padding or margin is used.
  
 This also works in case multiple children are present having different sizes.
-{{gtExample:BlFrameLayoutMultipleChildrenExamples>>#elementWithTwoExactChildrenAndFitContentParent|previewExpanded|previewHeight=400}}
 
 However, this will not work when the parent uses ""fit content"" and the child uses ""match parent"", as there is no way to determine the size. In such cases, the size of both the parent and the child will be `0@0`.
-{{gtExample:BlFrameLayoutSingleChildExamples>>#elementWithOneMatchParentChildAndFitContentParent|previewExpanded|previewHeight=400}}
-
-## More examples
-For more example on how to use frame layouts, check out these classes:
-- `BlFrameLayoutSingleChildExamples`
-- `BlFrameLayoutMultipleChildrenExamples`
-- `BlFrameLayoutCompositionExamples`
-
-
 "
 Class {
 	#name : #BlFrameLayout,
@@ -185,43 +156,33 @@ BlFrameLayout >> measureParentNode: aParentNode [
 
 { #category : #private }
 BlFrameLayout >> measurementSpecFor: aChildNode parentExtent: aParentExtent [
-	
+
 	| aParentWidth aParentHeight childWidthMeasureSpec childHeightMeasureSpec aParentPadding aParentWidthSpec aParentHeightSpec |
 	aParentWidth := aParentExtent x.
 	aParentHeight := aParentExtent y.
 	aParentPadding := aChildNode parent
-		ifNil: [ BlInsets empty ]
-		ifNotNil: [ :p | p padding ].
+		                  ifNil: [ BlInsets empty ]
+		                  ifNotNil: [ :p | p padding ].
 	aParentWidthSpec := aChildNode parent
-		ifNil: [ BlMeasurementSpec unspecified ]
-		ifNotNil: [ :p | p widthSpec ].
+		                    ifNil: [ BlMeasurementSpec unspecified ]
+		                    ifNotNil: [ :p | p widthSpec ].
 	aParentHeightSpec := aChildNode parent
-		ifNil: [ BlMeasurementSpec unspecified ]
-		ifNotNil: [ :p | p heightSpec ].
-
-	aChildNode isHorizontalMatchParent
-		ifTrue: [ 
-			| weight width |
-			weight := (aChildNode constraints frame horizontal weight max: 0.0).
-			width := ((aParentWidth - aParentPadding width - aChildNode margin width) * weight) max: aChildNode constraints minWidth.
-			childWidthMeasureSpec := BlMeasurementSpec exact: width ]
-		ifFalse: [ 
-			childWidthMeasureSpec := self
-				measurementSpecFor: aParentWidthSpec
-				usedSize: aParentPadding width + aChildNode padding width
-				resizer: aChildNode horizontalResizer ].
- 
-	aChildNode isVerticalMatchParent
-		ifTrue: [ 
-			| weight height |
-			weight := (aChildNode  constraints frame vertical weight max: 0.0).
-			height := ((aParentHeight - aParentPadding height - aChildNode margin height) * weight) max: aChildNode constraints minHeight.
-			childHeightMeasureSpec := BlMeasurementSpec exact: height ]
-		ifFalse: [ 
-			childHeightMeasureSpec := self
-				measurementSpecFor: aParentHeightSpec
-				usedSize: aParentPadding height + aChildNode margin height
-				resizer: aChildNode verticalResizer ].
+		                     ifNil: [ BlMeasurementSpec unspecified ]
+		                     ifNotNil: [ :p | p heightSpec ].
+	childWidthMeasureSpec := aChildNode isHorizontalMatchParent
+		                         ifTrue: [
+				                         | weight width |
+				                         weight := aChildNode constraints frame horizontal weight max: 0.0.
+				                         width := aParentWidth - aParentPadding width - aChildNode margin width * weight max: aChildNode constraints minWidth.
+				                         BlMeasurementSpec exact: width ]
+		                         ifFalse: [ self measurementSpecFor: aParentWidthSpec usedSize: aParentPadding width + aChildNode padding width resizer: aChildNode horizontalResizer ].
+	childHeightMeasureSpec := aChildNode isVerticalMatchParent
+		                          ifTrue: [
+				                          | weight height |
+				                          weight := aChildNode constraints frame vertical weight max: 0.0.
+				                          height := aParentHeight - aParentPadding height - aChildNode margin height * weight max: aChildNode constraints minHeight.
+				                          BlMeasurementSpec exact: height ]
+		                          ifFalse: [ self measurementSpecFor: aParentHeightSpec usedSize: aParentPadding height + aChildNode margin height resizer: aChildNode verticalResizer ].
 
 	^ childWidthMeasureSpec @ childHeightMeasureSpec
 ]
@@ -236,7 +197,7 @@ BlFrameLayout >> postMeasureChildrenNodes: aParentNode [
 				parentExtent: aParentNode extent ] ]
 ]
 
-{ #category : #measure }
+{ #category : #'private - measurement' }
 BlFrameLayout >> preMeasureChildrenNodes: aParentNode [
 	"Perform a first measurement pass and measure those children for which we can
 	determine an extent, otherwise skip them"

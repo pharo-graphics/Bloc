@@ -4,7 +4,7 @@ I test that `BlImmediateCommandApplicationStrategy` does not wait for a pulse.
 Class {
 	#name : #BlImmediateCommandApplicationStrategyTest,
 	#superclass : #BlCommandApplicationStrategyTest,
-	#category : #'Bloc-CommandApplier-Tests'
+	#category : #'Bloc-CommandApplier-Tests-Strategies'
 }
 
 { #category : #helpers }

@@ -1,9 +1,5 @@
 "
 I sort a collection of children by elevation in ascending order.
-
-{{gtExample:BlChildrenSubsetExamples>>#sortedByElevationFromElement}}
-
-
 "
 Class {
 	#name : #BlChildrenSortedByElevation,

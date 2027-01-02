@@ -12,6 +12,12 @@ Class {
 	#category : #'Bloc-Effect'
 }
 
+{ #category : #testing }
+BlShadowEffect class >> isAbstract [
+
+	^ self == BlShadowEffect
+]
+
 { #category : #accessing }
 BlShadowEffect >> color [
 

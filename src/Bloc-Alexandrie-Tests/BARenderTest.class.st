@@ -1,7 +1,7 @@
 Class {
 	#name : #BARenderTest,
 	#superclass : #BAImageMatchTest,
-	#category : #'Bloc-Alexandrie-Tests'
+	#category : #'Bloc-Alexandrie-Tests-Core'
 }
 
 { #category : #accessing }

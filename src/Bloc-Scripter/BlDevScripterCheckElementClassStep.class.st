@@ -1,3 +1,12 @@
+"
+I check that my target is an instance of a given class, subclasses excluded.
+
+## Variables
+
+### Instance variables
+
+- **elementClass** (`Class`): expected class.
+"
 Class {
 	#name : #BlDevScripterCheckElementClassStep,
 	#superclass : #BlDevScripterCheckStep,

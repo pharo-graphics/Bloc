@@ -1,3 +1,12 @@
+"
+I am the task queue of a space. When a task is queued again after its execution, I notify the task and request a new pulse.
+
+## Variables
+
+### Instance variables
+
+- **space** (`BlSpace`): the space that runs my tasks.
+"
 Class {
 	#name : #BlSpaceTaskQueue,
 	#superclass : #BlTaskQueue,

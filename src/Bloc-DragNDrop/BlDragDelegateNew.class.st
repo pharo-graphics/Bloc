@@ -1,5 +1,16 @@
 "
-This class is part of a new DragHandler prototype
+I do the drag for `BlDragHandlerNew`: I put the dragged elements in a container, move it and place the elements at the end. Unlike `BlDragDelegate`, I ask a strategy, such as `BlDragHorizontalStrategy`, to compute the positions.
+I am part of the prototype of a new drag handler.
+
+## Variables
+
+### Instance variables
+
+- **items** (`Collection of BlDragItem`): the items being dragged.
+- **dragArea** (`BlElement`): the area of the drag, `nil` when none is defined.
+- **offset** (`Point`): the position of the mouse in the dragged element when the drag started.
+- **parent** (`BlElement`): the parent of the dragged element before the drag.
+- **dragStrategy** (`BlDragDefaultStrategy`): computes the positions during the drag and the drop.
 "
 Class {
 	#name : #BlDragDelegateNew,

@@ -167,53 +167,44 @@ BlDropHandler >> whenHorizontalDroppedDo: aBlock [
 	 - insertion index in cursor corrdinates [0...children count]"
 
 	self whenDroppedDo: [ :anItemsDroppedEvent |
-		| container position childBefore insertIndex |
+			| container position childBefore insertIndex |
+			container := anItemsDroppedEvent currentTarget.
+			position := anItemsDroppedEvent position x.
 
-		container := anItemsDroppedEvent currentTarget.
-		position := anItemsDroppedEvent position x.
+			childBefore := container children accountedByLayout
+				               detect: [ :eachChild | position < eachChild bounds inParent center x ]
+				               ifNone: [ nil ].
 
-		childBefore := container children accountedByLayout
-			detect: [ :eachChild | position < eachChild bounds inParent center x ]
-			ifFound: [ :eachChild | eachChild ]
-			ifNone: [ nil ].
+			insertIndex := childBefore
+				               ifNil: [ container childrenCount + 1 ]
+				               ifNotNil: [ container childIndexOf: childBefore ].
 
-		insertIndex := childBefore
-			ifNil: [ container childrenCount + 1 ]
-			ifNotNil: [ container childIndexOf: childBefore ].
-
-		aBlock cull: anItemsDroppedEvent cull: (insertIndex - 1) ]
+			aBlock cull: anItemsDroppedEvent cull: insertIndex - 1 ]
 ]
 
 { #category : #enumerating }
 BlDropHandler >> whenHorizontalSlideOverDo: aBlock [
 
 	self whenDragOverDo: [ :anItemsDraggedEvent |
-		| draggedElement container position insertIndexAt currentIndex elementToSwap |
-		self
-			assert: anItemsDraggedEvent items size = 1
-			description: [ 'Only works with one item' ].
+			| draggedElement container position insertIndexAt currentIndex elementToSwap |
+			self assert: anItemsDraggedEvent items size = 1 description: [ 'Only works with one item' ].
 
-		draggedElement := anItemsDraggedEvent items first sourceElement.
-		container := anItemsDraggedEvent currentTarget.
+			draggedElement := anItemsDraggedEvent items first sourceElement.
+			container := anItemsDraggedEvent currentTarget.
 
-		self
-			assert: draggedElement parent == container
-			description: [ 'Dragged element must be a child of the container' ].
+			self assert: draggedElement parent == container description: [ 'Dragged element must be a child of the container' ].
 
-		position := anItemsDraggedEvent dragContainerCenter x.
+			position := anItemsDraggedEvent dragContainerCenter x.
 
-		elementToSwap := container children accountedByLayout
-			                 detect: [ :eachChild |
-				                 | eachChildBounds |
-				                 eachChildBounds := eachChild bounds inParent.
-				                 position
-					                 between: eachChildBounds left
-					                 and: eachChildBounds right ]
-			                 ifFound: [ :eachChild | eachChild ]
-			                 ifNone: [ nil ].
-		elementToSwap ifNotNil: [
-			insertIndexAt := container childIndexOf: elementToSwap.
-			currentIndex := container childIndexOf: draggedElement.
+			elementToSwap := container children accountedByLayout
+				                 detect: [ :eachChild |
+						                 | eachChildBounds |
+						                 eachChildBounds := eachChild bounds inParent.
+						                 position between: eachChildBounds left and: eachChildBounds right ]
+				                 ifNone: [ nil ].
+			elementToSwap ifNotNil: [
+					insertIndexAt := container childIndexOf: elementToSwap.
+					currentIndex := container childIndexOf: draggedElement.
 
-			container swapChildAt: currentIndex with: insertIndexAt ] ]
+					container swapChildAt: currentIndex with: insertIndexAt ] ]
 ]

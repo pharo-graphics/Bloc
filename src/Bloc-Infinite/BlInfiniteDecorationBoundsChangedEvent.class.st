@@ -1,3 +1,12 @@
+"
+I am sent by `BlInfiniteDecoration>>#updateComputedBoundsIn:with:` to the infinite element when the bounds of one of its decorations change.
+
+## Variables
+
+### Instance variables
+
+- **decoration** (`BlInfiniteDecoration`): the decoration whose bounds changed.
+"
 Class {
 	#name : #BlInfiniteDecorationBoundsChangedEvent,
 	#superclass : #BlEvent,

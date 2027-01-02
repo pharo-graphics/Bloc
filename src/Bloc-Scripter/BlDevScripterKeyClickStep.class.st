@@ -1,3 +1,6 @@
+"
+I press and release a key on my target.
+"
 Class {
 	#name : #BlDevScripterKeyClickStep,
 	#superclass : #BlDevScripterKeyboardStep,

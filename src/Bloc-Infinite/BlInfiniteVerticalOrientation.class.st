@@ -1,3 +1,6 @@
+"
+I am the orientation of a layout that places its items from top to bottom. Start and end are the top and bottom sides. I am the default orientation of `BlInfiniteLinearLayout`.
+"
 Class {
 	#name : #BlInfiniteVerticalOrientation,
 	#superclass : #BlInfiniteLayoutOrientation,
@@ -101,12 +104,12 @@ BlInfiniteVerticalOrientation >> maximumSpace [
 	^ self layout maximumHeight
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteVerticalOrientation >> measurementSpec [
 	^ self layout heightSpec
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteVerticalOrientation >> measurementSpecInOther [
 	^ self layout widthSpec
 ]
@@ -144,12 +147,12 @@ BlInfiniteVerticalOrientation >> moveChildrenBy: aNumber [
 	self layout offsetChildrenVerticallyBy: aNumber
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteVerticalOrientation >> paddingEnd [
 	^ self layout paddingBottom
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteVerticalOrientation >> paddingStart [
 	^ self layout paddingTop
 ]

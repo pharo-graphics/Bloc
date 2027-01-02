@@ -1,22 +1,12 @@
 "
-I have been automatically converted and probably manually tweaked from BlGridLayoutExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
+I have been automatically converted and probably manually tweaked from BlGridLayoutExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <sampleInstance> do not remove them.
 	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlGridLayoutTest,
 	#superclass : #BlRootLayoutTest,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Grid'
 }
-
-{ #category : #fixture }
-BlGridLayoutTest >> childExact: aPoint [
-
-	^ self testChildElementWithVisualProperties
-		  constraintsDo: [ :c |
-			  c horizontal exact: aPoint x.
-			  c vertical exact: aPoint y ];
-		  yourself
-]
 
 { #category : #fixture }
 BlGridLayoutTest >> matchWidthFitHeight [

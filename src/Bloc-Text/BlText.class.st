@@ -7,7 +7,7 @@ I define a public API of the text model. User must only talk with me using provi
 
 I only store string and corresponding attributes. I don't know anything about text layout or paragraphs. I should be used together with `BlTextParagraph` in order to be measured, layered out and rendered. 
 
-Once a piece of string is converted `name=BlText` users must not make any assumption on the internat structure of that string inside of the text. For example I replace all occurrences of `CrLf` with a special marker that is exactly one item instead of two characters (`Cr` and `Lf`)
+Once a piece of string is converted to a `BlText` users must not make any assumption on the internat structure of that string inside of the text.
 
 I provide a fluent text styling api:
 
@@ -21,8 +21,7 @@ text
 
 ## Attributes
 
-- `BlTextUnderlineAttribute`
-
+- `BlTextDecorationAttribute`
 "
 Class {
 	#name : #BlText,
@@ -38,6 +37,12 @@ Class {
 { #category : #accessing }
 BlText class >> empty [
 	^ BlEmptyText uniqueInstance
+]
+
+{ #category : #testing }
+BlText class >> isAbstract [
+
+	^ self == BlText
 ]
 
 { #category : #'text - modifications' }
@@ -90,7 +95,7 @@ BlText >> asArray [
 		self do: [ :anItem | aStream nextPut: anItem ] ]
 ]
 
-{ #category : #'text - converting' }
+{ #category : #converting }
 BlText >> asString [
 	"I return an original String representaion of this text.
 	It is guaranteed that the size of the resulting string is the same as of this text"
@@ -99,7 +104,7 @@ BlText >> asString [
 		self do: [ :aCharacter | aStream nextPut: aCharacter ] ]
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlText >> at: anIndex [
 	"Return an item at a given index"
 	<return: #Object>
@@ -381,7 +386,7 @@ BlText >> generation [
 	^ self subclassResponsibility
 ]
 
-{ #category : #'text - attributes' }
+{ #category : #testing }
 BlText >> hasAttribute: aBlTextAttribute [
 	<return: #Boolean>
 
@@ -389,7 +394,7 @@ BlText >> hasAttribute: aBlTextAttribute [
 		hasAttribute: aBlTextAttribute
 ]
 
-{ #category : #'text - attributes' }
+{ #category : #testing }
 BlText >> hasAttributeSuchThat: aComparisonBlock [
 	<return: #Boolean>
 
@@ -403,9 +408,9 @@ BlText >> ifEmpty: aBlock [
 
 	"Note that the fact that this method returns its receiver in case the receiver is not empty allows one to write expressions like the following ones: self classifyMethodAs: (myProtocol ifEmpty: ['As yet unclassified'])"
 
-	^ self isEmpty
-		ifTrue: aBlock
-		ifFalse: [ self ]
+	^ self
+		  ifEmpty: aBlock
+		  ifNotEmpty: [ self ]
 ]
 
 { #category : #'text - testing' }
@@ -423,9 +428,9 @@ BlText >> ifNotEmpty: aBlock [
 	"Evaluate the given block with the receiver as argument, answering its value
     unless the receiver is empty, in which case answer the receiver."
 
-	^ self isEmpty
-		ifTrue: [ self ]
-		ifFalse: [ aBlock cull: self ]
+	^ self
+		  ifEmpty: [ self ]
+		  ifNotEmpty: [ aBlock cull: self ]
 ]
 
 { #category : #'text - testing' }
@@ -433,9 +438,9 @@ BlText >> ifNotEmpty: notEmptyBlock ifEmpty: emptyBlock [
 	"Evaluate emptyBlock if I'm empty, notEmptyBlock otherwise
 	 If the notEmptyBlock has an argument, eval with the receiver as its argument"
 
-	^ self isEmpty
-		ifTrue: emptyBlock
-		ifFalse: [ notEmptyBlock cull: self ]
+	^ self
+		  ifEmpty: emptyBlock
+		  ifNotEmpty: [ notEmptyBlock cull: self ]
 ]
 
 { #category : #'text - modifications' }
@@ -536,40 +541,33 @@ BlText >> notifyDeletedAll: theDeletedIntervals requested: theRequestedIntervals
 
 { #category : #'text - notifying' }
 BlText >> notifyStringsInserted: aCollectionOfStrings atAll: aCollectionOfFinalIndices requested: aCollectionOfRequestedIndices [
-	aCollectionOfStrings
-		ifEmpty: [ ^ self ].
-		
-	aCollectionOfFinalIndices
-		ifEmpty: [ ^ self ].
-		
-	aCollectionOfRequestedIndices
-		ifEmpty: [ ^ self ].
+
+	<ignoreChanelCleaners: #( #ChanelUnreadTemporaryCleaner )>
+	aCollectionOfStrings ifEmpty: [ ^ self ].
+
+	aCollectionOfFinalIndices ifEmpty: [ ^ self ].
+
+	aCollectionOfRequestedIndices ifEmpty: [ ^ self ].
 
 	self announcerDo: [ :anAnnouncer |
-		| aNonEmptyCollectionOfStrings aNonEmptyCollectionOfFinalIndices aNonEmptyCollectionOfRequestedIndices |
-		
-		aNonEmptyCollectionOfStrings := Array streamContents: [ :aStreamCollectionOfStrings |
-			aNonEmptyCollectionOfFinalIndices := Array streamContents: [ :aStreamCollectionOfFinalIndices |
-				aNonEmptyCollectionOfRequestedIndices := Array streamContents: [ :aStreamCollectionOfRequestedIndices |
-					aCollectionOfStrings withIndexDo: [ :eachString :eachIndex |
-						eachString ifNotEmpty: [
-							aStreamCollectionOfStrings nextPut: eachString.
-							aStreamCollectionOfFinalIndices nextPut: (aCollectionOfFinalIndices at: eachIndex).
-							aStreamCollectionOfRequestedIndices nextPut: (aCollectionOfRequestedIndices at: eachIndex)
-						]
-					].
-				]
-			]
-		].
-	
-		aNonEmptyCollectionOfStrings
-			ifEmpty: [ ^ self ].
-	
-		anAnnouncer
-			announce: (BlTextStringsInserted new
-				strings: aNonEmptyCollectionOfStrings;
-				requestedIndices: aCollectionOfRequestedIndices ;
-				finalIndices: aNonEmptyCollectionOfFinalIndices) ]
+			| aNonEmptyCollectionOfStrings aNonEmptyCollectionOfFinalIndices aNonEmptyCollectionOfRequestedIndices |
+			aNonEmptyCollectionOfStrings := Array streamContents: [ :aStreamCollectionOfStrings |
+					                                aNonEmptyCollectionOfFinalIndices := Array streamContents: [ :aStreamCollectionOfFinalIndices |
+							                                                                     aNonEmptyCollectionOfRequestedIndices := Array streamContents: [ :aStreamCollectionOfRequestedIndices |
+									                                                                                                              aCollectionOfStrings withIndexDo: [ :eachString :eachIndex |
+											                                                                                                              eachString ifNotEmpty: [
+													                                                                                                              aStreamCollectionOfStrings nextPut: eachString.
+													                                                                                                              aStreamCollectionOfFinalIndices nextPut:
+														                                                                                                              (aCollectionOfFinalIndices at: eachIndex).
+													                                                                                                              aStreamCollectionOfRequestedIndices nextPut:
+														                                                                                                              (aCollectionOfRequestedIndices at: eachIndex) ] ] ] ] ].
+
+			aNonEmptyCollectionOfStrings ifEmpty: [ ^ self ].
+
+			anAnnouncer announce: (BlTextStringsInserted new
+					 strings: aNonEmptyCollectionOfStrings;
+					 requestedIndices: aCollectionOfRequestedIndices;
+					 finalIndices: aNonEmptyCollectionOfFinalIndices) ]
 ]
 
 { #category : #copying }
@@ -578,7 +576,7 @@ BlText >> postCopy [
 	announcer := nil
 ]
 
-{ #category : #'text - printing' }
+{ #category : #printing }
 BlText >> printOn: aStream [
 
 	super printOn: aStream.
@@ -640,7 +638,7 @@ BlText >> second [
 	^ self at: 2
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlText >> size [
 	<return: #Number>
 

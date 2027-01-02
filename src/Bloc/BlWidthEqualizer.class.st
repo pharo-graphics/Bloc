@@ -1,3 +1,12 @@
+"
+I give the width of the widest source element to all my target elements, each time the extent of a source element changes.
+
+## Variables
+
+### Instance variables
+
+- **widthBlock** (`BlockClosure`): applies the width to a target. It receives the element and the width, and sends `width:` to the element by default.
+"
 Class {
 	#name : #BlWidthEqualizer,
 	#superclass : #BlEqualizer,

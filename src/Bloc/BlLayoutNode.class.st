@@ -9,6 +9,19 @@ Class {
 	#category : #'Bloc-Layouts-Model'
 }
 
+{ #category : #testing }
+BlLayoutNode class >> isAbstract [
+
+	^ self == BlLayoutNode
+]
+
+{ #category : #accessing }
+BlLayoutNode >> children [
+	"Answer the nodes that I hold or decorate."
+
+	^ self subclassResponsibility
+]
+
 { #category : #accessing }
 BlLayoutNode >> constraints [
 
@@ -19,6 +32,13 @@ BlLayoutNode >> constraints [
 BlLayoutNode >> constraints: aBlLayoutConstraints [
 
 	self subclassResponsibility
+]
+
+{ #category : #'api - geometry' }
+BlLayoutNode >> extent [
+	"Answer a `Point` that represents my size in the coordinate system of my parent."
+
+	^ self subclassResponsibility
 ]
 
 { #category : #'api - resizer' }
@@ -47,19 +67,25 @@ BlLayoutNode >> hMatchParent [
 	self constraints horizontal matchParent
 ]
 
+{ #category : #'api - geometry' }
+BlLayoutNode >> height [
+
+	^ self extent y
+]
+
 { #category : #'api - resizer' }
 BlLayoutNode >> horizontalResizer [
 
 	^ self constraints horizontal resizer
 ]
 
-{ #category : #'api - resizer' }
+{ #category : #testing }
 BlLayoutNode >> isHorizontalMatchParent [
 
 	^ self horizontalResizer isMatchParent
 ]
 
-{ #category : #'api - resizer' }
+{ #category : #testing }
 BlLayoutNode >> isVerticalMatchParent [
 
 	^ self verticalResizer isMatchParent
@@ -121,6 +147,34 @@ BlLayoutNode >> padding [
 	^ self constraints padding
 ]
 
+{ #category : #accessing }
+BlLayoutNode >> parent [
+	"Answer the layout parent node that represents my parent."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #'api - geometry' }
+BlLayoutNode >> position [
+	"Answer a `Point` that represents my top left corner in the coordinate system of my parent."
+
+	^ self subclassResponsibility
+]
+
+{ #category : #'api - geometry' }
+BlLayoutNode >> position: aPoint [
+	"Set my top left corner in the coordinate system of my parent."
+
+	self subclassResponsibility
+]
+
+{ #category : #accessing }
+BlLayoutNode >> transformationDo: aBlock [
+	"Evaluate a block with my transformation, if I have one."
+
+	self subclassResponsibility
+]
+
 { #category : #'api - resizer' }
 BlLayoutNode >> vExact: aNumber [
 
@@ -143,4 +197,10 @@ BlLayoutNode >> vMatchParent [
 BlLayoutNode >> verticalResizer [
 
 	^ self constraints vertical resizer
+]
+
+{ #category : #'api - geometry' }
+BlLayoutNode >> width [
+
+	^ self extent x
 ]

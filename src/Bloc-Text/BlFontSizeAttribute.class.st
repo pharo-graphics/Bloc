@@ -70,7 +70,7 @@ BlFontSizeAttribute >> size: aNumber [
 	size := aNumber
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlFontSizeAttribute >> storeOn: aStream [
 	super storeOn: aStream.
 	

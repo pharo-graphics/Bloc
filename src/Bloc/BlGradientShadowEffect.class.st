@@ -1,3 +1,16 @@
+"
+I am a shadow with a blurred border, drawn below the element in the shape of its geometry.
+I keep the surface of the shadow, and I draw it again only when the geometry of the element or its bounds change.
+
+## Variables
+
+### Instance variables
+
+- **width** (`Number`): the width of the shadow given by the user.
+- **shadowSurface** (`AeCairoImageSurface`): the shadow already drawn, nil before the first drawing.
+- **shadowSurfaceElementHash** (`Integer`): the hash of the geometry and the bounds for which the surface was drawn.
+- **blurRadius** (`Number`): 1.5 times the width, which is also the space added around the element.
+"
 Class {
 	#name : #BlGradientShadowEffect,
 	#superclass : #BlShadowEffect,

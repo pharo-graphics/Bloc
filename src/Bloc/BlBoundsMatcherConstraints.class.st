@@ -1,3 +1,33 @@
+"
+I am the constraints of a `BlBoundsMatcher`: how the start and the end of a child must be placed compared with the start and the end of its parent.
+I have four groups of three bits, one group for each pair of sides compared.
+The bits of one group can be combined, for example greater than and equal.
+
+## Variables
+
+### Shared variables
+
+- **GreaterThan** (`Integer`): the bit of the comparison greater than, 1.
+- **Equal** (`Integer`): the bit of the comparison equal, 2.
+- **LessThan** (`Integer`): the bit of the comparison less than, 4.
+- **Mask** (`Integer`): the three bits together, to test if a group has a constraint.
+- **ChildStartAndParentStart** (`Integer`): the position of the first bit of the group that compares the start of the child with the start of the parent, 0.
+- **ChildStartAndParentEnd** (`Integer`): the position of the first bit of the group that compares the start of the child with the end of the parent, 4.
+- **ChildEndAndParentStart** (`Integer`): the position of the first bit of the group that compares the end of the child with the start of the parent, 8.
+- **ChildEndAndParentEnd** (`Integer`): the position of the first bit of the group that compares the end of the child with the end of the parent, 12.
+- **ChildStartGreaterThanParentStart** (`Integer`): the start of the child is strictly after the start of the parent.
+- **ChildStartEqualParentStart** (`Integer`): the start of the child is equal to the start of the parent.
+- **ChildStartLessThanParentStart** (`Integer`): the start of the child is strictly before the start of the parent.
+- **ChildStartGreaterThanParentEnd** (`Integer`): the start of the child is strictly after the end of the parent.
+- **ChildStartEqualParentEnd** (`Integer`): the start of the child is equal to the end of the parent.
+- **ChildStartLessThanParentEnd** (`Integer`): the start of the child is strictly before the end of the parent.
+- **ChildEndGreaterThanParentStart** (`Integer`): the end of the child is strictly after the start of the parent.
+- **ChildEndEqualParentStart** (`Integer`): the end of the child is equal to the start of the parent.
+- **ChildEndLessThanParentStart** (`Integer`): the end of the child is strictly before the start of the parent.
+- **ChildEndGreaterThanParentEnd** (`Integer`): the end of the child is strictly after the end of the parent.
+- **ChildEndEqualParentEnd** (`Integer`): the end of the child is equal to the end of the parent.
+- **ChildEndLessThanParentEnd** (`Integer`): the end of the child is strictly before the end of the parent.
+"
 Class {
 	#name : #BlBoundsMatcherConstraints,
 	#superclass : #BlBitflags,

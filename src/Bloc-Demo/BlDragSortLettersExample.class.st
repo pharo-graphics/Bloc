@@ -1,3 +1,15 @@
+"
+I show how to sort letters by drag and drop between three containers: the letters to sort, the vowels and the consonants.
+I do the same as `BlDragAndDropLetterExample`, but with one class for the letters, `BlDragLetter`, and one for the containers, `BlDragLetterContainer`.
+
+## Variables
+
+### Instance variables
+
+- **lettersContainer** (`BlDragLetterContainer`): the letters to sort.
+- **consonantsContainer** (`BlDragLetterContainer`): only accepts consonants.
+- **vowelsContainer** (`BlDragLetterContainer`): only accepts vowels.
+"
 Class {
 	#name : #BlDragSortLettersExample,
 	#superclass : #BlElement,

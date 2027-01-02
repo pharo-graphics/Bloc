@@ -1,3 +1,15 @@
+"
+I combine a horizontal and a vertical alignment: my translation is the sum of both.
+Sending `+` to a horizontal or vertical alignment creates me.
+
+## Variables
+
+### Instance variables
+
+- **vertical** (`BlVerticalAlignment` or `BlNullVerticalAlignment`): the alignment on the y axis.
+- **horizontal** (`BlHorizontalAlignment` or `BlNullHorizontalAlignment`): the alignment on the x axis.
+- **direction** (`BlLayoutDirection`): the direction used to resolve the start and the end, left to right by default.
+"
 Class {
 	#name : #BlCompositeAlignment,
 	#superclass : #BlElementAlignment,

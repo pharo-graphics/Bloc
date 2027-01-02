@@ -23,6 +23,12 @@ BlHostRenderer class >> availableClasses [
 	^ self allSubclasses
 ]
 
+{ #category : #testing }
+BlHostRenderer class >> isAbstract [
+
+	^ self == BlHostRenderer
+]
+
 { #category : #accessing }
 BlHostRenderer class >> label [
 	"Answer a human readable title to identify the class."

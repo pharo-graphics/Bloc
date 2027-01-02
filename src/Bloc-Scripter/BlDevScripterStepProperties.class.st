@@ -1,3 +1,12 @@
+"
+I hold the optional information attached to a `BlDevScripterStep`: screenshots and at most one reference to the code that created it.
+
+## Variables
+
+### Instance variables
+
+- **properties** (`OrderedCollection of BlDevScripterStepProperty`): the attached information.
+"
 Class {
 	#name : #BlDevScripterStepProperties,
 	#superclass : #Object,
@@ -30,11 +39,11 @@ BlDevScripterStepProperties >> properties [
 
 { #category : #accessing }
 BlDevScripterStepProperties >> reference [
+
 	<return: #BlDevScripterReference>
-	^ self properties 
-		detect: [ :eachProperty | eachProperty isReference ]
-		ifFound: [ :aReference | aReference ]
-		ifNone: [ BlDevScripterReference null ]
+	^ self properties
+		  detect: [ :eachProperty | eachProperty isReference ]
+		  ifNone: [ BlDevScripterReference null ]
 ]
 
 { #category : #accessing }

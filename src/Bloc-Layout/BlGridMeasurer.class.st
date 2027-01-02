@@ -1,3 +1,13 @@
+"
+I measure the children of a grid for `BlGridLayoutImpl`.
+I add the margins of a child to its measured size. A child without margin receives the cell spacing of the grid instead.
+
+## Variables
+
+### Instance variables
+
+- **layout** (`BlGridLayoutImpl`): grid algorithm that gives me the alignment mode, the axes and the cell spacing.
+"
 Class {
 	#name : #BlGridMeasurer,
 	#superclass : #Object,

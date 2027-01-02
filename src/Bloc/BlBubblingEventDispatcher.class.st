@@ -52,7 +52,7 @@ BlBubblingEventDispatcher >> dispatchCapturingEvent: anEvent [
 		theFilters dispatchEvent: anEvent ]
 ]
 
-{ #category : #dispatching }
+{ #category : #'api - event managing' }
 BlBubblingEventDispatcher >> dispatchEvent: anEvent next: aBlEventDispatcherChain [
 
 	anEvent isConsumed ifTrue: [ ^ anEvent ].

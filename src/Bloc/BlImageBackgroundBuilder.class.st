@@ -1,3 +1,12 @@
+"
+I build a `BlImageBackground`.
+
+## Variables
+
+### Instance variables
+
+- **form** (`Form`): the image of the background.
+"
 Class {
 	#name : #BlImageBackgroundBuilder,
 	#superclass : #BlBackgroundBuilder,

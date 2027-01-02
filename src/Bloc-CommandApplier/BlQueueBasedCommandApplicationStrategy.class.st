@@ -33,7 +33,7 @@ Class {
 		'queued',
 		'weak'
 	],
-	#category : #'Bloc-CommandApplier'
+	#category : #'Bloc-CommandApplier-Strategies'
 }
 
 { #category : #accessing }

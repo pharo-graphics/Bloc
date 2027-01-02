@@ -1,3 +1,13 @@
+"
+I tell in which direction a `BlGridLayout` fills its cells with the children that do not choose their cell.
+
+## Variables
+
+### Shared variables
+
+- **HORIZONTAL** (`BlGridHorizontalOrientation`): shared instance answered by `horizontal`, the default orientation of a grid.
+- **VERTICAL** (`BlGridVerticalOrientation`): shared instance answered by `vertical`.
+"
 Class {
 	#name : #BlGridOrientation,
 	#superclass : #Object,

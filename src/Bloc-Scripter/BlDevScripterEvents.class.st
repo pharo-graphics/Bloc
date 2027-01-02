@@ -1,3 +1,7 @@
+"
+I keep the events recorded by a `BlDevScripter` in the order in which they were fired.
+I refuse `nil` and an event that I already have. My method `reversed` answers a view on the same events, from the newest to the oldest.
+"
 Class {
 	#name : #BlDevScripterEvents,
 	#superclass : #BlDevScripterCollection,

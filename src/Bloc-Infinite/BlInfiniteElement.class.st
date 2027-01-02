@@ -917,13 +917,6 @@ BlInfiniteElement >> notifyScrollStateChanged: aScrollState [
 	self dispatchEvent: (BlInfiniteScrollChangedEvent scrollState: aScrollState)
 ]
 
-{ #category : #'api - scrolling notifying' }
-BlInfiniteElement >> notifyScrolled: aPoint [
-	"Notify all event handlers that InfiniteElemnet scrolled by a delta point"
-
-	self eventDispatcher dispatchScrolled: aPoint
-]
-
 { #category : #'children - geometry' }
 BlInfiniteElement >> offsetChildrenHorizontallyBy: aNumber [
 	self childrenDo: [ :anElement |
@@ -1054,7 +1047,7 @@ BlInfiniteElement >> onLayoutDone [
 
 ]
 
-{ #category : #measurement }
+{ #category : #layout }
 BlInfiniteElement >> onMeasure: anExtentMeasurementSpec [
 
 	layout shouldAutoMeasure
@@ -1100,17 +1093,6 @@ BlInfiniteElement >> onScrollStateChanged: aScrollingState [
 	"Called when the scroll state of InfiniteElement changes.
 	Subclasses should use this method to respond to state changes instead of an explicit listener.
 	This method will always be invoked before firing events, but after the Layout responds to the scroll state change"
-]
-
-{ #category : #'hooks - scrolling' }
-BlInfiniteElement >> onScrolled: aPoint [
-
-	"Sent when the scroll position of this InfiniteElement changes. Subclasses should use
-	this method to respond to scrolling within the datasource's data set instead of an explicit event handler.
-	I will always be invoked before event handlers. If a subclass needs to perform any additional upkeep
-	or bookkeeping after scrolling but before events fired, this is a good place to do so"
-
-	"self itemDecorationsDo: [ :d | d onScrollDoneIn: self ]"
 ]
 
 { #category : #'deferred actions' }
@@ -1297,27 +1279,20 @@ BlInfiniteElement >> scrollBy: aPoint [
 
 { #category : #'private - scrolling' }
 BlInfiniteElement >> scrollByInternal: aDeltaPoint from: anEventPoint [
-	<return: #Boolean>
-	| unconsumedX unconsumedY consumedX consumedY |
 
-	unconsumedX := unconsumedY := consumedX := consumedY := 0.
+	<return: #Boolean>
+	| consumedX consumedY |
+	consumedX := consumedY := 0.
 	self consumePendingDataSourceCommands.
 	self onEnterLayoutOrScroll.
-	
-	aDeltaPoint x isZero
-		ifFalse: [ 
-			consumedX := self layout scrollHorizontallyBy: aDeltaPoint x.
-			unconsumedX := aDeltaPoint x - consumedX ].
-	aDeltaPoint y isZero
-		ifFalse: [ 
-			consumedY := self layout scrollVerticallyBy: aDeltaPoint y.
-			unconsumedY := aDeltaPoint y - consumedY ].
-	
+
+	aDeltaPoint x isZero ifFalse: [ consumedX := self layout scrollHorizontallyBy: aDeltaPoint x ].
+	aDeltaPoint y isZero ifFalse: [ consumedY := self layout scrollVerticallyBy: aDeltaPoint y ].
+
 	self onExitLayoutOrScroll.
-	
-	(consumedX isZero and: [ consumedY isZero ])
-		ifFalse: [ self dispatchOnScrolled: consumedX @ consumedY ].
-	
+
+	(consumedX isZero and: [ consumedY isZero ]) ifFalse: [ self dispatchOnScrolled: consumedX @ consumedY ].
+
 	^ consumedX isZero not or: [ consumedY isZero not ]
 ]
 

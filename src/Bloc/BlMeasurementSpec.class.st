@@ -1,3 +1,14 @@
+"
+I represent the constraint that a parent gives to an element on one axis when it measures it: a size and how to understand it (exact, at most or unspecified).
+Two of me, for the width and for the height, make a `BlExtentMeasurementSpec`.
+
+## Variables
+
+### Instance variables
+
+- **size** (`Float`): the size given by the parent, not negative.
+- **mode** (`BlMeasurementMode`): how the element must use the size.
+"
 Class {
 	#name : #BlMeasurementSpec,
 	#superclass : #Object,

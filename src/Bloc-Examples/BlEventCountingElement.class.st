@@ -1,3 +1,30 @@
+"
+I am an element that counts the events it receives, one counter for each kind of event. Tests use me to check which events the mouse, drag and focus processors send.
+
+## Variables
+
+### Instance variables
+
+- **clickCount** (`Integer`): the number of `BlClickEvent` received.
+- **mouseDownCount** (`Integer`): the number of `BlMouseDownEvent` received.
+- **mouseUpCount** (`Integer`): the number of `BlMouseUpEvent` received.
+- **mouseMoveCount** (`Integer`): the number of `BlMouseMoveEvent` received.
+- **mouseEnterCount** (`Integer`): the number of `BlMouseEnterEvent` received.
+- **mouseLeaveCount** (`Integer`): the number of `BlMouseLeaveEvent` received.
+- **mouseOverCount** (`Integer`): the number of `BlMouseOverEvent` received.
+- **mouseOutCount** (`Integer`): the number of `BlMouseOutEvent` received.
+- **dragStartCount** (`Integer`): the number of `BlDragStartEvent` received, which I consume so that the drag continues.
+- **dragCount** (`Integer`): the number of `BlDragEvent` received.
+- **dragEndCount** (`Integer`): the number of `BlDragEndEvent` received.
+- **dragEnterCount** (`Integer`): the number of `BlDragEnterEvent` received.
+- **dragLeaveCount** (`Integer`): the number of `BlDragLeaveEvent` received.
+- **dropCount** (`Integer`): the number of `BlDropEvent` received.
+- **focusInCount** (`Integer`): the number of `BlFocusInEvent` received.
+- **focusOutCount** (`Integer`): the number of `BlFocusOutEvent` received.
+- **focusCount** (`Integer`): the number of `BlFocusEvent` received.
+- **blurCount** (`Integer`): the number of `BlBlurEvent` received.
+- **positionInSpaceChangedCount** (`Integer`): the number of `BlElementPositionInSpaceChangedEvent` received.
+"
 Class {
 	#name : #BlEventCountingElement,
 	#superclass : #BlElement,

@@ -1,3 +1,13 @@
+"
+I wrap an event handler so that a `BlHandlerAnnouncerRegistry` can store it like an announcement subscription.
+I am polymorphic with `AnnouncementSubscription`, but I do not hold an announcement class: I ask the handler with `#wantsEvent:` whether an announcement must be delivered to it.
+
+## Variables
+
+### Instance variables
+
+- **subscriber** (`BlBasicEventHandler`): the event handler that receives the announcements.
+"
 Class {
 	#name : #BlHandlerAnnouncementSubscription,
 	#superclass : #Object,

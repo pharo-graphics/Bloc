@@ -1,3 +1,7 @@
+"
+I am the trait of the elements that scroll their content. I define the scroll position and its limits, the scroll state, the distances to scroll by and the values that a scrollbar needs, with defaults that mean no limit and no scrollbar.
+My users must implement `scrollPosition`, `scrollFlinger`, `scrollState` and `scrollState:`.
+"
 Trait {
 	#name : #TBlScrollable,
 	#category : #'Bloc-Infinite-Scrollable-Core'

@@ -18,7 +18,7 @@ element size: 400@200.
 Class {
 	#name : #BAPngExporter,
 	#superclass : #BAFileExporter,
-	#category : #'Bloc-Alexandrie-Exporter'
+	#category : #'Bloc-Alexandrie-Exporter-Exporters'
 }
 
 { #category : #accessing }
@@ -27,7 +27,7 @@ BAPngExporter >> extension [
 	^ 'png'
 ]
 
-{ #category : #private }
+{ #category : #'api - exporting' }
 BAPngExporter >> finishExport: aCanvas [
 	"Answer a file reference to the exported PNG."
 
@@ -38,7 +38,7 @@ BAPngExporter >> finishExport: aCanvas [
 	^ self target
 ]
 
-{ #category : #private }
+{ #category : #'instance creation' }
 BAPngExporter >> newCanvas: anExtent [
 
 	^ AeCanvas extent: anExtent

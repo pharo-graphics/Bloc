@@ -1,14 +1,13 @@
 "
 I add an ability to drag (pull) any arbitrary element (the element which add myself as an event handler) within its direct parent by requesting position change.
 - Note 1: that some layout do not allow elements to have custom positions which means I have no effect.
-- Note 2: the moved element (the pull target) is by default the element which add myself as an event handler. The relocated element can be explicitely setup with #pullTarget: (if the moved element is not the element which add myself as an eventDispatcher).
+- Note 2: the moved element (the pull target) is by default the element which add myself as an event handler. The relocated element can be explicitely setup with #target: (if the moved element is not the element which add myself as an eventDispatcher).
 
 The new position of the pulled target is computed as follow:
 - if I am setup as an horizontal handler, only the horizontal position is changed. 
 - if I am setup as a vertical handler, only the vertical position is changed
 
 By default, I change the location of the pulled object according to the dragging motion.
-But one can use relocateX: (relocateY:) to indicate if the abscissa (ordinate) of the pulled target is to be actually changed by myself or not. As an example, the actual position of the pulled target can be changed externally as an effect of the dragging. In this case, relocateX: (relocateY:) can be used to indicate that this is not my responsibility to change the location of the abscissa (ordinate).
 
 
 - Example 1
@@ -20,10 +19,6 @@ element background: Color red.
 element size: 75@75.
 element addEventHandler: BlPullHandler new.	
 ```
-
-
-
-
 "
 Class {
 	#name : #BlPullHandler,

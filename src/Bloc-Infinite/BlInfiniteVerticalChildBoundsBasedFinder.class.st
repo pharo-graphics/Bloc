@@ -1,3 +1,6 @@
+"
+I compare the top and bottom sides of the children with the vertical space of the layout, without its padding.
+"
 Class {
 	#name : #BlInfiniteVerticalChildBoundsBasedFinder,
 	#superclass : #BlInfiniteChildBoundsBasedFinder,

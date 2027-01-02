@@ -1,7 +1,7 @@
 Class {
 	#name : #BlRootLayoutTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Layout-Tests'
+	#category : #'Bloc-Layout-Tests-Core'
 }
 
 { #category : #testing }
@@ -47,7 +47,7 @@ BlRootLayoutTest >> childExactWidth: aNumber [
 		yourself
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlRootLayoutTest >> parentWithFixedExtent [
 	<sampleInstance>
 	

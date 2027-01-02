@@ -1,6 +1,5 @@
 "
-I provide a binding from an app-specific data set to elements that are displayed within an InfiniteElement
-
+I provide a binding from an app-specific data set to elements that are displayed within a `BlInfiniteElement`
 "
 Class {
 	#name : #BlInfiniteDataSource,
@@ -17,7 +16,13 @@ Class {
 	#category : #'Bloc-Infinite-DataSource'
 }
 
-{ #category : #'instance creation' }
+{ #category : #testing }
+BlInfiniteDataSource class >> isAbstract [
+
+	^ self == BlInfiniteDataSource
+]
+
+{ #category : #accessing }
 BlInfiniteDataSource class >> noId [
 	^ NoId
 ]

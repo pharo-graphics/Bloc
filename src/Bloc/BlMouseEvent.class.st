@@ -1,3 +1,16 @@
+"
+I am the superclass of the events of the mouse.
+The mouse processor creates one event from another with my `as...Event` messages, which copy my state.
+
+## Variables
+
+### Instance variables
+
+- **position** (`Point`): the position of the mouse in the space.
+- **screenPosition** (`Point`): the position of the mouse on the screen.
+- **button** (`BlMouseButton`): the button that caused the event, or a pressed one during a move, nil when there is none.
+- **delta** (`Point`): the movement of the mouse, as given by the host.
+"
 Class {
 	#name : #BlMouseEvent,
 	#superclass : #BlUIEvent,

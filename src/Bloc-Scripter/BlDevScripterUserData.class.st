@@ -1,3 +1,13 @@
+"
+I keep the data that the steps of a `BlDevScripter` share, such as the model and the last position of the mouse.
+I am stored in the root element of the space. Reading a key that is not set is an assertion failure.
+
+## Variables
+
+### Instance variables
+
+- **dictionary** (`Dictionary`): my data by key.
+"
 Class {
 	#name : #BlDevScripterUserData,
 	#superclass : #Object,

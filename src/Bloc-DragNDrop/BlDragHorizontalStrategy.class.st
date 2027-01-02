@@ -1,3 +1,6 @@
+"
+I am a drag strategy that moves the elements only horizontally. They keep their vertical position during the drag and the drop.
+"
 Class {
 	#name : #BlDragHorizontalStrategy,
 	#superclass : #BlDragDefaultStrategy,

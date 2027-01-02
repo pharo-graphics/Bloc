@@ -1,7 +1,6 @@
 "
-# Double style
-{{gtExample:BlTextDecorationStyleExamples>>#double|codeExpanded=false|previewExpanded=true|previewShow=#gtPreviewFor:|previewHeight=50}}
-
+I am the style of a `BlTextDecoration` whose line is double, made of two parallel lines.
+Get an instance with `BlTextDecorationStyle class>>#double`.
 "
 Class {
 	#name : #BlTextDecorationDoubleStyle,

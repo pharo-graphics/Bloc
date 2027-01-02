@@ -18,8 +18,7 @@ and I then replace the shared default visuals in that element.
 
 ### Public API
 
-The same as `BlElementVisuals`. Run `BlCustomVisuals class >> #scriptElementVisuals` to see how an element
-switches from the shared default visuals to its own; `#exampleTranslucentRounded` answers such visuals.
+The same as `BlElementVisuals`. `BlCustomVisuals class >> #exampleTranslucentRounded` answers the visuals of an element that changed three properties.
 
 ### Internal Representation and Key Implementation Points
 

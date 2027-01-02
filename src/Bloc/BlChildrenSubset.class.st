@@ -3,8 +3,7 @@ I capture a subset of children from a `BlElement` instance.
 
 I am an abstract class. My subclasses define the actual order and criteria for filtering children and iterating over the set of children.
 I exist to explicitly capture and combine various ways of filtering and iterating over children. For example, `BlChildrenReversed` indicates that the user wants to explicitly iterate over elements in reverse order; `BlChildrenAccountedByLayout` indicates that only should children taken into account by layout should be included. 
-The example below shows a scenario of combining multiple ways to iterate over children. By having an explicit object for each operation, the composition of operations can be inspected.
-{{gtExample:BlChildrenSubsetExamples>>#childrenWithMultipleCombinedSubsets}}
+By having an explicit object for each operation, the composition of operations can be inspected.
 
 I do not enforce a lazy API. Subclasses can perform the filtering immediately or when iteration over children is required. I aim to maintain the composition of subsets while optimizing for speed whenever possible.
 
@@ -17,7 +16,6 @@ Subclasses need to override the method `BlChildrenSubset>>#subsetFrom:` to filte
 Internally the result of `BlChildrenSubset>>#subsetFrom:` is stored into an instance variable. This result is then used when accessing or iterating over elements. This decision was taken to allow iterators to perform work when the iterator is created and ensure a faster iteration.
 
 To preserve the composition of iterators I hold a reference to the initial `BlChildren` instance.
-
 "
 Class {
 	#name : #BlChildrenSubset,
@@ -28,6 +26,12 @@ Class {
 	],
 	#category : #'Bloc-Basic-Children'
 }
+
+{ #category : #testing }
+BlChildrenSubset class >> isAbstract [
+
+	^ self == BlChildrenSubset
+]
 
 { #category : #'instance creation' }
 BlChildrenSubset class >> on: aBlChildren [
@@ -42,14 +46,14 @@ BlChildrenSubset >> add: newObject [
 	self shouldNotImplement
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenSubset >> at: anIndex [
 	<return: #BlElement>
 
 	^ subsetArray at: anIndex
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenSubset >> do: aBlock [
 	"Evaluate a Block on all subset items. Uses Array>>to:do: as optimization."
 
@@ -88,7 +92,7 @@ BlChildrenSubset >> remove: oldObject ifAbsent: anExceptionBlock [
 	self shouldNotImplement
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenSubset >> size [
 	<return: #Number>
 

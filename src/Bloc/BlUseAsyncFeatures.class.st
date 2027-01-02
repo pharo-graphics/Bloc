@@ -26,10 +26,8 @@ BlUseAsyncFeatures class >> disableDuring: aBlock [
 BlUseAsyncFeatures class >> enabled [
 	"Answer true if using async operations (TaskIt) is enabled in a particular process.
 	The default is true."
-	
-	^ self value
-		ifNil: [ true ]
-		ifNotNil: [ :value | value ]
+
+	^ self value ifNil: [ true ]
 ]
 
 { #category : #controlling }
@@ -53,8 +51,6 @@ BlUseAsyncFeatures class >> ifEnabledDo: anAsyncBlock otherwise: aSyncBlock [
 BlUseAsyncFeatures >> enabled [
 	"Answer if converting to TaskIt is enabled.
 	The default is true."
-	
-	^ self value
-		ifNil: [ true ]
-		ifNotNil: [ :value | value ]
+
+	^ self value ifNil: [ true ]
 ]

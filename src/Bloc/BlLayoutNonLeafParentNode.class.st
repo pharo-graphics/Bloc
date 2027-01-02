@@ -1,3 +1,12 @@
+"
+I decorate a parent node: I forward its interface to it, and my subclasses add one property, such as a filter or a transformation.
+
+## Variables
+
+### Instance variables
+
+- **parentNode** (`BlAbstractLayoutParentNode`): the decorated node.
+"
 Class {
 	#name : #BlLayoutNonLeafParentNode,
 	#superclass : #BlAbstractLayoutParentNode,
@@ -6,6 +15,12 @@ Class {
 	],
 	#category : #'Bloc-Layouts-Model'
 }
+
+{ #category : #testing }
+BlLayoutNonLeafParentNode class >> isAbstract [
+
+	^ self == BlLayoutNonLeafParentNode
+]
 
 { #category : #accessing }
 BlLayoutNonLeafParentNode >> children [

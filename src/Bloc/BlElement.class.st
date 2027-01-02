@@ -5,13 +5,10 @@ I am the root class of all visual elements in Bloc and can be composed out of ot
 Being a root class and a core element, I let users configure a few essential visual properties such as background, border, opacity, size and a few more. Let's go through each of them.
 ### Background
 `BlBackground`describes how an element should be filled, e.g. its background.
-`BlBackgroundExamples` gives a detailed insight in the world of bloc backgrounds.
 ### Border
 `BlBorder` is a visual property that defines how the outline of the element should be rendered. It also influences `stroked bounds` of the element.
-`BlBorderExamples` provides more detailed information about a border.
 ### Opacity
 Opacity defines how transparent an element is. It does not influence event propagation.
-`BlOpacityExamples` shows in details how opacity affects the element.
 ## Composition
 To be in-line with Bloc design, we prefer composition over inheritance. Thus it is better to have tiny bloc elements - each with a small and simple API and clear responsibilities - that can later be composed into a more sophisticated graphical scene. In this paragraph we will learn the basic composition aspects and corresponding API.
 
@@ -57,7 +54,6 @@ There are many built-in `BlLayout` strategies available, or you can create your 
 
 ## Tutorial
 You can learn Bloc following a memory game tutorial available at https://books.pharo.org and the graphics book at https://github.com/squareBracketAssociates/
-
 "
 Class {
 	#name : #BlElement,
@@ -84,7 +80,7 @@ Class {
 	#category : #'Bloc-Basic'
 }
 
-{ #category : #'instance creation' }
+{ #category : #accessing }
 BlElement class >> epsilon [
 	"The distance in pixels under which a layout does not move or resize an element: it is not worth invalidating and drawing again for it. See BlElement>>#position:extent:context:.
 	As a consequence, the position and the extent of an element can differ from the requested ones by less than this value"
@@ -610,25 +606,24 @@ BlElement >> attachChild: anElement at: anIndex [
 	- anElement must not be my direct child.
 	- anIndex must be within my childrens' array"
 
+	<ignoreChanelCleaners: #( #ChanelRemoveUnecesaryNotCleaner )>
 	self assert: anElement hasParent not.
 	self assert: anIndex > 0.
 	self assert: anIndex <= (self children size + 1).
 
 	anElement parent: self.
 	self children add: anElement at: anIndex.
-	
+
 	"if it is not attached to the scene graph we do not need to attach children"
-	self isAttachedToSceneGraph
-		ifFalse: [ ^ self ].
+	self isAttachedToSceneGraph ifFalse: [ ^ self ].
 
 	anElement withAllChildrenBreadthFirstDo: [ :eachElement |
-		eachElement isDetachedFromSceneGraph
-			ifTrue: [ eachElement attachSpace ]
-			ifFalse: [
-				eachElement isRemovedFromSceneGraph
-					ifTrue: [
-						eachElement attachSpace.
-						eachElement onAddedToSceneGraph ] ] ]
+			eachElement isDetachedFromSceneGraph
+				ifTrue: [ eachElement attachSpace ]
+				ifFalse: [
+						eachElement isRemovedFromSceneGraph ifTrue: [
+								eachElement attachSpace.
+								eachElement onAddedToSceneGraph ] ] ]
 ]
 
 { #category : #'api - space' }
@@ -1970,7 +1965,7 @@ BlElement >> hasChildren [
 	^ self children isNotEmpty
 ]
 
-{ #category : #'api - compositing' }
+{ #category : #testing }
 BlElement >> hasCompositionLayer [
 
 	^ self compositionLayer isNotNil and: [ self compositionLayer isValid ]
@@ -2009,7 +2004,7 @@ BlElement >> hasInParentChain: anElement [
 	^ self withAllParentsInclude: anElement
 ]
 
-{ #category : #'event management accessing' }
+{ #category : #testing }
 BlElement >> hasNextEventTarget [
 	"Return true if this event target has a logical successor within a dispatch chain.
 	For example, in case of visual components next event target is a parent, meaning
@@ -2050,7 +2045,7 @@ BlElement >> hasParent: anElement [
 	^ self allParentsInclude: anElement
 ]
 
-{ #category : #'api - tasks' }
+{ #category : #testing }
 BlElement >> hasTaskQueue [
 
 	^ taskQueue isNotNil
@@ -2298,7 +2293,7 @@ BlElement >> invalidationBoundsInSpace [
 	^ boundsCache invalidationBoundsInSpace
 ]
 
-{ #category : #'api - space' }
+{ #category : #testing }
 BlElement >> isAttachedToSceneGraph [
 	"Return true if I am inside of a scene graph, e.g. I have a space's root element
 	as my top-most parent, false otherwise"
@@ -2306,7 +2301,7 @@ BlElement >> isAttachedToSceneGraph [
 	^ spaceReference isAttachedToSceneGraph
 ]
 
-{ #category : #'api - space' }
+{ #category : #testing }
 BlElement >> isDetachedFromSceneGraph [
 	"Return true if I am detached from the scene graph"
 	<return: #Boolean>
@@ -2314,7 +2309,7 @@ BlElement >> isDetachedFromSceneGraph [
 	^ spaceReference isDetachedFromSceneGraph
 ]
 
-{ #category : #'children accessing' }
+{ #category : #testing }
 BlElement >> isFirstChild [
 	"return true if the receiver is the first child of its parent"
 	self hasParent ifFalse: [ ^ self error: 'Must have a parent' ].
@@ -2363,14 +2358,14 @@ BlElement >> isFullyVisibleInSpace [
 	^ intersection asRectangle = myBounds
 ]
 
-{ #category : #'children accessing' }
+{ #category : #testing }
 BlElement >> isLastChild [
 	"return true if the receiver is the first child of its parent"
 	self hasParent ifFalse: [ ^ self error: 'Must have a parent' ].
 	^ (self parent childIndexOf: self) = self parent children size
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlElement >> isLayoutBoundary [
 	"Return true if I am a layout boundary, e.g. the layout recomputation requests should not be propagated up in the hierarchy.
 	Imagine an element has a fixed size, or matches a parent that does not fit its content. In this case even if my children request layout update
@@ -2379,7 +2374,7 @@ BlElement >> isLayoutBoundary [
 	^ (self isSizedByContentAlong: [ :element | element constraints horizontal ]) not and: [ (self isSizedByContentAlong: [ :element | element constraints vertical ]) not ]
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlElement >> isLayoutRequested [
 	"Indicates whether or not this elements's layout will be requested during the next hierarchy layout pass.
 	Return true if the layout will be forced during next layout pass, false otherwise"
@@ -2394,7 +2389,7 @@ BlElement >> isOpaque [
 	^ self opacity = 1.0
 ]
 
-{ #category : #'api - space' }
+{ #category : #testing }
 BlElement >> isRemovedFromSceneGraph [
 	"Return true if I am not in the scene graph"
 	<return: #Boolean>
@@ -2409,7 +2404,7 @@ BlElement >> isRoot [
 	^ self isAttachedToSceneGraph and: [ self space root = self ]
 ]
 
-{ #category : #layout }
+{ #category : #testing }
 BlElement >> isSizedByContentAlong: anAxisBlock [
 	"Return true if my content has an influence on my size along an axis: I fit my content, or I match a parent that is itself sized by its content.
 	anAxisBlock returns the constraints of an element along this axis"
@@ -3953,7 +3948,7 @@ BlElement >> siblingsDo: aBlock [
 		child ~= self ifTrue: [ aBlock value: child ] ]
 ]
 
-{ #category : #'api - bounds' }
+{ #category : #accessing }
 BlElement >> size [
 
 	self

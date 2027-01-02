@@ -9,7 +9,7 @@ Class {
 	#category : #'BlocHost-Morphic-Window'
 }
 
-{ #category : #'driver selection' }
+{ #category : #testing }
 BlMorphicWindowHost class >> isSupported [
 
 	^ UIManager default className = #MorphicUIManager

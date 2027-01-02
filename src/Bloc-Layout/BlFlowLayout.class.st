@@ -1,3 +1,16 @@
+"
+I place the children one after the other along my orientation, and I start a new line when there is no more space.
+I delegate the computation to my measurer. Children can be configured with `BlFlowLayoutConstraints`.
+
+## Variables
+
+### Instance variables
+
+- **measurer** (`BlFlowLayoutMeasurer`): computes the sizes and the positions of the children; it follows my orientation.
+- **orientation** (`BlLayoutOrientation`): direction of the lines, horizontal by default.
+- **horizontalAlignment** (`BlElementAlignment`): alignment of the children on the horizontal axis, start by default.
+- **verticalAlignment** (`BlElementAlignment`): alignment of the children on the vertical axis, start by default.
+"
 Class {
 	#name : #BlFlowLayout,
 	#superclass : #BlLayout,

@@ -13,7 +13,7 @@ Class {
 	#category : #'Bloc-DataStructure - Rope'
 }
 
-{ #category : #initialization }
+{ #category : #'instance creation' }
 BlAttributeRope class >> attributes: anAttributeCollection rope: aRope [
 
 	| aMergedCollection aMergedRope |
@@ -65,7 +65,7 @@ BlAttributeRope class >> typeOf: anObject [
 	
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlAttributeRope >> at: anIndex [
 	^ rope at: anIndex
 ]
@@ -266,7 +266,7 @@ BlAttributeRope >> simplified [
 		rope: (rope simplified)
 ]
 
-{ #category : #'rope - accessing' }
+{ #category : #accessing }
 BlAttributeRope >> size [
 	^ rope size
 ]

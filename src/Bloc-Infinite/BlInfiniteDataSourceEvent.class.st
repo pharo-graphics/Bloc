@@ -1,3 +1,12 @@
+"
+I am an event sent by a `BlInfiniteDataSource` when its items change. A `BlInfiniteDataSourceObserver` receives me and my subclasses.
+
+## Variables
+
+### Instance variables
+
+- **dataSource** (`BlInfiniteDataSource`): the data source that changed.
+"
 Class {
 	#name : #BlInfiniteDataSourceEvent,
 	#superclass : #BlEvent,

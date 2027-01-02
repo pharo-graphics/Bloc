@@ -1,11 +1,7 @@
 "
 I am a holder that uses an `BlCollectionRope` to store children of bloc elements.
 
-Internally I maintain one single `BlCollectionRope` intance. When children are added or removed I add or remove them from the wrapped rope. 
-
-## Examples
-Examples are provided by the class `BlChildrenRopeExamples`
-
+Internally I maintain one single `BlCollectionRope` intance. When children are added or removed I add or remove them from the wrapped rope.
 "
 Class {
 	#name : #BlChildrenRope,
@@ -24,13 +20,13 @@ BlChildrenRope >> add: aChild at: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - adding' }
+{ #category : #adding }
 BlChildrenRope >> addAll: aSequenceableCollection [
 	rope := rope insertItems: aSequenceableCollection at: rope size.
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenRope >> at: anIndex [
 	"Return an element at a given index"
 	<return: #BlElement>
@@ -38,7 +34,7 @@ BlChildrenRope >> at: anIndex [
 	^ rope at: anIndex
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenRope >> do: aBlock [
 	rope do: aBlock
 ]
@@ -55,7 +51,7 @@ BlChildrenRope >> name [
 	^ 'Children rope'
 ]
 
-{ #category : #'children - removing' }
+{ #category : #removing }
 BlChildrenRope >> removeAll: aCollectionOfBlElement [
 	aCollectionOfBlElement do: [ :aChild | self remove: aChild ].
 	self resetCache
@@ -67,7 +63,7 @@ BlChildrenRope >> removeAt: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenRope >> size [
 	<return: #Number>
 

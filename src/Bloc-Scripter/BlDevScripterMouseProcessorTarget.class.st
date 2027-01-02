@@ -1,3 +1,6 @@
+"
+I find the mouse processor of the space.
+"
 Class {
 	#name : #BlDevScripterMouseProcessorTarget,
 	#superclass : #BlDevScripterEventProcessorTarget,

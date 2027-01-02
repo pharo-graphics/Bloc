@@ -1,3 +1,6 @@
+"
+I am the absence of effect, the default effect of an element.
+"
 Class {
 	#name : #BlNullEffect,
 	#superclass : #BlElementEffect,

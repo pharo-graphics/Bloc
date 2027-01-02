@@ -1,12 +1,12 @@
 "
 I am a factory that converts SVG to Bloc via XML-Parser. 
 
-My instance variable 'definitions' is a Dictionary used to store previously created objects when they have a 'id' attribute, so that they may be re-used in the same SVG file.
+My instance variable 'definitions' is a WeakKeyDictionary used to store previously created objects when they have a 'id' attribute, so that they may be re-used in the same SVG file.
 
 Example of uses that return a converted BlElement:
-    - `BlSVGConverter` convertFromString: aString
-    - `BlSVGConverter` convertFromFile: aFileName
-    - `BlSVGConverter` convertFromURL: anUrl
+    - `BlSvgConverter` convertFromString: aString
+    - `BlSvgConverter` convertFromFile: aFileName
+    - `BlSvgConverter` convertFromURL: anUrl
 "
 Class {
 	#name : #BlSvgConverter,

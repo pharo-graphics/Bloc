@@ -1,3 +1,6 @@
+"
+I am the first fetcher: I search in the scrap of the recycler a valid holder for the same position. If the data source has stable identifiers, the identifier of the item must be the same too.
+"
 Class {
 	#name : #BlRecyclerPositionScrapFetcher,
 	#superclass : #BlInfiniteRecyclerFetcher,

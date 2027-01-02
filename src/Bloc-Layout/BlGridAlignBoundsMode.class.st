@@ -1,3 +1,7 @@
+"
+I align the raw bounds of the children.
+The margin that I answer for a child is the largest margin found on its grid line, so that the edges of all the children on this line match.
+"
 Class {
 	#name : #BlGridAlignBoundsMode,
 	#superclass : #BlGridAlignmentMode,

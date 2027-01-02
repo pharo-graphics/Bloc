@@ -12,6 +12,12 @@ Class {
 }
 
 { #category : #testing }
+BlTextIndex class >> isAbstract [
+
+	^ self == BlTextIndex
+]
+
+{ #category : #testing }
 BlTextIndex >> < aNumber [ 
 
 	^ self index < aNumber
@@ -41,7 +47,7 @@ BlTextIndex >> asInteger [
 	^ self index
 ]
 
-{ #category : #'instance creation' }
+{ #category : #testing }
 BlTextIndex >> between: min and: max [ 
 
 	^ self index between: min and: max
@@ -81,18 +87,18 @@ BlTextIndex >> isZero [
 	^ self index isZero
 ]
 
-{ #category : #accessing }
+{ #category : #comparing }
 BlTextIndex >> max: aMagnitude [
 
 	^ self index > aMagnitude
-		ifTrue: [^self]
-		ifFalse: [^aMagnitude]
+		  ifTrue: [ self ]
+		  ifFalse: [ aMagnitude ]
 ]
 
-{ #category : #accessing }
-BlTextIndex >> min: aMagnitude [ 
+{ #category : #comparing }
+BlTextIndex >> min: aMagnitude [
 
 	^ self index < aMagnitude
-		ifTrue: [^self]
-		ifFalse: [^aMagnitude]
+		  ifTrue: [ self ]
+		  ifFalse: [ aMagnitude ]
 ]

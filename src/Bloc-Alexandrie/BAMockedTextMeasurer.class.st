@@ -1,3 +1,18 @@
+"
+I replace a `BATextMeasurer` with fixed metrics: all the characters have the same size, so the result does not depend on the installed fonts.
+
+## Variables
+
+### Instance variables
+
+- **ascent** (`Number`): the ascent of a span, zero or negative.
+- **descent** (`Number`): the descent of a span, zero or positive.
+- **glyphWidth** (`Number`): the width of a character.
+- **height** (`Number`): the height of a span that is not empty.
+- **measuredWidth** (`Number`): the width of the last measured span.
+- **measuredHeight** (`Number`): the height of the last measured span, 0 if it is empty.
+- **textOffset** (`Number`): the offset of the text, 0 by default.
+"
 Class {
 	#name : #BAMockedTextMeasurer,
 	#superclass : #BlHostTextMeasurer,

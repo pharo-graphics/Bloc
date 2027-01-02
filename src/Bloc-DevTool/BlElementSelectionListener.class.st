@@ -1,6 +1,12 @@
 "
-I am an event handler that is used for Halos element. For more information about me, see `BlDevHalosEventListener`.
+I keep a `BlElementSelection` in place over the element that it selects.
+I listen to that element: I move and resize the selection when the element changes, and close it when the element is removed from its parent.
 
+## Variables
+
+### Instance variables
+
+- **selection** (`BlElementSelection`): the selection to update.
 "
 Class {
 	#name : #BlElementSelectionListener,

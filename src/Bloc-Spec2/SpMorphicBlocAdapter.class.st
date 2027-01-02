@@ -7,7 +7,7 @@ Class {
 	#instVars : [
 		'space'
 	],
-	#category : #'Bloc-Spec2'
+	#category : #'Bloc-Spec2-Adapters'
 }
 
 { #category : #factory }

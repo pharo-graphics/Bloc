@@ -1,3 +1,6 @@
+"
+I find the root element of the space. Another target given after me starts from this root.
+"
 Class {
 	#name : #BlDevScripterSpaceRootTarget,
 	#superclass : #BlDevScripterTarget,

@@ -1,9 +1,5 @@
 "
 I reverse an underlying collection of children.
-
-{{gtExample:BlChildrenSubsetExamples>>#reversedChildrenFromElement}}
-
-
 "
 Class {
 	#name : #BlChildrenReversed,
@@ -11,19 +7,14 @@ Class {
 	#category : #'Bloc-Basic-Children'
 }
 
-{ #category : #'instance creation' }
-BlChildrenReversed class >> on: aBlChildren [
-	^ self new initializeFrom: aBlChildren
-]
-
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenReversed >> at: anIndex [
 	<return: #BlElement>
 
 	^ super at: (self size - anIndex + 1)
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenReversed >> do: aBlock [
 	subsetArray reverseDo: aBlock
 ]

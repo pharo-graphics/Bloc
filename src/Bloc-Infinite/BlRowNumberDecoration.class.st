@@ -1,3 +1,7 @@
+"
+I write the position of each item on the left side of an infinite element. My width follows the largest visible number, with room for at least two digits.
+Use me with `BlInfiniteElement>>#withRowNumbers` and `BlInfiniteElement>>#withoutRowNumbers`.
+"
 Class {
 	#name : #BlRowNumberDecoration,
 	#superclass : #BlSideBackgroundDecoration,

@@ -1,3 +1,23 @@
+"
+I tell how narrow or wide the characters of a font are, from 0 for ultra condensed to 8 for ultra expanded.
+My named values are shared instances.
+
+## Variables
+### Instance variables
+- **name** (`Symbol`): the name of the stretch.
+- **value** (`Number`): the width, from 0 to 8.
+
+### Shared variables
+- **UltraCondensed** (`BlFontStretch`): the ultra condensed stretch, of value 0.
+- **ExtraCondensed** (`BlFontStretch`): the extra condensed stretch, of value 1.
+- **Condensed** (`BlFontStretch`): the condensed stretch, of value 2.
+- **SemiCondensed** (`BlFontStretch`): the semi condensed stretch, of value 3.
+- **Normal** (`BlFontStretch`): the normal stretch, of value 4.
+- **SemiExpanded** (`BlFontStretch`): the semi expanded stretch, of value 5.
+- **Expanded** (`BlFontStretch`): the expanded stretch, of value 6.
+- **ExtraExpanded** (`BlFontStretch`): the extra expanded stretch, of value 7.
+- **UltraExpanded** (`BlFontStretch`): the ultra expanded stretch, of value 8.
+"
 Class {
 	#name : #BlFontStretch,
 	#superclass : #SharedPool,

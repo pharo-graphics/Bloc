@@ -10,7 +10,7 @@ Class {
 		'space',
 		'morphPresenter'
 	],
-	#category : #'Bloc-Spec2'
+	#category : #'Bloc-Spec2-Presenters'
 }
 
 { #category : #layout }

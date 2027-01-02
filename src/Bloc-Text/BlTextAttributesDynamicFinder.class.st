@@ -1,3 +1,12 @@
+"
+I compute the attributes of my text again at each search.
+I am slow, but always up to date when the text changes, while `BlTextAttributesCachingFinder` keeps its results.
+`BlSubText` uses me.
+
+## Variables
+### Instance variables
+- **text** (`BlText`): the text in which I search the attributes.
+"
 Class {
 	#name : #BlTextAttributesDynamicFinder,
 	#superclass : #Object,

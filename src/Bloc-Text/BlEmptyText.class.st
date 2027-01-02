@@ -1,3 +1,11 @@
+"
+I am an immutable text without any character.
+Every edition or styling does nothing on me, so all the users share my unique instance, answered by `BlText class>>#empty`.
+
+## Variables
+### Class instance variables
+- **uniqueInstance** (`BlEmptyText`): my only instance, created on demand and released at clean up.
+"
 Class {
 	#name : #BlEmptyText,
 	#superclass : #BlText,
@@ -19,7 +27,7 @@ BlEmptyText class >> uniqueInstance [
 	^ uniqueInstance ifNil: [ uniqueInstance := self new ]
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlEmptyText >> at: anIndex [
 	"Return an item at a given index"
 	<return: #Object>
@@ -126,7 +134,7 @@ BlEmptyText >> iterator: aStartIndex to: anEndIndex [
 	^ BlEmptyTextIterator new
 ]
 
-{ #category : #'text - accessing' }
+{ #category : #accessing }
 BlEmptyText >> size [
 	<return: #Number>
 

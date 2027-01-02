@@ -1,3 +1,6 @@
+"
+I am a size in the physical pixels of a display. I convert myself to a `BlLogicalDisplaySize` by dividing my width and height by a scale factor.
+"
 Class {
 	#name : #BlPhysicalDisplaySize,
 	#superclass : #BlDisplaySize,

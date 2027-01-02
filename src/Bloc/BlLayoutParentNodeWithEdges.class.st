@@ -1,3 +1,12 @@
+"
+I decorate a parent node with my own children, which can be connected by edges.
+
+## Variables
+
+### Instance variables
+
+- **children** (`BlLayoutNodeChildren`): the child nodes that I answer instead of those of the decorated node.
+"
 Class {
 	#name : #BlLayoutParentNodeWithEdges,
 	#superclass : #BlLayoutNonLeafParentNode,

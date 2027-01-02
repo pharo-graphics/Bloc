@@ -1,3 +1,6 @@
+"
+I find a processor of events of the space.
+"
 Class {
 	#name : #BlDevScripterEventProcessorTarget,
 	#superclass : #BlDevScripterTarget,

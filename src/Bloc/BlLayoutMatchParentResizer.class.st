@@ -1,3 +1,13 @@
+"
+I give the element the size of its parent.
+When the size of the parent is not fixed yet, I only limit the element to the size that the parent can have.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlLayoutMatchParentResizer`): the shared instance, created on demand.
+"
 Class {
 	#name : #BlLayoutMatchParentResizer,
 	#superclass : #BlLayoutResizer,

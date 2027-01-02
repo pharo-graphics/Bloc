@@ -1,3 +1,6 @@
+"
+I am the constraints of a child of an element with a `BlFrameLayout`. Each of my axes gives an alignment and a weight.
+"
 Class {
 	#name : #BlFrameLayoutConstraints,
 	#superclass : #BlLayoutConstraints,

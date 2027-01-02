@@ -19,6 +19,12 @@ BlTime class >> fastForwarded [
 	^ BlFastForwardedTime new
 ]
 
+{ #category : #testing }
+BlTime class >> isAbstract [
+
+	^ self == BlTime
+]
+
 { #category : #'instance creation' }
 BlTime class >> real [
 	^ BlRealTime new

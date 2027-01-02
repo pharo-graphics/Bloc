@@ -7,6 +7,12 @@ Class {
 	#category : #'Bloc-Infinite-Scrollable-Helpers'
 }
 
+{ #category : #testing }
+BlSplineOverScrollerMode class >> isAbstract [
+
+	^ self == BlSplineOverScrollerMode
+]
+
 { #category : #updating }
 BlSplineOverScrollerMode >> continueOn: aSplineOverScroller [
 	"Answer a Boolean that indicates whether scroll animation should continue."

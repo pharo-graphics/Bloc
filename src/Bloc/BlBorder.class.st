@@ -170,12 +170,9 @@ BlBorder >> opacity [
 { #category : #accessing }
 BlBorder >> opacity: aNumber [
 
-	self
-		assert: [ aNumber between: 0.0 and: 1.0 ]
-		description: [ 'Opacity value must be within interval [0..1]' ].
+	self assert: [ aNumber between: 0.0 and: 1.0 ] description: [ 'Opacity value must be within interval [0..1]' ].
 
-	opacity isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
+	opacity ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
 
 	opacity := aNumber
 ]
@@ -221,8 +218,7 @@ BlBorder >> style [
 { #category : #accessing }
 BlBorder >> style: aBlStrokeStyle [
 
-	style isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
+	style ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
 
 	style := aBlStrokeStyle
 ]
@@ -236,12 +232,10 @@ BlBorder >> width [
 
 { #category : #accessing }
 BlBorder >> width: aNumber [
-	self
-		assert: [ aNumber >= 0 ]
-		description: [ 'Width must not be negative' ].
 
-	width isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
-	
+	self assert: [ aNumber >= 0 ] description: [ 'Width must not be negative' ].
+
+	width ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
+
 	width := aNumber
 ]

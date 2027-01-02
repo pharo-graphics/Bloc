@@ -4,10 +4,10 @@ In Bloc an element defines a width method. Redefining it can lead to difficult t
 Class {
 	#name : #ReBlocWidthShouldNotBeOverriddenRule,
 	#superclass : #ReBlocCompatibilityRule,
-	#category : #'Bloc-Rules'
+	#category : #'Bloc-Rules-Rules'
 }
 
-{ #category : #testing }
+{ #category : #'testing - interest' }
 ReBlocWidthShouldNotBeOverriddenRule class >> checksMethod [
 
 	^ true
@@ -25,7 +25,7 @@ ReBlocWidthShouldNotBeOverriddenRule class >> ruleName [
 	^ 'Width should not be overridden'
 ]
 
-{ #category : #accessing }
+{ #category : #manifest }
 ReBlocWidthShouldNotBeOverriddenRule class >> uniqueIdentifierName [
 	"This number should be unique and should change only when the rule completely change semantics"
 
