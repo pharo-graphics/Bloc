@@ -13,7 +13,7 @@ I am a polygon whose corners are all rounded with the same radius.
 ```
 BlRoundedPolygonGeometry vertices: { 50 @ 5. 95 @ 65. 5 @ 65 } radius: 10.
 ```
-See `BlRoundedPolygonGeometry class >> #exampleRoundedTriangle`, and run `BlRoundedPolygonGeometry class >> #scriptRadius`.
+See `BlRoundedPolygonGeometry class >> #exampleRoundedTriangle`, and the demo `BlElementGeometryDemo >> #roundedPolygonRadius`.
 
 ### Implementation Points
 - The radius of a corner is reduced when its arc would need more than half of one of its two segments.

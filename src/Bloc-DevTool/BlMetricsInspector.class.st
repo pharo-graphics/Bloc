@@ -1,17 +1,13 @@
 "
-I am an element metrics inspector and give a summary of target's bounds, margin border and padding.
+I am an element metrics inspector and give a summary of target's margin and padding.
 
-## Example
+## Variables
 
-On an element that is defined with the following margin and padding methics: 
-{{gtExample:BlMetricsInspectorExamples>>#elementWithMetrics}}
+### Instance variables
 
-I provide the following overview:
-{{gtExample:BlMetricsInspectorExamples>>#metricsInspectorOnElementWithMetrics|codeExpanded=false|previewExpanded=true}}
-
-The view is available for any {{gtExample:BlMetricsInspectorExamples>>#elementWithMetrics|label=#className}} instance throught `BlElement>>#gtMetricsFor:` inspector extension. You can find it when you inspect a view and switch to {{gtExample:BlMetricsInspectorExamples>>#metricsPhlowView|label=#title}} tab.
-
-
+- **marginMetric** (`BlMetricsInspectorElement`): the outer box, which shows the margin and contains the padding box.
+- **paddingMetric** (`BlMetricsInspectorElement`): the box that shows the padding and contains the text.
+- **extentMetric** (`BlTextElement`): the text in the center, which stands for the content of the element.
 "
 Class {
 	#name : #BlMetricsInspector,
@@ -85,8 +81,6 @@ BlMetricsInspector >> newMetric [
 { #category : #updating }
 BlMetricsInspector >> updateMetrics: anElement [
 
-	| geometryBounds |
-	geometryBounds := anElement geometryBounds.	
 	marginMetric insets: anElement margin.
-	paddingMetric insets: anElement padding.
+	paddingMetric insets: anElement padding
 ]

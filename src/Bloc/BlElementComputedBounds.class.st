@@ -38,15 +38,6 @@ BlElementComputedBounds >> bounds: aBlBounds [
 ]
 
 { #category : #accessing }
-BlElementComputedBounds >> center [
-	"Return a point representing a geometrical center of this bounds.
-	I am an optimised version that benefits by optimisations of underlying bounds object"
-	<return: #Point>
-	
-	^ self bounds center
-]
-
-{ #category : #accessing }
 BlElementComputedBounds >> extent [
 	"Return extent of current bounds"
 	<return: #Point>

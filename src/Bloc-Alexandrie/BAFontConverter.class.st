@@ -1,3 +1,19 @@
+"
+I find the Alexandrie face that draws a `BlFont`.
+When the family has no face with the exact style, I take the closest one: the slant is chosen first, then the weight, as in CSS. An unknown family gives the default face.
+
+## Variables
+
+### Instance variables
+
+- **slantTranslator** (`IdentityDictionary`): `BlFontSlant` -> `AeFontSlant`.
+- **stretchTranslator** (`IdentityDictionary`): `BlFontStretch` -> `AeFontStretch`.
+- **weightTranslator** (`IdentityDictionary`): `BlFontWeight` -> `AeFontWeight`.
+
+### Class instance variables
+
+- **uniqueInstance** (`BAFontConverter`): the shared instance, created on demand.
+"
 Class {
 	#name : #BAFontConverter,
 	#superclass : #Object,

@@ -132,28 +132,28 @@ BlHeadlessHostSpace >> invalidate [
 	"Ignore it"
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlHeadlessHostSpace >> isBorderless [
 	"Return true if underlying window is now borderless, false otherwise"
 	
 	^ borderless
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlHeadlessHostSpace >> isFullscreen [
 	"Return true if the underlying window is in fullscreen mode, false otherwise."
 
 	^ isFullscreen
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlHeadlessHostSpace >> isFullsize [
 	"Return true if the underlying window is in fullsize mode, false otherwise."
 
 	^ isFullsize
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlHeadlessHostSpace >> isResizable [
 
 	^ resizable

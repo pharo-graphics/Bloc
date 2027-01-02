@@ -1,3 +1,7 @@
+"
+I align an element on a coordinate counted from the end of its container.
+In the left to right direction I become a `BlHorizontalCoordinateRightAlignment`.
+"
 Class {
 	#name : #BlHorizontalCoordinateEndAlignment,
 	#superclass : #BlHorizontalCoordinateAlignment,

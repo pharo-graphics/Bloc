@@ -1,3 +1,6 @@
+"
+I make the font oblique.
+"
 Class {
 	#name : #BlFontObliqueAttribute,
 	#superclass : #BlFontEmphasisAttribute,

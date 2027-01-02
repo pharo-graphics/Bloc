@@ -1,3 +1,6 @@
+"
+I am the orientation of a layout that places its items from left to right. Start and end are the left and right sides.
+"
 Class {
 	#name : #BlInfiniteHorizontalOrientation,
 	#superclass : #BlInfiniteLayoutOrientation,
@@ -101,12 +104,12 @@ BlInfiniteHorizontalOrientation >> maximumSpace [
 	^ self layout maximumWidth
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> measurementSpec [
 	^ self layout widthSpec
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> measurementSpecInOther [
 	^ self layout heightSpec
 ]
@@ -146,12 +149,12 @@ BlInfiniteHorizontalOrientation >> moveChildrenBy: aNumber [
 	self layout offsetChildrenHorizontallyBy: aNumber
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> paddingEnd [
 	^ self layout paddingRight
 ]
 
-{ #category : #'children - geometry' }
+{ #category : #geometry }
 BlInfiniteHorizontalOrientation >> paddingStart [
 	^ self layout paddingLeft
 ]

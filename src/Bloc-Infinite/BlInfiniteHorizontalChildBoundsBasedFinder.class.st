@@ -1,3 +1,6 @@
+"
+I compare the left and right sides of the children with the horizontal space of the layout, without its padding.
+"
 Class {
 	#name : #BlInfiniteHorizontalChildBoundsBasedFinder,
 	#superclass : #BlInfiniteChildBoundsBasedFinder,

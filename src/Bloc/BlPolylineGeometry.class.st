@@ -14,7 +14,7 @@ I am an open path made of straight segments through a list of points, in the coo
 ```
 BlPolylineGeometry vertices: { 10 @ 60. 30 @ 10. 50 @ 60. 70 @ 10. 90 @ 60 }.
 ```
-See `BlPolylineGeometry class >> #exampleZigZag`, and run `BlPolylineGeometry class >> #scriptOpenVersusClosed`.
+See `BlPolylineGeometry class >> #exampleZigZag`, and the demo `BlElementGeometryDemo >> #polylineOpenVersusClosed`.
 
 ### Implementation Points
 - `vertices:` sets my extent to the largest coordinates of the vertices (`vertices max`) and releases the path cache.
@@ -70,7 +70,7 @@ BlPolylineGeometry >> containsPoint: aPoint alreadyInGeometryBoundsOf: aBlElemen
 	^ false
 ]
 
-{ #category : #'geometry bounds' }
+{ #category : #'api - bounds' }
 BlPolylineGeometry >> geometryBounds: aBlBounds [
 	"Load my bounds in mutable rectangle.
 	@see #geometryBounds for more info"

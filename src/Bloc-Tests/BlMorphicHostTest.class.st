@@ -4,7 +4,7 @@ Class {
 	#instVars : [
 		'containerMorph'
 	],
-	#category : #'Bloc-Tests'
+	#category : #'Bloc-Tests-Host'
 }
 
 { #category : #running }

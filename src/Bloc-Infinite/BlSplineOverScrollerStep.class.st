@@ -34,6 +34,12 @@ BlSplineOverScrollerStep class >> cubic [
 	^ cubic ifNil: [ cubic := BlSplineOverScrollerCubicStep new ]
 ]
 
+{ #category : #testing }
+BlSplineOverScrollerStep class >> isAbstract [
+
+	^ self == BlSplineOverScrollerStep
+]
+
 { #category : #accessing }
 BlSplineOverScrollerStep class >> spline [
 

@@ -1,3 +1,15 @@
+"
+I show an element that can be collapsed: a click on my bar slides the container below it in or out.
+I show how to use `BlTransformAnimation` to do it. `BlCollapseWidget class>>#exampleSimpleCollapse` opens me.
+
+## Variables
+
+### Instance variables
+
+- **bar** (`BlElement`): the bar that receives the click, with an arrow that turns.
+- **container** (`BlElement`): the part that slides. The content is added to it.
+- **collapsed** (`Boolean`): changes at each click on the bar.
+"
 Class {
 	#name : #BlCollapseWidget,
 	#superclass : #BlElement,
@@ -9,7 +21,7 @@ Class {
 	#category : #'Bloc-Demo-Collapse'
 }
 
-{ #category : #'as yet unclassified' }
+{ #category : #examples }
 BlCollapseWidget class >> exampleSimpleCollapse [
 
 	<script>
@@ -100,7 +112,7 @@ BlCollapseWidget >> initialize [
 { #category : #initialization }
 BlCollapseWidget >> initializeBar [
 
-	| arrow geometry opened rotateCWAnimation rotateACWAnimation |
+	| arrow geometry rotateCWAnimation rotateACWAnimation |
 	bar := BlElement new
 		       background: Color veryVeryLightGray;
 		       extent: 250 @ 50;
@@ -119,27 +131,27 @@ BlCollapseWidget >> initializeBar [
 		         extent: geometry extent;
 		         geometry: geometry;
 		         constraintsDo: [ :c |
-			         c frame vertical alignCenter.
-			         c frame horizontal alignLeft ];
+				         c frame vertical alignCenter.
+				         c frame horizontal alignLeft ];
 		         background: Color lightGray.
 
 	bar addChild: arrow.
 	bar clipChildren: false.
 
-	rotateCWAnimation := (BlTransformAnimation rotate: 90) duration:
-		                     0.2 second.
-	rotateACWAnimation := (BlTransformAnimation rotate: -90) duration:
-		                      0.2 second.
+	rotateCWAnimation := (BlTransformAnimation rotate: 90) duration: 0.2 second.
+	rotateACWAnimation := (BlTransformAnimation rotate: -90) duration: 0.2 second.
 
 
 	bar addEventHandlerOn: BlClickEvent do: [ :e |
-			       e consume.
-			       collapsed := collapsed not.
-			       collapsed
-				       ifTrue: [ self show.
-					 arrow addAnimation: rotateCWAnimation copy]
-				       ifFalse: [ self collapse.
-					 arrow addAnimation: rotateACWAnimation copy] ].
+			e consume.
+			collapsed := collapsed not.
+			collapsed
+				ifTrue: [
+						self show.
+						arrow addAnimation: rotateCWAnimation copy ]
+				ifFalse: [
+						self collapse.
+						arrow addAnimation: rotateACWAnimation copy ] ].
 
 	self addChild: bar
 ]

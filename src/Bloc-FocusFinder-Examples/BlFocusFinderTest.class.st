@@ -1,7 +1,7 @@
 Class {
 	#name : #BlFocusFinderTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-FocusFinder-Examples'
+	#category : #'Bloc-FocusFinder-Examples-Tests'
 }
 
 { #category : #'instance creation' }
@@ -718,12 +718,10 @@ BlFocusFinderTest >> segmentWithCells_4 [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderDownOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		down;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -815,12 +813,10 @@ BlFocusFinderTest >> testFocusFinderDownOnSegment_3_child_57 [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderLeftOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		left;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -828,12 +824,10 @@ BlFocusFinderTest >> testFocusFinderLeftOnContainer [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderRightOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		right;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -841,12 +835,10 @@ BlFocusFinderTest >> testFocusFinderRightOnContainer [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderUpOnContainer [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		up;
 		root: aContainer;
 		referenceElement: aContainer children last children third
@@ -854,15 +846,13 @@ BlFocusFinderTest >> testFocusFinderUpOnContainer [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusFinderUpOnContainerFromBounds [
-	
-	| aFocusFinder aContainer |
-	
+
+	| aContainer |
 	aContainer := self container.
-	
-	aFocusFinder := BlFocusFinder new
+	BlFocusFinder new
 		up;
 		root: aContainer;
-		referenceArea: (170@100 corner: 200@120)
+		referenceArea: (170 @ 100 corner: 200 @ 120)
 ]
 
 { #category : #tests }
@@ -969,19 +959,18 @@ BlFocusFinderTest >> testFocusFinderUpOnSegmentsAt_minus10x60 [
 
 { #category : #tests }
 BlFocusFinderTest >> testFocusedElementAbove_90 [
-	
-	| aContainer |
-	
-	aContainer := self container.
-	
-	0 to: 500 do: [ :eachX |
-		| aFocusFinder aFocusedElement |
-		aFocusFinder := BlFocusFinder new.
-		aFocusedElement := aFocusFinder
-			up;
-			root: aContainer;
-			referenceArea: (eachX @ 90 extent: 0@0);
-			nextFocusDo: #yourself ifNone: [ nil ].
 
-		self assert: aFocusedElement == aContainer children third children first 	]
+	| aContainer |
+	aContainer := self container.
+
+	0 to: 500 do: [ :eachX |
+			| aFocusFinder aFocusedElement |
+			aFocusFinder := BlFocusFinder new.
+			aFocusedElement := aFocusFinder
+				                   up;
+				                   root: aContainer;
+				                   referenceArea: (eachX @ 90 extent: 0 @ 0);
+				                   nextFocusDo: #yourself ifNone: [ nil ].
+
+			self assert: aFocusedElement identicalTo: aContainer children third children first ]
 ]

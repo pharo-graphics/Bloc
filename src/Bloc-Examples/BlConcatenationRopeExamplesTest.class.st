@@ -4,7 +4,7 @@ Class {
 	#category : #'Bloc-Examples-Rope'
 }
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_0_to_0 [
 
 	<sampleInstance>
@@ -15,14 +15,14 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_0_to_0 [
 	self assert: anAttributedRope left left rope collection equals: ''.
 	self assert: anAttributedRope left left attributes equals: { 1 }.
 
-	self assert: anAttributedRope left right == aRope left.
+	self assert: anAttributedRope left right identicalTo: aRope left.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_0_to_1 [
 
 	<sampleInstance>
@@ -41,7 +41,7 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_0_to_1 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_0_to_5 [
 
 	<sampleInstance>
@@ -50,15 +50,15 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_0_to_5 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 5.
 
-	self assert: anAttributedRope left rope == aRope left.
+	self assert: anAttributedRope left rope identicalTo: aRope left.
 	self assert: anAttributedRope left attributes equals: { 1 }.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_2_to_2 [
 
 	<sampleInstance>
@@ -69,23 +69,17 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_2_to_2 [
 
 	self assert: anAttributedRope left left collection equals: 'He'.
 
-	self
-		assert: anAttributedRope left right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope left right left rope collection
-		equals: ''.
+	self assert: anAttributedRope left right left attributes equals: { 1 }.
+	self assert: anAttributedRope left right left rope collection equals: ''.
 
-	self
-		assert: anAttributedRope left right right collection
-		equals: 'llo'.
+	self assert: anAttributedRope left right right collection equals: 'llo'.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_2_to_3 [
 
 	<sampleInstance>
@@ -96,23 +90,17 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_2_to_3 [
 
 	self assert: anAttributedRope left left collection equals: 'He'.
 
-	self
-		assert: anAttributedRope left right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope left right left rope collection
-		equals: 'l'.
+	self assert: anAttributedRope left right left attributes equals: { 1 }.
+	self assert: anAttributedRope left right left rope collection equals: 'l'.
 
-	self
-		assert: anAttributedRope left right right collection
-		equals: 'lo'.
+	self assert: anAttributedRope left right right collection equals: 'lo'.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_4_to_5 [
 
 	<sampleInstance>
@@ -126,12 +114,12 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_4_to_5 [
 	self assert: anAttributedRope left right rope collection equals: 'o'.
 	self assert: anAttributedRope left right attributes equals: { 1 }.
 
-	self assert: anAttributedRope right == aRope right.
+	self assert: anAttributedRope right identicalTo: aRope right.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_4_to_6 [
 
 	<sampleInstance>
@@ -153,7 +141,7 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_4_to_6 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_5_to_10 [
 
 	<sampleInstance>
@@ -161,15 +149,15 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_5_to_10 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 5 to: 10.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
-	self assert: anAttributedRope right rope == aRope right.
+	self assert: anAttributedRope right rope identicalTo: aRope right.
 	self assert: anAttributedRope right attributes equals: { 1 }.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_5_to_6 [
 
 	<sampleInstance>
@@ -178,7 +166,7 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_5_to_6 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 5 to: 6.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left rope collection equals: 'W'.
 	self assert: anAttributedRope right left attributes equals: { 1 }.
@@ -188,7 +176,7 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_5_to_6 [
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_6_to_6 [
 
 	<sampleInstance>
@@ -197,25 +185,19 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_6_to_6 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 6 to: 6.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left collection equals: 'W'.
 
-	self
-		assert: anAttributedRope right right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope right right left rope collection
-		equals: ''.
+	self assert: anAttributedRope right right left attributes equals: { 1 }.
+	self assert: anAttributedRope right right left rope collection equals: ''.
 
-	self
-		assert: anAttributedRope right right right collection
-		equals: 'orld'.
+	self assert: anAttributedRope right right right collection equals: 'orld'.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_6_to_7 [
 
 	<sampleInstance>
@@ -224,25 +206,19 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_6_to_7 [
 
 	anAttributedRope := aRope attributes: { 1 } from: 6 to: 7.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left collection equals: 'W'.
 
-	self
-		assert: anAttributedRope right right left attributes
-		equals: { 1 }.
-	self
-		assert: anAttributedRope right right left rope collection
-		equals: 'o'.
+	self assert: anAttributedRope right right left attributes equals: { 1 }.
+	self assert: anAttributedRope right right left rope collection equals: 'o'.
 
-	self
-		assert: anAttributedRope right right right collection
-		equals: 'rld'.
+	self assert: anAttributedRope right right right collection equals: 'rld'.
 
 	^ anAttributedRope
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testAttributes_small_9_to_10 [
 
 	<sampleInstance>
@@ -250,7 +226,7 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_9_to_10 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 9 to: 10.
 
-	self assert: anAttributedRope left == aRope left.
+	self assert: anAttributedRope left identicalTo: aRope left.
 
 	self assert: anAttributedRope right left collection equals: 'Worl'.
 
@@ -260,7 +236,7 @@ BlConcatenationRopeExamplesTest >> testAttributes_small_9_to_10 [
 	^ anAttributedRope
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testReadStreamSmall [
 
 	| rope stream |
@@ -272,30 +248,27 @@ BlConcatenationRopeExamplesTest >> testReadStreamSmall [
 	self assert: stream upToEnd asString equals: 'oWorld'
 ]
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall [
 	"Creates an instance of the rope of size smaller than combineLength"
 
 	<sampleInstance>
 	| aRope |
-	aRope := BlConcatenationRope
-		         left: (BlCollectionRope collection: 'Hello')
-		         right: (BlCollectionRope collection: 'World').
+	aRope := BlConcatenationRope left: (BlCollectionRope collection: 'Hello') right: (BlCollectionRope collection: 'World').
 
 	self assert: aRope depth equals: 2.
 	self assert: aRope size equals: 10.
 
 	self assert: aRope left collection equals: 'Hello'.
 	self assert: aRope right collection equals: 'World'.
-
-	self assert: aRope isLeaf not.
+	self deny: aRope isLeaf.
 
 	self assert: aRope size <= BlRope combineLength.
 
 	^ aRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_0 [
 
 	<sampleInstance>
@@ -303,12 +276,12 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_0 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 0.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_1 [
 
 	<sampleInstance>
@@ -321,7 +294,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_1 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_10 [
 
 	<sampleInstance>
@@ -329,13 +302,13 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_10 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 10.
 
-	self assert: aNewRope isEmpty.
+	self assertEmpty: aNewRope.
 	self assert: aNewRope collection equals: ''.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_5 [
 
 	<sampleInstance>
@@ -343,12 +316,12 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_0_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 0 to: 5.
 
-	self assert: aNewRope == aRope right.
+	self assert: aNewRope identicalTo: aRope right.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_10_to_10 [
 
 	<sampleInstance>
@@ -356,12 +329,12 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_10_to_10 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 10 to: 10.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_1_to_2 [
 
 	<sampleInstance>
@@ -375,7 +348,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_1_to_2 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_4_to_4 [
 
 	<sampleInstance>
@@ -388,7 +361,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_4_to_4 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_4_to_5 [
 
 	<sampleInstance>
@@ -401,7 +374,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_4_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_4_to_6 [
 
 	<sampleInstance>
@@ -414,7 +387,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_4_to_6 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_5_to_10 [
 
 	<sampleInstance>
@@ -422,12 +395,12 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_5_to_10 [
 	aRope := self testSmall.
 	aNewRope := aRope delete: 5 to: 10.
 
-	self assert: aNewRope == aRope left.
+	self assert: aNewRope identicalTo: aRope left.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_5_to_5 [
 
 	<sampleInstance>
@@ -440,7 +413,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_5_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_5_to_6 [
 
 	<sampleInstance>
@@ -453,7 +426,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_5_to_6 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_6_to_7 [
 
 	<sampleInstance>
@@ -466,7 +439,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_6_to_7 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - delete' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_delete_9_to_10 [
 
 	<sampleInstance>
@@ -479,7 +452,7 @@ BlConcatenationRopeExamplesTest >> testSmall_delete_9_to_10 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_do [
 
 	<sampleInstance>
@@ -494,7 +467,7 @@ BlConcatenationRopeExamplesTest >> testSmall_do [
 	^ theIterated
 ]
 
-{ #category : #'instance creation' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_empty [
 
 	<sampleInstance>
@@ -508,7 +481,7 @@ BlConcatenationRopeExamplesTest >> testSmall_empty [
 	^ anEmpty
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_0_to_0 [
 
 	<sampleInstance>
@@ -522,7 +495,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_0_to_0 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_0_to_0_do [
 
 	<sampleInstance>
@@ -540,7 +513,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_0_to_0_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_0_to_10 [
 
 	<sampleInstance>
@@ -548,12 +521,12 @@ BlConcatenationRopeExamplesTest >> testSmall_from_0_to_10 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 10.
 
-	self assert: aNewRope == aRope.
+	self assert: aNewRope identicalTo: aRope.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_0_to_10_do [
 
 	<sampleInstance>
@@ -571,7 +544,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_0_to_10_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_0_to_1_do [
 
 	<sampleInstance>
@@ -589,7 +562,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_0_to_1_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_0_to_5 [
 
 	<sampleInstance>
@@ -597,12 +570,12 @@ BlConcatenationRopeExamplesTest >> testSmall_from_0_to_5 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 0 to: 5.
 
-	self assert: aNewRope == aRope left.
+	self assert: aNewRope identicalTo: aRope left.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_0_to_5_do [
 
 	<sampleInstance>
@@ -620,7 +593,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_0_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_10_to_10 [
 
 	<sampleInstance>
@@ -634,7 +607,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_10_to_10 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_10_to_10_do [
 
 	<sampleInstance>
@@ -652,7 +625,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_10_to_10_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_1_to_1_do [
 
 	<sampleInstance>
@@ -670,7 +643,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_1_to_1_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_1_to_2 [
 
 	<sampleInstance>
@@ -683,7 +656,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_1_to_2 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_1_to_2_do [
 
 	<sampleInstance>
@@ -701,7 +674,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_1_to_2_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_1_to_5_do [
 
 	<sampleInstance>
@@ -719,7 +692,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_1_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_3_to_5_do [
 
 	<sampleInstance>
@@ -737,7 +710,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_3_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_4_to_5 [
 
 	<sampleInstance>
@@ -750,7 +723,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_4_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_4_to_6 [
 
 	<sampleInstance>
@@ -763,7 +736,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_4_to_6 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_5_to_10 [
 
 	<sampleInstance>
@@ -771,12 +744,12 @@ BlConcatenationRopeExamplesTest >> testSmall_from_5_to_10 [
 	aRope := self testSmall.
 	aNewRope := aRope from: 5 to: 10.
 
-	self assert: aNewRope == aRope right.
+	self assert: aNewRope identicalTo: aRope right.
 
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_5_to_10_do [
 
 	<sampleInstance>
@@ -794,7 +767,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_5_to_10_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_5_to_5 [
 
 	<sampleInstance>
@@ -808,7 +781,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_5_to_5 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_5_to_5_do [
 
 	<sampleInstance>
@@ -826,7 +799,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_5_to_5_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - from to' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_5_to_6 [
 
 	<sampleInstance>
@@ -839,7 +812,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_5_to_6 [
 	^ aNewRope
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_5_to_6_do [
 
 	<sampleInstance>
@@ -857,7 +830,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_5_to_6_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - enumeration' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSmall_from_9_to_10_do [
 
 	<sampleInstance>
@@ -875,7 +848,7 @@ BlConcatenationRopeExamplesTest >> testSmall_from_9_to_10_do [
 	^ theIterated
 ]
 
-{ #category : #'examples - attributes' }
+{ #category : #tests }
 BlConcatenationRopeExamplesTest >> testSttributes_small_0_to_10 [
 
 	<sampleInstance>
@@ -883,7 +856,7 @@ BlConcatenationRopeExamplesTest >> testSttributes_small_0_to_10 [
 	aRope := self testSmall.
 	anAttributedRope := aRope attributes: { 1 } from: 0 to: 10.
 
-	self assert: anAttributedRope rope == aRope.
+	self assert: anAttributedRope rope identicalTo: aRope.
 	self assert: anAttributedRope attributes equals: { 1 }.
 
 	^ anAttributedRope

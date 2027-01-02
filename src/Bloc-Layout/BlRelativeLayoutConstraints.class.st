@@ -1,3 +1,12 @@
+"
+I am the constraints of a child of an element with a `BlRelativeLayout`.
+
+## Variables
+
+### Instance variables
+
+- **relativePosition** (`BlRelativeLayoutPosition`): where the child goes relatively to its anchor, a `BlRelativeLayoutPositionUndefined` by default.
+"
 Class {
 	#name : #BlRelativeLayoutConstraints,
 	#superclass : #BlLayoutConstraints,

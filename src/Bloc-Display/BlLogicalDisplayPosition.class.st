@@ -1,3 +1,6 @@
+"
+I am a position in logical points, which do not depend on the density of the display. I convert myself to a `BlPhysicalDisplayPosition` by multiplying my coordinates by a scale factor.
+"
 Class {
 	#name : #BlLogicalDisplayPosition,
 	#superclass : #BlDisplayPosition,

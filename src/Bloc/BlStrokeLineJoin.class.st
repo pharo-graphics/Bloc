@@ -38,6 +38,12 @@ BlStrokeLineJoin class >> cleanUp [
 	bevel := miter := round := nil
 ]
 
+{ #category : #testing }
+BlStrokeLineJoin class >> isAbstract [
+
+	^ self == BlStrokeLineJoin
+]
+
 { #category : #accessing }
 BlStrokeLineJoin class >> joinName [
 	^ self subclassResponsibility

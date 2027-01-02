@@ -18,6 +18,12 @@ Class {
 	#category : #'Bloc-DataStructure - Rope'
 }
 
+{ #category : #testing }
+BlRopeIterator class >> isAbstract [
+
+	^ self == BlRopeIterator
+]
+
 { #category : #'instance creation' }
 BlRopeIterator class >> rope: aRope from: aStart to: anEnd [
 	^ self new

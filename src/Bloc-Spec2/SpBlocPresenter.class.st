@@ -29,7 +29,7 @@ Class {
 	#instVars : [
 		'#blocElement => ObservableSlot'
 	],
-	#category : #'Bloc-Spec2'
+	#category : #'Bloc-Spec2-Presenters'
 }
 
 { #category : #specs }

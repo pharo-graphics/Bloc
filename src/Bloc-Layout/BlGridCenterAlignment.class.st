@@ -1,3 +1,6 @@
+"
+I place the element in the middle of its cell.
+"
 Class {
 	#name : #BlGridCenterAlignment,
 	#superclass : #BlGridAlignment,

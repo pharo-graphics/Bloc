@@ -49,6 +49,12 @@ Class {
 	#category : #'Bloc-Animation-Basic'
 }
 
+{ #category : #testing }
+BlBaseAnimation class >> isAbstract [
+
+	^ self == BlBaseAnimation
+]
+
 { #category : #'action  handling' }
 BlBaseAnimation >> addOnFinishedHandler: anActionHandler [
 
@@ -388,7 +394,6 @@ BlBaseAnimation >> startTime [
 BlBaseAnimation >> step [
 
 	| actualElapsedTime done |
-
 	self shouldStartNextLoop ifTrue: [ self initStart ].
 
 	actualElapsedTime := time now - self delayedStartTime.
@@ -397,16 +402,15 @@ BlBaseAnimation >> step [
 	actualElapsedTime negative ifTrue: [ ^ self ].
 
 	done := actualElapsedTime >= self duration.
-
-	done
-		ifTrue: [
-			elapsedTime := self duration.
-			progress := 1.0.
-			done := true ]
-		ifFalse: [
-			elapsedTime := actualElapsedTime.
-			progress := (elapsedTime / self duration) asFloat.
-			done := false ].
+	done := done
+		        ifTrue: [
+				        elapsedTime := self duration.
+				        progress := 1.0.
+				        true ]
+		        ifFalse: [
+				        elapsedTime := actualElapsedTime.
+				        progress := (elapsedTime / self duration) asFloat.
+				        false ].
 
 	self doStep.
 	self onStep.
@@ -414,9 +418,7 @@ BlBaseAnimation >> step [
 	done ifTrue: [ self onLoopDone ].
 
 	"Multiple steps may have passed"
-	(self shouldStartNextLoop and: [
-		time now > self nextLoopStartTime ])
-			ifTrue: [ self step ]
+	(self shouldStartNextLoop and: [ time now > self nextLoopStartTime ]) ifTrue: [ self step ]
 ]
 
 { #category : #running }

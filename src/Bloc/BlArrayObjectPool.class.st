@@ -1,3 +1,15 @@
+"
+I am a pool of objects with a fixed capacity, stored in an array.
+`#acquire` answers nil when I am empty, and `#release:` answers false when I am full.
+I am not safe between processes: wrap me in a `BlSynchronizedObjectPool` for that.
+
+## Variables
+
+### Instance variables
+
+- **pool** (`Array`): the available objects, in the first `poolSize` slots.
+- **poolSize** (`Integer`): the number of available objects.
+"
 Class {
 	#name : #BlArrayObjectPool,
 	#superclass : #BlObjectPool,
@@ -13,7 +25,7 @@ BlArrayObjectPool class >> arrayType [
 	^ Array
 ]
 
-{ #category : #'instance creation' }
+{ #category : #accessing }
 BlArrayObjectPool class >> defaultMaxPoolSize [
 	^ 10
 ]

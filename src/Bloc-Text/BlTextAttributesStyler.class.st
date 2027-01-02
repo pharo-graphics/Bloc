@@ -1,6 +1,6 @@
 "
 I am a helper class to ease text styling with the help of attributes.
-Developers can add custom attributes by creating corresponding extension method on the instance side of `TBlTextStylable` trait.
+Developers can add custom attributes by creating corresponding extension method on the instance side of `TBlTextStyleable` trait.
 
 ```
 | text styler |
@@ -26,7 +26,6 @@ text := 'Hi John' asRopedText.
 	stylerDo: [ :aStyler | aStyler bold italic foreground: Color red ].
 text
 ```
-
 "
 Class {
 	#name : #BlTextAttributesStyler,

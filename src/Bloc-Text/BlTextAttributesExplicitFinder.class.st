@@ -1,3 +1,12 @@
+"
+I know my attributes in advance, and all of them cover the same single interval.
+`BlSpan` uses me, because all the characters of a span have the same attributes.
+
+## Variables
+### Instance variables
+- **attributes** (`Set` of `BlTextAttribute`): the attributes I can find.
+- **interval** (`Interval`): the indices covered by all my attributes.
+"
 Class {
 	#name : #BlTextAttributesExplicitFinder,
 	#superclass : #Object,

@@ -1,3 +1,14 @@
+"
+I am the shortcut handler of an element that has no shortcut.
+I want no event, and all these elements share my unique instance.
+`addShortcut:` does not change me: it answers a new `BlShortcutHandlerWithShortcuts`.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlShortcutHandlerWithoutShortcuts`): the shared instance, nil until the first use and after `cleanUp`.
+"
 Class {
 	#name : #BlShortcutHandlerWithoutShortcuts,
 	#superclass : #BlShortcutHandler,
@@ -7,7 +18,7 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
-{ #category : #accessing }
+{ #category : #cleanup }
 BlShortcutHandlerWithoutShortcuts class >> cleanUp [
 	uniqueInstance := nil
 ]

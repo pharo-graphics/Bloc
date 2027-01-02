@@ -38,21 +38,21 @@ TBlSpaceProperties >> icon: aForm [
 	self explicitRequirement
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 TBlSpaceProperties >> isBorderless [
 	"Return true if underlying window is now borderless, false otherwise"
 	
 	^ self explicitRequirement
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 TBlSpaceProperties >> isFullscreen [
 	"Return true if an underlying window is in fullscreen mode, false otherwise"
 
 	^ self explicitRequirement
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 TBlSpaceProperties >> isFullsize [
 	"Return true if an underlying window is in fullsize mode, false otherwise.
 	Fullsize means that the content of a window is rendered underneath the title bar, which is transparent and has no window title."
@@ -60,7 +60,7 @@ TBlSpaceProperties >> isFullsize [
 	^ self explicitRequirement
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 TBlSpaceProperties >> isResizable [
 	"Return true if underlying window is resizable, false otherwise"
 

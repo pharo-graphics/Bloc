@@ -1,3 +1,6 @@
+"
+I let both an element and its visible children receive the focus, the element first.
+"
 Class {
 	#name : #BlFocusabilityBefore,
 	#superclass : #BlFocusability,

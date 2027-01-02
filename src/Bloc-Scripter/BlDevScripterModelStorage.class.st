@@ -1,3 +1,12 @@
+"
+I store the computed value as the model of the scripter.
+
+## Variables
+
+### Instance variables
+
+- **block** (`BlockClosure`): computes the model from the target and the scripter, both optional.
+"
 Class {
 	#name : #BlDevScripterModelStorage,
 	#superclass : #BlDevScripterSetStepStorage,

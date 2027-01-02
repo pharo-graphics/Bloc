@@ -83,7 +83,7 @@ BlTextDecorationStyle >> printOn: aStream [
 	aStream nextPutAll: self class label
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlTextDecorationStyle >> storeOn: aStream [
 	aStream
 		nextPutAll: BlTextDecorationStyle name;

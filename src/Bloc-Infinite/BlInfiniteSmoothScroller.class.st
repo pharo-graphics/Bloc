@@ -18,6 +18,12 @@ Class {
 	#category : #'Bloc-Infinite-Scroller'
 }
 
+{ #category : #testing }
+BlInfiniteSmoothScroller class >> isAbstract [
+
+	^ self == BlInfiniteSmoothScroller
+]
+
 { #category : #'children - accessing' }
 BlInfiniteSmoothScroller >> childAtPosition: aPosition [
 	"See `BlInfiniteLayout>>#childAtPosition:`. Return either an `BlElement` or nil."

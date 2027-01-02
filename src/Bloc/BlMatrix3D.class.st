@@ -34,7 +34,7 @@ Class {
 	#category : #'Bloc-Basic-Math'
 }
 
-{ #category : #'instance creation' }
+{ #category : #utilities }
 BlMatrix3D class >> flushToZero: aFloat [
 
 	^ (aFloat closeTo: 0.0)
@@ -84,6 +84,27 @@ BlMatrix3D >> = anObject [
 	self w = anObject w ifFalse: [ ^ false ].
 
 	^ true
+]
+
+{ #category : #comparing }
+BlMatrix3D >> hash [
+
+	^ {
+		  sx.
+		  shy0.
+		  shz0.
+		  wx.
+		  shx0.
+		  shz1.
+		  wy.
+		  shx1.
+		  shy1.
+		  sz.
+		  wz.
+		  x.
+		  y.
+		  z.
+		  w } hash
 ]
 
 { #category : #initialization }

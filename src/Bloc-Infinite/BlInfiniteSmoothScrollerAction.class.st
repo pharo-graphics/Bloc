@@ -1,6 +1,5 @@
 "
-I hold information about a smooth scroll request by a SmoothScroller.
-
+I hold information about a smooth scroll request by a `BlInfiniteSmoothScroller`.
 "
 Class {
 	#name : #BlInfiniteSmoothScrollerAction,
@@ -78,14 +77,14 @@ BlInfiniteSmoothScrollerAction >> hasJumpTarget [
 
 { #category : #initialization }
 BlInfiniteSmoothScrollerAction >> initialize [
+
 	super initialize.
-	
+
 	deltaX := 0.
 	deltaY := 0.
-	duration := nil. "undefined duration"
 	jumpPosition := NoPosition.
-	isChanged := false.	
-	consecutiveUpdates := 0.
+	isChanged := false.
+	consecutiveUpdates := 0
 ]
 
 { #category : #accessing }

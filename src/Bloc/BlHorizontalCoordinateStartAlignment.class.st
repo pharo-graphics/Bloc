@@ -1,3 +1,7 @@
+"
+I align an element on a coordinate counted from the start of its container.
+I become a `BlHorizontalCoordinateLeftAlignment` in the left to right direction, and a `BlHorizontalCoordinateRightAlignment` in the right to left direction.
+"
 Class {
 	#name : #BlHorizontalCoordinateStartAlignment,
 	#superclass : #BlHorizontalCoordinateAlignment,

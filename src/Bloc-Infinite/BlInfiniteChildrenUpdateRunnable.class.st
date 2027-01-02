@@ -1,3 +1,12 @@
+"
+I am the task that makes a `BlInfiniteElement` process the pending commands of its data source. I do nothing when a layout is already requested, and I request one when the element is not attached.
+
+## Variables
+
+### Instance variables
+
+- **infiniteElement** (`BlInfiniteElement`): the element to update.
+"
 Class {
 	#name : #BlInfiniteChildrenUpdateRunnable,
 	#superclass : #BlTask,

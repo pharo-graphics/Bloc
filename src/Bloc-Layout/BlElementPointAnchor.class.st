@@ -1,3 +1,12 @@
+"
+I am the anchor on a given point of an element. Applied to a child, I put its bottom right corner at the value.
+
+## Variables
+
+### Instance variables
+
+- **point** (`Point`): the point, relative to the top left corner of the element.
+"
 Class {
 	#name : #BlElementPointAnchor,
 	#superclass : #BlElementLocationAnchor,

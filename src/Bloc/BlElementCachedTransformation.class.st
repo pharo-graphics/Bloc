@@ -14,6 +14,12 @@ Class {
 	#category : #'Bloc-Basic-Transformations'
 }
 
+{ #category : #testing }
+BlElementCachedTransformation class >> isAbstract [
+
+	^ self == BlElementCachedTransformation
+]
+
 { #category : #'api - converting' }
 BlElementCachedTransformation >> asCachedTransformationIn: aRectangle [
 

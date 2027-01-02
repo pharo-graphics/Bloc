@@ -16,7 +16,7 @@ BlCompositeSelectionTest >> boundsOf: aCompositeSelection [
 	^ theBounds asArray
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlCompositeSelectionTest >> deselectedIndexesIn: aCompositeSelection among: selectedIndexes [
 
 	^ selectedIndexes difference: aCompositeSelection indices

@@ -11,6 +11,12 @@ Class {
 }
 
 { #category : #testing }
+BlSpaceFramePhase class >> isAbstract [
+
+	^ self == BlSpaceFramePhase
+]
+
+{ #category : #testing }
 BlSpaceFramePhase >> isDrawingPhase [
 	^ false
 ]

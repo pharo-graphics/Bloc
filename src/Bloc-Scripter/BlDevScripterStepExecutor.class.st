@@ -1,3 +1,16 @@
+"
+I play the steps of a `BlDevScripter`. Around each step I run my activities, and I update the state of the step.
+By default I play synchronously, and I export a screenshot and the events of a step that fails.
+My subclasses define what to do with the steps that were already executed.
+
+## Variables
+
+### Instance variables
+
+- **scripter** (`BlDevScripter`): scripter whose steps I play.
+- **strategy** (`BlDevScripterStepExecutorStrategy`): how I play the steps, synchronously or not.
+- **activities** (`OrderedCollection of BlDevScripterStepExecutorStepActivity`): what I do before and after each step.
+"
 Class {
 	#name : #BlDevScripterStepExecutor,
 	#superclass : #Object,

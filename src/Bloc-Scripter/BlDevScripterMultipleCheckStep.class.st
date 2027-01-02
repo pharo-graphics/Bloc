@@ -1,3 +1,6 @@
+"
+I am a group of checks created by `checks`. Unlike `BlDevScripterMultipleActionStep`, I do not accept actions.
+"
 Class {
 	#name : #BlDevScripterMultipleCheckStep,
 	#superclass : #BlDevScripterCompositeStep,

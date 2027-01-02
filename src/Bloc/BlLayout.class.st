@@ -91,6 +91,12 @@ BlLayout class >> constraints [
 	^ self subclassResponsibility
 ]
 
+{ #category : #testing }
+BlLayout class >> isAbstract [
+
+	^ self == BlLayout
+]
+
 { #category : #'private - alignment' }
 BlLayout >> align: anElement bounds: elementBounds in: theParentBounds with: aBlElementAlignment [
 	"I don't additionally take element margin or parent padding"
@@ -155,7 +161,7 @@ BlLayout >> findClosestChildOf: anElement to: aPoint [
 	^ anElement children first
 ]
 
-{ #category : #protected }
+{ #category : #testing }
 BlLayout >> isInfluencedByTransformation [
 	"Return true if the layout may be influenced by the element's transformation"
 

@@ -1,3 +1,12 @@
+"
+I give the element the size of its content, even when it is bigger than its parent.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlLayoutFitContentResizer`): the shared instance, created on demand.
+"
 Class {
 	#name : #BlLayoutFitContentResizer,
 	#superclass : #BlLayoutResizer,

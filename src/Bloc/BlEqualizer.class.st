@@ -16,11 +16,24 @@ Class {
 	#category : #'Bloc-Utilities - Equalizer'
 }
 
+{ #category : #testing }
+BlEqualizer class >> isAbstract [
+
+	^ self == BlEqualizer
+]
+
 { #category : #'instance creation' }
 BlEqualizer class >> of: aCollectionOfTargetElements with: aCollectionOfSourceElements [
 	^ self new
 		sourceElements: aCollectionOfSourceElements;
 		targetElements: aCollectionOfTargetElements
+]
+
+{ #category : #'element handlers' }
+BlEqualizer >> elementExtentChangedEvent: anEvent [
+	"Give the same size to the target elements, because the size of a source element changed."
+
+	self subclassResponsibility
 ]
 
 { #category : #'api - accessing' }

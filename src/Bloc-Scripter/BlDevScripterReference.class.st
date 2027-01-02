@@ -1,3 +1,6 @@
+"
+I tell which code created a `BlDevScripterStep`. My method `definitionDo:` evaluates its block only when this code is known.
+"
 Class {
 	#name : #BlDevScripterReference,
 	#superclass : #BlDevScripterStepProperty,

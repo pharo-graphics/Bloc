@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-Basic-Support'
 }
 
+{ #category : #testing }
+BlElementId class >> isAbstract [
+
+	^ self == BlElementId
+]
+
 { #category : #'instance creation' }
 BlElementId class >> named: aString [
 
@@ -52,7 +58,7 @@ BlElementId >> indexed: anIndex [
 		yourself
 ]
 
-{ #category : #converting }
+{ #category : #testing }
 BlElementId >> isBlocElementId [
 
 	^ true

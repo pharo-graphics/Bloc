@@ -86,21 +86,21 @@ BlMorphicWindowHostSpace >> invalidate [
 	morphicWindow := nil
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlMorphicWindowHostSpace >> isBorderless [
 	"Return true if underlying window is now borderless, false otherwise"
 	
 	^ isBorderless
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlMorphicWindowHostSpace >> isFullscreen [
 	"Return false, as a Morphic space doesn't support fullscreen."
 
 	^ false
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlMorphicWindowHostSpace >> isFullsize [
 	"Return true if an underlying window is in fullsize mode, false otherwise.
 	Fullsize means that the content of a window is rendered underneath the title bar, which is transparent and has no window title"
@@ -108,26 +108,26 @@ BlMorphicWindowHostSpace >> isFullsize [
 	^ isFullSize
 ]
 
-{ #category : #'window - properties' }
+{ #category : #testing }
 BlMorphicWindowHostSpace >> isResizable [
 	"Return true if underlying window is resizable, false otherwise"
 
 	^ morphicWindow isResizeable
 ]
 
-{ #category : #'text input' }
+{ #category : #testing }
 BlMorphicWindowHostSpace >> isTextInputActive [
 	"Check whether or not Unicode text input events are enabled"
 	^ morphicWindow isTextInputActive
 ]
 
-{ #category : #testing }
+{ #category : #'host space - testing' }
 BlMorphicWindowHostSpace >> isValid [
 	
 	^ morphicWindow isNotNil
 ]
 
-{ #category : #testing }
+{ #category : #'host space - testing' }
 BlMorphicWindowHostSpace >> isVisible [
 
 	^ morphicWindow visible
@@ -224,7 +224,7 @@ BlMorphicWindowHostSpace >> show [
 	morphicWindow fullBounds."Force morphic layout to avoid 0@0 spaceExtent race condition"
 ]
 
-{ #category : #'private - accessing' }
+{ #category : #accessing }
 BlMorphicWindowHostSpace >> spaceHostMorph [
 
 	^ morphicWindow spaceHostMorph

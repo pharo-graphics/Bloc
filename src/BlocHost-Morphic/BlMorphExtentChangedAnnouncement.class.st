@@ -1,3 +1,12 @@
+"
+A `BlMorphicSpaceHostMorph` sends me to its event handler when its extent changed.
+The handler makes a `BlSpaceResizedEvent` from me.
+
+## Variables
+### Instance variables
+- **oldExtent** (`Point`): the extent of the morph before the change.
+- **newExtent** (`Point`): the extent of the morph after the change.
+"
 Class {
 	#name : #BlMorphExtentChangedAnnouncement,
 	#superclass : #MorphAnnouncement,

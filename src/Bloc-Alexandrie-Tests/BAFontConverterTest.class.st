@@ -1,7 +1,7 @@
 Class {
 	#name : #BAFontConverterTest,
 	#superclass : #TestCase,
-	#category : #'Bloc-Alexandrie-Tests'
+	#category : #'Bloc-Alexandrie-Tests-Core'
 }
 
 { #category : #tests }

@@ -1,3 +1,17 @@
+"
+I am a measured span of text that Alexandrie can draw. My subclasses choose how to measure it.
+
+## Variables
+
+### Instance variables
+
+- **cairoScaledFont** (`AeCairoScaledFont`): the font of my text at its size.
+- **cairoGlyphsArray** (`AeCairoGlyphArray`): the glyphs of my text.
+
+### Shared variables
+
+- **TabStopWidth** (`Integer`): the width of a tabulation, 36 by default.
+"
 Class {
 	#name : #BATextParagraphLeaf,
 	#superclass : #BlTextParagraphSegmentLeaf,
@@ -10,6 +24,12 @@ Class {
 	],
 	#category : #'Bloc-Alexandrie-Text'
 }
+
+{ #category : #testing }
+BATextParagraphLeaf class >> isAbstract [
+
+	^ self == BATextParagraphLeaf
+]
 
 { #category : #accessing }
 BATextParagraphLeaf class >> tabStopWidth [

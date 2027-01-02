@@ -9,7 +9,7 @@ Class {
 		'overlayElement',
 		'attachmentsCount'
 	],
-	#category : #'Bloc-Overlay'
+	#category : #'Bloc-Overlay-Core'
 }
 
 { #category : #'instance creation' }

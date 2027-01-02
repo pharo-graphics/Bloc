@@ -20,7 +20,7 @@ BlElementTaskTest >> testDequeueTaskBeforeAttach [
 
 	element dequeueTask: task.
 	self assert: task isNew.
-	self assert: element taskQueue isEmpty.
+	self assertEmpty: element taskQueue.
 
 	space deferAndSettle: [ space root addChild: element ].
 	self deny: executed
@@ -53,11 +53,11 @@ BlElementTaskTest >> testReattachAfterDetachedTaskFlush [
 
 	space deferAndSettle: [ space root addChild: parent ].
 	self assert: count equals: 1.
-	self assert: child taskQueue isEmpty.
+	self assertEmpty: child taskQueue.
 
 	space deferAndSettle: [
-		parent detachChild: child.
-		parent attachChild: child ].
+			parent detachChild: child.
+			parent attachChild: child ].
 	self assert: count equals: 1
 ]
 
@@ -74,6 +74,6 @@ BlElementTaskTest >> testTaskQueueIsInitializedLazily [
 	space deferAndSettle: [ space root addChild: element ].
 	self deny: element hasTaskQueue.
 
-	self assert: element taskQueue isEmpty.
+	self assertEmpty: element taskQueue.
 	self assert: element hasTaskQueue
 ]

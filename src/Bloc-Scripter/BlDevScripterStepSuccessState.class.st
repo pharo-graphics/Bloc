@@ -1,3 +1,6 @@
+"
+I am the state of a step played without error.
+"
 Class {
 	#name : #BlDevScripterStepSuccessState,
 	#superclass : #BlDevScripterStepState,

@@ -69,7 +69,7 @@ BlItemsDraggedEvent >> position: anObject [
 	position := anObject
 ]
 
-{ #category : #accessing }
+{ #category : #sending }
 BlItemsDraggedEvent >> sendTo: anObject [
 	anObject itemsDraggedEvent: self
 ]

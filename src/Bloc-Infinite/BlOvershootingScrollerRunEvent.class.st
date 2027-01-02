@@ -11,7 +11,7 @@ Class {
 	#category : #'Bloc-Infinite-Scrollable-Helpers'
 }
 
-{ #category : #accessing }
+{ #category : #testing }
 BlOvershootingScrollerRunEvent >> isFinished [
 	^ isFinished
 ]

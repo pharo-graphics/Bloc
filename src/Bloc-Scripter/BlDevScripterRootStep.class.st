@@ -1,3 +1,6 @@
+"
+I am the group that holds all the steps of a `BlDevScripter`. I am the entry point of an executor.
+"
 Class {
 	#name : #BlDevScripterRootStep,
 	#superclass : #BlDevScripterMultipleActionStep,
@@ -14,7 +17,7 @@ BlDevScripterRootStep >> isRootStep [
 	^ true
 ]
 
-{ #category : #execution }
+{ #category : #actions }
 BlDevScripterRootStep >> startWithExecutor: anExecutor [
 	anExecutor executeRootStep: self
 ]

@@ -4,30 +4,27 @@ I am text paragraph. My main role is to measure text according to given properti
 The most important properties are maximal width and height. Maximal width is used to wrap a line of text in multiple lines while maximal height prevents text from exceeding an element's boundaries.
 
 Once measurement is done users may ask for computed text extent by sending #extent message.
-The measured text layout can be rendered on Canvas by sending #renderOn: with canvas as argument to me.
+The measured text layout can be rendered on Canvas by sending #aeDrawOn: with canvas as argument to me.
 
 Public API and Key Messages
 
 - text: initialize me with a given text
-- measureOn: measure given rope using provided canvas
-- renderOn: render text layout on given canvas
+- measureOn: measure given rope using provided host text measurer
+- aeDrawOn: render text layout on given canvas
 - extent - return measured text extent
 - width - return measured text width
 - height - return measured text height
-- selection - return text selection interval (used to render selction during renderOn:)
  
 Internal Representation and Key Implementation Points.
 
     Instance Variables
 	text:		<BlText>
+	line:		<BlTextParagraphLine>
 	maxHeight:		<Number>
 	maxWidth:		<Number>
-	height:		<Number>
-	width:		<Number>
-	end:		<Number>
-	autoRelease:		<Boolean>
-	selection: 	<Interval>
-
+	end:		<Number> index of the last measured character
+	session:		<Object> Pharo session of the last successful measurement
+	baselineMeasurer:		<BlTextParagraphBaselineMeasurer> or nil
 "
 Class {
 	#name : #BlTextParagraph,
@@ -85,15 +82,12 @@ BlTextParagraph >> basicMeasureOn: aHostSpanMeasurer [
 
 	| anIterator paragraphMeasurer |
 	paragraphMeasurer := self newParagraphMeasurerOn: aHostSpanMeasurer.
-	
+
 	"line must have at leat one span even with empty text"
-	text isEmpty ifTrue: [ paragraphMeasurer measureSpan: self emptySpan ].
+	text ifEmpty: [ paragraphMeasurer measureSpan: self emptySpan ].
 
 	anIterator := text iterator.
-	[	anIterator hasNext and: [
-		line isEmpty or: [
-		paragraphMeasurer hasAvailableSpace ] ] ] whileTrue: [
-			"If we pass #hasNext check we will definitely move to the next span,
+	[ anIterator hasNext and: [ line isEmpty or: [ paragraphMeasurer hasAvailableSpace ] ] ] whileTrue: [ "If we pass #hasNext check we will definitely move to the next span,
 			so can do the same with position"
 			paragraphMeasurer
 				movePosition: anIterator position + 1;
@@ -329,22 +323,23 @@ BlTextParagraph >> spanAtPoint: aPoint ifFound: aFoundBlock ifNone: anExceptionB
 	"Find a paragraph span that contains a given point given in a paragraph coordinates
 	and evaluate a found block if such span was found or evaluate an exception block
 	with the closest span to a point"
-	<return: #BlTextParagraphSegmentLeaf>
 
+	<return: #BlTextParagraphSegmentLeaf>
 	^ line spans
-		findBinary: [ :aParagraphSpan |
-			| originX cornerX |
-			originX := aParagraphSpan baseline x.
-			cornerX := originX + aParagraphSpan advance.
-			(aPoint x between: originX and: cornerX )
-				ifTrue: [ 0 ]
-				ifFalse: [ | spanCenter |
-					spanCenter := originX + ((cornerX - originX) / 2.0).
-					aPoint x < spanCenter
-						ifTrue: [ -1 ]
-						ifFalse: [ 1 ] ] ]
-		do: [ :aParagraphSpan | aFoundBlock cull: aParagraphSpan ]
-		ifNone: [ :a :b | anExceptionBlock cull: (a ifNil: [ b ] ifNotNil: [ a ]) ]
+		  findBinary: [ :aParagraphSpan |
+				  | originX cornerX |
+				  originX := aParagraphSpan baseline x.
+				  cornerX := originX + aParagraphSpan advance.
+				  (aPoint x between: originX and: cornerX)
+					  ifTrue: [ 0 ]
+					  ifFalse: [
+							  | spanCenter |
+							  spanCenter := originX + (cornerX - originX / 2.0).
+							  aPoint x < spanCenter
+								  ifTrue: [ -1 ]
+								  ifFalse: [ 1 ] ] ]
+		  do: [ :aParagraphSpan | aFoundBlock cull: aParagraphSpan ]
+		  ifNone: [ :a :b | anExceptionBlock cull: (a ifNil: [ b ]) ]
 ]
 
 { #category : #accessing }

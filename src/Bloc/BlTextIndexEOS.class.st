@@ -5,7 +5,7 @@ Some collections used to store BlText may not always know their size, e.g. BlRop
 
 BlTextIndexEOS looks enough like an Integer that it can be used in place of absolute references (Integers).
 
-BlTextIndexEOS defers actual calculation of the index as long as possible, i.e. until some comparison is made (#<, #<=, #=, #>=, #>, #between:and:, etc.).  Arithmetic operations result in a new instance of BlTextEOS with the appropriate offset, see #+ and #-.
+BlTextIndexEOS defers actual calculation of the index as long as possible, i.e. until some comparison is made (#<, #<=, #=, #>=, #>, #between:and:, etc.).  Arithmetic operations result in a new instance of BlTextIndexEOS with the appropriate offset, see #+ and #-.
 
 
 ## Internal Representation and Key Implementation Points.
@@ -18,7 +18,6 @@ BlTextIndexEOS defers actual calculation of the index as long as possible, i.e. 
 
 
 ### Implementation Points
-
 "
 Class {
 	#name : #BlTextIndexEOS,

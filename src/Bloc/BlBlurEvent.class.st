@@ -31,7 +31,7 @@ BlBlurEvent >> isBlur [
 	^ true
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlBlurEvent >> isDueToRemoval [
 
 	^ dueToRemoval

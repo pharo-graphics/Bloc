@@ -14,7 +14,7 @@ Class {
 	#category : #'Bloc-Basic-Background'
 }
 
-{ #category : #builder }
+{ #category : #building }
 BlCompositeBackgroundBuilder >> build [
 	<return: #BlBackground>
 	self

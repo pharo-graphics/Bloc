@@ -93,9 +93,8 @@ BlFormSetBackground >> formSet [
 { #category : #accessing }
 BlFormSetBackground >> formSet: aFormSet [
 
-	formSet isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
-		
+	formSet ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
+
 	formSet := aFormSet
 ]
 

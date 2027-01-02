@@ -15,7 +15,7 @@ Class {
 		'bElt',
 		'owner'
 	],
-	#category : #'Bloc-ColorPicker'
+	#category : #'Bloc-ColorPicker-Fields'
 }
 
 { #category : #initialization }

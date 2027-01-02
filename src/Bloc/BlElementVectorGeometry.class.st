@@ -22,7 +22,7 @@ I am abstract: use my subclasses.
 (BlEllipseGeometry new matchExtent: 100 @ 50; yourself) geometryBounds.
 aGeometry asElement. ""an element with my extent and a default look""
 ```
-Run `BlElementVectorGeometry class >> #scriptMatchExtent`.
+See `BlElementGeometryDemo >> #matchExtent`.
 
 ### Implementation Points
 - My subclasses implement `matchExtent:` and `aeApplyTo:element:`, and send `releaseCache` after changing what defines their path.
@@ -50,6 +50,12 @@ Class {
 BlElementVectorGeometry class >> initialize [
 
 	DefaultExtent := 150@100
+]
+
+{ #category : #testing }
+BlElementVectorGeometry class >> isAbstract [
+
+	^ self == BlElementVectorGeometry
 ]
 
 { #category : #converting }

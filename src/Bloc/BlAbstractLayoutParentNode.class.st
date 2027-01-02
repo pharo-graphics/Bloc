@@ -1,14 +1,16 @@
+"
+I define the interface of the node that represents the laid out element, which holds the nodes of its children.
+"
 Class {
 	#name : #BlAbstractLayoutParentNode,
 	#superclass : #BlLayoutNode,
 	#category : #'Bloc-Layouts-Model'
 }
 
-{ #category : #accessing }
-BlAbstractLayoutParentNode >> children [
-	"Answer a collection of `BlLayoutNode`"
+{ #category : #testing }
+BlAbstractLayoutParentNode class >> isAbstract [
 
-	^ self subclassResponsibility
+	^ self == BlAbstractLayoutParentNode
 ]
 
 { #category : #accessing }
@@ -21,12 +23,6 @@ BlAbstractLayoutParentNode >> children: aBlLayoutNodeChildren [
 BlAbstractLayoutParentNode >> childrenDo: aBlock [
 
 	self children do: aBlock
-]
-
-{ #category : #'api - geometry' }
-BlAbstractLayoutParentNode >> extent [
-
-	^ self subclassResponsibility
 ]
 
 { #category : #'api - geometry' }
@@ -47,46 +43,10 @@ BlAbstractLayoutParentNode >> extentSpec: aBlExtentMeasurementSpec [
 	self subclassResponsibility
 ]
 
-{ #category : #'api - geometry' }
-BlAbstractLayoutParentNode >> height [
-
-	^ self extent y
-]
-
 { #category : #'api - extent spec' }
 BlAbstractLayoutParentNode >> heightSpec [
 
 	^ self extentSpec heightSpec
-]
-
-{ #category : #accessing }
-BlAbstractLayoutParentNode >> parent [
-
-	^ self subclassResponsibility
-]
-
-{ #category : #accessing }
-BlAbstractLayoutParentNode >> position [
-
-	^ self subclassResponsibility
-]
-
-{ #category : #accessing }
-BlAbstractLayoutParentNode >> position: aPoint [
-
-	^ self subclassResponsibility
-]
-
-{ #category : #accessing }
-BlAbstractLayoutParentNode >> transformationDo: aBlock [
-
-	^ self subclassResponsibility
-]
-
-{ #category : #'api - geometry' }
-BlAbstractLayoutParentNode >> width [
-
-	^ self extent x
 ]
 
 { #category : #'api - extent spec' }

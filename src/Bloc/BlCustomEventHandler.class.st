@@ -9,6 +9,12 @@ Class {
 	#category : #'Bloc-Events-Handler'
 }
 
+{ #category : #testing }
+BlCustomEventHandler class >> isAbstract [
+
+	^ self == BlCustomEventHandler
+]
+
 { #category : #'api - accessing' }
 BlCustomEventHandler >> eventsToHandle [
 	^ self subclassResponsibility

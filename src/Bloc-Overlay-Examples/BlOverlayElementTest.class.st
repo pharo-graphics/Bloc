@@ -1,7 +1,7 @@
 Class {
 	#name : #BlOverlayElementTest,
 	#superclass : #BlSpaceTestCase,
-	#category : #'Bloc-Overlay-Examples'
+	#category : #'Bloc-Overlay-Examples-Examples'
 }
 
 { #category : #tests }

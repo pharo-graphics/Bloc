@@ -1,3 +1,14 @@
+"
+I say in which step of its layout a `BlInfiniteElement` is. The current step is kept by `BlInfiniteState`. My accessors are generated from `flagsDecl`.
+
+## Variables
+
+### Shared variables
+
+- **Start** (`Integer`): the first step, for `BlInfiniteElement>>#dispatchLayoutFirstStep`.
+- **Layout** (`Integer`): the second step, for `BlInfiniteElement>>#dispatchLayoutSecondStep`, where the children are laid out.
+- **Final** (`Integer`): the last step, for `BlInfiniteElement>>#dispatchLayoutFinalStep`.
+"
 Class {
 	#name : #BlInfiniteLayoutStepFlags,
 	#superclass : #BlBitflags,

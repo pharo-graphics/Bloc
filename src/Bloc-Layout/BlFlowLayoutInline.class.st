@@ -1,3 +1,6 @@
+"
+I mean that the child is placed in the line after the previous one.
+"
 Class {
 	#name : #BlFlowLayoutInline,
 	#superclass : #BlFlowLayoutDisplay,

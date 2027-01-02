@@ -1,11 +1,11 @@
 "
 I layout elements in a rectangular grid.
 
-All children of an element with GridLayout must use GridConstraints that allows users to configure how children are located within grid independently. 
+All children of an element with BlGridLayout must use BlGridLayoutConstraints that allows users to configure how children are located within grid independently. 
 
 A grid consists of cells that are separated by invisible lines. Each line is assigned to an index, meaning that a grid with N columns would have N+1 line. Indices lie in closed interval [ 1, N + 1 ]. 
 
-Grid Layout supports fitContent, matchParent and exact resizing mode of the owner. Children are allowed to have fitContent and exact resizing modes. Because child's matchParent does not make sense in case of grid users should use #fill to declare that child should take all available cell's space.
+Grid Layout supports fitContent, matchParent and exact resizing mode of the owner. Children are allowed to have fitContent, matchParent and exact resizing modes. A child with matchParent takes all available cell's space: the grid gives it the #fill alignment, and a weight of 1 if it has none.
 
 By default grid layout does not specify how many columns and rows exist, instead it tries to compute necessary amount of columns or rows depending on amount of children. User can specify amount of columns or rows by sending columnCount: or rowCount: to an instance of grid layout.
 
@@ -28,12 +28,10 @@ Public API and Key Messages
 Internal Representation and Key Implementation Points.
 
     Instance Variables
-	alignmentMode:		<BlGridAlignmentMode>
+	alignment:		<BlGridAlignmentMode>
 	cellSpacing:		<Number>
-	horizontalAxis:		<BlGridLayoutAxis>
-	lastLayoutParamsHashCode:		<Number>
+	impl:		<BlGridLayoutImpl>
 	orientation:		<BlGridOrientation>
-	verticalAxis:		<BlGridLayoutAxis>
 
 
     Implementation Points
@@ -52,7 +50,6 @@ distributed under the License is distributed on an ""AS IS"" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
-
 "
 Class {
 	#name : #BlGridLayout,

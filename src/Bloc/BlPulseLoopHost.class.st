@@ -24,6 +24,12 @@ Class {
 	#category : #'Bloc-Universe - Host'
 }
 
+{ #category : #testing }
+BlPulseLoopHost class >> isAbstract [
+
+	^ self == BlPulseLoopHost
+]
+
 { #category : #'api - spaces' }
 BlPulseLoopHost >> closeSpace: aSpace [
 	"Close aSpace managed by this host."
@@ -73,7 +79,7 @@ BlPulseLoopHost >> isPulseProcessActive [
 	^ pulseLoop isNotNil and: [ pulseLoop ownsActiveProcess ]
 ]
 
-{ #category : #'api - lifecycle' }
+{ #category : #testing }
 BlPulseLoopHost >> isRunning [
 
 	^ pulseLoop isRunning
@@ -149,17 +155,6 @@ BlPulseLoopHost >> pulseProcess [
 	^ pulseLoop pulseProcess
 ]
 
-{ #category : #enumerating }
-BlPulseLoopHost >> pulseProcessDo: aBlock [
-	"Evaluate aBlock with the running pulse Process of this host if any"
-
-	self
-		deprecated: 'Use #pulseProcess ifNotNil: instead'
-		transformWith: '`@receiver pulseProcessDo: `@arg' -> '`@receiver pulseProcess ifNotNil: `@arg'.
-
-	^ self pulseProcess ifNotNil: aBlock
-]
-
 { #category : #'api - pulse' }
 BlPulseLoopHost >> requestPulse [
 	"Request an immediate pulse cycle from the pulse loop."
@@ -207,16 +202,6 @@ BlPulseLoopHost >> startUp: isResuming [
 BlPulseLoopHost >> stop [
 
 	pulseLoop stop
-]
-
-{ #category : #enumerating }
-BlPulseLoopHost >> uiProcessDo: aBlock [
-
-	self
-		deprecated: 'Use #pulseProcess ifNotNil: instead'
-		transformWith: '`@receiver uiProcessDo: `@arg' -> '`@receiver pulseProcess ifNotNil: `@arg'.
-
-	^ self pulseProcess ifNotNil: aBlock
 ]
 
 { #category : #accessing }

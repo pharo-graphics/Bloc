@@ -30,7 +30,7 @@ BlMouseWheelEventTest >> testBasicMouseWheelEvent [
 
 	| anEvent |
 	anEvent := BlMouseWheelEvent new.
-	self assert: anEvent isConsumed not
+	self deny: anEvent isConsumed
 ]
 
 { #category : #tests }

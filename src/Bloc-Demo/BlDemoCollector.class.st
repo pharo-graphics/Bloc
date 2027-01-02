@@ -50,7 +50,7 @@ BlDemoCollector >> collectPackage: aPackage [
 	
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #collection }
 BlDemoCollector >> collectPackageNamed: aString [
 
 	self collectPackage: (self packageOrganizer packageNamed: aString)

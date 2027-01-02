@@ -25,7 +25,13 @@ Class {
 	#category : #'Bloc-Basic-Children'
 }
 
-{ #category : #'children - adding' }
+{ #category : #testing }
+BlChildrenCollection class >> isAbstract [
+
+	^ self == BlChildrenCollection
+]
+
+{ #category : #adding }
 BlChildrenCollection >> add: anElement [
 	"Adds aChild as a last one in a collection"
 
@@ -39,7 +45,7 @@ BlChildrenCollection >> add: anElement at: anIndex [
 	self subclassResponsibility
 ]
 
-{ #category : #'children - adding' }
+{ #category : #adding }
 BlChildrenCollection >> addAll: aCollectionOfBlElement [
 	"Add all elements from a given collection appending them to the end"
 
@@ -59,14 +65,14 @@ BlChildrenCollection >> elevationChanged [
 	self resetCache
 ]
 
-{ #category : #'children - removing' }
+{ #category : #removing }
 BlChildrenCollection >> remove: anElement [	
 	self
 		remove: anElement
 		ifAbsent: [ self errorNotFound: anElement ]
 ]
 
-{ #category : #'children - removing' }
+{ #category : #removing }
 BlChildrenCollection >> remove: anElement ifAbsent: anExceptionBlock [
 	| anIndex |
 
@@ -77,7 +83,7 @@ BlChildrenCollection >> remove: anElement ifAbsent: anExceptionBlock [
 	self removeAt: anIndex
 ]
 
-{ #category : #'children - removing' }
+{ #category : #removing }
 BlChildrenCollection >> removeAll: aCollectionOfBlElement [
 	self subclassResponsibility
 ]

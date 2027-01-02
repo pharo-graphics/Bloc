@@ -1,3 +1,13 @@
+"
+I am the bounds of an element in the coordinates of the parent of my reference element.
+Sending `inParent` again goes up one parent.
+
+## Variables
+
+### Instance variables
+
+- **originalElement** (`BlElement`): the element whose bounds were converted, while the reference element changes at each step.
+"
 Class {
 	#name : #BlElementBoundsInParent,
 	#superclass : #BlElementComputedBounds,

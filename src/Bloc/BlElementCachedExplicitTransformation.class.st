@@ -106,7 +106,7 @@ BlElementCachedExplicitTransformation >> isIdentity [
 	^ elementTransformation isIdentity
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlElementCachedExplicitTransformation >> isPureTranslation [
 
 	^ elementTransformation isPureTranslation

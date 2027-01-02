@@ -10,6 +10,12 @@ Class {
 	#category : #'Bloc-Scalable-Strategies'
 }
 
+{ #category : #testing }
+BlScalableStrategy class >> isAbstract [
+
+	^ self == BlScalableStrategy
+]
+
 { #category : #scale }
 BlScalableStrategy >> scale: aContentElement within: aScalableElement [
 	"Compute and return a scale factor of a content element within scalable element.

@@ -1,5 +1,5 @@
 "
-Sent when an element is attached to InfiniteElement.
+Sent when an element is attached to `BlInfiniteElement`.
 
 Sent by:
   - BlInfiniteElement
@@ -7,9 +7,8 @@ Sent by:
 Example:
 
 infiniteElement
-	addEventHandlerOn: OBlInfiniteElementAttachedEvent
+	addEventHandlerOn: BlInfiniteElementAttachedEvent
 	do: [ :event | self inform: 'Atatched:  ', event element asString ]
-
 "
 Class {
 	#name : #BlInfiniteElementAttachedEvent,

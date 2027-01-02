@@ -51,11 +51,6 @@ BlSpaceEventListener >> mouseDownEvent: anEvent [
 	self focusProcessor handleMouseDown: anEvent
 ]
 
-{ #category : #'other handlers' }
-BlSpaceEventListener >> mouseEvent: anEvent [
-	
-]
-
 { #category : #'mouse handlers' }
 BlSpaceEventListener >> mouseMoveEvent: anEvent [
 
@@ -92,13 +87,13 @@ BlSpaceEventListener >> space: aBlSpace [
 	space := aBlSpace
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceCloseRequest: anEvent [
 
 	space close
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceClosedEvent: anEvent [
 
 	self mouseProcessor onSpaceClosed
@@ -188,8 +183,7 @@ BlSpaceEventListener >> spaceDragLiftEvent: anEvent [
 	aDragDelegate := anEvent delegate.
 	aPosition := anEvent position.
 
-	dragContainerElement ifNotNil: [ :anElement |
-		anElement removeFromParent ].
+	dragContainerElement ifNotNil: [ :anElement | anElement removeFromParent ].
 	dragContainerElement := aDragDelegate lift.
 	dragContainerElement userData at: #dragDelegate put: aDragDelegate.
 	dragContainerElement preventMeAndChildrenMouseEvents.
@@ -200,25 +194,16 @@ BlSpaceEventListener >> spaceDragLiftEvent: anEvent [
 
 	aDragArea addChild: dragContainerElement.
 
-	aDragDelegate items isNotEmpty ifTrue: [
-		| sourcePositionInSpace |
-		sourcePositionInSpace := aDragDelegate items first sourceElement
-			                         bounds inSpace position.
-		dragContainerElement position:
-			(dragContainerElement globalPointToParent: sourcePositionInSpace) ].
+	aDragDelegate items ifNotEmpty: [
+			| sourcePositionInSpace |
+			sourcePositionInSpace := aDragDelegate items first sourceElement bounds inSpace position.
+			dragContainerElement position: (dragContainerElement globalPointToParent: sourcePositionInSpace) ].
 
-	aDragDelegate
-		drag: dragContainerElement
-		to: (dragContainerElement globalPointToParent: aPosition).
+	aDragDelegate drag: dragContainerElement to: (dragContainerElement globalPointToParent: aPosition).
 
 	mouseDragListener := BlEventHandler
 		                     on: BlMouseMoveEvent
-		                     do: [ :aMouseMoveEvent |
-			                     aDragDelegate
-				                     drag: dragContainerElement
-				                     to:
-				                     (dragContainerElement globalPointToParent:
-					                      aMouseMoveEvent position) ].
+		                     do: [ :aMouseMoveEvent | aDragDelegate drag: dragContainerElement to: (dragContainerElement globalPointToParent: aMouseMoveEvent position) ].
 
 	self space addEventHandler: mouseDragListener
 ]
@@ -229,38 +214,38 @@ BlSpaceEventListener >> spaceEventsProcessedEvent: anEvent [
 	self space keyboardProcessor handleSpaceEventProcessedEvent: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceFocusInEvent: anEvent [
 
 	self focusProcessor processWindowFocusIn: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceFocusOutEvent: anEvent [
 
 	self focusProcessor processWindowFocusOut: anEvent.
 	self keyboardProcessor processWindowFocusOut: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceMouseEnterEvent: anEvent [
 
 	self mouseProcessor handleMouseEntered: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceMouseLeaveEvent: anEvent [
 
 	self mouseProcessor handleMouseLeft: anEvent
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceMovedEvent: anEvent [
 
   space setPosition: anEvent position
 ]
 
-{ #category : #'window handlers' }
+{ #category : #'space handlers' }
 BlSpaceEventListener >> spaceResizedEvent: anEvent [
 	"Is sent after window size was changed"
 

@@ -1,3 +1,13 @@
+"
+I apply several layouts one after the other on the same element.
+My subclasses add a step of their own around them.
+
+## Variables
+
+### Instance variables
+
+- **layouts** (`OrderedCollection of BlLayout`): layouts to apply, in order.
+"
 Class {
 	#name : #BlCompositeLayout,
 	#superclass : #BlNodeBasedLayout,
@@ -6,6 +16,12 @@ Class {
 	],
 	#category : #'Bloc-Layout-Composite'
 }
+
+{ #category : #testing }
+BlCompositeLayout class >> isAbstract [
+
+	^ self == BlCompositeLayout
+]
 
 { #category : #adding }
 BlCompositeLayout >> addLayout: aBlLayout [
@@ -19,7 +35,7 @@ BlCompositeLayout >> initialize [
 	layouts := OrderedCollection new
 ]
 
-{ #category : #protected }
+{ #category : #testing }
 BlCompositeLayout >> isInfluencedByTransformation [
 	"Return true if the layout may be influence the transformation"
 

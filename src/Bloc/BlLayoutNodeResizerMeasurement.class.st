@@ -1,3 +1,7 @@
+"
+I measure a node from its resizers and constraints only, without any element.
+The result is a `BlLayoutNodeComputedMeasurement`.
+"
 Class {
 	#name : #BlLayoutNodeResizerMeasurement,
 	#superclass : #BlLayoutNodeMeasurement,

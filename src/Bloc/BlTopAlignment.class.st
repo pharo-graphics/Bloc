@@ -1,3 +1,6 @@
+"
+I align an element on the top of its container.
+"
 Class {
 	#name : #BlTopAlignment,
 	#superclass : #BlVerticalAlignment,

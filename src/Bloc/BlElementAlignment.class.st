@@ -7,13 +7,11 @@ I may be used by layout strategies that support alignment, for example Frame Lay
 
 Public API and Key Messages
 
-- horizontalTranslationFor: elementBounds in: allowedBounds calculate horizontal translation
-- verticalTranslationFor: elementBounds in: allowedBounds calculate vertical translation
-- new to create instances.
+- translationOf: elementBounds in: allowedBounds calculate horizontal and vertical translation, as a Point
+- start, middle, end, null, horizontal, vertical, top, bottom, left, right and center on my class side to get the shared instances.
  
 Internal Representation and Key Implementation Points.
 both element and allowed bounds should be in element's parent coordinate system
-
 "
 Class {
 	#name : #BlElementAlignment,
@@ -73,6 +71,12 @@ BlElementAlignment class >> initializeSingletons [
 	null := BlNullAlignment new.
 	horizontal := BlHorizontalAlignment new.
 	vertical := BlVerticalAlignment new
+]
+
+{ #category : #testing }
+BlElementAlignment class >> isAbstract [
+
+	^ self == BlElementAlignment
 ]
 
 { #category : #factory }

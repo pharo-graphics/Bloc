@@ -77,14 +77,14 @@ BlAffineCompositeTransformation >> isTranslation [
 	^ transformations allSatisfy: [ :each | each isTranslation ]
 ]
 
-{ #category : #testing }
+{ #category : #'mathematical functions' }
 BlAffineCompositeTransformation >> multiplyOn: aBlMatrix [
 
 	transformations do: [ :each | 
 		each multiplyOn: aBlMatrix ]
 ]
 
-{ #category : #testing }
+{ #category : #'mathematical functions' }
 BlAffineCompositeTransformation >> multiplyOn: aBlMatrix in: aBlElement [
 
 	transformations do: [ :each | 

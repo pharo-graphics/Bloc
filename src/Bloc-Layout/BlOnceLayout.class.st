@@ -39,7 +39,7 @@ BlOnceLayout >> initialize [
 	layout := BlBasicLayout uniqueInstance
 ]
 
-{ #category : #accessing }
+{ #category : #testing }
 BlOnceLayout >> isStopped [
 	^ isStopped
 ]

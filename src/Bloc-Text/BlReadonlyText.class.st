@@ -1,3 +1,7 @@
+"
+I wrap another text and refuse the insertions and the deletions.
+Use `#writable` to get the wrapped text back.
+"
 Class {
 	#name : #BlReadonlyText,
 	#superclass : #BlWrappedText,

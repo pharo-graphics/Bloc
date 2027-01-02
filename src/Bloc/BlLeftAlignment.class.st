@@ -1,7 +1,6 @@
 "
 I represent left alignment.
-See BlLayoutAlignment for more info.
-
+See BlElementAlignment for more info.
 "
 Class {
 	#name : #BlLeftAlignment,

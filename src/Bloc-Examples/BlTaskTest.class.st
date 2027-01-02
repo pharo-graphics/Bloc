@@ -1,6 +1,6 @@
 "
-I have been automatically converted and probably manually tweaked from BlTaskExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
-	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
+I have been automatically converted and probably manually tweaked from BlTaskExamples. Pay attention there is an important design decision in such tests.
+	Such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
 	#name : #BlTaskTest,
@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-Examples-Tasks'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlTaskTest >> newDetachedElementWithTaskAction [
 
 	| anElement aTask |
@@ -23,7 +23,7 @@ BlTaskTest >> newDetachedElementWithTaskAction [
 
 { #category : #tests }
 BlTaskTest >> testAddElementWithTaskToSpace [
-	
+
 	| anElement aTask aSpace |
 	aTask := BlTaskAction new.
 	aTask action: [ aTask action: #done ].
@@ -33,9 +33,9 @@ BlTaskTest >> testAddElementWithTaskToSpace [
 
 	aSpace := anElement inSpace.
 	aSpace host: BlHeadlessHost default.
-	
+
 	"task were moved to the space"
-	self assert: anElement taskQueue tasks isEmpty.
+	self assertEmpty: anElement taskQueue tasks.
 	self assert: aSpace taskQueue tasks size equals: 1.
 
 	"it was not executed yet"
@@ -76,10 +76,9 @@ BlTaskTest >> testPulseSpaceWithTask [
 
 	aTask := anElement taskQueue tasks first.
 
-	anElement inNewHeadlessSpaceDo: [ :aSpace |
-		"task was run and queue is empty now"
-		self assert: aSpace taskQueue tasks isEmpty.
+	anElement inNewHeadlessSpaceDo: [ :aSpace | "task was run and queue is empty now"
+			self assertEmpty: aSpace taskQueue tasks.
 
-		"action was executed"
-		self assert: aTask action equals: #done ]
+			"action was executed"
+			self assert: aTask action equals: #done ]
 ]

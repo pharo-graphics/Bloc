@@ -1,8 +1,17 @@
+"
+I translate the length and the breadth of a flow layout into width and height. The length goes along a line and the breadth across the lines.
+"
 Class {
 	#name : #BlFlowLayoutOrientation,
 	#superclass : #Object,
 	#category : #'Bloc-Layout-Flow-Utilities'
 }
+
+{ #category : #testing }
+BlFlowLayoutOrientation class >> isAbstract [
+
+	^ self == BlFlowLayoutOrientation
+]
 
 { #category : #measuring }
 BlFlowLayoutOrientation >> breadthModeOf: aMeasurer [

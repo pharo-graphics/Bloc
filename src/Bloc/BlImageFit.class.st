@@ -34,6 +34,12 @@ BlImageFit class >> fill [
 	^ BlImageFillFit new
 ]
 
+{ #category : #testing }
+BlImageFit class >> isAbstract [
+
+	^ self == BlImageFit
+]
+
 { #category : #'instance creation' }
 BlImageFit class >> none [
 	"Answer the fit which keeps the extent of the image. What does not fit is cropped."

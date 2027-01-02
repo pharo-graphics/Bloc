@@ -1,3 +1,6 @@
+"
+I check that my target can not be found.
+"
 Class {
 	#name : #BlDevScripterCheckElementNotExistsStep,
 	#superclass : #BlDevScripterCheckStep,

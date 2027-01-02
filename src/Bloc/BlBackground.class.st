@@ -42,7 +42,7 @@ BlBackground builder paint: Color yellow; image: aForm; build.
 `BlImmutableObjectChangeError`. Set the opacity right after creation, e.g. `(BlBackground paint: Color blue) opacity: 0.5`.
 To change the background of an element, create a new background and send `background:` again.
 
-Run `BlBackground class >> #scriptBackgroundKinds`.
+Run `BlBackgroundDemo exampleShowAll`.
 
 ### Implementation Points
 
@@ -81,6 +81,12 @@ BlBackground class >> formSet: aFormSet [
 BlBackground class >> image: aForm [
 	
 	^ BlImageBackground image: aForm
+]
+
+{ #category : #testing }
+BlBackground class >> isAbstract [
+
+	^ self == BlBackground
 ]
 
 { #category : #'instance creation' }
@@ -160,10 +166,8 @@ BlBackground >> opacity [
 BlBackground >> opacity: aNumber [
 	"Opacity value must be within interval [0..1]. 1.0 meaning that the receiver is opaque."
 
-	opacity isNotNil
-		ifTrue: [ (BlImmutableObjectChangeError object: self) signal ].
-	self opacity = aNumber
-		ifTrue: [ ^ self ].
+	opacity ifNotNil: [ (BlImmutableObjectChangeError object: self) signal ].
+	self opacity = aNumber ifTrue: [ ^ self ].
 	opacity := aNumber
 ]
 

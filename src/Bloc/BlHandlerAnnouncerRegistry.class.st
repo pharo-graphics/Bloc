@@ -21,7 +21,7 @@ BlHandlerAnnouncerRegistry class >> label [
 	^ 'Announcer'
 ]
 
-{ #category : #testing }
+{ #category : #accessing }
 BlHandlerAnnouncerRegistry class >> priority [
 
 	^ 2

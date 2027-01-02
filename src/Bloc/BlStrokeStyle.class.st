@@ -1,3 +1,17 @@
+"
+I describe how a line is stroked, apart from its paint and its width: the shape of its ends and corners, and its dashes.
+Use `#default` for a continuous line and `#dashed` for a dashed one. `BlBorderBuilder` builds me for a border.
+
+## Variables
+
+### Instance variables
+
+- **lineCap** (`BlStrokeLineCap`): the shape of the ends of the open lines.
+- **lineJoin** (`BlStrokeLineJoin`): the shape of the corners.
+- **miterLimit** (`Number`): the limit of the length of a miter corner.
+- **dashArray** (`Array of Number`): the lengths of the dashes and of the gaps, in turn. It is empty for a continuous line.
+- **dashOffset** (`Number`): where the line starts in the dash pattern.
+"
 Class {
 	#name : #BlStrokeStyle,
 	#superclass : #Object,

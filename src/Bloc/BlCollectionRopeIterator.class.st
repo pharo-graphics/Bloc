@@ -76,7 +76,7 @@ BlCollectionRopeIterator >> peek [
 	^ rope at: position + 1
 ]
 
-{ #category : #'as yet unclassified' }
+{ #category : #'iterator - enumeration' }
 BlCollectionRopeIterator >> peer [
 	<return: #Object>
 

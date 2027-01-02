@@ -1,20 +1,19 @@
 "
-I am an `BlEventListener` event listener and I can display halos around an element. Halos then permits to inspect or delete.
+I display a `BlHaloContainer` around the element that receives a mouse down event while `SHIFT` and `ALT` are pressed.
+I am a prototype that could replace `BlDevHalosEventListener`, which displays a `BlElementSelection` instead. Install me on a space with `BlSpace>>#addHalosListenerNewPrototype`.
 
-You can install me on any `BlSpace` (window) using `BlSpace>>#withHalos`.
+Available actions:
+- The red halo removes the decorated element.
+- The yellow halo resizes it when it is dragged.
+- The blue halo inspects it.
+- A click with `SHIFT` inside the container decorates the parent of the element.
+- A double click inside the container closes it.
 
-The `BlDevHalosEventListener>>#mouseDownEvent:` checks if `SHIFT` and `ALT` modifiers are pressed during a `BlMouseDownEvent`. You can try to click on the rectangle below while pressing `SHIFT` and `ALT`:
+## Variables
 
-{{gtExample:BlDevHalosEventListenerExamples>>#containerWithRectangle|codeExpanded=false|previewExpanded=true|previewHeight=350|previewShow=#gtLiveFor:}}
+### Instance variables
 
-Available actions (see implementation at `BlElementSelection>>#initializeActions`:
-- The red button removes the selected element. 
-- The green button displays additional information.
-- The yellow button resizes the selected element.
-- The blue button inspect the selected element.
-- Dragging Halos moves the selected element.
-- You can remove Halos by double click inside of the Halos rectangle.
-
+- **haloContainer** (`BlHaloContainer`): the last container that I displayed, or nil once it is closed.
 "
 Class {
 	#name : #BlSpaceHalosEventListenerNewPrototype,
@@ -24,13 +23,6 @@ Class {
 	],
 	#category : #'Bloc-Demo-Halos'
 }
-
-{ #category : #initialization }
-BlSpaceHalosEventListenerNewPrototype >> initialize [
-
-	super initialize.
-	haloContainer := nil
-]
 
 { #category : #'mouse handlers' }
 BlSpaceHalosEventListenerNewPrototype >> mouseDownEvent: anEvent [

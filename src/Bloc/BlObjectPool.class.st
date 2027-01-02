@@ -8,6 +8,12 @@ Class {
 	#category : #'Bloc-Basic-Support'
 }
 
+{ #category : #testing }
+BlObjectPool class >> isAbstract [
+
+	^ self == BlObjectPool
+]
+
 { #category : #pool }
 BlObjectPool >> acquire [
 	^ self subclassResponsibility

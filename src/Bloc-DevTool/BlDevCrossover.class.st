@@ -1,3 +1,18 @@
+"
+I am a debugging tool that draws a vertical and a horizontal line crossing at the mouse pointer, with the mouse position written next to them.
+Install me with `BlDevCrossover class>>#on:`. I add my lines as a child of the element, which ignores mouse events and the layout of the element, and I remove it when I am uninstalled.
+
+## Variables
+
+### Instance variables
+
+- **crossover** (`BlElement`): the overlay that covers the target element and holds the lines and the text.
+- **verticalLine** (`BlElement`): the line that follows the horizontal position of the mouse.
+- **horizontalLine** (`BlElement`): the line that follows the vertical position of the mouse.
+- **topRightContainer** (`BlElement`): the container that places the text relative to the crossing point.
+- **mousePositionText** (`BlTextElement`): the text with the rounded local position of the mouse.
+- **targetElement** (`BlElement`): the element I am installed in, `nil` before the installation.
+"
 Class {
 	#name : #BlDevCrossover,
 	#superclass : #BlEventListener,
@@ -69,7 +84,7 @@ BlDevCrossover >> initialize [
 	crossover addChildren: { verticalLine . horizontalLine . topRightContainer }.
 ]
 
-{ #category : #'api - hooks' }
+{ #category : #'mouse handlers' }
 BlDevCrossover >> mouseMoveEvent: anEvent [
 	verticalLine position: anEvent localPosition x @ 0.
 	horizontalLine position: 0 @ anEvent localPosition y.

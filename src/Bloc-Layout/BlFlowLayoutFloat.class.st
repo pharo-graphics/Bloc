@@ -1,3 +1,6 @@
+"
+I mean that the child floats: the next lines go around it.
+"
 Class {
 	#name : #BlFlowLayoutFloat,
 	#superclass : #BlFlowLayoutDisplay,

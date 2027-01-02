@@ -1,3 +1,6 @@
+"
+I export a screenshot of the space as a PNG file when a step fails.
+"
 Class {
 	#name : #BlDevScripterStepExecutorScreenshotExportOnFailActivity,
 	#superclass : #BlDevScripterStepExecutorStepActivity,

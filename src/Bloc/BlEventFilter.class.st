@@ -1,3 +1,13 @@
+"
+I consume the events of one class, and of its subclasses, so that they are not handled further.
+Create me with `BlEventFilter class>>#on:`.
+
+## Variables
+
+### Instance variables
+
+- **eventClass** (`BlEvent class`): the class of the events to consume. It can be set only once.
+"
 Class {
 	#name : #BlEventFilter,
 	#superclass : #BlBasicEventHandler,

@@ -1,3 +1,12 @@
+"
+I am the state of a `BlDevScripterStep` during the execution of a scenario. I give a name and a color to show it.
+
+## Variables
+
+### Class instance variables
+
+- **uniqueInstance** (`BlDevScripterStepState`): only instance of each of my subclasses, released by `cleanUp`.
+"
 Class {
 	#name : #BlDevScripterStepState,
 	#superclass : #Object,
@@ -31,6 +40,12 @@ BlDevScripterStepState class >> failure [
 { #category : #accessing }
 BlDevScripterStepState class >> haltHere [
 	^ BlDevScripterStepHaltState default
+]
+
+{ #category : #testing }
+BlDevScripterStepState class >> isAbstract [
+
+	^ self == BlDevScripterStepState
 ]
 
 { #category : #accessing }

@@ -1,3 +1,12 @@
+"
+I evaluate a block written by the user, for the actions that no other step covers.
+
+## Variables
+
+### Instance variables
+
+- **block** (`BlockClosure`): action to run. It can receive the target, the user data and the scripter.
+"
 Class {
 	#name : #BlDevScripterActionStep,
 	#superclass : #BlDevScripterTargetedStep,

@@ -1,3 +1,15 @@
+"
+I scale down the children so that together they fit in the element.
+I first apply my other layouts with my default scale. If the result is too large, I search a smaller scale by successive halves.
+A `BlZoomableLayoutElementAction` applies the scale to each child.
+
+## Variables
+
+### Instance variables
+
+- **animationDuration** (`Duration`): duration of the animation that applies the scale, zero by default for no animation.
+- **defaultScale** (`Number`): scale tried first, which is also the largest one. 0.35 by default.
+"
 Class {
 	#name : #BlZoomableLayout,
 	#superclass : #BlCompositeLayout,
@@ -5,7 +17,7 @@ Class {
 		'animationDuration',
 		'defaultScale'
 	],
-	#category : #'Bloc-LayoutZoomable'
+	#category : #'Bloc-LayoutZoomable-Core'
 }
 
 { #category : #constraints }
@@ -33,7 +45,7 @@ BlZoomableLayout >> defaultScale: aNumber [
 	defaultScale := aNumber
 ]
 
-{ #category : #adding }
+{ #category : #initialization }
 BlZoomableLayout >> initialize [
 	super initialize.
 	
@@ -43,57 +55,51 @@ BlZoomableLayout >> initialize [
 
 { #category : #measure }
 BlZoomableLayout >> measure: aParentLayoutNode [
+
 	| theCurrentZoomInterval theCurrentZoomFactor theBoundingBox aPreviousBoundingBox |
-
 	aParentLayoutNode childrenDo: [ :eachChildNode |
-		eachChildNode constraints shouldAccountTransformation
-			ifFalse: [ eachChildNode constraints zoomable scaleFactor: 1 ].
-		eachChildNode pushAction: (BlZoomableLayoutElementAction new animationDuration: self animationDuration) ].
+			eachChildNode constraints shouldAccountTransformation ifFalse: [ eachChildNode constraints zoomable scaleFactor: 1 ].
+			eachChildNode pushAction: (BlZoomableLayoutElementAction new animationDuration: self animationDuration) ].
 
-	(self measureWithDefaultZoom: aParentLayoutNode)
-		ifTrue: [ ^ self ].
-	
+	(self measureWithDefaultZoom: aParentLayoutNode) ifTrue: [ ^ self ].
+
 	theBoundingBox := aParentLayoutNode children boundingBox.
-	
+
 	theCurrentZoomInterval := 0 -> self defaultScale.
 	theCurrentZoomFactor := self defaultScale.
 	aPreviousBoundingBox := theBoundingBox.
-	
+
 	[
 		| aTransformation |
-		theCurrentZoomFactor := theCurrentZoomInterval key + ((theCurrentZoomInterval value - theCurrentZoomInterval key) / 2.0).
+		theCurrentZoomFactor := theCurrentZoomInterval key + (theCurrentZoomInterval value - theCurrentZoomInterval key / 2.0).
 
 		aTransformation := BlElementTransformation scale: theCurrentZoomFactor.
 		aParentLayoutNode children: (aParentLayoutNode children collect: [ :eachChildNode |
-			eachChildNode constraints shouldAccountTransformation
-				ifTrue: [ eachChildNode withTransformation: aTransformation ]
-				ifFalse: [ eachChildNode ] ]).
-	
+					 eachChildNode constraints shouldAccountTransformation
+						 ifTrue: [ eachChildNode withTransformation: aTransformation ]
+						 ifFalse: [ eachChildNode ] ]).
+
 		"targetLayout measure: aParentLayoutNode."
 		BlRelativeLayout new layout: aParentLayoutNode.
-		
+
 		theBoundingBox := aParentLayoutNode children boundingBox.
-		
+
 		(aPreviousBoundingBox extent closeTo: theBoundingBox extent)
 			ifFalse: [
-				| shouldZoomOut shouldRemeasure |
+					| shouldZoomOut shouldRemeasure |
+					aPreviousBoundingBox := theBoundingBox.
+					shouldZoomOut := theBoundingBox width > aParentLayoutNode extent x or: [ theBoundingBox height > aParentLayoutNode extent y ].
+					theCurrentZoomInterval := shouldZoomOut
+						                          ifTrue: [ theCurrentZoomInterval key -> theCurrentZoomFactor ]
+						                          ifFalse: [ theCurrentZoomFactor -> theCurrentZoomInterval value ].
 
-				aPreviousBoundingBox := theBoundingBox.
-				shouldZoomOut := theBoundingBox width > aParentLayoutNode extent x or: [ theBoundingBox height > aParentLayoutNode extent y ].
-				shouldZoomOut
-					ifTrue: [ theCurrentZoomInterval := theCurrentZoomInterval key -> theCurrentZoomFactor ]
-					ifFalse: [ theCurrentZoomInterval := theCurrentZoomFactor -> theCurrentZoomInterval value ].
+					shouldRemeasure := shouldZoomOut
+						                   ifTrue: [ true ]
+						                   ifFalse: [ (theBoundingBox extent - aParentLayoutNode extent) abs max > 10 ].
+					shouldRemeasure ]
+			ifTrue: [ false ] ] whileTrue.
 
-				shouldRemeasure := shouldZoomOut
-					ifTrue: [ true ]
-					ifFalse: [ (theBoundingBox extent - aParentLayoutNode extent) abs max > 10 ].
-				shouldRemeasure ]
-			ifTrue: [ false ]
-	] whileTrue.
-
-	aParentLayoutNode children do: [ :eachChildNode |
-		eachChildNode constraints shouldAccountTransformation
-			ifTrue: [ eachChildNode constraints zoomable scaleFactor: theCurrentZoomFactor ] ]
+	aParentLayoutNode children do: [ :eachChildNode | eachChildNode constraints shouldAccountTransformation ifTrue: [ eachChildNode constraints zoomable scaleFactor: theCurrentZoomFactor ] ]
 ]
 
 { #category : #measure }

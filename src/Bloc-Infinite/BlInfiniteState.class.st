@@ -1,3 +1,17 @@
+"
+I keep what a `BlInfiniteElement` must know from one step of its layout to the next: the current step, the number of items and the item that had the focus.
+
+## Variables
+
+### Instance variables
+
+- **layoutStep** (`BlInfiniteLayoutStepFlags`): the current step of the layout.
+- **itemCount** (`Integer`): the number of items in the data source.
+- **deletedInvisibleItemCountSincePreviousLayout** (`Integer`): the number of items without a visible element that were removed since the previous layout.
+- **focusedItemPosition** (`Integer`): the position of the item that had the focus before the layout, `NoPosition` when there is none.
+- **focusedItemId** (`Integer`): the identifier of this item, `NoId` when there is none.
+- **focusedSubChild** (`BlElement`): the deepest element that had the focus inside the element of this item, or `nil`.
+"
 Class {
 	#name : #BlInfiniteState,
 	#superclass : #Object,
@@ -111,15 +125,15 @@ BlInfiniteState >> focusedSubChild: anObject [
 
 { #category : #initialization }
 BlInfiniteState >> initialize [
+
 	super initialize.
-	
+
 
 	layoutStep := self defaultLayoutStep.
 	itemCount := 0.
 	deletedInvisibleItemCountSincePreviousLayout := 0.
 	focusedItemPosition := NoPosition.
-	focusedItemId := NoId.
-	focusedSubChild := nil
+	focusedItemId := NoId
 ]
 
 { #category : #'testing - step' }

@@ -4,7 +4,7 @@ Class {
 	#instVars : [
 		'objectInspector'
 	],
-	#category : #'Bloc-Spec2-Tests'
+	#category : #'Bloc-Spec2-Tests-Presenters'
 }
 
 { #category : #asserting }

@@ -1,3 +1,12 @@
+"
+I hold the horizontal alignment of a child in a `BlFlowLayout`.
+
+## Variables
+
+### Instance variables
+
+- **alignment** (`BlElementAlignment`): left, center or right. Left by default.
+"
 Class {
 	#name : #BlFlowLayoutConstraintsHorizontal,
 	#superclass : #BlLayoutConstraintsAxis,

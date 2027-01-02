@@ -1,5 +1,5 @@
 "
-I have been automatically converted and probably manually tweaked from BlElementChildrenExamples. Pay attention there is an important design decision in such tests. First to let GT people execute them, the tests and helpers are tagged with <gtExample> do not remove them, let also the <label:...>.
+I have been automatically converted and probably manually tweaked from BlElementChildrenExamples. Pay attention there is an important design decision in such tests. First to let people execute them, the tests and helpers are tagged with <sampleInstance> do not remove them.
 	Finally and more important such tests should not use setup because every method should be in capacity of returning a fully working object called an example :)
 "
 Class {
@@ -8,7 +8,7 @@ Class {
 	#category : #'Bloc-UnitedTests-Children'
 }
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> hierarchyChildren [
 
 	<sampleInstance>
@@ -34,7 +34,7 @@ BlElementChildrenTest >> hierarchyChildren [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildren [
 
 	<sampleInstance>
@@ -51,7 +51,7 @@ BlElementChildrenTest >> multipleChildren [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenDepth2 [
 
 	<sampleInstance>
@@ -59,7 +59,7 @@ BlElementChildrenTest >> multipleChildrenDepth2 [
 	^ self multipleChildrenDepth: 2
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenDepth3 [
 
 	<sampleInstance>
@@ -67,7 +67,7 @@ BlElementChildrenTest >> multipleChildrenDepth3 [
 	^ self multipleChildrenDepth: 3
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenDepth: aDepth [
 
 	| aContainer |
@@ -76,7 +76,7 @@ BlElementChildrenTest >> multipleChildrenDepth: aDepth [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> multipleChildrenIn: aContainer depth: aDepth [
 
 	aDepth = 0 ifTrue: [ ^ self ].
@@ -94,7 +94,7 @@ BlElementChildrenTest >> multipleChildrenIn: aContainer depth: aDepth [
 	^ aContainer
 ]
 
-{ #category : #tests }
+{ #category : #helpers }
 BlElementChildrenTest >> overlappingChildren [
 
 	<sampleInstance>
@@ -596,7 +596,7 @@ BlElementChildrenTest >> testChildrenCount2 [
 	self assert: aContainer childrenCount equals: 1
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #tests }
 BlElementChildrenTest >> testDirectChildWithIdifFoundifNone [
 
 	| aContainer |
@@ -689,21 +689,21 @@ BlElementChildrenTest >> testIsFirstChild [
 	| aContainer aChild |
 	aContainer := self multipleChildren.
 	aChild := aContainer childWithId: #'shape-1'.
-	self assert: aChild isFirstChild equals: true.
+	self assert: aChild isFirstChild.
 
 	aChild := aContainer childWithId: #'shape-2'.
-	self assert: aChild isFirstChild equals: false.
+	self deny: aChild isFirstChild.
 
 	aChild := aContainer childWithId: #'shape-9'.
-	self assert: aChild isFirstChild equals: false.
+	self deny: aChild isFirstChild.
 
 	aChild := aContainer childWithId: #'shape-10'.
-	self assert: aChild isFirstChild equals: false.
+	self deny: aChild isFirstChild.
 
 	aChild := BlElement new.
 	[
-	aChild isFirstChild.
-	self assert: false ] onErrorDo: [ self assert: true ]
+		aChild isFirstChild.
+		self assert: false ] onErrorDo: [ self assert: true ]
 ]
 
 { #category : #tests }
@@ -712,21 +712,21 @@ BlElementChildrenTest >> testIsLastChild [
 	| aContainer aChild |
 	aContainer := self multipleChildren.
 	aChild := aContainer childWithId: #'shape-1'.
-	self assert: aChild isLastChild equals: false.
+	self deny: aChild isLastChild.
 
 	aChild := aContainer childWithId: #'shape-2'.
-	self assert: aChild isLastChild equals: false.
+	self deny: aChild isLastChild.
 
 	aChild := aContainer childWithId: #'shape-9'.
-	self assert: aChild isLastChild equals: false.
+	self deny: aChild isLastChild.
 
 	aChild := aContainer childWithId: #'shape-10'.
-	self assert: aChild isLastChild equals: true.
+	self assert: aChild isLastChild.
 
 	aChild := BlElement new.
 	[
-	aChild isLastChild.
-	self assert: false ] onErrorDo: [ self assert: true ]
+		aChild isLastChild.
+		self assert: false ] onErrorDo: [ self assert: true ]
 ]
 
 { #category : #tests }
@@ -853,19 +853,17 @@ BlElementChildrenTest >> testSiblingsDo [
 	found := OrderedCollection new.
 	aChild siblingsDo: [ :next | found add: next ].
 	self assert: found size equals: aContainer children size - 1.
-	self assert: (found includes: aChild) not.
+	self deny: (found includes: aChild).
 	aChild := aContainer childWithId: #'shape-5'.
 	found := OrderedCollection new.
 	aChild siblingsDo: [ :next | found add: next ].
 	self assert: found size equals: aContainer children size - 1.
-	self assert: (found includes: aChild) not.
+	self deny: (found includes: aChild).
 	aChild := aContainer children last.
 	found := OrderedCollection new.
 	aChild siblingsDo: [ :next | found add: next ].
 	self assert: found size equals: aContainer children size - 1.
-	self assert: (found includes: aChild) not.
-	
-
+	self deny: (found includes: aChild)
 ]
 
 { #category : #tests }
@@ -1031,7 +1029,7 @@ BlElementChildrenTest >> testWithAllParentsUpTodetectifFoundIfNone [
 		detect: [ :parent | parent = (aContainer childWithId: #'shape-7') ]
 		ifFound: [ :parent | res := false ]
 		ifNone: [ self assert: true ].
-	self assert: res equals: false.
+	self deny: res.
 
 	res := true.
 	(aContainer childWithId: #'shape-10')
@@ -1039,7 +1037,7 @@ BlElementChildrenTest >> testWithAllParentsUpTodetectifFoundIfNone [
 		detect: [ :parent | true ]
 		ifFound: [ :parent | res := false ]
 		ifNone: [ self assert: true ].
-	self assert: res equals: false.
+	self deny: res.
 
 	res := true.
 	(aContainer childWithId: #'shape-10')
@@ -1047,5 +1045,5 @@ BlElementChildrenTest >> testWithAllParentsUpTodetectifFoundIfNone [
 		detect: [ :parent | false ]
 		ifFound: [ :parent | res := false ]
 		ifNone: [ self assert: true ].
-	self assert: res equals: true
+	self assert: res
 ]

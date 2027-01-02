@@ -1,3 +1,15 @@
+"
+I am the result of the layout of one item by `BlInfiniteLinearLayout>>#layoutChunkContext:`.
+
+## Variables
+
+### Instance variables
+
+- **finished** (`Boolean`): whether there is no more item to lay out.
+- **ignoreConsumed** (`Boolean`): whether the consumed space must not be removed from the available space, as for a removed or updated item.
+- **focusable** (`Boolean`): whether the item can receive the focus.
+- **consumedSpace** (`Number`): the space used by the item along the orientation of the layout.
+"
 Class {
 	#name : #BlInfiniteLinearLayoutChunkResult,
 	#superclass : #Object,

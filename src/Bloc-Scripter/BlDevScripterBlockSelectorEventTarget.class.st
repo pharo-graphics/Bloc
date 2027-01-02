@@ -1,3 +1,12 @@
+"
+I find an object with a block written by the user.
+
+## Variables
+
+### Instance variables
+
+- **block** (`BlockClosure`): receives the current object and answers the target.
+"
 Class {
 	#name : #BlDevScripterBlockSelectorEventTarget,
 	#superclass : #BlDevScripterEventTarget,

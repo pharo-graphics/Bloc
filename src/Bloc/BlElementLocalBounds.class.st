@@ -1,3 +1,14 @@
+"
+I am the position and the extent that an element keeps.
+I am the source of the other bounds: `inLocal`, `inParent`, `inSpace` and `inChild:` create them from me.
+
+## Variables
+
+### Instance variables
+
+- **extent** (`Point`): the extent of the element, 0 @ 0 by default.
+- **position** (`Point`): the position of the element in its parent, 0 @ 0 by default.
+"
 Class {
 	#name : #BlElementLocalBounds,
 	#superclass : #BlElementBounds,
@@ -42,13 +53,6 @@ BlElementLocalBounds >> extent: aPoint [
 	"aPoint should satisfy isBlocFiniteFloatPoint and isBlocPositivePoint"
 
 	extent := aPoint
-]
-
-{ #category : #accessing }
-BlElementLocalBounds >> height [
-	<return: #Number>
-
-	^ self extent y
 ]
 
 { #category : #'geometry bounds' }
@@ -134,11 +138,4 @@ BlElementLocalBounds >> transformed [
 	<return: #BlElementBounds>
 
 	^ self inLocal transformed
-]
-
-{ #category : #accessing }
-BlElementLocalBounds >> width [
-	<return: #Number>
-
-	^ self extent x
 ]

@@ -1,3 +1,11 @@
+"
+I give the size of the font for a text that has no `BlFontSizeAttribute`.
+I am also the base from which the relative sizes are computed.
+
+## Variables
+### Instance variables
+- **size** (`Number`): the default size, in points.
+"
 Class {
 	#name : #BlFontSizeDefaultAttribute,
 	#superclass : #BlTextAttribute,
@@ -52,7 +60,7 @@ BlFontSizeDefaultAttribute >> size: aNumber [
 	size := aNumber
 ]
 
-{ #category : #printing }
+{ #category : #storing }
 BlFontSizeDefaultAttribute >> storeOn: aStream [
 	super storeOn: aStream.
 	

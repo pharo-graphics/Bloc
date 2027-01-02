@@ -1,3 +1,8 @@
+"
+I find an object from another one, usually a child from its parent.
+Another target given after me completes me: a `BlDevScripterNestedChildEventTarget` applies both in order.
+On my class side, `targetInstanceFor:` chooses the subclass that handles an object such as an index, a class or a selector.
+"
 Class {
 	#name : #BlDevScripterEventTarget,
 	#superclass : #BlDevScripterTarget,

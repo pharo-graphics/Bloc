@@ -1,11 +1,7 @@
 "
 I am a holder that uses an `OrderedCollection` to store children of bloc elements.
 
-Internally I maintain one single `OrderedCollection` instance. When children are added or removed I add or remove them from the wrapped collection. 
-
-## Examples
-Examples are provided by the class `BlChildrenOrderedCollectionExamples`
-
+Internally I maintain one single `OrderedCollection` instance. When children are added or removed I add or remove them from the wrapped collection.
 "
 Class {
 	#name : #BlChildrenOrderedCollection,
@@ -24,13 +20,13 @@ BlChildrenOrderedCollection >> add: aChild at: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - adding' }
+{ #category : #adding }
 BlChildrenOrderedCollection >> addAll: aSequenceableCollection [
 	collection addAll: aSequenceableCollection.
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenOrderedCollection >> at: anIndex [
 	"Return an element at a given index"
 	<return: #BlElement>
@@ -38,7 +34,7 @@ BlChildrenOrderedCollection >> at: anIndex [
 	^ collection at: anIndex
 ]
 
-{ #category : #'children - enumerating' }
+{ #category : #enumerating }
 BlChildrenOrderedCollection >> do: aBlock [
 	collection do: aBlock
 ]
@@ -68,7 +64,7 @@ BlChildrenOrderedCollection >> removeAt: anIndex [
 	self resetCache
 ]
 
-{ #category : #'children - accessing' }
+{ #category : #accessing }
 BlChildrenOrderedCollection >> size [
 	<return: #Number>
 

@@ -1,7 +1,7 @@
 Class {
 	#name : #BlTextElementExamples,
 	#superclass : #BlExamplesTest,
-	#category : #'Bloc-Text-Alexandrie-Examples'
+	#category : #'Bloc-Text-Alexandrie-Examples-Examples'
 }
 
 { #category : #example }

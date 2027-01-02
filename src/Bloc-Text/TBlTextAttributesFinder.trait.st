@@ -1,3 +1,7 @@
+"
+I define the API to search the attributes of a text and the intervals that they cover.
+My users implement `#findAttribute:indicesDo:` and `#findAttributesSuchThat:indicesDo:`, and I build the other searches on them.
+"
 Trait {
 	#name : #TBlTextAttributesFinder,
 	#category : #'Bloc-Text-Text-Attributes Finder'

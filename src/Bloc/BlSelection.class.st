@@ -30,6 +30,12 @@ BlSelection class >> from: aFromIndex to: aToIndex [
 	^ BlMonotoneSelection from: aFromIndex to: aToIndex
 ]
 
+{ #category : #testing }
+BlSelection class >> isAbstract [
+
+	^ self == BlSelection
+]
+
 { #category : #arithmetic }
 BlSelection >> + aTextSelection [
 	^ BlMultipleSelection withAll: { self . aTextSelection }
