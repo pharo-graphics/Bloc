@@ -13,6 +13,15 @@ BlEventDispatcherTest >> newDirectDispatcher [
 	^ BlDirectEventDispatcher on: BlElement new
 ]
 
+{ #category : #helpers }
+BlEventDispatcherTest >> newShortcutDo: aBlock [
+
+	^ BlShortcutWithAction new
+		  combination: (BlMockedKeyCombination new shouldMatch: true);
+		  action: aBlock;
+		  yourself
+]
+
 { #category : #tests }
 BlEventDispatcherTest >> testFilteredEventIsNotHandled [
 	"Test with filter added before the handler"
@@ -79,4 +88,45 @@ BlEventDispatcherTest >> testNonFilteredEventIsHandled [
 	aDispatcher dispatchEvent: BlMouseUpEvent primary.
 	
 	self assert: wasHandled
+]
+
+{ #category : #tests }
+BlEventDispatcherTest >> testShortcutEventIsNotWantedWithoutShortcut [
+
+	| aDispatcher aShortcut |
+	aDispatcher := self newDirectDispatcher.
+	self deny: (aDispatcher wantsEvent: BlShortcutEvent new).
+
+	aShortcut := self newShortcutDo: [  ].
+	aDispatcher addShortcut: aShortcut.
+	aDispatcher removeShortcut: aShortcut.
+	self deny: (aDispatcher wantsEvent: BlShortcutEvent new)
+]
+
+{ #category : #tests }
+BlEventDispatcherTest >> testShortcutEventIsWantedWithShortcut [
+
+	| aDispatcher |
+	aDispatcher := self newDirectDispatcher.
+	aDispatcher addShortcut: (self newShortcutDo: [  ]).
+
+	self assert: (aDispatcher wantsEvent: BlShortcutEvent new).
+	self deny: (aDispatcher wantsEvent: BlMouseDownEvent primary)
+]
+
+{ #category : #tests }
+BlEventDispatcherTest >> testShortcutRunsOnceWhenEventIsDispatched [
+
+	| anElement runs |
+	runs := 0.
+	anElement := BlElement new.
+	anElement addShortcut: (self newShortcutDo: [ runs := runs + 1 ]).
+
+	anElement dispatchEvent: BlShortcutEvent new.
+	self assert: runs equals: 1.
+
+	"The dispatcher also wants the event because of this handler"
+	anElement addEventHandlerOn: BlShortcutEvent do: [  ].
+	anElement dispatchEvent: BlShortcutEvent new.
+	self assert: runs equals: 2
 ]

@@ -260,7 +260,7 @@ BlDirectEventDispatcher >> wantsEvent: anEvent [
 	false otherwise"
 
 	"first, ask shortcutHandler because it is always present"
-	(shortcutHandler wantsEvent: filters) ifTrue: [ ^ true ].
+	(shortcutHandler wantsEvent: anEvent) ifTrue: [ ^ true ].
 
 	(filters isNotNil and: [
 		filters anySatisfy: [ :aFilter | aFilter wantsEvent: anEvent ] ])
