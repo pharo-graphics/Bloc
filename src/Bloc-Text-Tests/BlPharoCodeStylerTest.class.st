@@ -50,3 +50,27 @@ BlPharoCodeStylerTest >> testStyleScript [
 
 	self denyEmpty: attributes
 ]
+
+{ #category : #tests }
+BlPharoCodeStylerTest >> testStyleScriptDoesNotKnowTheVariablesOfTheStyler [
+
+	| styler text |
+	styler := BlPharoCodeStyler new
+		          isScripting: true;
+		          yourself.
+	text := styler style: 'ast. unknownVariable' asRopedText.
+
+	self assertCollection: (text attributesAt: 1) hasSameElements: (text attributesAt: 6)
+]
+
+{ #category : #tests }
+BlPharoCodeStylerTest >> testStyleScriptKnowsTheVariablesOfTheReceiver [
+
+	| styler text |
+	styler := BlPharoCodeStyler new
+		          workspace: (SpCodeObjectInteractionModel on: 3 @ 4);
+		          yourself.
+	text := styler style: 'x. unknownVariable' asRopedText.
+
+	self deny: (text attributesAt: 1) asArray equals: (text attributesAt: 4) asArray
+]

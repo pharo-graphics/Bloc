@@ -130,6 +130,16 @@ BlMeasurementSpec >> isUnspecified [
 ]
 
 { #category : #geometry }
+BlMeasurementSpec >> limitedTo: aMaximum [
+	"Answer a spec that gives no more than this size.
+	Without a maximum I answer myself: an unspecified spec has to stay unspecified."
+
+	^ aMaximum isInfinite
+		  ifTrue: [ self ]
+		  ifFalse: [ self min: 0.0 max: aMaximum ]
+]
+
+{ #category : #geometry }
 BlMeasurementSpec >> min: aMinSize max: aMaxSize [
 
 	^ mode size: size min: aMinSize max: aMaxSize

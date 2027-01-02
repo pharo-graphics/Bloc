@@ -78,7 +78,7 @@ BlSpaceSettleTest >> testDeferOnOpenedSpaceRunsOnPulseProcess [
 BlSpaceSettleTest >> testDeferOnUnopenedSpaceExecutesOnFirstPulse [
 
 	| aSpace executed |
-	aSpace := BlSpace new.
+	aSpace := self newUnopenedTestingSpace.
 	executed := false.
 	aSpace defer: [ executed := true ].
 	self deny: executed.

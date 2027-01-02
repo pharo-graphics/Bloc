@@ -94,20 +94,19 @@ BlPharoCodeStyler >> privateStyle: aText [
 	compiler := self isScripting
 		            ifTrue: [
 			            OpalCompiler new
-				            context: thisContext;
+				            receiver: (workspace ifNotNil: [ workspace doItReceiver ]);
+				            isScripting: true;
 				            yourself ]
 		            ifFalse: [ classOrMetaClass compiler ].
 
 	ast := compiler
 		       source: aText asString;
-		       "isScripting: self isForWorkspace;"
 		       options: #( #+ optionParseErrors #+ optionSkipSemanticWarnings );
 		       requestor: workspace;
 		       bindings: (workspace
 			        ifNotNil: [ workspace bindings ]
 			        ifNil: [ SystemEnvironment new ]);
 		       parse.
-
 
 	shoutStyler style: aText ast: ast.
 

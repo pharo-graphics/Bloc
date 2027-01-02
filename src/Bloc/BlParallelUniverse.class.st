@@ -288,7 +288,10 @@ BlParallelUniverse >> pulse [
 						spacesToClose addAll: (toClose select: [ :s | spaces includes: s ]).
 						spacesToOpen addAll: (toOpen reject: [ :s | spaces includes: s ]) ] ] ] ensure: [
 			pulsing := false.
-			(spaces isEmpty and: [ self isSettled ]) ifTrue: [ host requestStop ].
+			(spaces isEmpty and: [ self isSettled ]) ifTrue: [
+				host requestStop.
+				"Another process can open a space after the test and before the stop: its request woke up the loop that stops"
+				self isSettled ifFalse: [ host requestPulse ] ].
 			mutex critical: [ semaphoresToSignal := pulseSemaphores copy ].
 			semaphoresToSignal do: [ :each | each signal ] ]
 ]
