@@ -152,9 +152,9 @@ BlMeasurementSpec >> mode [
 ]
 
 { #category : #accessing }
-BlMeasurementSpec >> mode: aMeasurementSpec [
+BlMeasurementSpec >> mode: aMeasurementMode [
 
-	mode := aMeasurementSpec
+	mode := aMeasurementMode
 ]
 
 { #category : #printing }
